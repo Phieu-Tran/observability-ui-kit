@@ -1,0 +1,12 @@
+{
+  // Examples copied verbatim from the HeroUI docs: type-checked, but they keep
+  // the docs' own style (e.g. an unused React import), so unused checks are off.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.examples.tsbuildinfo",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["src/primitives/generated"],
+  "exclude": []
+}

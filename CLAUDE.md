@@ -1,0 +1,27 @@
+# HeroUI UI Kit — rules for coding agents
+
+A general-purpose UI kit built **only** from HeroUI v3 (`@heroui/react` + `@heroui/styles`, default theme).
+Observability is one domain pack, not the purpose of the kit.
+
+## Sources of truth
+- Component API: `node_modules/@heroui/react/docs/components/*.md` (always the installed version), or the HeroUI MCP server in `.mcp.json`.
+- Visual language: follow [DESIGN.md](./DESIGN.md) for all visual and interaction decisions. Use semantic tokens
+  (`bg-background`, `bg-surface`, `text-muted`, `border-separator`, `text-success`…), never hard-coded colors.
+- Skills: `.claude/skills/heroui-react`, `.claude/skills/heroui-theming`.
+- Plan: https://claude.ai/artifact/Y2mTtjK5KECmBoxNfexzH6
+
+## Layers (import only downwards)
+1. `src/primitives` — the 73 HeroUI components; `generated/` is produced by `npm run docs:sync`, never edit by hand.
+2. `src/composites`, `src/domains/*` — components HeroUI lacks, composed from primitives; variants with `tailwind-variants`.
+3. `src/blocks` — reusable page sections.
+4. `src/templates` — full pages.
+`src/showcase` renders everything.
+
+## Conventions
+- HeroUI v3: no Provider, compound parts (`Card.Header`), React Aria props (`onPress`, `isDisabled`).
+- Icons: `@gravity-ui/icons`. Charts: plain SVG coloured with HeroUI tokens.
+- Every new component: showcase page, unit test, passes `npm run e2e` (light + dark, axe).
+- Do not change the default theme. Do not push or create remotes without the owner's approval.
+
+## Commands
+`npm run dev` · `npm test` · `npm run e2e` · `npm run build` · `npm run docs:sync`
