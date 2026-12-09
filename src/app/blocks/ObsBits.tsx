@@ -1,15 +1,12 @@
-import { Chip, Tooltip } from '@heroui/react'
+import { Tooltip } from '@heroui/react'
 import type { Level, Service, ServiceStatus } from '../data/telemetry'
 import { StatusDot } from '../../composites/status-dot/component'
 
-export const LEVEL_TONE: Record<Level, 'danger' | 'warning' | 'accent' | 'default'> = { ERROR: 'danger', WARN: 'warning', INFO: 'accent', DEBUG: 'default' }
+const LEVEL_DOT = { ERROR: 'error', WARN: 'warning', INFO: 'info', DEBUG: 'offline' } as const
 
+/** Log level as a quiet mono badge with a colored dot (readable in light and dark). */
 export function LevelChip({ level }: { level: Level }) {
-  return (
-    <Chip size="sm" variant="soft" color={LEVEL_TONE[level]} className="font-mono">
-      {level}
-    </Chip>
-  )
+  return <StatusDot status={LEVEL_DOT[level]} label={<span className="font-mono text-[11px] tracking-wide">{level}</span>} size="sm" variant="badge" />
 }
 
 export function ServiceState({ status }: { status: ServiceStatus }) {

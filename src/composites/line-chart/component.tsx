@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type PointerEvent, type ReactNode } from 'react'
 import { ChartLegend } from '../chart-legend/component'
-import { ChartFrame, ChartTooltip, defaultFormat, niceTicks, seriesColor, useWidth } from '../_chart/core'
+import { ChartFrame, ChartTooltip, defaultFormat, linePath, niceTicks, seriesColor, smoothPath, useWidth } from '../_chart/core'
 
 export interface LineSeries {
   id: string
@@ -26,13 +26,17 @@ export interface LineChartProps {
   zeroBaseline?: boolean
   /** Legend items toggle series. */
   toggleable?: boolean
+  /** smooth: monotone curve that never overshoots the data (default) · linear: straight segments. */
+  curve?: 'smooth' | 'linear'
+  /** Hide the y axis labels and grid for a minimal look (sparkline-like cards). */
+  minimal?: boolean
   actions?: ReactNode
 }
 
 const PAD = { top: 12, right: 16, bottom: 24, left: 44 }
 
 /** Multi-series line / area chart with crosshair tooltip, direct labels, threshold and table view (Tabler chart). */
-export function LineChart({ series, labels, title, description, height = 240, area, threshold, formatValue = defaultFormat, zeroBaseline = true, toggleable = true, actions }: LineChartProps) {
+export function LineChart({ series, labels, title, description, height = 240, area, threshold, formatValue = defaultFormat, zeroBaseline = true, toggleable = true, curve = 'smooth', minimal = false, actions }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>()
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [hover, setHover] = useState<number | null>(null)
@@ -44,7 +48,7 @@ export function LineChart({ series, labels, title, description, height = 240, ar
     const all = visible.flatMap((s) => s.data).concat(threshold ? [threshold.value] : [])
     const min = zeroBaseline ? Math.min(0, ...all) : Math.min(...all)
     const t = niceTicks(min, Math.max(...all, min + 1))
-    const labelW = visible.length <= 4 ? 12 + Math.max(...visible.map((s) => s.name.length)) * 6.6 : 0
+    const labelW = visible.length <= 4 ? 22 + Math.max(...visible.map((s) => s.name.length)) * 6.6 : 0
     const plotW = Math.max(10, width - PAD.left - PAD.right - labelW)
     const plotH = height - PAD.top - PAD.bottom
     const lo = t[0]
@@ -58,7 +62,7 @@ export function LineChart({ series, labels, title, description, height = 240, ar
     }
   }, [visible, threshold, zeroBaseline, width, height, labels.length])
 
-  const path = (d: number[]) => d.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')
+  const path = (d: number[]) => (curve === 'smooth' ? smoothPath : linePath)(d.map((v, i) => ({ x: x(i), y: y(v) })))
   const every = Math.max(1, Math.ceil(labels.length / Math.max(2, Math.floor(plotW / 72))))
 
   // Direct end labels (≤ 4 series), nudged apart so they never collide.
@@ -86,23 +90,29 @@ export function LineChart({ series, labels, title, description, height = 240, ar
       <div ref={ref} className="relative w-full">
         <svg width={width} height={height} role="img" aria-label={`${typeof title === 'string' ? title : 'Line chart'}: ${visible.map((s) => s.name).join(', ')}`}>
           <defs>
+            {/* Reveal mask: a rect that scales in from the left; its size follows the chart, so a resize never leaves it clipped. */}
+            <clipPath id={`${gid}-reveal`}>
+              <rect x={0} y={0} width={width} height={height} className="chart-reveal-rect" />
+            </clipPath>
             {visible.map((s) => (
               <linearGradient key={s.id} id={`${gid}-${s.id}`} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={seriesColor(slotOf(s))} stopOpacity={0.22} />
+                <stop offset="0%" stopColor={seriesColor(slotOf(s))} stopOpacity={visible.length > 2 ? 0.14 : 0.28} />
+                <stop offset="70%" stopColor={seriesColor(slotOf(s))} stopOpacity={0.06} />
                 <stop offset="100%" stopColor={seriesColor(slotOf(s))} stopOpacity={0} />
               </linearGradient>
             ))}
           </defs>
-          {ticks.map((t) => (
-            <g key={t}>
-              <line x1={PAD.left} x2={PAD.left + plotW} y1={y(t)} y2={y(t)} stroke="var(--separator)" strokeDasharray={t === ticks[0] ? undefined : '2 4'} />
-              <text x={PAD.left - 8} y={y(t) + 4} textAnchor="end" fontSize={11} fill="var(--muted)">
-                {formatValue(t)}
-              </text>
-            </g>
-          ))}
+          {!minimal &&
+            ticks.map((t) => (
+              <g key={t}>
+                <line x1={PAD.left} x2={PAD.left + plotW} y1={y(t)} y2={y(t)} stroke="var(--separator)" strokeOpacity={t === ticks[0] ? 1 : 0.7} strokeDasharray={t === ticks[0] ? undefined : '1 5'} strokeLinecap="round" />
+                <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" fontSize={11} fill="var(--muted)">
+                  {formatValue(t)}
+                </text>
+              </g>
+            ))}
           {labels.map((l, i) =>
-            i % every === 0 || i === labels.length - 1 ? (
+            (i % every === 0 && labels.length - 1 - i >= every * 0.6) || i === labels.length - 1 ? (
               <text key={l + i} x={x(i)} y={height - 6} textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'} fontSize={11} fill="var(--muted)">
                 {l}
               </text>
@@ -116,22 +126,34 @@ export function LineChart({ series, labels, title, description, height = 240, ar
               </text>
             </g>
           )}
-          {visible.map((s) => (
-            <g key={s.id}>
-              {area && <path d={`${path(s.data)}L${x(s.data.length - 1)},${y(ticks[0])}L${x(0)},${y(ticks[0])}Z`} fill={`url(#${gid}-${s.id})`} />}
-              <path d={path(s.data)} fill="none" stroke={seriesColor(slotOf(s))} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-            </g>
-          ))}
+          <g clipPath={`url(#${gid}-reveal)`}>
+            {visible.map((s) => (
+              <g key={s.id}>
+                {area && <path d={`${path(s.data)}L${x(s.data.length - 1)},${y(ticks[0])}L${x(0)},${y(ticks[0])}Z`} fill={`url(#${gid}-${s.id})`} />}
+                <path
+                  d={path(s.data)}
+                  fill="none"
+                  stroke={seriesColor(slotOf(s))}
+                  strokeWidth={hover !== null ? 2.25 : 2}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              </g>
+            ))}
+          </g>
           {endLabels.map(({ s, y: ly }) => (
-            <text key={s.id} x={PAD.left + plotW + 8} y={ly + 4} fontSize={11} fill="var(--foreground)">
-              {s.name}
-            </text>
+            <g key={s.id}>
+              <circle cx={PAD.left + plotW + 10} cy={ly} r={3} fill={seriesColor(slotOf(s))} />
+              <text x={PAD.left + plotW + 18} y={ly + 4} fontSize={11} fontWeight={500} fill="var(--foreground)">
+                {s.name}
+              </text>
+            </g>
           ))}
           {hover !== null && (
             <g pointerEvents="none">
-              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plotH} stroke="var(--muted)" strokeOpacity={0.6} />
+              <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + plotH} stroke="var(--muted)" strokeOpacity={0.45} strokeDasharray="3 3" />
               {visible.map((s) => (
-                <circle key={s.id} cx={x(hover)} cy={y(s.data[hover])} r={4} fill={seriesColor(slotOf(s))} stroke="var(--surface)" strokeWidth={2} />
+                <circle key={s.id} cx={x(hover)} cy={y(s.data[hover])} r={4.5} fill={seriesColor(slotOf(s))} stroke="var(--surface)" strokeWidth={2.5} />
               ))}
             </g>
           )}
@@ -149,7 +171,7 @@ export function LineChart({ series, labels, title, description, height = 240, ar
       </div>
       {series.length > 1 && (
         <ChartLegend
-          shape={area ? 'square' : 'line'}
+          shape="dot"
           items={series.map((s) => ({ id: s.id, name: s.name, color: seriesColor(slotOf(s)) }))}
           hidden={hidden}
           onToggle={

@@ -36,7 +36,7 @@ import { fmtDate, NOW, relative } from '../data/seed'
 import { AppLayout } from '../layout/AppLayout'
 
 const ROLES: Role[] = ['Owner', 'Admin', 'Editor', 'Viewer']
-const STATUS_TONE: Record<UserStatus, 'success' | 'warning' | 'danger'> = { active: 'success', invited: 'warning', suspended: 'danger' }
+const STATUS_KIND = { active: 'success', invited: 'pending', suspended: 'error' } as const satisfies Record<UserStatus, string>
 const PAGE = 10
 
 function SelectionBox({ label }: { label: string }) {
@@ -384,9 +384,7 @@ export function Users() {
                       </Table.Cell>
                       <Table.Cell>{u.team}</Table.Cell>
                       <Table.Cell>
-                        <Chip size="sm" variant="soft" color={STATUS_TONE[u.status]}>
-                          {u.status}
-                        </Chip>
+                        <StatusDot status={STATUS_KIND[u.status]} label={u.status} size="sm" variant="badge" />
                       </Table.Cell>
                       <Table.Cell className="text-sm text-muted">{relative(u.lastActive)}</Table.Cell>
                       <Table.Cell>

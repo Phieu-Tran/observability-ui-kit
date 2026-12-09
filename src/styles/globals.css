@@ -1,5 +1,14 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+/* Self-hosted variable fonts (no CDN): Inter for UI text, JetBrains Mono for code and IDs. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* HeroUI inherits the application font (DESIGN.md › Typography), so the kit sets it once here. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 html,
 body,
@@ -7,8 +16,19 @@ body,
   min-height: 100%;
 }
 
-body {
-  font-feature-settings: "tnum" 1;
+html {
+  font-family: var(--font-sans);
+  /* Inter: open digits, single-storey a, distinguishable l/I — calmer for dense data. */
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
 }
 
 /*
@@ -41,4 +61,55 @@ body {
   --chart-6: #0aac23;
   --chart-7: #9887ef;
   --chart-8: #eb6263;
+}
+
+/* Charts draw in from the left once; skipped when the user prefers reduced motion. */
+@keyframes chart-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.chart-reveal {
+  animation: chart-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes chart-reveal-rect {
+  from {
+    transform: scaleX(0);
+  }
+}
+.chart-reveal-rect {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: chart-reveal-rect 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes chart-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+.chart-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: chart-grow 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes chart-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.chart-grow-x {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: chart-grow-x 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-reveal,
+  .chart-reveal-rect,
+  .chart-grow,
+  .chart-grow-x {
+    animation: none;
+  }
 }

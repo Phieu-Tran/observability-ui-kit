@@ -1,0 +1,178 @@
+import { useMemo, useState } from 'react'
+import { CalendarDate, endOfMonth, startOfMonth, startOfWeek, type DateValue } from '@internationalized/date'
+import { Button, I18nProvider, ListBox, Popover, RangeCalendar, Separator } from '@heroui/react'
+import { Calendar as CalendarIcon, Xmark } from '@gravity-ui/icons'
+
+export interface DateRange {
+  start: CalendarDate
+  end: CalendarDate
+}
+
+export interface RangePreset {
+  id: string
+  label: string
+  range: (today: CalendarDate) => DateRange
+}
+
+/** Common presets; `today` is injected so demos and tests can pin the date. */
+export const DEFAULT_PRESETS: RangePreset[] = [
+  { id: 'today', label: 'Today', range: (t) => ({ start: t, end: t }) },
+  { id: 'yesterday', label: 'Yesterday', range: (t) => ({ start: t.subtract({ days: 1 }), end: t.subtract({ days: 1 }) }) },
+  { id: '7d', label: 'Last 7 days', range: (t) => ({ start: t.subtract({ days: 6 }), end: t }) },
+  { id: '14d', label: 'Last 14 days', range: (t) => ({ start: t.subtract({ days: 13 }), end: t }) },
+  { id: '30d', label: 'Last 30 days', range: (t) => ({ start: t.subtract({ days: 29 }), end: t }) },
+  { id: 'week', label: 'This week', range: (t) => ({ start: startOfWeek(t, 'en-GB'), end: t }) },
+  { id: 'month', label: 'This month', range: (t) => ({ start: startOfMonth(t), end: t }) },
+  { id: 'last-month', label: 'Last month', range: (t) => ({ start: startOfMonth(t.subtract({ months: 1 })), end: endOfMonth(t.subtract({ months: 1 })) }) },
+]
+
+const toDate = (d: DateValue) => new CalendarDate(d.year, d.month, d.day)
+const same = (a: DateRange | null, b: DateRange | null) => Boolean(a && b && a.start.compare(b.start) === 0 && a.end.compare(b.end) === 0)
+
+export interface DateRangeFilterProps {
+  value: DateRange | null
+  onChange: (range: DateRange | null) => void
+  /** "Today" for presets; defaults to the real date. */
+  today: CalendarDate
+  presets?: RangePreset[]
+  /** BCP 47 locale for month/day names, e.g. "vi-VN". */
+  locale?: string
+  /** Show two months side by side (wide screens). */
+  months?: 1 | 2
+  placeholder?: string
+  /** Longest allowed range in days. */
+  maxDays?: number
+  minValue?: CalendarDate
+  maxValue?: CalendarDate
+  'aria-label'?: string
+  size?: 'sm' | 'md'
+}
+
+/**
+ * Date range filter: a button that opens presets + a range calendar, with Today, Clear and Apply.
+ * Covers AntD RangePicker with presets and the "from / to" pickers of reporting screens.
+ */
+export function DateRangeFilter({
+  value,
+  onChange,
+  today,
+  presets = DEFAULT_PRESETS,
+  locale = 'en-GB',
+  months = 2,
+  placeholder = 'Select dates',
+  maxDays,
+  minValue,
+  maxValue,
+  'aria-label': ariaLabel = 'Date range',
+  size = 'sm',
+}: DateRangeFilterProps) {
+  const [open, setOpen] = useState(false)
+  const [draft, setDraft] = useState<DateRange | null>(value)
+  const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }), [locale])
+  const show = (r: DateRange) => (r.start.compare(r.end) === 0 ? fmt.format(r.start.toDate('UTC')) : `${fmt.format(r.start.toDate('UTC'))} – ${fmt.format(r.end.toDate('UTC'))}`)
+  const activePreset = presets.find((p) => same(p.range(today), draft))
+  const days = draft ? draft.end.compare(draft.start) + 1 : 0
+  const tooLong = maxDays !== undefined && days > maxDays
+
+  const cal = (offset: number, first: boolean, last: boolean) => (
+    <div className="w-64">
+      <RangeCalendar.Header>
+        {first ? <RangeCalendar.NavButton slot="previous" /> : <span className="size-6" />}
+        <RangeCalendar.Heading className="flex-none" offset={{ months: offset }} />
+        {last ? <RangeCalendar.NavButton slot="next" /> : <span className="size-6" />}
+      </RangeCalendar.Header>
+      <RangeCalendar.Grid offset={{ months: offset }}>
+        <RangeCalendar.GridHeader>{(day) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}</RangeCalendar.GridHeader>
+        <RangeCalendar.GridBody>{(date) => <RangeCalendar.Cell date={date} />}</RangeCalendar.GridBody>
+      </RangeCalendar.Grid>
+    </div>
+  )
+
+  return (
+    <I18nProvider locale={locale}>
+      <Popover
+        isOpen={open}
+        onOpenChange={(o) => {
+          setOpen(o)
+          if (o) setDraft(value)
+        }}
+      >
+        <Button size={size} variant="secondary" aria-label={`${ariaLabel}: ${value ? show(value) : 'not set'}`} className="justify-start tabular-nums">
+          <CalendarIcon />
+          <span className={value ? '' : 'text-muted'}>{value ? show(value) : placeholder}</span>
+        </Button>
+        <Popover.Content placement="bottom end" className="w-max max-w-[calc(100vw-2rem)]">
+          <Popover.Dialog aria-label={ariaLabel} className="w-max max-w-[calc(100vw-2rem)] p-0">
+            <div className="flex flex-col sm:flex-row">
+              <div className="border-b border-separator p-2 sm:w-40 sm:border-e sm:border-b-0">
+                <ListBox
+                  aria-label="Presets"
+                  selectionMode="single"
+                  selectedKeys={activePreset ? [activePreset.id] : []}
+                  onSelectionChange={(k) => {
+                    const p = presets.find((x) => x.id === [...(k as Set<string>)][0])
+                    if (p) setDraft(p.range(today))
+                  }}
+                  className="flex flex-row flex-wrap gap-1 sm:flex-col"
+                >
+                  {presets.map((p) => (
+                    <ListBox.Item key={p.id} id={p.id} textValue={p.label} className="text-sm data-[selected=true]:bg-accent-soft data-[selected=true]:font-medium data-[selected=true]:text-accent-soft-foreground">
+                      {p.label}
+                    </ListBox.Item>
+                  ))}
+                </ListBox>
+              </div>
+              <div className="flex flex-col gap-3 p-3">
+                <div className="grid grid-cols-2 gap-2" aria-live="polite">
+                  {(['start', 'end'] as const).map((k) => (
+                    <div key={k} className="rounded-xl border border-separator px-3 py-1.5">
+                      <div className="text-[11px] tracking-wide text-muted uppercase">{k === 'start' ? 'From' : 'To'}</div>
+                      <div className="text-sm font-medium tabular-nums">{draft ? fmt.format(draft[k].toDate('UTC')) : '—'}</div>
+                    </div>
+                  ))}
+                </div>
+                <RangeCalendar
+                  aria-label={ariaLabel}
+                  value={draft}
+                  onChange={(r) => r && setDraft({ start: toDate(r.start), end: toDate(r.end) })}
+                  visibleDuration={{ months }}
+                  firstDayOfWeek="mon"
+                  minValue={minValue}
+                  maxValue={maxValue ?? today}
+                  className="@container-normal w-full max-w-none"
+                >
+                  <div className="mx-auto flex w-max gap-8">
+                    {cal(0, true, months === 1)}
+                    {months === 2 && <div className="hidden md:block">{cal(1, false, true)}</div>}
+                  </div>
+                </RangeCalendar>
+                {tooLong && <p className="text-xs text-danger">Pick at most {maxDays} days ({days} selected).</p>}
+                <Separator />
+                <div className="flex items-center gap-2">
+                  <Button size="sm" variant="ghost" onPress={() => setDraft({ start: today, end: today })}>
+                    Today
+                  </Button>
+                  <Button size="sm" variant="ghost" onPress={() => setDraft(null)}>
+                    <Xmark />
+                    Clear
+                  </Button>
+                  <span className="ms-auto text-xs text-muted tabular-nums">{draft ? `${days} day${days === 1 ? '' : 's'}` : ''}</span>
+                  <Button
+                    size="sm"
+                    isDisabled={tooLong}
+                    onPress={() => {
+                      onChange(draft)
+                      setOpen(false)
+                    }}
+                  >
+                    Apply
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </Popover.Dialog>
+        </Popover.Content>
+      </Popover>
+    </I18nProvider>
+  )
+}

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Button, Card, Chip, Description, Label, Meter, Radio, RadioGroup, Separator, Switch, Table, toast } from '@heroui/react'
 import { ArrowDownToLine, Check, CreditCard, Printer } from '@gravity-ui/icons'
 import { DescriptionList } from '../../composites/description-list/component'
+import { StatusDot } from '../../composites/status-dot/component'
 import { Statistic } from '../../composites/statistic/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { fmtDate, money } from '../data/seed'
@@ -165,9 +166,7 @@ export function Billing() {
                         <Table.Cell className="font-mono text-xs">{i.id}</Table.Cell>
                         <Table.Cell className="text-sm">{fmtDate(i.date)}</Table.Cell>
                         <Table.Cell>
-                          <Chip size="sm" variant="soft" color={i.status === 'paid' ? 'success' : 'default'}>
-                            {i.status}
-                          </Chip>
+                          <StatusDot status={i.status === 'paid' ? 'success' : 'offline'} label={i.status} size="sm" variant="badge" />
                         </Table.Cell>
                         <Table.Cell className="text-end tabular-nums">{money(i.amount)}</Table.Cell>
                       </Table.Row>
@@ -225,7 +224,7 @@ export function Invoice() {
               size="sm"
               items={[
                 { label: 'Issued', value: fmtDate(inv.date) },
-                { label: 'Status', value: <Chip size="sm" variant="soft" color="success">{inv.status}</Chip> },
+                { label: 'Status', value: <StatusDot status="success" label={inv.status} size="sm" variant="badge" /> },
                 { label: 'Billed to', value: 'Globex Corp.' },
               ]}
             />

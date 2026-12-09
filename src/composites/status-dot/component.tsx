@@ -28,8 +28,10 @@ const dot = tv({
       accent: { dot: 'bg-accent', ping: 'bg-accent' },
     },
     size: { sm: { root: 'text-xs', dot: 'size-1.5' }, md: { root: 'text-sm', dot: 'size-2' }, lg: { root: 'text-base', dot: 'size-2.5' } },
+    /** badge: a quiet outlined pill — reads cleanly in dense tables in light and dark. */
+    variant: { plain: {}, badge: { root: 'rounded-full border border-separator bg-surface px-2 py-0.5 font-medium leading-5' } },
   },
-  defaultVariants: { size: 'md' },
+  defaultVariants: { size: 'md', variant: 'plain' },
 })
 
 export interface StatusDotProps {
@@ -39,13 +41,14 @@ export interface StatusDotProps {
   /** Animated ring; defaults on for running/pending. Disabled under reduced motion. */
   pulse?: boolean
   size?: 'sm' | 'md' | 'lg'
+  variant?: 'plain' | 'badge'
   className?: string
 }
 
 /** Colored dot with a label for live states (Tabler status, AntD Badge status). */
-export function StatusDot({ status, label, pulse, size, className }: StatusDotProps) {
+export function StatusDot({ status, label, pulse, size, variant, className }: StatusDotProps) {
   const k = KIND[status]
-  const s = dot({ color: k.color, size })
+  const s = dot({ color: k.color, size, variant })
   const text = label === undefined ? k.label : label
   return (
     <span className={s.root({ className })} role="status" aria-label={label === null ? k.label : undefined}>

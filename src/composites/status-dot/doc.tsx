@@ -19,6 +19,7 @@ export const doc: CompositeDoc = {
         { name: 'label', type: 'ReactNode | null', description: 'Custom text; null shows the dot only.' },
         { name: 'pulse', type: 'boolean', description: 'Animated ring (default on for running/pending).' },
         { name: 'size', type: '"sm" | "md" | "lg"', default: '"md"', description: 'Dot and text size.' },
+        { name: 'variant', type: '"plain" | "badge"', default: '"plain"', description: 'Badge = outlined pill for tables.' },
       ],
     },
   ],
@@ -41,6 +42,18 @@ export const doc: CompositeDoc = {
           <StatusDot status="running" size="sm" label="3 workers" />
           <StatusDot status="error" label="Build failed" />
           <StatusDot status="online" size="lg" label="Mai is online" />
+        </div>
+      ),
+    },
+    {
+      title: 'Badge variant (tables)',
+      Demo: () => (
+        <div className="flex flex-wrap gap-2">
+          <StatusDot status="success" label="ok" size="sm" variant="badge" />
+          <StatusDot status="error" label="error" size="sm" variant="badge" />
+          <StatusDot status="warning" label="degraded" size="sm" variant="badge" />
+          <StatusDot status="pending" label="invited" size="sm" variant="badge" />
+          <StatusDot status="offline" label="suspended" size="sm" variant="badge" />
         </div>
       ),
     },

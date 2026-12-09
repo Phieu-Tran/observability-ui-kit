@@ -25,11 +25,33 @@ export function axis(range: TimeRange) {
 
 const rangeSeed = (range: TimeRange) => TIME_RANGES.indexOf(range) * 97
 
-export function metric(name: 'rps' | 'errors' | 'p50' | 'p95' | 'p99' | 'cpu' | 'mem', range: TimeRange) {
+export type MetricKey = 'rps' | 'errors' | 'p50' | 'p95' | 'p99' | 'cpu' | 'mem'
+
+const BASE: Record<MetricKey, number> = { rps: 820, errors: 0.6, p50: 92, p95: 228, p99: 410, cpu: 58, mem: 71 }
+const SPREAD: Record<MetricKey, number> = { rps: 120, errors: 0.35, p50: 12, p95: 34, p99: 70, cpu: 10, mem: 4 }
+const CEIL: Partial<Record<MetricKey, number>> = { cpu: 100, mem: 100 }
+
+export function metric(name: MetricKey, range: TimeRange) {
   const n = RANGE_SPEC[range].points
-  const base = { rps: 820, errors: 0.6, p50: 92, p95: 228, p99: 410, cpu: 58, mem: 71 }[name]
-  const spread = { rps: 160, errors: 0.5, p50: 18, p95: 46, p99: 90, cpu: 14, mem: 6 }[name]
-  return walk(name.length * 31 + rangeSeed(range) + 7, n, base, spread, 0)
+  return walk(name.length * 31 + rangeSeed(range) + 7, n, BASE[name], SPREAD[name], 0, CEIL[name])
+}
+
+/** Per-service series: each service has its own level, percentages stay within 0–100. */
+const SERVICE_SCALE: Record<string, Partial<Record<MetricKey, number>>> = {
+  'api-gateway': { rps: 1.9, errors: 0.2, cpu: 0.55, mem: 0.62 },
+  checkout: { rps: 0.5, errors: 3.6, cpu: 0.9, mem: 0.88 },
+  auth: { rps: 1.1, errors: 0.15, cpu: 0.4, mem: 0.5 },
+  search: { rps: 0.7, errors: 0.4, cpu: 0.75, mem: 0.8 },
+  billing: { rps: 0.05, errors: 5, cpu: 0.2, mem: 0.45 },
+  notifications: { rps: 0.35, errors: 0.25, cpu: 0.3, mem: 0.4 },
+  recommendations: { rps: 0.3, errors: 0.5, cpu: 1.2, mem: 1.15 },
+}
+
+export function serviceMetric(service: string, name: MetricKey, range: TimeRange) {
+  const k = SERVICE_SCALE[service]?.[name] ?? 1
+  const n = RANGE_SPEC[range].points
+  const seed = service.length * 53 + name.length * 31 + rangeSeed(range)
+  return walk(seed, n, BASE[name] * k, SPREAD[name] * Math.sqrt(k), 0, CEIL[name])
 }
 
 export type ServiceStatus = 'operational' | 'degraded' | 'outage'

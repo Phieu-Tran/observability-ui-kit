@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Alert, Button, Card, Checkbox, CheckboxGroup, Chip, Dropdown, FieldError, Form, Input, Label, ListBox, Modal, NumberField, Radio, RadioGroup, Select, Table, Tabs, TextField, toast } from '@heroui/react'
 import { BellSlash, Plus } from '@gravity-ui/icons'
 import { Popconfirm } from '../../../composites/popconfirm/component'
+import { StatusDot } from '../../../composites/status-dot/component'
 import { Result } from '../../../composites/result/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { relative } from '../../data/seed'
@@ -277,9 +278,7 @@ export function Alerts() {
                             {r.metric} {r.op} {r.threshold} for {r.window}
                           </Table.Cell>
                           <Table.Cell>
-                            <Chip size="sm" variant="soft" color={SEV_STATUS[r.severity]}>
-                              {r.severity}
-                            </Chip>
+                            <StatusDot status={r.severity === 'critical' ? 'error' : r.severity === 'warning' ? 'warning' : 'info'} label={r.severity} size="sm" variant="badge" />
                           </Table.Cell>
                           <Table.Cell className="text-sm">{r.channels.join(', ')}</Table.Cell>
                           <Table.Cell>

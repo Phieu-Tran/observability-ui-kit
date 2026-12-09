@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { seriesColor } from '../_chart/core'
+import { linePath, seriesColor, smoothPath } from '../_chart/core'
 
 export interface SparklineProps {
   data: number[]
@@ -13,10 +13,11 @@ export interface SparklineProps {
   /** Accessible summary; defaults to first → last values. */
   'aria-label'?: string
   className?: string
+  curve?: 'smooth' | 'linear'
 }
 
 /** Word-sized trend chart without axes (Tabler sparkline). */
-export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className }: SparklineProps) {
+export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className, curve = 'smooth' }: SparklineProps) {
   const gid = useId().replace(/:/g, '')
   const c = typeof color === 'number' ? seriesColor(color) : color
   const min = Math.min(...data)
@@ -41,14 +42,14 @@ export function Sparkline({ data, type = 'line', color = 0, width = 120, height 
     )
   }
 
-  const d = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')
+  const d = (curve === 'smooth' ? smoothPath : linePath)(data.map((v, i) => ({ x: x(i), y: y(v) })))
   return (
     <svg width={width} height={height} role="img" aria-label={label} className={`overflow-visible ${className ?? ''}`}>
       {type === 'area' && (
         <>
           <defs>
             <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor={c} stopOpacity={0.25} />
+              <stop offset="0%" stopColor={c} stopOpacity={0.3} />
               <stop offset="100%" stopColor={c} stopOpacity={0} />
             </linearGradient>
           </defs>

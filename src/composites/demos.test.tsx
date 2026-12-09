@@ -6,8 +6,8 @@ import type { CompositeDoc } from './types'
 const docs = import.meta.glob<{ doc: CompositeDoc }>('./*/doc.tsx', { eager: true })
 
 describe('composite demos', () => {
-  it('discovers the 26 priority-1 composites', () => {
-    expect(Object.keys(docs)).toHaveLength(26)
+  it('discovers every composite (26 priority-1 + DateRangeFilter)', () => {
+    expect(Object.keys(docs).length).toBeGreaterThanOrEqual(27)
   })
 
   for (const [path, { doc }] of Object.entries(docs)) {

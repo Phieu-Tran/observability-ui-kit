@@ -5,7 +5,8 @@ import { Plus } from '@gravity-ui/icons'
 import { LineChart } from '../../../composites/line-chart/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { TimeRangePicker, type Refresh } from '../../blocks/TimeRangePicker'
-import { axis, metric, RANGE_SPEC, services, type TimeRange } from '../../data/telemetry'
+import type { DateRange } from '../../../composites/date-range-filter/component'
+import { axis, RANGE_SPEC, serviceMetric, services, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 
 const PANELS = [
@@ -18,6 +19,7 @@ const PANELS = [
 /** Metrics explorer: time range, service filter, group-by, a grid of panels with per-service series. */
 export function Metrics() {
   const [range, setRange] = useState<TimeRange>('6h')
+  const [custom, setCustom] = useState<DateRange | null>(null)
   const [refresh, setRefresh] = useState<Refresh>('off')
   const [picked, setPicked] = useState<Selection>(new Set(['api-gateway', 'checkout', 'auth']))
   const [groupBy, setGroupBy] = useState<string>('service')
@@ -31,7 +33,10 @@ export function Metrics() {
         description={`${RANGE_SPEC[range].title} · ${chosen.length} services`}
         actions={
           <>
-            <TimeRangePicker value={range} onChange={setRange} refresh={refresh} onRefreshChange={setRefresh} />
+            <TimeRangePicker value={range} onChange={setRange} refresh={refresh} onRefreshChange={setRefresh} custom={custom} onCustomChange={(r) => {
+              setCustom(r)
+              if (r) setRange('14d')
+            }} />
             <Button size="sm" onPress={() => toast('Panel editor opens here')}>
               <Plus />
               Add panel
@@ -40,10 +45,10 @@ export function Metrics() {
         }
       />
       <Card className="mb-4">
-        <Card.Content className="flex flex-wrap items-end gap-4">
-          <TagGroup aria-label="Services" selectionMode="multiple" selectedKeys={picked} onSelectionChange={(k) => (k === 'all' || k.size > 0) && setPicked(k)} className="flex-1">
-            <Label className="text-xs text-muted">Services (up to 4 keep their own colors)</Label>
-            <TagGroup.List>
+        <Card.Content className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <TagGroup aria-label="Services" selectionMode="multiple" selectedKeys={picked} onSelectionChange={(k) => (k === 'all' || k.size > 0) && setPicked(k)} className="flex min-w-0 flex-col items-start gap-2">
+            <Label className="text-xs text-muted">Services · each keeps its own color</Label>
+            <TagGroup.List className="flex flex-wrap justify-start gap-1.5">
               {services.map((s) => (
                 <Tag key={s.id} id={s.id}>
                   {s.name}
@@ -78,13 +83,14 @@ export function Metrics() {
                 title={p.title}
                 description={p.unit}
                 height={220}
+                area={chosen.length <= 2}
                 labels={axis(range)}
                 formatValue={(v) => (p.unit === '%' ? `${v.toFixed(p.key === 'errors' ? 1 : 0)}` : `${Math.round(v)}`)}
                 series={chosen.map((s) => ({
                   id: s.id,
                   name: s.name,
                   slot: services.indexOf(s),
-                  data: metric(p.key, range).map((v, i) => Math.max(0, +(v * (0.5 + ((services.indexOf(s) * 37) % 100) / 100) + ((i * services.indexOf(s)) % 7) * (p.key === 'errors' ? 0.05 : 3)).toFixed(2))),
+                  data: serviceMetric(s.id, p.key, range),
                 }))}
               />
             </Card.Content>

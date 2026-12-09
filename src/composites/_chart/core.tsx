@@ -31,16 +31,16 @@ export function ChartTooltip({ x, y, title, rows, width }: { x: number; y: numbe
   return (
     <div
       role="presentation"
-      className="pointer-events-none absolute z-10 min-w-32 rounded-xl border border-separator bg-surface px-3 py-2 text-xs shadow-lg"
+      className="pointer-events-none absolute z-10 min-w-36 rounded-2xl bg-overlay/95 px-3 py-2.5 text-xs text-overlay-foreground shadow-overlay backdrop-blur-sm"
       style={{ left: flip ? undefined : x + 12, right: flip ? width - x + 12 : undefined, top: Math.max(0, y - 12) }}
     >
-      {title && <div className="mb-1 font-medium text-foreground">{title}</div>}
+      {title && <div className="mb-1.5 font-medium text-muted">{title}</div>}
       <ul className="flex flex-col gap-0.5">
         {rows.map((r) => (
           <li key={r.name} className="flex items-center gap-2">
-            {r.color && <span className="inline-block size-2 rounded-full" style={{ background: r.color }} aria-hidden />}
+            {r.color && <span className="inline-block h-2.5 w-1 rounded-full" style={{ background: r.color }} aria-hidden />}
             <span className="text-muted">{r.name}</span>
-            <span className="ms-auto ps-3 font-medium tabular-nums text-foreground">{r.value}</span>
+            <span className="ms-auto ps-4 font-semibold tabular-nums">{r.value}</span>
           </li>
         ))}
       </ul>
@@ -131,4 +131,45 @@ export function useWidth<T extends HTMLElement>(fallback = 600) {
     return () => ro.disconnect()
   }, [el, fallback])
   return [setEl, width] as const
+}
+
+export interface Pt {
+  x: number
+  y: number
+}
+
+/**
+ * Smooth path through points using monotone cubic interpolation (Fritsch–Carlson):
+ * curves stay soft but never overshoot the data, so peaks and dips are not invented.
+ */
+export function smoothPath(pts: Pt[]): string {
+  const n = pts.length
+  if (n === 0) return ''
+  if (n < 3) return pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('')
+  const dx: number[] = []
+  const slope: number[] = []
+  for (let i = 0; i < n - 1; i++) {
+    dx.push(pts[i + 1].x - pts[i].x)
+    slope.push((pts[i + 1].y - pts[i].y) / (dx[i] || 1))
+  }
+  const m: number[] = [slope[0]]
+  for (let i = 1; i < n - 1; i++) {
+    if (slope[i - 1] * slope[i] <= 0) m.push(0)
+    else {
+      const w1 = 2 * dx[i] + dx[i - 1]
+      const w2 = dx[i] + 2 * dx[i - 1]
+      m.push((w1 + w2) / (w1 / slope[i - 1] + w2 / slope[i]))
+    }
+  }
+  m.push(slope[n - 2])
+  let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3
+    d += `C${(pts[i].x + h).toFixed(1)},${(pts[i].y + m[i] * h).toFixed(1)} ${(pts[i + 1].x - h).toFixed(1)},${(pts[i + 1].y - m[i + 1] * h).toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`
+  }
+  return d
+}
+
+export function linePath(pts: Pt[]): string {
+  return pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('')
 }

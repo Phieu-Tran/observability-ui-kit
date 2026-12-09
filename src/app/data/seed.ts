@@ -10,12 +10,23 @@ export function pick<T>(r: () => number, list: readonly T[]): T {
   return list[Math.floor(r() * list.length)]
 }
 
-export function walk(seed: number, length: number, base: number, spread: number, min = 0): number[] {
+/**
+ * Realistic metric series: a random walk pulled back toward `base` (so it never drifts away),
+ * a gentle daily wave, then a 3-point moving average to remove jitter. Clamped to [min, max].
+ */
+export function walk(seed: number, length: number, base: number, spread: number, min = 0, max = Infinity): number[] {
   const r = rng(seed)
   let v = base
-  return Array.from({ length }, () => {
-    v = Math.max(min, v + (r() - 0.5) * spread)
-    return Math.round(v * 10) / 10
+  const raw = Array.from({ length }, (_, i) => {
+    v += (r() - 0.5) * spread + (base - v) * 0.18
+    return v + Math.sin((i / Math.max(1, length - 1)) * Math.PI * 1.5 + seed) * spread * 0.35
+  })
+  return raw.map((_, i) => {
+    const a = raw[Math.max(0, i - 1)]
+    const b = raw[i]
+    const c = raw[Math.min(raw.length - 1, i + 1)]
+    const avg = (a + 2 * b + c) / 4
+    return Math.round(Math.min(max, Math.max(min, avg)) * 10) / 10
   })
 }
 

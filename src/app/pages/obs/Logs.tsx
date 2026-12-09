@@ -10,6 +10,7 @@ import { StatusDot } from '../../../composites/status-dot/component'
 import { LevelChip } from '../../blocks/ObsBits'
 import { PageHeader } from '../../blocks/PageHeader'
 import { TimeRangePicker } from '../../blocks/TimeRangePicker'
+import type { DateRange } from '../../../composites/date-range-filter/component'
 import { fmtTime, NOW, rng } from '../../data/seed'
 import { logs as seedLogs, services, type Level, type LogLine, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
@@ -21,6 +22,7 @@ const PAGE = 50
 export function Logs() {
   const [params, setParams] = useSearchParams()
   const [range, setRange] = useState<TimeRange>('1h')
+  const [custom, setCustom] = useState<DateRange | null>(null)
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [levels, setLevels] = useState<Selection>(new Set(LEVELS))
   const [service, setService] = useState<Key | null>(params.get('service') ?? 'all')
@@ -66,7 +68,7 @@ export function Logs() {
         description={`${filtered.length.toLocaleString()} matching lines`}
         actions={
           <>
-            <TimeRangePicker value={range} onChange={setRange} />
+            <TimeRangePicker value={range} onChange={setRange} custom={custom} onCustomChange={setCustom} />
             <Button size="sm" variant="secondary">
               <ArrowDownToLine />
               Export
@@ -123,7 +125,7 @@ export function Logs() {
             </Switch>
             {live && <StatusDot status="running" label="streaming" size="sm" />}
           </div>
-          <TagGroup aria-label="Levels" selectionMode="multiple" selectedKeys={levels} onSelectionChange={setLevels}>
+          <TagGroup aria-label="Levels" selectionMode="multiple" selectedKeys={levels} onSelectionChange={setLevels} className="flex flex-col items-start gap-2">
             <Label className="text-xs text-muted">Levels</Label>
             <TagGroup.List>
               {LEVELS.map((l) => (

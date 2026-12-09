@@ -81,14 +81,14 @@ export function BarChart({ categories, series, title, description, orientation =
             const p = horizontal ? pad.left + scale(t) : pad.top + plotH - scale(t)
             return horizontal ? (
               <g key={t}>
-                <line x1={p} x2={p} y1={pad.top} y2={pad.top + plotH} stroke="var(--separator)" strokeDasharray={t ? '2 4' : undefined} />
+                <line x1={p} x2={p} y1={pad.top} y2={pad.top + plotH} stroke="var(--separator)" strokeOpacity={t ? 0.7 : 1} strokeDasharray={t ? '1 5' : undefined} strokeLinecap="round" />
                 <text x={p} y={H - 6} textAnchor="middle" fontSize={11} fill="var(--muted)">
                   {formatValue(t)}
                 </text>
               </g>
             ) : (
               <g key={t}>
-                <line x1={pad.left} x2={pad.left + plotW} y1={p} y2={p} stroke="var(--separator)" strokeDasharray={t ? '2 4' : undefined} />
+                <line x1={pad.left} x2={pad.left + plotW} y1={p} y2={p} stroke="var(--separator)" strokeOpacity={t ? 0.7 : 1} strokeDasharray={t ? '1 5' : undefined} strokeLinecap="round" />
                 <text x={pad.left - 8} y={p + 4} textAnchor="end" fontSize={11} fill="var(--muted)">
                   {formatValue(t)}
                 </text>
@@ -109,6 +109,8 @@ export function BarChart({ categories, series, title, description, orientation =
           {marks.map((m) => (
             <path
               key={`${m.ci}-${m.si}`}
+              className={horizontal ? 'chart-grow-x' : 'chart-grow'}
+              style={{ animationDelay: `${m.ci * 30}ms`, transformOrigin: horizontal ? 'left' : 'bottom' }}
               d={m.d}
               fill={seriesColor(slotOf(series[m.si]))}
               opacity={hover && (hover.c !== m.ci || (!stacked && hover.s !== m.si)) ? 0.45 : 1}

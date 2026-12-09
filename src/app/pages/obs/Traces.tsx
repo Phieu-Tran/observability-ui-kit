@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Card, Chip, ProgressBar, Table, ToggleButton, ToggleButtonGroup, Tooltip } from '@heroui/react'
+import { Card, ProgressBar, Table, ToggleButton, ToggleButtonGroup, Tooltip } from '@heroui/react'
 import { DescriptionList } from '../../../composites/description-list/component'
+import { StatusDot } from '../../../composites/status-dot/component'
 import { Statistic } from '../../../composites/statistic/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { relative } from '../../data/seed'
@@ -72,9 +73,7 @@ export function TraceList() {
                       <Table.Cell className="text-sm">{t.root}</Table.Cell>
                       <Table.Cell className="tabular-nums">{t.spans.length}</Table.Cell>
                       <Table.Cell>
-                        <Chip size="sm" variant="soft" color={t.status === 'error' ? 'danger' : 'success'}>
-                          {t.status}
-                        </Chip>
+                        <StatusDot status={t.status === 'error' ? 'error' : 'success'} label={t.status} size="sm" variant="badge" />
                       </Table.Cell>
                       <Table.Cell>
                         <ProgressBar aria-label={`${t.duration} ms`} size="sm" value={t.duration} maxValue={max} color={t.status === 'error' ? 'danger' : 'accent'} valueLabel={`${t.duration} ms`}>
@@ -125,9 +124,7 @@ export function TraceDetail() {
         title={<span className="font-mono">{t.id}</span>}
         description={`${t.root} · ${t.duration} ms · ${t.spans.length} spans · ${relative(t.time)}`}
         actions={
-          <Chip variant="soft" color={t.status === 'error' ? 'danger' : 'success'}>
-            {t.status === 'error' ? 'Error' : 'OK'}
-          </Chip>
+          <StatusDot status={t.status === 'error' ? 'error' : 'success'} label={t.status === 'error' ? 'Error' : 'OK'} variant="badge" />
         }
       />
       <div className="grid gap-4 xl:grid-cols-3">
@@ -204,7 +201,7 @@ export function TraceDetail() {
                 { label: 'Start', value: `${span.start.toFixed(1)} ms` },
                 { label: 'Duration', value: `${span.duration.toFixed(1)} ms` },
                 { label: 'Share of trace', value: `${((span.duration / t.duration) * 100).toFixed(1)}%` },
-                { label: 'Status', value: <Chip size="sm" variant="soft" color={span.error ? 'danger' : 'success'}>{span.error ? 'error · 502 from card processor' : 'ok'}</Chip> },
+                { label: 'Status', value: <StatusDot status={span.error ? 'error' : 'success'} label={span.error ? 'error · 502 from card processor' : 'ok'} size="sm" variant="badge" /> },
               ]}
             />
           </Card.Content>
