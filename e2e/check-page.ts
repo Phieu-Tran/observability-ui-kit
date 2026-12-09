@@ -38,12 +38,14 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
     await page.emulateMedia({ colorScheme: scheme })
     await page.goto(url)
     await page.waitForLoadState('networkidle')
-    const expected = examples ?? Number(await page.locator('[data-demo-count]').getAttribute('data-demo-count'))
-    await expect(page.getByTestId('example')).toHaveCount(expected)
+    const attr = await page.locator('[data-demo-count]').getAttribute('data-demo-count', { timeout: 2000 }).catch(() => null)
+    const expected = examples ?? (attr === null ? null : Number(attr))
+    if (expected !== null) await expect(page.getByTestId('example')).toHaveCount(expected)
+    else await expect(page.locator('main').first()).toBeVisible()
     await page.waitForTimeout(500)
     const failed = await page.getByTestId('example-error').count()
     if (failed) errors.push(`${failed} example(s) failed to render`)
-    await page.screenshot({ path: `e2e/.screenshots/${key.replace(':', '__')}-${scheme}.png`, fullPage: false })
+    await page.screenshot({ path: `e2e/.screenshots/${key.replace(/[:/]/g, '_')}-${scheme}.png`, fullPage: false })
     result[scheme] = { ok: errors.length === 0, errors, upstream: [...new Set(upstream)], network: network.length }
 
     if (scheme === 'light') {
@@ -56,6 +58,6 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
       result.axe = { violations: other.length, ids: other.map((v) => `${v.id} (${v.nodes.length})`), themeContrastNodes: contrast?.nodes.length ?? 0, details: other.flatMap((v) => v.nodes.slice(0, 3).map((n) => `${v.id}: ${n.target.join(' ')}`)) }
     }
   }
-  writeFileSync(`${OUT}/${key.replace(':', '__')}.json`, JSON.stringify(result))
+  writeFileSync(`${OUT}/${key.replace(':', '__').replace(/\//g, '~')}.json`, JSON.stringify(result))
   return result as { light: { errors: string[] }; dark: { errors: string[] }; axe: { violations: number; ids: string[] } }
 }

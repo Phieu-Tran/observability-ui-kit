@@ -5,7 +5,7 @@ import type { CatalogItem } from '../catalog'
 export function LayerList({ title, intro, items }: { title: string; intro: string; items: CatalogItem[] }) {
   const done = items.filter((i) => i.status === 'done').length
   return (
-    <AppShell crumbs={[{ label: 'Overview', to: '/' }, { label: title }]}>
+    <AppShell crumbs={[{ label: 'Overview', to: '/kit' }, { label: title }]}>
       <div className="flex flex-col gap-6">
         <header className="flex flex-col gap-2">
           <h1 className="text-3xl font-semibold">{title}</h1>

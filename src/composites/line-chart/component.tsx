@@ -44,7 +44,8 @@ export function LineChart({ series, labels, title, description, height = 240, ar
     const all = visible.flatMap((s) => s.data).concat(threshold ? [threshold.value] : [])
     const min = zeroBaseline ? Math.min(0, ...all) : Math.min(...all)
     const t = niceTicks(min, Math.max(...all, min + 1))
-    const plotW = Math.max(10, width - PAD.left - PAD.right - (visible.length <= 4 ? 56 : 0))
+    const labelW = visible.length <= 4 ? 12 + Math.max(...visible.map((s) => s.name.length)) * 6.6 : 0
+    const plotW = Math.max(10, width - PAD.left - PAD.right - labelW)
     const plotH = height - PAD.top - PAD.bottom
     const lo = t[0]
     const hi = t[t.length - 1]

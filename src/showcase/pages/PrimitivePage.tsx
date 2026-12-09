@@ -28,7 +28,7 @@ export function PrimitivePage() {
   const wv = widthValue(width)
 
   return (
-    <AppShell crumbs={[{ label: 'Primitives', to: '/' }, { label: p.category }, { label: p.title }]}>
+    <AppShell crumbs={[{ label: 'Primitives', to: '/kit' }, { label: p.category }, { label: p.title }]}>
       <div className="flex flex-col gap-8">
         {/* 1. Header */}
         <header className="flex flex-col gap-3">

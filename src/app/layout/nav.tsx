@@ -1,0 +1,78 @@
+import { Bell, Calendar, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import type { SideNavSection } from '../../composites/side-nav/component'
+import { alerts } from '../data/telemetry'
+import { mails } from '../data/workspace'
+
+const firing = alerts.filter((a) => a.state === 'firing').length
+const unread = mails.filter((m) => m.unread).length
+
+export const appNav: SideNavSection[] = [
+  {
+    items: [{ id: '/', label: 'Dashboard', href: '/', icon: <House /> }],
+  },
+  {
+    title: 'Observability',
+    items: [
+      { id: '/observability', label: 'Overview', href: '/observability', icon: <Pulse /> },
+      { id: '/observability/metrics', label: 'Metrics', href: '/observability/metrics', icon: <ChartLine /> },
+      { id: '/observability/logs', label: 'Logs', href: '/observability/logs', icon: <ListCheck /> },
+      { id: '/observability/traces', label: 'Traces', href: '/observability/traces', icon: <TimelineIcon /> },
+      { id: '/observability/alerts', label: 'Alerts', href: '/observability/alerts', icon: <Bell />, badge: firing },
+      { id: '/observability/hosts', label: 'Hosts', href: '/observability/hosts', icon: <Server /> },
+      { id: '/status', label: 'Status page', href: '/status', icon: <ShieldExclamation /> },
+    ],
+  },
+  {
+    title: 'Workspace',
+    items: [
+      { id: '/inbox', label: 'Inbox', href: '/inbox', icon: <Envelope />, badge: unread },
+      { id: '/chat', label: 'Chat', href: '/chat', icon: <Comments /> },
+      { id: '/tasks', label: 'Tasks', href: '/tasks', icon: <LayoutCells /> },
+      { id: '/calendar', label: 'Calendar', href: '/calendar', icon: <Calendar /> },
+      { id: '/files', label: 'Files', href: '/files', icon: <File /> },
+    ],
+  },
+  {
+    title: 'Admin',
+    items: [
+      { id: '/users', label: 'Users', href: '/users', icon: <Persons /> },
+      { id: '/billing', label: 'Billing', href: '/billing', icon: <Wallet /> },
+      { id: '/settings', label: 'Settings', href: '/settings', icon: <Gear /> },
+    ],
+  },
+  {
+    title: 'Pages',
+    items: [
+      { id: '/profile', label: 'Profile', href: '/profile', icon: <Person /> },
+      {
+        id: 'auth',
+        label: 'Authentication',
+        icon: <ArrowRightToSquare />,
+        children: [
+          { id: '/sign-in', label: 'Sign in', href: '/sign-in' },
+          { id: '/sign-up', label: 'Sign up', href: '/sign-up' },
+          { id: '/forgot-password', label: 'Forgot password', href: '/forgot-password' },
+          { id: '/two-factor', label: 'Two-step verification', href: '/two-factor' },
+        ],
+      },
+      {
+        id: 'errors',
+        label: 'Error pages',
+        icon: <TriangleExclamation />,
+        children: [
+          { id: '/404', label: '404', href: '/404' },
+          { id: '/500', label: '500', href: '/500' },
+          { id: '/maintenance', label: 'Maintenance', href: '/maintenance' },
+        ],
+      },
+      { id: '/changelog', label: 'Changelog', href: '/changelog', icon: <CircleInfo /> },
+    ],
+  },
+  {
+    title: 'Kit',
+    items: [{ id: '/kit', label: 'Component library', href: '/kit', icon: <Layers /> }],
+  },
+]
+
+/** Flat list for search and breadcrumbs. */
+export const navIndex = appNav.flatMap((s) => s.items.flatMap((i) => (i.children ? i.children.map((c) => ({ ...c, section: i.label })) : [{ ...i, section: s.title ?? 'Home' }])))

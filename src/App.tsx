@@ -1,6 +1,26 @@
 import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
 import { RouterProvider, Toast } from '@heroui/react'
 import type { ReactNode } from 'react'
+import { ForgotPassword, SignIn, SignUp, TwoFactor } from './app/pages/Auth'
+import { Billing, Invoice } from './app/pages/Billing'
+import { CalendarPage } from './app/pages/CalendarPage'
+import { Changelog } from './app/pages/Changelog'
+import { Chat } from './app/pages/Chat'
+import { Dashboard } from './app/pages/Dashboard'
+import { Files } from './app/pages/Files'
+import { Inbox } from './app/pages/Inbox'
+import { Tasks } from './app/pages/Tasks'
+import { Alerts } from './app/pages/obs/Alerts'
+import { Hosts } from './app/pages/obs/Hosts'
+import { Logs } from './app/pages/obs/Logs'
+import { Metrics } from './app/pages/obs/Metrics'
+import { ObsOverview } from './app/pages/obs/ObsOverview'
+import { StatusPage } from './app/pages/obs/StatusPage'
+import { TraceDetail, TraceList } from './app/pages/obs/Traces'
+import { MaintenancePage, NotFoundPage, ServerErrorPage } from './app/pages/ErrorPages'
+import { Profile } from './app/pages/Profile'
+import { Settings } from './app/pages/Settings'
+import { Users } from './app/pages/Users'
 import { blocks, composites, observability, templates } from './showcase/catalog'
 import { CompositePage } from './showcase/pages/CompositePage'
 import { GettingStarted } from './showcase/pages/GettingStarted'
@@ -30,17 +50,49 @@ export function HeroRouter({ children }: { children: ReactNode }) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Overview />} />
-      <Route path="/getting-started" element={<GettingStarted />} />
-      <Route path="/primitives/:slug" element={<PrimitivePage />} />
-      <Route path="/composites/:slug" element={<CompositePage />} />
+      {/* The demo product: every page is a feature composed from the kit. */}
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/observability" element={<ObsOverview />} />
+      <Route path="/observability/metrics" element={<Metrics />} />
+      <Route path="/observability/logs" element={<Logs />} />
+      <Route path="/observability/traces" element={<TraceList />} />
+      <Route path="/observability/traces/:id" element={<TraceDetail />} />
+      <Route path="/observability/alerts" element={<Alerts />} />
+      <Route path="/observability/hosts" element={<Hosts />} />
+      <Route path="/status" element={<StatusPage />} />
+      <Route path="/users" element={<Users />} />
+      <Route path="/users/:id" element={<Profile />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="/settings" element={<Settings />} />
+      <Route path="/billing" element={<Billing />} />
+      <Route path="/billing/invoices/:id" element={<Invoice />} />
+      <Route path="/inbox" element={<Inbox />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/tasks" element={<Tasks />} />
+      <Route path="/calendar" element={<CalendarPage />} />
+      <Route path="/files" element={<Files />} />
+      <Route path="/changelog" element={<Changelog />} />
+      <Route path="/sign-in" element={<SignIn />} />
+      <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/two-factor" element={<TwoFactor />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="/500" element={<ServerErrorPage />} />
+      <Route path="/maintenance" element={<MaintenancePage />} />
+
+      {/* Component library reference. */}
+      <Route path="/kit" element={<Overview />} />
+      <Route path="/kit/getting-started" element={<GettingStarted />} />
+      <Route path="/kit/primitives/:slug" element={<PrimitivePage />} />
+      <Route path="/kit/composites/:slug" element={<CompositePage />} />
       <Route
-        path="/composites"
+        path="/kit/composites"
         element={<LayerList title="Layer 2 · Composites" intro="Components HeroUI does not ship, built from HeroUI primitives to cover Ant Design and Tabler." items={[...composites, ...observability]} />}
       />
-      <Route path="/blocks" element={<LayerList title="Layer 3 · Blocks" intro="Reusable page sections drawn from Tabler’s page catalog." items={blocks} />} />
-      <Route path="/templates" element={<LayerList title="Layer 4 · Templates" intro="Complete pages in 9 packs, including observability." items={templates} />} />
-      <Route path="*" element={<NotFound />} />
+      <Route path="/kit/blocks" element={<LayerList title="Layer 3 · Blocks" intro="Reusable page sections drawn from Tabler’s page catalog." items={blocks} />} />
+      <Route path="/kit/templates" element={<LayerList title="Layer 4 · Templates" intro="Complete pages in 9 packs, including observability." items={templates} />} />
+      <Route path="/kit/*" element={<NotFound />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }

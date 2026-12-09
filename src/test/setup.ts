@@ -30,3 +30,9 @@ class RO {
 if (!Element.prototype.getAnimations) {
   Element.prototype.getAnimations = () => []
 }
+
+// jsdom does not implement scrolling.
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {}
+}
+window.scrollTo = (() => {}) as typeof window.scrollTo

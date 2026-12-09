@@ -49,7 +49,7 @@ describe('primitive registry', () => {
 
 describe('showcase pages', () => {
   it('overview lists all 73 components and the 4 layers', async () => {
-    renderAt('/')
+    renderAt('/kit')
     expect(await screen.findByRole('heading', { level: 1, name: 'HeroUI UI Kit' })).toBeInTheDocument()
     const table = screen.getByRole('grid', { name: 'HeroUI components' })
     // header row + one row per component
@@ -60,7 +60,7 @@ describe('showcase pages', () => {
   })
 
   it('a component page has the 6 parts and renders its first example', async () => {
-    renderAt('/primitives/button')
+    renderAt('/kit/primitives/button')
     expect(await screen.findByRole('heading', { level: 1, name: 'Button' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /HeroUI docs/ })).toHaveAttribute('href', 'https://heroui.com/docs/react/components/button')
     expect(screen.getByRole('radiogroup', { name: 'Preview width' }) ?? screen.getByLabelText('Preview width')).toBeTruthy()
@@ -70,14 +70,14 @@ describe('showcase pages', () => {
 
   it('props tab shows the API table from the docs', async () => {
     const user = userEvent.setup()
-    renderAt('/primitives/chip')
+    renderAt('/kit/primitives/chip')
     await user.click(await screen.findByRole('tab', { name: 'Props' }))
     const table = await screen.findByRole('grid', { name: 'Chip props' })
     expect(within(table).getByText('color')).toBeInTheDocument()
   })
 
   it('unknown routes show the not-found page', async () => {
-    renderAt('/nope')
+    renderAt('/kit/nope')
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
 })
@@ -85,7 +85,7 @@ describe('showcase pages', () => {
 describe('command palette', () => {
   it('opens with Ctrl+K and filters components', async () => {
     const user = userEvent.setup()
-    renderAt('/')
+    renderAt('/kit')
     await user.keyboard('{Control>}k{/Control}')
     const field = await screen.findByRole('searchbox', { name: 'Search components and examples' })
     await user.type(field, 'date picker')

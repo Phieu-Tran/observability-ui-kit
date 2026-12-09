@@ -1,0 +1,96 @@
+import { useState } from 'react'
+import type { Selection } from '@heroui/react'
+import { Button, Card, Label, ListBox, Select, Tag, TagGroup, toast } from '@heroui/react'
+import { Plus } from '@gravity-ui/icons'
+import { LineChart } from '../../../composites/line-chart/component'
+import { PageHeader } from '../../blocks/PageHeader'
+import { TimeRangePicker, type Refresh } from '../../blocks/TimeRangePicker'
+import { axis, metric, RANGE_SPEC, services, type TimeRange } from '../../data/telemetry'
+import { AppLayout } from '../../layout/AppLayout'
+
+const PANELS = [
+  { id: 'rps', title: 'Throughput', unit: 'req/s', key: 'rps' as const },
+  { id: 'errors', title: 'Error rate', unit: '%', key: 'errors' as const },
+  { id: 'cpu', title: 'CPU', unit: '%', key: 'cpu' as const },
+  { id: 'mem', title: 'Memory', unit: '%', key: 'mem' as const },
+]
+
+/** Metrics explorer: time range, service filter, group-by, a grid of panels with per-service series. */
+export function Metrics() {
+  const [range, setRange] = useState<TimeRange>('6h')
+  const [refresh, setRefresh] = useState<Refresh>('off')
+  const [picked, setPicked] = useState<Selection>(new Set(['api-gateway', 'checkout', 'auth']))
+  const [groupBy, setGroupBy] = useState<string>('service')
+  const ids = picked === 'all' ? services.map((s) => s.id) : [...picked].map(String)
+  const chosen = services.filter((s) => ids.includes(s.id))
+  return (
+    <AppLayout crumbs={[{ label: 'Observability', to: '/observability' }, { label: 'Metrics' }]}>
+      <PageHeader
+        pretitle="Observability"
+        title="Metrics"
+        description={`${RANGE_SPEC[range].title} · ${chosen.length} services`}
+        actions={
+          <>
+            <TimeRangePicker value={range} onChange={setRange} refresh={refresh} onRefreshChange={setRefresh} />
+            <Button size="sm" onPress={() => toast('Panel editor opens here')}>
+              <Plus />
+              Add panel
+            </Button>
+          </>
+        }
+      />
+      <Card className="mb-4">
+        <Card.Content className="flex flex-wrap items-end gap-4">
+          <TagGroup aria-label="Services" selectionMode="multiple" selectedKeys={picked} onSelectionChange={(k) => (k === 'all' || k.size > 0) && setPicked(k)} className="flex-1">
+            <Label className="text-xs text-muted">Services (up to 4 keep their own colors)</Label>
+            <TagGroup.List>
+              {services.map((s) => (
+                <Tag key={s.id} id={s.id}>
+                  {s.name}
+                </Tag>
+              ))}
+            </TagGroup.List>
+          </TagGroup>
+          <Select value={groupBy} onChange={(k) => k && setGroupBy(String(k))} className="w-44">
+            <Label>Group by</Label>
+            <Select.Trigger>
+              <Select.Value />
+              <Select.Indicator />
+            </Select.Trigger>
+            <Select.Popover>
+              <ListBox>
+                {['service', 'region', 'version'].map((g) => (
+                  <ListBox.Item key={g} id={g} textValue={g}>
+                    {g}
+                    <ListBox.ItemIndicator />
+                  </ListBox.Item>
+                ))}
+              </ListBox>
+            </Select.Popover>
+          </Select>
+        </Card.Content>
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {PANELS.map((p) => (
+          <Card key={p.id}>
+            <Card.Content>
+              <LineChart
+                title={p.title}
+                description={p.unit}
+                height={220}
+                labels={axis(range)}
+                formatValue={(v) => (p.unit === '%' ? `${v.toFixed(p.key === 'errors' ? 1 : 0)}` : `${Math.round(v)}`)}
+                series={chosen.map((s) => ({
+                  id: s.id,
+                  name: s.name,
+                  slot: services.indexOf(s),
+                  data: metric(p.key, range).map((v, i) => Math.max(0, +(v * (0.5 + ((services.indexOf(s) * 37) % 100) / 100) + ((i * services.indexOf(s)) % 7) * (p.key === 'errors' ? 0.05 : 3)).toFixed(2))),
+                }))}
+              />
+            </Card.Content>
+          </Card>
+        ))}
+      </div>
+    </AppLayout>
+  )
+}

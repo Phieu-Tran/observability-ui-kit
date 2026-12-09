@@ -1,0 +1,141 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { Alert, Button, Card, Link, Table } from '@heroui/react'
+import { BarChart } from '../../../composites/bar-chart/component'
+import { LineChart } from '../../../composites/line-chart/component'
+import { Sparkline } from '../../../composites/sparkline/component'
+import { Statistic } from '../../../composites/statistic/component'
+import { PageHeader } from '../../blocks/PageHeader'
+import { ServiceState } from '../../blocks/ObsBits'
+import { TimeRangePicker, type Refresh } from '../../blocks/TimeRangePicker'
+import { walk } from '../../data/seed'
+import { alerts, axis, metric, RANGE_SPEC, services, type TimeRange } from '../../data/telemetry'
+import { AppLayout } from '../../layout/AppLayout'
+
+export function ObsOverview() {
+  const navigate = useNavigate()
+  const [range, setRange] = useState<TimeRange>('1h')
+  const [refresh, setRefresh] = useState<Refresh>('30s')
+  const rps = metric('rps', range)
+  const err = metric('errors', range)
+  const p95 = metric('p95', range)
+  const last = (a: number[]) => a[a.length - 1]
+  const firing = alerts.filter((a) => a.state === 'firing')
+  return (
+    <AppLayout crumbs={[{ label: 'Observability' }, { label: 'Overview' }]}>
+      <PageHeader
+        pretitle="Observability"
+        title="System overview"
+        description={`${RANGE_SPEC[range].title} across ${services.length} services · auto refresh ${refresh}`}
+        actions={<TimeRangePicker value={range} onChange={setRange} refresh={refresh} onRefreshChange={setRefresh} />}
+      />
+
+      {firing.length > 0 && (
+        <Alert status="danger" className="mb-4">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>{firing.length} alerts firing</Alert.Title>
+            <Alert.Description>{firing.map((a) => a.title).join(' · ')}</Alert.Description>
+          </Alert.Content>
+          <Button size="sm" variant="danger" onPress={() => navigate('/observability/alerts')}>
+            Triage
+          </Button>
+        </Alert>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { label: 'Requests / s', value: last(rps), data: rps, trend: 6.2, slot: 0 },
+          { label: 'Error rate', value: last(err), suffix: '%', data: err, trend: 18, invert: true, slot: 7 },
+          { label: 'p95 latency', value: last(p95), suffix: 'ms', data: p95, trend: 4.1, invert: true, slot: 6 },
+          { label: 'Apdex', value: 0.94, data: walk(5, 20, 0.94, 0.02), trend: -1.2, slot: 2, precision: 2 },
+        ].map((k) => (
+          <Card key={k.label}>
+            <Card.Content className="flex flex-row items-end justify-between gap-3">
+              <Statistic label={k.label} value={k.value} suffix={k.suffix} precision={k.precision ?? 1} trend={k.trend} invertTrend={k.invert} size="sm" />
+              <Sparkline data={k.data} color={k.slot} type="area" aria-label={`${k.label} over ${RANGE_SPEC[range].title.toLowerCase()}`} />
+            </Card.Content>
+          </Card>
+        ))}
+      </div>
+
+      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+        <Card className="xl:col-span-2">
+          <Card.Content>
+            <LineChart
+              title="Latency"
+              description={`${RANGE_SPEC[range].title}, ms`}
+              labels={axis(range)}
+              threshold={{ value: 300, label: 'SLO 300 ms' }}
+              formatValue={(v) => `${Math.round(v)}`}
+              series={[
+                { id: 'p50', name: 'p50', data: metric('p50', range) },
+                { id: 'p95', name: 'p95', data: p95 },
+                { id: 'p99', name: 'p99', data: metric('p99', range) },
+              ]}
+            />
+          </Card.Content>
+        </Card>
+        <Card>
+          <Card.Content>
+            <BarChart
+              title="Error rate by service"
+              description="% of requests, current"
+              orientation="horizontal"
+              showValues
+              formatValue={(v) => `${v.toFixed(1)}%`}
+              categories={services.filter((s) => s.status !== 'outage').map((s) => s.name)}
+              series={[{ id: 'err', name: 'Error rate', data: services.filter((s) => s.status !== 'outage').map((s) => s.errorRate), slot: 7 }]}
+            />
+          </Card.Content>
+        </Card>
+      </div>
+
+      <Card className="mt-4">
+        <Card.Header className="flex-row items-center justify-between">
+          <div>
+            <Card.Title>Services</Card.Title>
+            <Card.Description>Select a service to open its logs</Card.Description>
+          </div>
+          <Link href="/status" className="text-sm">
+            Public status page
+          </Link>
+        </Card.Header>
+        <Card.Content>
+          <Table variant="secondary">
+            <Table.ScrollContainer>
+              <Table.Content aria-label="Services" className="min-w-[760px]" onRowAction={(k) => navigate(`/observability/logs?service=${k}`)}>
+                <Table.Header>
+                  <Table.Column isRowHeader>Service</Table.Column>
+                  <Table.Column>Status</Table.Column>
+                  <Table.Column>Owner</Table.Column>
+                  <Table.Column>Version</Table.Column>
+                  <Table.Column className="text-end">Req/s</Table.Column>
+                  <Table.Column className="text-end">p95</Table.Column>
+                  <Table.Column className="text-end">Errors</Table.Column>
+                  <Table.Column className="text-end">Uptime 90d</Table.Column>
+                </Table.Header>
+                <Table.Body>
+                  {services.map((s) => (
+                    <Table.Row key={s.id} id={s.id}>
+                      <Table.Cell className="font-medium">{s.name}</Table.Cell>
+                      <Table.Cell>
+                        <ServiceState status={s.status} />
+                      </Table.Cell>
+                      <Table.Cell>{s.owner}</Table.Cell>
+                      <Table.Cell className="font-mono text-xs">{s.version}</Table.Cell>
+                      <Table.Cell className="text-end tabular-nums">{s.rps.toLocaleString()}</Table.Cell>
+                      <Table.Cell className="text-end tabular-nums">{s.p95 ? `${s.p95} ms` : '—'}</Table.Cell>
+                      <Table.Cell className={`text-end tabular-nums ${s.errorRate > 2 ? 'text-danger' : ''}`}>{s.errorRate}%</Table.Cell>
+                      <Table.Cell className="text-end tabular-nums">{s.uptime}%</Table.Cell>
+                    </Table.Row>
+                  ))}
+                </Table.Body>
+              </Table.Content>
+            </Table.ScrollContainer>
+          </Table>
+        </Card.Content>
+      </Card>
+    </AppLayout>
+  )
+}

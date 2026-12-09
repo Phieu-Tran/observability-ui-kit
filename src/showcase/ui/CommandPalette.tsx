@@ -12,11 +12,11 @@ interface Entry {
 }
 
 const ENTRIES: Entry[] = [
-  { id: 'home', label: 'Overview', hint: 'Showcase', to: '/' },
-  { id: 'start', label: 'Getting started', hint: 'Showcase', to: '/getting-started' },
-  ...primitives.map((p) => ({ id: `p-${p.slug}`, label: p.title, hint: p.category, to: `/primitives/${p.slug}` })),
+  { id: 'home', label: 'Overview', hint: 'Showcase', to: '/kit' },
+  { id: 'start', label: 'Getting started', hint: 'Showcase', to: '/kit/getting-started' },
+  ...primitives.map((p) => ({ id: `p-${p.slug}`, label: p.title, hint: p.category, to: `/kit/primitives/${p.slug}` })),
   ...primitives.flatMap((p) =>
-    p.examples.map((e) => ({ id: `e-${p.slug}-${e.id}`, label: `${p.title} › ${e.title}`, hint: 'Example', to: `/primitives/${p.slug}#${e.id}` })),
+    p.examples.map((e) => ({ id: `e-${p.slug}-${e.id}`, label: `${p.title} › ${e.title}`, hint: 'Example', to: `/kit/primitives/${p.slug}#${e.id}` })),
   ),
 ]
 

@@ -1,21 +1,37 @@
-# HeroUI UI Kit
+# HeroUI UI Kit — Acme Console demo
 
-General-purpose UI kit built only from [HeroUI v3](https://heroui.com) (default theme), with a showcase app that lists every component.
+A UI kit built only from [HeroUI v3](https://heroui.com) (default theme), presented the way Tabler presents itself:
+as a complete product. **`/` is "Acme Console"**, a working admin + observability app where every page is a feature
+composed from the kit. **`/kit`** is the component reference.
+
+## The demo app (`src/app`)
+
+| Area | Pages | Built from |
+| --- | --- | --- |
+| Dashboard | KPIs with sparklines, traffic chart, sources donut, orders table, activity, onboarding checklist | Card, Statistic, Sparkline, LineChart, DonutChart, BarChart, Table, Timeline, Checkbox, ProgressBar |
+| Observability | Overview, Metrics, Logs (live tail, histogram, detail drawer), Traces + waterfall, Alerts (triage + rule editor), Hosts, public Status page | TimeRangePicker 15m–14d, Table, TagGroup, Drawer, Modal, Form, NumberField, RadioGroup, Meter, Tooltip |
+| Workspace | Inbox, Chat, Tasks (Kanban drag & drop), Calendar, Files | ListBox, ScrollShadow, TextArea, Calendar, Popover, Dropzone |
+| Admin | Users (filters, sort, bulk actions, invite modal, drawer), Settings (6 sections), Billing (usage, plans, invoices), Invoice | Table selection, Pagination, Select, Switch, InputOTP, PasswordStrength, PhoneInput, AlertDialog |
+| Pages | Profile, Sign in / up, Forgot password, 2FA, 404 / 500 / Maintenance, Changelog + FAQ | Result, Accordion, Form validation |
+
+Layout: AppShell (folding sidebar, drawer on mobile), SideNav, Ctrl+K search, notifications, user menu, light/dark.
+
+## The kit (`src/primitives`, `src/composites`)
 
 | Layer | Content | Status |
 | --- | --- | --- |
 | 1 · Primitives | 73 HeroUI components, 699 examples from the official docs | done |
-| 2 · Composites | 48 components HeroUI lacks (vs Ant Design, Tabler) + 12 observability | 26 of 48 built (priority 1) |
-| 3 · Blocks | 34 page sections | planned |
-| 4 · Templates | 53 pages in 9 packs | planned |
+| 2 · Composites | 48 components HeroUI lacks (vs Ant Design, Tabler) + 12 observability | 26 of 48 built |
+| 3 · Blocks | page sections | emerging from the app (`src/app/blocks`) |
+| 4 · Templates | pages | the demo app above |
 
 ```bash
 npm install
-npm run dev        # showcase: http://localhost:5173
+npm run dev        # app: http://localhost:5173   kit: http://localhost:5173/kit
 npm test           # Vitest
-npm run e2e        # Playwright (installed Chrome): every showcase page in light + dark, axe (composites must be axe-clean)
+npm run e2e        # Playwright (installed Chrome): every page in light + dark, axe (app and composites must be clean)
 npm run build
 npm run docs:sync  # regenerate examples from node_modules/@heroui/react/docs after an upgrade
 ```
 
-Plan: https://claude.ai/artifact/Y2mTtjK5KECmBoxNfexzH6 · Rules for AI agents: [CLAUDE.md](./CLAUDE.md) · Theme: [DESIGN.md](./DESIGN.md)
+Rules for AI agents: [CLAUDE.md](./CLAUDE.md) · Theme: [DESIGN.md](./DESIGN.md)

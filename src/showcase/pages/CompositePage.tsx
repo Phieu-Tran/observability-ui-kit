@@ -44,7 +44,7 @@ export function CompositePage() {
   const hasTests = tested(c.slug)
 
   return (
-    <AppShell crumbs={[{ label: 'Composites', to: '/composites' }, { label: c.group }, { label: c.name }]}>
+    <AppShell crumbs={[{ label: 'Composites', to: '/kit/composites' }, { label: c.group }, { label: c.name }]}>
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">

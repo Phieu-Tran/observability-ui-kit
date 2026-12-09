@@ -37,15 +37,15 @@ function SectionTitle({ children, extra }: { children: ReactNode; extra?: ReactN
 function SidebarNav() {
   return (
     <nav aria-label="Showcase" className="flex flex-col gap-0.5 pb-8">
-      <NavLink to="/">Overview</NavLink>
-      <NavLink to="/getting-started">Getting started</NavLink>
+      <NavLink to="/kit">Overview</NavLink>
+      <NavLink to="/kit/getting-started">Getting started</NavLink>
 
       <SectionTitle extra={<Chip size="sm" variant="soft">{primitives.length}</Chip>}>Layer 1 · Primitives</SectionTitle>
       {primitivesByCategory.map(({ category, items }) => (
         <div key={category} className="flex flex-col gap-0.5">
           <span className="mt-2 px-2 text-xs font-medium text-muted">{category}</span>
           {items.map((p) => (
-            <NavLink key={p.slug} to={`/primitives/${p.slug}`} count={p.examples.length}>
+            <NavLink key={p.slug} to={`/kit/primitives/${p.slug}`} count={p.examples.length}>
               {p.title}
             </NavLink>
           ))}
@@ -53,23 +53,23 @@ function SidebarNav() {
       ))}
 
       <SectionTitle extra={<Chip size="sm" variant="soft">{builtComposites.length}/{composites.length}</Chip>}>Layer 2 · Composites</SectionTitle>
-      <NavLink to="/composites">All composites</NavLink>
+      <NavLink to="/kit/composites">All composites</NavLink>
       {COMPOSITE_GROUPS.map((g) => (
         <div key={g} className="flex flex-col gap-0.5">
           <span className="mt-2 px-2 text-xs font-medium text-muted">{g}</span>
           {builtComposites
             .filter((c) => c.group === g)
             .map((c) => (
-              <NavLink key={c.slug} to={`/composites/${c.slug}`} count={c.demos.length}>
+              <NavLink key={c.slug} to={`/kit/composites/${c.slug}`} count={c.demos.length}>
                 {c.name}
               </NavLink>
             ))}
         </div>
       ))}
       <SectionTitle extra={<Chip size="sm" variant="soft">{blocks.length}</Chip>}>Layer 3 · Blocks</SectionTitle>
-      <NavLink to="/blocks">Planned list</NavLink>
+      <NavLink to="/kit/blocks">Planned list</NavLink>
       <SectionTitle extra={<Chip size="sm" variant="soft">{templates.length}</Chip>}>Layer 4 · Templates</SectionTitle>
-      <NavLink to="/templates">Planned list</NavLink>
+      <NavLink to="/kit/templates">Planned list</NavLink>
     </nav>
   )
 }
@@ -85,7 +85,7 @@ export function AppShell({ crumbs, children }: { crumbs: Crumb[]; children: Reac
     <div className="min-h-screen bg-background text-foreground">
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 flex-col border-e border-separator bg-surface lg:flex">
         <div className="flex items-center justify-between gap-2 px-4 pt-4">
-          <Link href="/" className="font-semibold text-foreground no-underline">
+          <Link href="/kit" className="font-semibold text-foreground no-underline">
             HeroUI UI Kit
           </Link>
           <Chip size="sm" variant="soft" color="accent">

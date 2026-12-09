@@ -4,10 +4,10 @@ import { blocks, composites, observability, templates } from '../catalog'
 import { exampleTotal, primitivesByCategory, primitives } from '../registry'
 
 const layers = [
-  { name: 'Layer 1 · Primitives', to: '/', done: primitives.length, total: primitives.length, note: `${exampleTotal} examples from the official docs` },
-  { name: 'Layer 2 · Composites', to: '/composites', done: composites.filter((c) => c.status === 'done').length, total: composites.length, note: `+ ${observability.length} observability components` },
-  { name: 'Layer 3 · Blocks', to: '/blocks', done: blocks.filter((c) => c.status === 'done').length, total: blocks.length, note: 'Reusable page sections' },
-  { name: 'Layer 4 · Templates', to: '/templates', done: templates.filter((c) => c.status === 'done').length, total: templates.length, note: '9 page packs' },
+  { name: 'Layer 1 · Primitives', to: '/kit', done: primitives.length, total: primitives.length, note: `${exampleTotal} examples from the official docs` },
+  { name: 'Layer 2 · Composites', to: '/kit/composites', done: composites.filter((c) => c.status === 'done').length, total: composites.length, note: `+ ${observability.length} observability components` },
+  { name: 'Layer 3 · Blocks', to: '/kit/blocks', done: blocks.filter((c) => c.status === 'done').length, total: blocks.length, note: 'Reusable page sections' },
+  { name: 'Layer 4 · Templates', to: '/kit/templates', done: templates.filter((c) => c.status === 'done').length, total: templates.length, note: '9 page packs' },
 ]
 
 export function Overview() {
@@ -39,7 +39,7 @@ export function Overview() {
                   </ProgressBar.Track>
                 </ProgressBar>
                 <p className="text-xs text-muted">{l.note}</p>
-                {l.to !== '/' && (
+                {l.to !== '/kit' && (
                   <Link href={l.to} className="text-sm">
                     See list
                   </Link>
@@ -68,7 +68,7 @@ export function Overview() {
                     items.map((p) => (
                       <Table.Row key={p.slug} id={p.slug}>
                         <Table.Cell>
-                          <Link href={`/primitives/${p.slug}`}>{p.title}</Link>
+                          <Link href={`/kit/primitives/${p.slug}`}>{p.title}</Link>
                         </Table.Cell>
                         <Table.Cell>{p.category}</Table.Cell>
                         <Table.Cell className="tabular-nums">{p.examples.length}</Table.Cell>

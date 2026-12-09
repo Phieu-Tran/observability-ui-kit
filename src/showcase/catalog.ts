@@ -16,7 +16,7 @@ const planned = (group: string, names: string[]): CatalogItem[] => names.map((na
 
 const BUILT: Record<string, string> = Object.fromEntries(builtComposites.map((c) => [c.name, c.slug]))
 const withStatus = (items: CatalogItem[]): CatalogItem[] =>
-  items.map((i) => (BUILT[i.name] ? { ...i, status: 'done', to: `/composites/${BUILT[i.name]}` } : i))
+  items.map((i) => (BUILT[i.name] ? { ...i, status: 'done', to: `/kit/composites/${BUILT[i.name]}` } : i))
 
 export const composites: CatalogItem[] = withStatus([
   ...planned('Priority 1', [

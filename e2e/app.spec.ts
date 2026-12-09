@@ -1,0 +1,19 @@
+import { expect, test } from '@playwright/test'
+import { checkPage } from './check-page'
+
+// Every page of the Acme Console demo app: no console errors in light/dark, axe-clean (strict).
+const ROUTES = [
+  '/', '/observability', '/observability/metrics', '/observability/logs', '/observability/traces', '/observability/traces/9f3a31af',
+  '/observability/alerts', '/observability/hosts', '/status', '/inbox', '/chat', '/tasks', '/calendar', '/files',
+  '/users', '/users/u5', '/profile', '/settings', '/billing', '/billing/invoices/INV-2026-012', '/changelog',
+  '/sign-in', '/sign-up', '/forgot-password', '/two-factor', '/404', '/500', '/maintenance',
+]
+
+for (const url of ROUTES) {
+  test(`app ${url}: light + dark, axe (strict)`, async ({ page }) => {
+    const r = await checkPage(page, { url, key: `app:${url}` })
+    expect(r.light.errors, 'light console errors').toEqual([])
+    expect(r.dark.errors, 'dark console errors').toEqual([])
+    expect(r.axe.ids, 'axe violations').toEqual([])
+  })
+}
