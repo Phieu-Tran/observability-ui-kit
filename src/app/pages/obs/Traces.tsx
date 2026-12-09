@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Card, ListBox, ProgressBar, Table, ToggleButton, ToggleButtonGroup, Tooltip } from '@heroui/react'
-import { DescriptionList } from '../../../composites/description-list/component'
+import { Card, ProgressBar, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { Statistic } from '../../../composites/statistic/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { relative } from '../../data/seed'
+import { SpanDetail } from '../../../domains/observability/span-detail/component'
+import { TraceWaterfall } from '../../../domains/observability/trace-waterfall/component'
 import { QueryBar, type ParsedQuery, type QueryField } from '../../../domains/observability/query-bar/component'
-import { traces, type Span } from '../../data/telemetry'
+import { traces } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 import { NotFoundPage } from '../ErrorPages'
 
@@ -122,25 +123,14 @@ export function TraceList() {
 
 const SERVICE_SLOT: Record<string, number> = { 'api-gateway': 0, auth: 2, checkout: 6, billing: 1, notifications: 4 }
 
-function depth(spans: Span[], s: Span): number {
-  let d = 0
-  let p = s.parent
-  while (p) {
-    d++
-    p = spans.find((x) => x.id === p)?.parent
-  }
-  return d
-}
 
 /** Waterfall of spans positioned on a shared time axis; click a span for details. */
 export function TraceDetail() {
   const { id } = useParams()
   const t = traces.find((x) => x.id === id)
   const [sel, setSel] = useState<string>('s1')
-  const rows = useMemo(() => (t ? t.spans.map((s) => ({ s, d: depth(t.spans, s) })) : []), [t])
   if (!t) return <NotFoundPage />
   const span = t.spans.find((s) => s.id === sel) ?? t.spans[0]
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * t.duration))
   return (
     <AppLayout crumbs={[{ label: 'Observability', to: '/observability' }, { label: 'Traces', to: '/observability/traces' }, { label: t.id }]}>
       <PageHeader
@@ -157,78 +147,26 @@ export function TraceDetail() {
             <Card.Title>Waterfall</Card.Title>
           </Card.Header>
           <Card.Content>
-            <div className="mb-2 grid grid-cols-[minmax(10rem,14rem)_1fr] gap-3 text-xs text-muted">
-              <span>Span</span>
-              <div className="relative h-4">
-                {ticks.map((v, i) => (
-                  <span key={v} className="absolute -translate-x-1/2 tabular-nums" style={{ left: `${i * 25}%` }}>
-                    {v} ms
-                  </span>
-                ))}
-              </div>
-            </div>
-            <ListBox
-              aria-label="Spans"
-              selectionMode="single"
-              disallowEmptySelection
-              selectedKeys={[sel]}
-              onSelectionChange={(k) => {
-                const id = [...(k as Set<string>)][0]
-                if (id) setSel(id)
-              }}
-              className="flex flex-col gap-1 p-0"
-            >
-              {rows.map(({ s, d }) => {
-                const left = (s.start / t.duration) * 100
-                const width = Math.max(0.8, (s.duration / t.duration) * 100)
-                const active = s.id === sel
-                return (
-                  <ListBox.Item key={s.id} id={s.id} textValue={`${s.name}, ${s.service}, ${s.duration.toFixed(0)} ms`} className={`grid w-full grid-cols-[minmax(10rem,14rem)_1fr] items-center gap-3 rounded-lg px-1 py-1 ${active ? 'bg-accent-soft' : ''}`}>
-                      <span className="flex min-w-0 flex-col" style={{ paddingInlineStart: d * 14 }}>
-                        <span className="truncate text-sm">{s.name}</span>
-                        <span className="text-xs text-muted">{s.service}</span>
-                      </span>
-                      <span className="relative h-5">
-                        <Tooltip delay={0}>
-                          <span
-                            className={`absolute top-0.5 h-4 rounded ${s.error ? 'bg-danger' : ''}`}
-                            style={{ left: `${left}%`, width: `${width}%`, background: s.error ? undefined : `var(--chart-${(SERVICE_SLOT[s.service] ?? 0) + 1})` }}
-                          />
-                          <Tooltip.Content>
-                            <p className="text-xs">
-                              {s.name}: {s.duration.toFixed(1)} ms (starts at {s.start.toFixed(1)} ms)
-                            </p>
-                          </Tooltip.Content>
-                        </Tooltip>
-                        <span
-                          className="absolute top-0.5 text-xs whitespace-nowrap tabular-nums text-muted"
-                          style={left + width > 82 ? { right: `calc(${100 - left}% + 6px)` } : { left: `calc(${left + width}% + 6px)` }}
-                        >
-                          {s.duration.toFixed(0)} ms
-                        </span>
-                      </span>
-                  </ListBox.Item>
-                )
-              })}
-            </ListBox>
+            <TraceWaterfall spans={t.spans} selectedId={sel} onSelect={setSel} serviceSlot={(svc) => SERVICE_SLOT[svc] ?? 0} />
           </Card.Content>
         </Card>
         <Card>
-          <Card.Header>
-            <Card.Title>{span.name}</Card.Title>
-            <Card.Description>{span.service}</Card.Description>
-          </Card.Header>
           <Card.Content>
-            <DescriptionList
-              columns={1}
-              size="sm"
-              items={[
-                { label: 'Span id', value: <span className="font-mono">{span.id}</span> },
-                { label: 'Parent', value: span.parent ?? '—' },
-                { label: 'Start', value: `${span.start.toFixed(1)} ms` },
-                { label: 'Duration', value: `${span.duration.toFixed(1)} ms` },
-                { label: 'Share of trace', value: `${((span.duration / t.duration) * 100).toFixed(1)}%` },
-                { label: 'Status', value: <StatusDot status={span.error ? 'error' : 'success'} label={span.error ? 'error · 502 from card processor' : 'ok'} size="sm" variant="badge" /> },
+            <SpanDetail
+              span={span}
+              traceDuration={t.duration}
+              errorMessage="502 from card processor"
+              attributes={{
+                'service.name': span.service,
+                'span.kind': span.parent ? 'client' : 'server',
+                ...(span.name.startsWith('POST') || span.name.startsWith('GET') ? { 'http.method': span.name.split(' ')[0], 'http.route': span.name.split(' ')[1] ?? '' } : {}),
+                ...(span.service === 'billing' ? { 'peer.service': 'card-processor', 'http.status_code': span.error ? 502 : 200 } : {}),
+                'trace.id': t.id,
+              }}
+              events={[
+                { at: 0, name: 'start' },
+                ...(span.error ? [{ at: span.duration * 0.8, name: 'exception: upstream returned 502' }] : []),
+                { at: span.duration, name: 'end' },
               ]}
             />
           </Card.Content>

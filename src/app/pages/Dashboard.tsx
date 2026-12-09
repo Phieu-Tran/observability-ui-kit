@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { useState, type ComponentType, type ReactNode } from 'react'
 import { CalendarDate } from '@internationalized/date'
 import { Avatar, AvatarGroup, Button, Card, Checkbox, Label, Link, ProgressBar, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
@@ -6,6 +7,7 @@ import { Banner } from '../../composites/banner/component'
 import { BarChart } from '../../composites/bar-chart/component'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
 import { Shape } from '../../composites/shape/component'
+import { ServiceHealthList } from '../../domains/observability/service-health-list/component'
 import { Tour, type TourStep } from '../../composites/tour/component'
 import { DonutChart } from '../../composites/donut-chart/component'
 import { LineChart } from '../../composites/line-chart/component'
@@ -167,6 +169,7 @@ export function Dashboard() {
   const [range, setRange] = useState<DateRange | null>({ start: DAYS[0], end: APP_TODAY })
   const [metric, setMetric] = useState<SeriesKey>('revenue')
   const [touring, setTouring] = useState(false)
+  const navigate = useNavigate()
   const critical = alerts.find((a) => a.severity === 'critical' && a.state === 'firing')
   const s = SERIES[metric]
   const team = users.slice(0, 6)
@@ -418,19 +421,7 @@ export function Dashboard() {
             </Link>
           </Card.Header>
           <Card.Content>
-            <ul className="flex flex-col gap-3.5">
-              {services.slice(0, 6).map((sv) => (
-                <li key={sv.id} className="flex items-center justify-between gap-3 text-sm">
-                  <span className="flex flex-col">
-                    <span className="font-medium">{sv.name}</span>
-                    <span className="text-xs text-muted tabular-nums">
-                      {sv.uptime}% · {sv.p95 ? `${sv.p95} ms` : 'down'}
-                    </span>
-                  </span>
-                  <StatusDot status={sv.status === 'operational' ? 'success' : sv.status === 'degraded' ? 'warning' : 'error'} label={sv.status} size="sm" variant="badge" />
-                </li>
-              ))}
-            </ul>
+            <ServiceHealthList compact services={services.slice(0, 6)} onOpen={(id) => navigate(`/observability/logs?q=${id}`)} />
           </Card.Content>
         </Card>
       </div>

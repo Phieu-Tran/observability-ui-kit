@@ -1,21 +1,20 @@
 import { useState } from 'react'
-import { Alert, Button, Card, Checkbox, CheckboxGroup, Chip, Dropdown, FieldError, Form, Input, Label, ListBox, Modal, NumberField, Radio, RadioGroup, Select, Table, Tabs, TextField, toast } from '@heroui/react'
-import { BellSlash, Plus } from '@gravity-ui/icons'
-import { Popconfirm } from '../../../composites/popconfirm/component'
+import { Button, Card, Checkbox, Chip, FieldError, Form, Input, Label, Modal, Table, Tabs, TextField, toast } from '@heroui/react'
+import { Plus } from '@gravity-ui/icons'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { Result } from '../../../composites/result/component'
+import { AlertItem, AlertRuleForm, type AlertItemData, type AlertRule } from '../../../domains/observability/alert-list/component'
 import { PageHeader } from '../../blocks/PageHeader'
-import { relative } from '../../data/seed'
+import { NOW } from '../../data/seed'
 import { alerts as seed, type AlertEvent, type Severity } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 
-const SEV_STATUS: Record<Severity, 'danger' | 'warning' | 'accent'> = { critical: 'danger', warning: 'warning', info: 'accent' }
 
 interface Rule {
   id: string
   name: string
   metric: string
-  op: string
+  op: AlertRule['op']
   threshold: number
   window: string
   severity: Severity
@@ -31,31 +30,7 @@ const RULES: Rule[] = [
 ]
 
 function RuleModal({ isOpen, onOpenChange, onCreate }: { isOpen: boolean; onOpenChange: (o: boolean) => void; onCreate: (r: Rule) => void }) {
-  const [metric, setMetric] = useState<string>('error_rate')
-  const [op, setOp] = useState<string>('>')
-  const [windowV, setWindow] = useState<string>('5m')
-  const [threshold, setThreshold] = useState(5)
-  const [severity, setSeverity] = useState<Severity>('warning')
-  const [channels, setChannels] = useState<string[]>(['slack'])
-  const sel = (label: string, value: string, set: (v: string) => void, opts: string[]) => (
-    <Select value={value} onChange={(k) => k && set(String(k))}>
-      <Label>{label}</Label>
-      <Select.Trigger>
-        <Select.Value />
-        <Select.Indicator />
-      </Select.Trigger>
-      <Select.Popover>
-        <ListBox>
-          {opts.map((o) => (
-            <ListBox.Item key={o} id={o} textValue={o}>
-              {o}
-              <ListBox.ItemIndicator />
-            </ListBox.Item>
-          ))}
-        </ListBox>
-      </Select.Popover>
-    </Select>
-  )
+  const [rule, setRule] = useState<AlertRule>({ metric: 'error_rate', op: '>', threshold: 5, window: '5m', severity: 'warning', channels: ['slack'] })
   return (
     <Modal>
       <Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
@@ -69,7 +44,7 @@ function RuleModal({ isOpen, onOpenChange, onCreate }: { isOpen: boolean; onOpen
               onSubmit={(e) => {
                 e.preventDefault()
                 const name = String(new FormData(e.currentTarget).get('name'))
-                onCreate({ id: `r${Date.now()}`, name, metric, op, threshold, window: windowV, severity, channels, enabled: true })
+                onCreate({ id: `r${Date.now()}`, name, ...rule, enabled: true })
                 toast.success(`Rule “${name}” created`)
                 onOpenChange(false)
               }}
@@ -80,54 +55,7 @@ function RuleModal({ isOpen, onOpenChange, onCreate }: { isOpen: boolean; onOpen
                   <Input placeholder="Checkout error budget" />
                   <FieldError />
                 </TextField>
-                <div className="grid grid-cols-[2fr_1fr] gap-3">
-                  {sel('Metric', metric, setMetric, ['error_rate', 'p95_latency', 'cpu_used', 'disk_used', 'cert_days_left'])}
-                  {sel('Condition', op, setOp, ['>', '>=', '<', '<='])}
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <NumberField value={threshold} onChange={setThreshold} minValue={0}>
-                    <Label>Threshold</Label>
-                    <NumberField.Group>
-                      <NumberField.DecrementButton />
-                      <NumberField.Input />
-                      <NumberField.IncrementButton />
-                    </NumberField.Group>
-                  </NumberField>
-                  {sel('For at least', windowV, setWindow, ['1m', '5m', '10m', '15m', '1h'])}
-                </div>
-                <RadioGroup value={severity} onChange={(v) => setSeverity(v as Severity)} orientation="horizontal">
-                  <Label>Severity</Label>
-                  {(['critical', 'warning', 'info'] as const).map((s) => (
-                    <Radio key={s} value={s}>
-                      <Radio.Content>
-                        <Radio.Control>
-                          <Radio.Indicator />
-                        </Radio.Control>
-                        <span className="capitalize">{s}</span>
-                      </Radio.Content>
-                    </Radio>
-                  ))}
-                </RadioGroup>
-                <CheckboxGroup value={channels} onChange={setChannels}>
-                  <Label>Notify</Label>
-                  {[
-                    ['pager', 'On-call pager'],
-                    ['slack', 'Slack #incidents'],
-                    ['email', 'Email'],
-                  ].map(([v, l]) => (
-                    <Checkbox key={v} value={v}>
-                      <Checkbox.Content>
-                        <Checkbox.Control>
-                          <Checkbox.Indicator />
-                        </Checkbox.Control>
-                        {l}
-                      </Checkbox.Content>
-                    </Checkbox>
-                  ))}
-                </CheckboxGroup>
-                <p className="rounded-lg bg-surface-secondary px-3 py-2 font-mono text-xs">
-                  {metric} {op} {threshold} for {windowV} → {severity}
-                </p>
+                <AlertRuleForm value={rule} onChange={setRule} />
               </Modal.Body>
               <Modal.Footer>
                 <Button slot="close" variant="secondary">
@@ -143,74 +71,19 @@ function RuleModal({ isOpen, onOpenChange, onCreate }: { isOpen: boolean; onOpen
   )
 }
 
-function AlertCard({ a, onChange }: { a: AlertEvent; onChange: (a: AlertEvent) => void }) {
-  return (
-    <Alert status={a.state === 'resolved' ? 'success' : SEV_STATUS[a.severity]}>
-      <Alert.Indicator />
-      <Alert.Content>
-        <Alert.Title className="flex flex-wrap items-center gap-2">
-          {a.title}
-          <Chip size="sm" variant="soft">
-            {a.service}
-          </Chip>
-          {a.state === 'acknowledged' && (
-            <Chip size="sm" variant="soft" color="accent">
-              acknowledged
-            </Chip>
-          )}
-        </Alert.Title>
-        <Alert.Description>
-          {a.description}
-          <span className="mt-1 block font-mono text-xs text-muted">
-            {a.rule} · fired {relative(a.firedAt)}
-          </span>
-        </Alert.Description>
-      </Alert.Content>
-      {a.state !== 'resolved' && (
-        <div className="flex shrink-0 flex-wrap gap-2">
-          {a.state === 'firing' && (
-            <Button size="sm" variant="tertiary" onPress={() => onChange({ ...a, state: 'acknowledged' })}>
-              Acknowledge
-            </Button>
-          )}
-          <Dropdown>
-            <Button size="sm" variant="ghost" aria-label={`Silence ${a.title}`}>
-              <BellSlash />
-              Silence
-            </Button>
-            <Dropdown.Popover>
-              <Dropdown.Menu aria-label="Silence for" onAction={(k) => toast(`${a.title} silenced for ${k}`)}>
-                {['15 minutes', '1 hour', '4 hours', '1 day'].map((d) => (
-                  <Dropdown.Item key={d} id={d} textValue={d}>
-                    <Label>{d}</Label>
-                  </Dropdown.Item>
-                ))}
-              </Dropdown.Menu>
-            </Dropdown.Popover>
-          </Dropdown>
-          <Popconfirm title="Resolve this alert?" description="It reopens if the condition is still true." confirmLabel="Resolve" onConfirm={() => onChange({ ...a, state: 'resolved' })}>
-            <Button size="sm" variant="ghost">
-              Resolve
-            </Button>
-          </Popconfirm>
-        </div>
-      )}
-    </Alert>
-  )
-}
 
 /** Alert triage (firing / acknowledged / resolved) and rule management with a create form. */
 export function Alerts() {
   const [list, setList] = useState(seed)
   const [rules, setRules] = useState(RULES)
   const [creating, setCreating] = useState(false)
-  const update = (a: AlertEvent) => setList((l) => l.map((x) => (x.id === a.id ? a : x)))
+  const update = (a: AlertItemData) => setList((l) => l.map((x) => (x.id === a.id ? { ...x, state: a.state } : x)))
   const by = (s: AlertEvent['state']) => list.filter((a) => a.state === s)
   const panel = (items: AlertEvent[], empty: string) =>
     items.length ? (
       <div className="flex flex-col gap-3">
         {items.map((a) => (
-          <AlertCard key={a.id} a={a} onChange={update} />
+          <AlertItem key={a.id} alert={{ ...a, incidentHref: a.service === 'billing' && a.state !== 'resolved' ? '/observability/incidents/INC-213' : undefined }} onChange={update} now={NOW.getTime()} />
         ))}
       </div>
     ) : (

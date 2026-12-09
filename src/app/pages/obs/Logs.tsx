@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { Key, Selection } from '@heroui/react'
-import { Button, Card, Drawer, Kbd, Label, ListBox, SearchField, Select, Switch, Table, Tag, TagGroup } from '@heroui/react'
+import { Button, Card, Drawer, Kbd, Label, ListBox, SearchField, Select, Switch, Table, Tag, TagGroup, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { ArrowDownToLine } from '@gravity-ui/icons'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { CodeBlock } from '../../../composites/code-block/component'
 import { DescriptionList } from '../../../composites/description-list/component'
 import { Affix } from '../../../composites/mockup-affix/component'
+import { LogViewer } from '../../../domains/observability/log-viewer/component'
 import { TextShimmer } from '../../../composites/text-shimmer/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { LevelChip } from '../../blocks/ObsBits'
@@ -14,7 +15,7 @@ import { PageHeader } from '../../blocks/PageHeader'
 import { TimeRangePicker } from '../../blocks/TimeRangePicker'
 import type { DateRange } from '../../../composites/date-range-filter/component'
 import { fmtTime, NOW, rng } from '../../data/seed'
-import { logs as seedLogs, services, type Level, type LogLine, type TimeRange } from '../../data/telemetry'
+import { logs as seedLogs, services, traces, type Level, type LogLine, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 
 const LEVELS: Level[] = ['ERROR', 'WARN', 'INFO', 'DEBUG']
@@ -29,6 +30,8 @@ export function Logs() {
   const [levels, setLevels] = useState<Selection>(new Set(LEVELS))
   const [service, setService] = useState<Key | null>(params.get('service') ?? 'all')
   const [live, setLive] = useState(false)
+  const [view, setView] = useState<'table' | 'stream'>('table')
+  const navigate = useNavigate()
   const [lines, setLines] = useState<LogLine[]>(seedLogs)
   const [open, setOpen] = useState<LogLine | null>(null)
   const [limit, setLimit] = useState(PAGE)
@@ -146,6 +149,22 @@ export function Logs() {
             </TagGroup.List>
           </TagGroup>
           <BarChart title="Volume" stacked height={140} categories={Array.from({ length: buckets }, (_, i) => `-${(buckets - i) * 5}m`)} series={hist} />
+          <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView(String([...k][0]) as 'table' | 'stream')} className="self-start">
+            <ToggleButton id="table">Table</ToggleButton>
+            <ToggleButton id="stream">
+              <ToggleButtonGroup.Separator />
+              Stream
+            </ToggleButton>
+          </ToggleButtonGroup>
+          {view === 'stream' ? (
+            <LogViewer
+              lines={[...filtered.slice(0, limit)].reverse()}
+              highlight={query}
+              follow={live}
+              maxHeight={560}
+              onOpenTrace={(t) => navigate(`/observability/traces/${traces[0]?.id ?? t}`)}
+            />
+          ) : (
           <Table variant="secondary">
             <Table.ScrollContainer className="max-h-[560px]">
               <Table.Content aria-label="Log lines" className="min-w-[860px]" onRowAction={(k) => setOpen(lines.find((l) => l.id === k) ?? null)}>
@@ -174,6 +193,7 @@ export function Logs() {
               </Table.Content>
             </Table.ScrollContainer>
           </Table>
+          )}
           <div className="flex items-center justify-between text-sm text-muted">
             <span>
               Showing {Math.min(limit, filtered.length)} of {filtered.length}. Press <Kbd>Enter</Kbd> on a row for details.
