@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ToggleButton } from '@heroui/react'
 
 export interface LegendItem {
   id: string
@@ -40,9 +41,9 @@ export function ChartLegend({ items, hidden, onToggle, orientation = 'horizontal
         return (
           <li key={it.id} className="flex items-center gap-1.5">
             {onToggle ? (
-              <button type="button" aria-pressed={!off} className="flex w-full items-center gap-1.5 rounded-md px-1 outline-none hover:bg-default focus-visible:ring-2 focus-visible:ring-focus" onClick={() => onToggle(it.id)}>
+              <ToggleButton size="sm" variant="ghost" isSelected={!off} onChange={() => onToggle(it.id)} className="h-auto min-h-0 gap-1.5 px-1.5 py-0.5 text-xs font-normal">
                 {content}
-              </button>
+              </ToggleButton>
             ) : (
               content
             )}

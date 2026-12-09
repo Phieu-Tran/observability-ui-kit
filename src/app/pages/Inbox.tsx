@@ -121,18 +121,21 @@ export function Inbox() {
               {shown.length === 0 ? (
                 <p className="p-6 text-center text-sm text-muted">No messages</p>
               ) : (
-                <ul aria-label="Messages">
+                <ListBox
+                  aria-label="Messages"
+                  selectionMode="single"
+                  disallowEmptySelection
+                  selectedKeys={openId ? [openId] : []}
+                  onSelectionChange={(k) => {
+                    const id = [...(k as Set<string>)][0]
+                    if (!id) return
+                    setOpenId(id)
+                    patch(id, { unread: false })
+                  }}
+                  className="p-2"
+                >
                   {shown.map((m) => (
-                    <li key={m.id}>
-                      <button
-                        type="button"
-                        aria-current={m.id === openId ? 'true' : undefined}
-                        onClick={() => {
-                          setOpenId(m.id)
-                          patch(m.id, { unread: false })
-                        }}
-                        className={`flex w-full gap-3 border-b border-separator px-4 py-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset ${m.id === openId ? 'bg-accent-soft' : 'hover:bg-default'}`}
-                      >
+                    <ListBox.Item key={m.id} id={m.id} textValue={`${m.from}: ${m.subject}`} className="items-start gap-3 rounded-xl px-3 py-3 data-[selected=true]:bg-accent-soft">
                         <Avatar size="sm">
                           <Avatar.Fallback>{m.initials}</Avatar.Fallback>
                         </Avatar>
@@ -145,10 +148,9 @@ export function Inbox() {
                           <span className="truncate text-xs text-muted">{m.preview}</span>
                         </span>
                         {m.unread && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" aria-label="Unread" />}
-                      </button>
-                    </li>
+                    </ListBox.Item>
                   ))}
-                </ul>
+                </ListBox>
               )}
             </ScrollShadow>
           </div>

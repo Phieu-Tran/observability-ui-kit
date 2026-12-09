@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Card, ProgressBar, Table, ToggleButton, ToggleButtonGroup, Tooltip } from '@heroui/react'
+import { Card, ListBox, ProgressBar, Table, ToggleButton, ToggleButtonGroup, Tooltip } from '@heroui/react'
 import { DescriptionList } from '../../../composites/description-list/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { Statistic } from '../../../composites/statistic/component'
@@ -143,19 +143,23 @@ export function TraceDetail() {
                 ))}
               </div>
             </div>
-            <ul aria-label="Spans" className="flex flex-col gap-1">
+            <ListBox
+              aria-label="Spans"
+              selectionMode="single"
+              disallowEmptySelection
+              selectedKeys={[sel]}
+              onSelectionChange={(k) => {
+                const id = [...(k as Set<string>)][0]
+                if (id) setSel(id)
+              }}
+              className="flex flex-col gap-1 p-0"
+            >
               {rows.map(({ s, d }) => {
                 const left = (s.start / t.duration) * 100
                 const width = Math.max(0.8, (s.duration / t.duration) * 100)
                 const active = s.id === sel
                 return (
-                  <li key={s.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSel(s.id)}
-                      aria-pressed={active}
-                      className={`grid w-full grid-cols-[minmax(10rem,14rem)_1fr] items-center gap-3 rounded-lg px-1 py-1 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus ${active ? 'bg-accent-soft' : 'hover:bg-default'}`}
-                    >
+                  <ListBox.Item key={s.id} id={s.id} textValue={`${s.name}, ${s.service}, ${s.duration.toFixed(0)} ms`} className={`grid w-full grid-cols-[minmax(10rem,14rem)_1fr] items-center gap-3 rounded-lg px-1 py-1 ${active ? 'bg-accent-soft' : ''}`}>
                       <span className="flex min-w-0 flex-col" style={{ paddingInlineStart: d * 14 }}>
                         <span className="truncate text-sm">{s.name}</span>
                         <span className="text-xs text-muted">{s.service}</span>
@@ -179,11 +183,10 @@ export function TraceDetail() {
                           {s.duration.toFixed(0)} ms
                         </span>
                       </span>
-                    </button>
-                  </li>
+                  </ListBox.Item>
                 )
               })}
-            </ul>
+            </ListBox>
           </Card.Content>
         </Card>
         <Card>

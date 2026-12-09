@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Avatar, Badge, Button, Card, Form, ScrollShadow, TextArea, TextField } from '@heroui/react'
+import { Avatar, Badge, Button, Card, Form, ListBox, ScrollShadow, TextArea, TextField } from '@heroui/react'
 import { PaperPlane } from '@gravity-ui/icons'
 import { StatusDot } from '../../composites/status-dot/component'
 import { PageHeader } from '../blocks/PageHeader'
@@ -31,17 +31,21 @@ export function Chat() {
       <PageHeader pretitle="Workspace" title="Chat" />
       <Card className="overflow-hidden p-0">
         <div className="grid h-[600px] md:grid-cols-[18rem_1fr]">
-          <ul aria-label="Conversations" className="hidden flex-col border-e border-separator md:flex">
+          <ListBox
+            aria-label="Conversations"
+            selectionMode="single"
+            disallowEmptySelection
+            selectedKeys={[active]}
+            onSelectionChange={(k) => {
+              const id = [...(k as Set<string>)][0]
+              if (id) setActive(id)
+            }}
+            className="hidden border-e border-separator p-2 md:flex"
+          >
             {threads.map((c) => {
               const last = c.messages[c.messages.length - 1]
               return (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    aria-current={c.id === active ? 'true' : undefined}
-                    onClick={() => setActive(c.id)}
-                    className={`flex w-full items-center gap-3 border-b border-separator px-4 py-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset ${c.id === active ? 'bg-accent-soft' : 'hover:bg-default'}`}
-                  >
+                <ListBox.Item key={c.id} id={c.id} textValue={c.name} className="gap-3 rounded-xl px-3 py-3 data-[selected=true]:bg-accent-soft">
                     <Badge.Anchor>
                       <Avatar size="sm">
                         <Avatar.Fallback>{c.initials}</Avatar.Fallback>
@@ -55,11 +59,10 @@ export function Chat() {
                       </span>
                       <span className="truncate text-xs text-muted">{last.text}</span>
                     </span>
-                  </button>
-                </li>
+                </ListBox.Item>
               )
             })}
-          </ul>
+          </ListBox>
           <section className="flex min-h-0 flex-col" aria-label={`Conversation with ${t.name}`}>
             <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
               <Avatar size="sm">

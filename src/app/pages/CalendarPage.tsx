@@ -99,15 +99,17 @@ export function CalendarPage() {
                         key={iso(d)}
                         className={`h-28 border-e border-b border-separator p-1.5 align-top last:border-e-0 ${sel ? 'bg-accent-soft/60' : ''} ${outside ? 'text-muted' : ''}`}
                       >
-                        <button
-                          type="button"
-                          onClick={() => setRange({ start: d, end: d })}
+                        <Button
+                          isIconOnly
+                          size="sm"
+                          variant={isToday ? 'primary' : 'ghost'}
+                          onPress={() => setRange({ start: d, end: d })}
                           aria-label={`Select ${d.toDate(getLocalTimeZone()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`}
-                          className={`inline-flex size-7 items-center justify-center rounded-full text-xs tabular-nums outline-none hover:bg-default focus-visible:ring-2 focus-visible:ring-focus ${isToday ? 'bg-accent font-semibold text-accent-foreground hover:bg-accent' : ''}`}
                           aria-current={isToday ? 'date' : undefined}
+                          className="size-7 min-w-0 rounded-full text-xs tabular-nums"
                         >
                           {d.day}
-                        </button>
+                        </Button>
                         <div className="mt-1 flex flex-col gap-1">
                           {items.map((e) => (
                             <EventPill key={e.id} e={e} />

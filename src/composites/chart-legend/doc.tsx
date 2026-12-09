@@ -29,7 +29,7 @@ export const doc: CompositeDoc = {
   group: 'Charts',
   description: 'Series key with dot, line or square swatches, optional values, and toggle buttons. Also shows the kit’s 8-slot categorical palette.',
   covers: ['Tabler legend', 'chart legends'],
-  builtFrom: ['chart palette tokens', 'native buttons with focus ring'],
+  builtFrom: ['ToggleButton', 'chart palette tokens'],
   props: [
     {
       component: 'ChartLegend',

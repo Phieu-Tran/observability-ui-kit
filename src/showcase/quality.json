@@ -63,7 +63,7 @@
   }
  },
  "app:/": {
-  "checkedAt": "2026-12-09T15:11:30.828Z",
+  "checkedAt": "2026-12-09T15:22:05.123Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -84,7 +84,7 @@
   }
  },
  "app:/404": {
-  "checkedAt": "2026-12-09T15:12:25.153Z",
+  "checkedAt": "2026-12-09T15:23:01.068Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -105,7 +105,7 @@
   }
  },
  "app:/500": {
-  "checkedAt": "2026-12-09T15:12:26.880Z",
+  "checkedAt": "2026-12-09T15:23:01.773Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -126,7 +126,7 @@
   }
  },
  "app:/billing": {
-  "checkedAt": "2026-12-09T15:12:09.301Z",
+  "checkedAt": "2026-12-09T15:22:43.787Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -147,7 +147,7 @@
   }
  },
  "app:/billing/invoices/INV-2026-012": {
-  "checkedAt": "2026-12-09T15:12:09.611Z",
+  "checkedAt": "2026-12-09T15:22:44.015Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -168,7 +168,7 @@
   }
  },
  "app:/calendar": {
-  "checkedAt": "2026-12-09T15:11:58.138Z",
+  "checkedAt": "2026-12-09T15:22:32.913Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -189,7 +189,7 @@
   }
  },
  "app:/changelog": {
-  "checkedAt": "2026-12-09T15:12:15.663Z",
+  "checkedAt": "2026-12-09T15:22:50.831Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -210,7 +210,7 @@
   }
  },
  "app:/chat": {
-  "checkedAt": "2026-12-09T15:11:50.628Z",
+  "checkedAt": "2026-12-09T15:22:24.905Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -231,7 +231,7 @@
   }
  },
  "app:/files": {
-  "checkedAt": "2026-12-09T15:11:59.561Z",
+  "checkedAt": "2026-12-09T15:22:33.782Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -252,7 +252,7 @@
   }
  },
  "app:/forgot-password": {
-  "checkedAt": "2026-12-09T15:12:18.632Z",
+  "checkedAt": "2026-12-09T15:22:53.382Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -273,7 +273,7 @@
   }
  },
  "app:/inbox": {
-  "checkedAt": "2026-12-09T15:11:50.363Z",
+  "checkedAt": "2026-12-09T15:22:24.683Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -294,7 +294,7 @@
   }
  },
  "app:/maintenance": {
-  "checkedAt": "2026-12-09T15:12:26.976Z",
+  "checkedAt": "2026-12-09T15:23:01.745Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -315,7 +315,7 @@
   }
  },
  "app:/observability": {
-  "checkedAt": "2026-12-09T15:11:30.815Z",
+  "checkedAt": "2026-12-09T15:22:04.989Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -336,7 +336,7 @@
   }
  },
  "app:/observability/alerts": {
-  "checkedAt": "2026-12-09T15:11:41.361Z",
+  "checkedAt": "2026-12-09T15:22:15.819Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -357,7 +357,7 @@
   }
  },
  "app:/observability/hosts": {
-  "checkedAt": "2026-12-09T15:11:42.538Z",
+  "checkedAt": "2026-12-09T15:22:16.896Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -378,7 +378,7 @@
   }
  },
  "app:/observability/logs": {
-  "checkedAt": "2026-12-09T15:11:30.349Z",
+  "checkedAt": "2026-12-09T15:22:05.053Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -399,7 +399,7 @@
   }
  },
  "app:/observability/metrics": {
-  "checkedAt": "2026-12-09T15:11:30.376Z",
+  "checkedAt": "2026-12-09T15:22:05.325Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -420,7 +420,7 @@
   }
  },
  "app:/observability/traces": {
-  "checkedAt": "2026-12-09T15:11:40.212Z",
+  "checkedAt": "2026-12-09T15:22:14.657Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -441,7 +441,7 @@
   }
  },
  "app:/observability/traces/9f3a31af": {
-  "checkedAt": "2026-12-09T15:11:41.075Z",
+  "checkedAt": "2026-12-09T15:22:15.469Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -462,7 +462,7 @@
   }
  },
  "app:/profile": {
-  "checkedAt": "2026-12-09T15:12:07.297Z",
+  "checkedAt": "2026-12-09T15:22:42.574Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -483,7 +483,7 @@
   }
  },
  "app:/settings": {
-  "checkedAt": "2026-12-09T15:12:09.021Z",
+  "checkedAt": "2026-12-09T15:22:43.587Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -504,7 +504,7 @@
   }
  },
  "app:/sign-in": {
-  "checkedAt": "2026-12-09T15:12:17.241Z",
+  "checkedAt": "2026-12-09T15:22:52.794Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -525,7 +525,7 @@
   }
  },
  "app:/sign-up": {
-  "checkedAt": "2026-12-09T15:12:18.464Z",
+  "checkedAt": "2026-12-09T15:22:53.128Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -546,7 +546,7 @@
   }
  },
  "app:/status": {
-  "checkedAt": "2026-12-09T15:11:49.966Z",
+  "checkedAt": "2026-12-09T15:22:24.392Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -567,7 +567,7 @@
   }
  },
  "app:/tasks": {
-  "checkedAt": "2026-12-09T15:11:51.808Z",
+  "checkedAt": "2026-12-09T15:22:26.039Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -588,7 +588,7 @@
   }
  },
  "app:/two-factor": {
-  "checkedAt": "2026-12-09T15:12:23.852Z",
+  "checkedAt": "2026-12-09T15:22:58.864Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -609,7 +609,7 @@
   }
  },
  "app:/users": {
-  "checkedAt": "2026-12-09T15:11:59.673Z",
+  "checkedAt": "2026-12-09T15:22:34.037Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -630,7 +630,7 @@
   }
  },
  "app:/users/u5": {
-  "checkedAt": "2026-12-09T15:12:00.607Z",
+  "checkedAt": "2026-12-09T15:22:34.801Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1087,7 +1087,7 @@
   }
  },
  "composite:app-shell": {
-  "checkedAt": "2026-12-09T15:12:31.854Z",
+  "checkedAt": "2026-12-09T15:23:06.661Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1108,7 +1108,7 @@
   }
  },
  "composite:banner": {
-  "checkedAt": "2026-12-09T15:12:32.745Z",
+  "checkedAt": "2026-12-09T15:23:08.854Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1129,7 +1129,7 @@
   }
  },
  "composite:bar-chart": {
-  "checkedAt": "2026-12-09T15:12:34.933Z",
+  "checkedAt": "2026-12-09T15:23:09.869Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1150,7 +1150,7 @@
   }
  },
  "composite:chart-legend": {
-  "checkedAt": "2026-12-09T15:12:35.162Z",
+  "checkedAt": "2026-12-09T15:23:09.973Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1171,7 +1171,7 @@
   }
  },
  "composite:code-block": {
-  "checkedAt": "2026-12-09T15:12:36.588Z",
+  "checkedAt": "2026-12-09T15:23:12.328Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1192,7 +1192,7 @@
   }
  },
  "composite:date-range-filter": {
-  "checkedAt": "2026-12-09T15:12:38.441Z",
+  "checkedAt": "2026-12-09T15:23:13.558Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1213,7 +1213,7 @@
   }
  },
  "composite:description-list": {
-  "checkedAt": "2026-12-09T15:12:40.777Z",
+  "checkedAt": "2026-12-09T15:23:15.260Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1234,7 +1234,7 @@
   }
  },
  "composite:donut-chart": {
-  "checkedAt": "2026-12-09T15:12:40.940Z",
+  "checkedAt": "2026-12-09T15:23:15.726Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1255,7 +1255,7 @@
   }
  },
  "composite:dropzone": {
-  "checkedAt": "2026-12-09T15:12:41.840Z",
+  "checkedAt": "2026-12-09T15:23:17.678Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1276,7 +1276,7 @@
   }
  },
  "composite:float-button": {
-  "checkedAt": "2026-12-09T15:12:43.723Z",
+  "checkedAt": "2026-12-09T15:23:18.969Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1297,7 +1297,7 @@
   }
  },
  "composite:line-chart": {
-  "checkedAt": "2026-12-09T15:12:46.241Z",
+  "checkedAt": "2026-12-09T15:23:20.251Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1318,7 +1318,7 @@
   }
  },
  "composite:list": {
-  "checkedAt": "2026-12-09T15:12:46.310Z",
+  "checkedAt": "2026-12-09T15:23:21.199Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1339,7 +1339,7 @@
   }
  },
  "composite:password-strength": {
-  "checkedAt": "2026-12-09T15:12:47.579Z",
+  "checkedAt": "2026-12-09T15:23:22.648Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1360,7 +1360,7 @@
   }
  },
  "composite:phone-input": {
-  "checkedAt": "2026-12-09T15:12:49.054Z",
+  "checkedAt": "2026-12-09T15:23:24.271Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1381,7 +1381,7 @@
   }
  },
  "composite:popconfirm": {
-  "checkedAt": "2026-12-09T15:12:51.939Z",
+  "checkedAt": "2026-12-09T15:23:25.347Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1402,7 +1402,7 @@
   }
  },
  "composite:rating": {
-  "checkedAt": "2026-12-09T15:12:52.039Z",
+  "checkedAt": "2026-12-09T15:23:26.504Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1423,7 +1423,7 @@
   }
  },
  "composite:result": {
-  "checkedAt": "2026-12-09T15:12:53.402Z",
+  "checkedAt": "2026-12-09T15:23:28.132Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1444,7 +1444,7 @@
   }
  },
  "composite:side-nav": {
-  "checkedAt": "2026-12-09T15:12:54.567Z",
+  "checkedAt": "2026-12-09T15:23:29.717Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1465,7 +1465,7 @@
   }
  },
  "composite:sparkline": {
-  "checkedAt": "2026-12-09T15:12:57.076Z",
+  "checkedAt": "2026-12-09T15:23:30.549Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1486,7 +1486,7 @@
   }
  },
  "composite:stack-grid": {
-  "checkedAt": "2026-12-09T15:12:57.614Z",
+  "checkedAt": "2026-12-09T15:23:31.971Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1507,7 +1507,7 @@
   }
  },
  "composite:statistic": {
-  "checkedAt": "2026-12-09T15:12:58.671Z",
+  "checkedAt": "2026-12-09T15:23:33.198Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1528,7 +1528,7 @@
   }
  },
  "composite:status-dot": {
-  "checkedAt": "2026-12-09T15:13:00.030Z",
+  "checkedAt": "2026-12-09T15:23:34.889Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1549,7 +1549,7 @@
   }
  },
  "composite:steps": {
-  "checkedAt": "2026-12-09T15:13:02.403Z",
+  "checkedAt": "2026-12-09T15:23:35.357Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1570,7 +1570,7 @@
   }
  },
  "composite:theme-switcher": {
-  "checkedAt": "2026-12-09T15:13:02.933Z",
+  "checkedAt": "2026-12-09T15:23:37.327Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1591,7 +1591,7 @@
   }
  },
  "composite:timeline": {
-  "checkedAt": "2026-12-09T15:13:04.412Z",
+  "checkedAt": "2026-12-09T15:23:38.494Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1612,7 +1612,7 @@
   }
  },
  "composite:tree": {
-  "checkedAt": "2026-12-09T15:13:05.575Z",
+  "checkedAt": "2026-12-09T15:23:40.163Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1633,7 +1633,7 @@
   }
  },
  "composite:trending": {
-  "checkedAt": "2026-12-09T15:13:08.063Z",
+  "checkedAt": "2026-12-09T15:23:40.737Z",
   "light": {
    "ok": true,
    "errors": [],
