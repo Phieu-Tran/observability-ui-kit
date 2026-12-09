@@ -124,6 +124,8 @@ export interface CalEvent {
   title: string
   date: string // YYYY-MM-DD
   time?: string
+  /** End time, HH:MM. */
+  end?: string
   kind: 'meeting' | 'deploy' | 'oncall' | 'holiday'
 }
 

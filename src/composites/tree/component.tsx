@@ -174,9 +174,11 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
             {selectionMode === 'multiple' && (
               <span onClick={(e) => e.stopPropagation()} className="flex">
                 <Checkbox aria-label={textOf(n)} isSelected={st.checked} isIndeterminate={st.indeterminate} isDisabled={n.disabled} onChange={() => toggleCheck(n)} excludeFromTabOrder>
-                  <Checkbox.Control>
-                    <Checkbox.Indicator />
-                  </Checkbox.Control>
+                  <Checkbox.Content>
+                    <Checkbox.Control>
+                      <Checkbox.Indicator />
+                    </Checkbox.Control>
+                  </Checkbox.Content>
                 </Checkbox>
               </span>
             )}

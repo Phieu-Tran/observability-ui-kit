@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { CalendarDate, getLocalTimeZone } from '@internationalized/date'
 import { Button, Card, Popover, RangeCalendar } from '@heroui/react'
-import { ChevronLeft, ChevronRight } from '@gravity-ui/icons'
+import { ChevronLeft, ChevronRight, Plus } from '@gravity-ui/icons'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
+import { NewEventModal } from '../blocks/NewEventModal'
 import { PageHeader } from '../blocks/PageHeader'
 import { APP_TODAY } from '../blocks/TimeRangePicker'
-import { events, type CalEvent } from '../data/workspace'
+import { events as seedEvents, type CalEvent } from '../data/workspace'
 import { AppLayout } from '../layout/AppLayout'
 
 const KIND_COLOR: Record<CalEvent['kind'], string> = { meeting: 'var(--chart-1)', deploy: 'var(--chart-2)', oncall: 'var(--chart-3)', holiday: 'var(--chart-7)' }
@@ -30,7 +31,7 @@ function EventPill({ e }: { e: CalEvent }) {
           <Popover.Heading className="font-semibold">{e.title}</Popover.Heading>
           <p className="mt-1 text-sm text-muted">
             {e.date}
-            {e.time ? ` · ${e.time}` : ' · all day'} · {KIND_LABEL[e.kind]}
+            {e.time ? ` · ${e.time}${e.end ? `–${e.end}` : ''}` : ' · all day'} · {KIND_LABEL[e.kind]}
           </p>
         </Popover.Dialog>
       </Popover.Content>
@@ -41,6 +42,8 @@ function EventPill({ e }: { e: CalEvent }) {
 /** Month calendar with a selectable date range: range highlight, agenda for the range, presets. */
 export function CalendarPage() {
   const [focus, setFocus] = useState(APP_TODAY)
+  const [events, setEvents] = useState<CalEvent[]>(seedEvents)
+  const [creating, setCreating] = useState(false)
   const [range, setRange] = useState<DateRange | null>({ start: new CalendarDate(2026, 12, 7), end: new CalendarDate(2026, 12, 13) })
   const weeks = useMemo(() => {
     const first = new CalendarDate(focus.year, focus.month, 1)
@@ -71,6 +74,10 @@ export function CalendarPage() {
                 <ChevronRight />
               </Button>
             </div>
+            <Button size="sm" onPress={() => setCreating(true)}>
+              <Plus />
+              New event
+            </Button>
           </>
         }
       />
@@ -181,6 +188,18 @@ export function CalendarPage() {
           </ul>
         </div>
       </div>
+      <NewEventModal
+        key={String(creating)}
+        isOpen={creating}
+        onOpenChange={setCreating}
+        defaultDate={range?.start ?? APP_TODAY}
+        onCreate={(e) => {
+          setEvents((l) => [...l, e])
+          const d = new CalendarDate(Number(e.date.slice(0, 4)), Number(e.date.slice(5, 7)), Number(e.date.slice(8, 10)))
+          setFocus(d)
+          if (!inRange(d, range)) setRange({ start: d, end: d })
+        }}
+      />
     </AppLayout>
   )
 }

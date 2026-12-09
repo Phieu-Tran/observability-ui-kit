@@ -47,7 +47,7 @@ function GlobalSearch() {
   const results = (q ? entries.filter((e) => norm(e.label).includes(norm(q)) || norm(e.hint).includes(norm(q))) : entries.slice(0, 12)).slice(0, 30)
   return (
     <Modal>
-      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-label="Search (Ctrl+K)">
+      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts="Control+K">
         <Magnifier />
         <span className="flex-1 text-start">Search…</span>
         <Kbd className="hidden sm:inline-flex">
@@ -152,11 +152,14 @@ function UserMenu() {
   const navigate = useNavigate()
   return (
     <Dropdown>
-      <Button variant="ghost" size="sm" className="h-auto gap-2 px-1.5 py-1" aria-label={`Account menu for ${me.name}`}>
-        <Avatar size="sm">
-          <Avatar.Fallback>{me.initials}</Avatar.Fallback>
-        </Avatar>
-        <span className="hidden flex-col items-start text-start leading-tight md:flex">
+      {/* Named by its visible text (WCAG 2.5.3): the name and role stay in the DOM on phones, visually hidden. */}
+      <Button variant="ghost" size="sm" className="h-auto gap-2 px-1.5 py-1">
+        <span aria-hidden className="flex">
+          <Avatar size="sm">
+            <Avatar.Fallback>{me.initials}</Avatar.Fallback>
+          </Avatar>
+        </span>
+        <span className="sr-only flex-col items-start text-start leading-tight md:not-sr-only md:flex">
           <span className="text-sm font-medium">{me.name}</span>
           <span className="text-xs text-muted">{me.role}</span>
         </span>

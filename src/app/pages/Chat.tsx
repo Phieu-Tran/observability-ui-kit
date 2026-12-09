@@ -1,14 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { Avatar, Badge, Button, Card, Form, ListBox, ScrollShadow, TextArea, TextField } from '@heroui/react'
+import { Avatar, Badge, Button, Card, Form, ListBox, ScrollShadow } from '@heroui/react'
 import { PaperPlane } from '@gravity-ui/icons'
+import { Mentions, renderMentions, type MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { fmtTime, NOW, relative } from '../data/seed'
 import { chats as seed } from '../data/workspace'
-import { me } from '../data/people'
+import { me, users } from '../data/people'
 import { AppLayout } from '../layout/AppLayout'
 
-/** Team chat: conversation list with presence, message thread, composer (Enter to send). */
+const PEOPLE: MentionOption[] = users.slice(0, 16).map((u) => ({
+  id: u.id,
+  label: u.name,
+  description: `${u.title} · ${u.team}`,
+  avatar: (
+    <Avatar size="sm" className="size-7" aria-hidden>
+      <Avatar.Fallback className="text-[10px]">{u.initials}</Avatar.Fallback>
+    </Avatar>
+  ),
+}))
+
+/** Team chat: conversation list with presence, message thread, composer with @mentions (Enter to send). */
 export function Chat() {
   const [threads, setThreads] = useState(seed)
   const [active, setActive] = useState(seed[0].id)
@@ -40,7 +52,7 @@ export function Chat() {
               const id = [...(k as Set<string>)][0]
               if (id) setActive(id)
             }}
-            className="hidden border-e border-separator p-2 md:flex"
+            className="hidden flex-col overflow-y-auto border-e border-separator p-2 md:flex"
           >
             {threads.map((c) => {
               const last = c.messages[c.messages.length - 1]
@@ -81,7 +93,7 @@ export function Chat() {
                       <Avatar.Fallback className="text-[10px]">{m.mine ? me.initials : t.initials}</Avatar.Fallback>
                     </Avatar>
                     <div className={`max-w-[70%] rounded-2xl px-3 py-2 text-sm ${m.mine ? 'rounded-ee-sm bg-accent text-accent-foreground' : 'rounded-es-sm bg-surface-secondary'}`}>
-                      <p>{m.text}</p>
+                      <p>{renderMentions(m.text, PEOPLE, m.mine ? { className: 'font-semibold underline decoration-1 underline-offset-2' } : {})}</p>
                       <p className={`mt-1 text-[11px] ${m.mine ? 'opacity-80' : 'text-muted'}`}>{fmtTime(m.time).slice(0, 5)}</p>
                     </div>
                   </li>
@@ -96,18 +108,22 @@ export function Chat() {
                 send()
               }}
             >
-              <TextField aria-label="Message" value={draft} onChange={setDraft} className="flex-1">
-                <TextArea
-                  rows={1}
-                  placeholder={`Message ${t.name}…  (Enter to send, Shift+Enter for a new line)`}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault()
-                      send()
-                    }
-                  }}
-                />
-              </TextField>
+              <Mentions
+                aria-label="Message"
+                options={PEOPLE}
+                value={draft}
+                onChange={setDraft}
+                rows={1}
+                placement="top"
+                placeholder={`Message ${t.name}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
+                className="flex-1"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault()
+                    send()
+                  }
+                }}
+              />
               <Button type="submit" isIconOnly aria-label="Send" isDisabled={!draft.trim()}>
                 <PaperPlane />
               </Button>

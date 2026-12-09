@@ -21,15 +21,22 @@ import {
   Table,
   Tabs,
   TextArea,
+  ToggleButton,
+  ToggleButtonGroup,
   TextField,
   toast,
 } from '@heroui/react'
+import { Time } from '@internationalized/date'
 import { Key as KeyIcon, Plus, TrashBin } from '@gravity-ui/icons'
+import { Cascader } from '../../composites/cascader/component'
 import { CodeBlock } from '../../composites/code-block/component'
 import { PasswordStrength } from '../../composites/password-strength/component'
 import { PhoneInput } from '../../composites/phone-input/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
+import { TimePicker } from '../../composites/time-picker/component'
+import { Transfer } from '../../composites/transfer/component'
 import { PageHeader } from '../blocks/PageHeader'
+import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
 import { me } from '../data/people'
 import { ago, relative } from '../data/seed'
 import { AppLayout } from '../layout/AppLayout'
@@ -110,25 +117,53 @@ function General() {
           <Label>Bio</Label>
           <TextArea rows={3} />
         </TextField>
-        <Select defaultValue="Asia/Ho_Chi_Minh" className="max-w-xs">
-          <Label>Time zone</Label>
-          <Select.Trigger>
-            <Select.Value />
-            <Select.Indicator />
-          </Select.Trigger>
-          <Select.Popover>
-            <ListBox>
-              {TIMEZONES.map((t) => (
-                <ListBox.Item key={t} id={t} textValue={t}>
-                  {t}
-                  <ListBox.ItemIndicator />
-                </ListBox.Item>
-              ))}
-            </ListBox>
-          </Select.Popover>
-        </Select>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Cascader label="Office" options={OFFICES} defaultValue={['vn', 'hcm', 'd1']} showSearch fullWidth description="Shown on your profile and used for on-call hand-offs." />
+          <Select defaultValue="Asia/Ho_Chi_Minh" fullWidth>
+            <Label>Time zone</Label>
+            <Select.Trigger>
+              <Select.Value />
+              <Select.Indicator />
+            </Select.Trigger>
+            <Select.Popover>
+              <ListBox>
+                {TIMEZONES.map((t) => (
+                  <ListBox.Item key={t} id={t} textValue={t}>
+                    {t}
+                    <ListBox.ItemIndicator />
+                  </ListBox.Item>
+                ))}
+              </ListBox>
+            </Select.Popover>
+          </Select>
+        </div>
       </Section>
     </Form>
+  )
+}
+
+function QuietHours() {
+  const [on, setOn] = useState(true)
+  const [from, setFrom] = useState<Time | null>(new Time(22, 0))
+  const [to, setTo] = useState<Time | null>(new Time(7, 0))
+  return (
+    <Section title="Quiet hours" description="Hold non-critical notifications overnight. Critical pages always ring when you are on call.">
+      <Switch isSelected={on} onChange={setOn} className="justify-between">
+        <Switch.Content className="w-full justify-between">
+          <span className="flex flex-col">
+            <span className="text-sm font-medium">Hold notifications</span>
+            <span className="text-xs text-muted">{on && from && to ? `Every day from ${from.toString().slice(0, 5)} to ${to.toString().slice(0, 5)}` : 'Off'}</span>
+          </span>
+          <Switch.Control>
+            <Switch.Thumb />
+          </Switch.Control>
+        </Switch.Content>
+      </Switch>
+      <div className="flex flex-wrap gap-4">
+        <TimePicker label="From" value={from} onChange={setFrom} minuteStep={15} isDisabled={!on} className="w-40" />
+        <TimePicker label="Until" value={to} onChange={setTo} minuteStep={15} isDisabled={!on} className="w-40" />
+      </div>
+    </Section>
   )
 }
 
@@ -141,6 +176,8 @@ function Notifications() {
         <ToggleRow label="Slack" description="#incidents and direct messages" />
         <ToggleRow label="Push" description="Mobile app notifications" defaultSelected />
       </Section>
+      <Separator />
+      <QuietHours />
       <Separator />
       <Section title="Weekly digest" description="A summary of incidents, deploys and SLOs.">
         <RadioGroup defaultValue="monday" name="digest">
@@ -367,10 +404,49 @@ function Danger() {
   )
 }
 
+function Roles() {
+  const [role, setRole] = useState<keyof typeof ROLE_DEFAULTS>('Editor')
+  const [grants, setGrants] = useState(ROLE_DEFAULTS)
+  return (
+    <Section
+      title="Role permissions"
+      description="What each role can do in this workspace. Owners can do everything; paying invoices stays with Owners."
+      footer={
+        <>
+          <Button variant="secondary" onPress={() => setGrants((g) => ({ ...g, [role]: ROLE_DEFAULTS[role] }))}>
+            Reset {role}
+          </Button>
+          <Button onPress={() => toast.success(`${role} permissions saved`)}>Save</Button>
+        </>
+      }
+    >
+      <ToggleButtonGroup aria-label="Role" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[role]} onSelectionChange={(k) => setRole([...k][0] as keyof typeof ROLE_DEFAULTS)}>
+        {(Object.keys(ROLE_DEFAULTS) as (keyof typeof ROLE_DEFAULTS)[]).map((r, i) => (
+          <ToggleButton key={r} id={r}>
+            {i > 0 && <ToggleButtonGroup.Separator />}
+            {r}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+      <Transfer
+        key={role}
+        dataSource={PERMISSIONS}
+        targetKeys={grants[role]}
+        onChange={(keys) => setGrants((g) => ({ ...g, [role]: keys }))}
+        titles={['Not allowed', `${role} can`]}
+        listNames={['Not allowed', `${role} permissions`]}
+        showSearch
+        listHeight={280}
+      />
+    </Section>
+  )
+}
+
 const TABS = [
   { id: 'general', label: 'General', C: General },
   { id: 'notifications', label: 'Notifications', C: Notifications },
   { id: 'security', label: 'Security', C: Security },
+  { id: 'roles', label: 'Roles', C: Roles },
   { id: 'appearance', label: 'Appearance', C: Appearance },
   { id: 'api', label: 'API keys', C: ApiKeys },
   { id: 'danger', label: 'Danger zone', C: Danger },

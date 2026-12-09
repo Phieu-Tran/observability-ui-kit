@@ -30,6 +30,8 @@ import { DescriptionList } from '../../composites/description-list/component'
 import { Popconfirm } from '../../composites/popconfirm/component'
 import { Result } from '../../composites/result/component'
 import { StatusDot } from '../../composites/status-dot/component'
+import { TreeSelect } from '../../composites/tree-select/component'
+import { SERVICE_TREE } from '../data/org'
 import { PageHeader } from '../blocks/PageHeader'
 import { TEAM_NAMES, users as seedUsers, type Role, type User, type UserStatus } from '../data/people'
 import { fmtDate, NOW, relative } from '../data/seed'
@@ -54,6 +56,7 @@ function SelectionBox({ label }: { label: string }) {
 function InviteModal({ isOpen, onOpenChange, onInvite }: { isOpen: boolean; onOpenChange: (o: boolean) => void; onInvite: (u: User) => void }) {
   const [role, setRole] = useState<Key | null>('Editor')
   const [team, setTeam] = useState<Key | null>('Platform')
+  const [access, setAccess] = useState<string[]>(['api-gateway', 'auth', 'notifications'])
   return (
     <Modal>
       <Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
@@ -140,6 +143,17 @@ function InviteModal({ isOpen, onOpenChange, onInvite }: { isOpen: boolean; onOp
                     </Select.Popover>
                   </Select>
                 </div>
+                <TreeSelect
+                  label="Service access"
+                  items={SERVICE_TREE}
+                  selectionMode="multiple"
+                  value={access}
+                  onChange={setAccess}
+                  showSearch
+                  fullWidth
+                  placeholder="No services yet"
+                  description="They can read dashboards, logs and alerts for these services. A whole team shows as one chip."
+                />
               </Modal.Body>
               <Modal.Footer>
                 <Button slot="close" variant="secondary">

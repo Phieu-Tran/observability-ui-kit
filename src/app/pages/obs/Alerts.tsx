@@ -283,9 +283,11 @@ export function Alerts() {
                           <Table.Cell className="text-sm">{r.channels.join(', ')}</Table.Cell>
                           <Table.Cell>
                             <Checkbox aria-label={`Enable ${r.name}`} isSelected={r.enabled} onChange={(v) => setRules((l) => l.map((x) => (x.id === r.id ? { ...x, enabled: v } : x)))}>
-                              <Checkbox.Control>
-                                <Checkbox.Indicator />
-                              </Checkbox.Control>
+                              <Checkbox.Content>
+                                <Checkbox.Control>
+                                  <Checkbox.Indicator />
+                                </Checkbox.Control>
+                              </Checkbox.Content>
                             </Checkbox>
                           </Table.Cell>
                         </Table.Row>
