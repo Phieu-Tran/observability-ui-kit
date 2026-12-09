@@ -49,7 +49,55 @@ export const blocks: CatalogItem[] = [
   ...planned('Notices', ['CookieBanner / TrialEndedBanner', 'OnboardingChecklist']),
 ]
 
-export const templates: CatalogItem[] = [
+/** Templates that exist as pages of the Acme Console demo app (group/name → route). */
+const TEMPLATE_ROUTES: Record<string, string> = {
+  'Dashboards/Overview': '/',
+  'Dashboards/CRM': '/dashboards/crm',
+  'Dashboards/Finance': '/dashboards/finance',
+  'Dashboards/Analytics': '/dashboards/analytics',
+  'Auth/Sign in': '/sign-in',
+  'Auth/Sign up': '/sign-up',
+  'Auth/Forgot password': '/forgot-password',
+  'Auth/2-step verification': '/two-factor',
+  'Errors & states/404': '/404',
+  'Errors & states/500': '/500',
+  'Errors & states/Maintenance': '/maintenance',
+  'Account/Profile': '/profile',
+  'Account/Settings': '/settings',
+  'Account/Plan': '/billing',
+  'Account/Billing': '/billing',
+  'Account/Users': '/users',
+  'Commerce/Pricing': '/pricing',
+  'Commerce/Checkout': '/checkout',
+  'Commerce/Invoice': '/billing/invoices/INV-2026-012',
+  'Apps/Inbox': '/inbox',
+  'Apps/Chat': '/chat',
+  'Apps/Kanban': '/tasks',
+  'Apps/Calendar': '/calendar',
+  'Apps/Gallery': '/files',
+  'Apps/Wizard': '/onboarding',
+  'Apps/Onboarding': '/onboarding',
+  'Content/FAQ': '/faq',
+  'Content/Changelog': '/changelog',
+  'Marketing/Landing': '/landing',
+  'Marketing/Pricing (marketing)': '/pricing',
+  'Observability/System overview': '/observability',
+  'Observability/Metrics explorer': '/observability/metrics',
+  'Observability/Logs explorer': '/observability/logs',
+  'Observability/Traces': '/observability/traces',
+  'Observability/Trace detail': '/observability/traces/9f3a31af',
+  'Observability/Hosts': '/observability/hosts',
+  'Observability/Alerts': '/observability/alerts',
+  'Observability/Incident detail': '/observability/incidents/INC-213',
+  'Observability/Status page': '/status',
+}
+const withRoutes = (items: CatalogItem[]): CatalogItem[] =>
+  items.map((i) => {
+    const to = TEMPLATE_ROUTES[`${i.group}/${i.name}`]
+    return to ? { ...i, status: 'done', to } : i
+  })
+
+export const templates: CatalogItem[] = withRoutes([
   ...planned('Dashboards', ['Overview', 'CRM', 'Finance', 'Analytics']),
   ...planned('Auth', ['Sign in', 'Sign in (cover)', 'Sign in (illustration)', 'Sign in (magic link)', 'Sign up', 'Forgot password', '2-step verification', 'Verification code', 'Lock screen']),
   ...planned('Errors & states', ['404', '500', 'Maintenance', 'Trial ended']),
@@ -59,7 +107,7 @@ export const templates: CatalogItem[] = [
   ...planned('Content', ['FAQ', 'Changelog', 'Terms of service', 'Blank']),
   ...planned('Marketing', ['Landing', 'About', 'Pricing (marketing)']),
   ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
-]
+])
 
 export const QUALITY_CRITERIA = [
   'Only HeroUI components and semantic tokens',
