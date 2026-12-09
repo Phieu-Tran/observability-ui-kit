@@ -29,7 +29,7 @@ export interface StepsProps {
 const steps = tv({
   slots: {
     list: 'flex',
-    item: 'relative flex min-w-0 flex-1',
+    item: 'relative flex min-w-0 flex-1 last:flex-none',
     marker: 'relative z-10 flex shrink-0 items-center justify-center rounded-full font-medium tabular-nums transition-colors',
     title: 'font-medium text-foreground',
     desc: 'text-xs text-muted',
@@ -38,7 +38,7 @@ const steps = tv({
   },
   variants: {
     orientation: {
-      horizontal: { list: 'flex-row items-start gap-2', item: 'flex-col', line: 'absolute top-4 h-px start-10 end-2' },
+      horizontal: { list: 'flex-row items-start gap-2', item: 'flex-row', line: 'mx-3 mt-4 h-px min-w-6 flex-1' },
       vertical: { list: 'flex-col', item: 'flex-row pb-6 last:pb-0', line: 'absolute start-4 top-10 bottom-1 w-px' },
     },
     size: { sm: { marker: 'size-6 text-xs', title: 'text-sm' }, md: { marker: 'size-8 text-sm', title: 'text-sm' } },
@@ -52,9 +52,9 @@ const steps = tv({
     done: { true: { line: 'bg-accent' } },
   },
   compoundVariants: [
-    { orientation: 'horizontal', size: 'sm', class: { line: 'top-3 start-8' } },
+    { orientation: 'horizontal', size: 'sm', class: { line: 'mt-3' } },
     { orientation: 'vertical', size: 'sm', class: { line: 'start-3 top-8' } },
-    { dot: true, orientation: 'horizontal', class: { line: 'top-1.5 start-5' } },
+    { dot: true, orientation: 'horizontal', class: { line: 'mt-1.5' } },
     { dot: true, orientation: 'vertical', class: { line: 'start-1.5 top-5' } },
   ],
 })
@@ -104,7 +104,7 @@ export function Steps({ items, current, orientation = 'horizontal', variant = 'd
         const label = `${typeof it.title === 'string' ? it.title : `Step ${i + 1}`}, ${status === 'finish' ? 'completed' : status === 'process' ? 'current' : status === 'error' ? 'error' : 'not started'}`
         return (
           <li key={i} className={s.item()} aria-current={i === current ? 'step' : undefined}>
-            {i < items.length - 1 && <span className={s.line()} aria-hidden />}
+            {orientation === 'vertical' && i < items.length - 1 && <span className={s.line()} aria-hidden />}
             {onChange && !it.disabled ? (
               <button type="button" className={s.button()} onClick={() => onChange(i)} aria-label={label}>
                 {marker}
@@ -116,6 +116,7 @@ export function Steps({ items, current, orientation = 'horizontal', variant = 'd
                 {text}
               </span>
             )}
+            {orientation === 'horizontal' && i < items.length - 1 && <span className={s.line()} aria-hidden />}
           </li>
         )
       })}

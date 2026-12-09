@@ -6,6 +6,7 @@ const ROUTES = [
   '/', '/dashboards/analytics', '/dashboards/crm', '/dashboards/finance', '/observability', '/observability/metrics', '/observability/logs', '/observability/traces', '/observability/traces/9f3a31af',
   '/observability/alerts', '/observability/incidents', '/observability/incidents/INC-213', '/observability/hosts', '/status', '/inbox', '/chat', '/tasks', '/calendar', '/files',
   '/users', '/users/u5', '/profile', '/settings', '/billing', '/billing/invoices/INV-2026-012', '/changelog',
+  '/landing', '/pricing', '/faq', '/checkout', '/onboarding',
   '/sign-in', '/sign-up', '/forgot-password', '/two-factor', '/404', '/500', '/maintenance',
 ]
 

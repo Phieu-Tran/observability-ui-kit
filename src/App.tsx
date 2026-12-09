@@ -12,6 +12,8 @@ import { Inbox } from './app/pages/Inbox'
 import { Tasks } from './app/pages/Tasks'
 import { Alerts } from './app/pages/obs/Alerts'
 import { AnalyticsDashboard } from './app/pages/dashboards/Analytics'
+import { Faq, Landing, Pricing } from './app/pages/site/Marketing'
+import { Checkout, Onboarding } from './app/pages/site/Flows'
 import { CrmDashboard } from './app/pages/dashboards/Crm'
 import { FinanceDashboard } from './app/pages/dashboards/Finance'
 import { IncidentDetail, IncidentList } from './app/pages/obs/Incidents'
@@ -61,6 +63,11 @@ export function AppRoutes() {
       <Route path="/observability/logs" element={<Logs />} />
       <Route path="/observability/traces" element={<TraceList />} />
       <Route path="/observability/traces/:id" element={<TraceDetail />} />
+      <Route path="/landing" element={<Landing />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route path="/faq" element={<Faq />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/dashboards/analytics" element={<AnalyticsDashboard />} />
       <Route path="/dashboards/crm" element={<CrmDashboard />} />
       <Route path="/dashboards/finance" element={<FinanceDashboard />} />

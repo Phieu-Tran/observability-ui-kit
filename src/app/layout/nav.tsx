@@ -1,4 +1,4 @@
-import { Bell, Briefcase, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import { Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
 import type { SideNavSection } from '../../composites/side-nav/component'
 import { alerts } from '../data/telemetry'
 import { mails } from '../data/workspace'
@@ -70,6 +70,18 @@ export const appNav: SideNavSection[] = [
           { id: '/404', label: '404', href: '/404' },
           { id: '/500', label: '500', href: '/500' },
           { id: '/maintenance', label: 'Maintenance', href: '/maintenance' },
+        ],
+      },
+      {
+        id: 'website',
+        label: 'Website',
+        icon: <Globe />,
+        children: [
+          { id: '/landing', label: 'Landing', href: '/landing' },
+          { id: '/pricing', label: 'Pricing', href: '/pricing' },
+          { id: '/faq', label: 'FAQ', href: '/faq' },
+          { id: '/checkout', label: 'Checkout', href: '/checkout' },
+          { id: '/onboarding', label: 'Onboarding', href: '/onboarding' },
         ],
       },
       { id: '/changelog', label: 'Changelog', href: '/changelog', icon: <CircleInfo /> },
