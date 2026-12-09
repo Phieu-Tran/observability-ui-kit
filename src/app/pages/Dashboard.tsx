@@ -5,6 +5,7 @@ import { ArrowDownToLine, ArrowUpRight, Persons, Plus, ShoppingCart, Wallet } fr
 import { Banner } from '../../composites/banner/component'
 import { BarChart } from '../../composites/bar-chart/component'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
+import { Tour, type TourStep } from '../../composites/tour/component'
 import { DonutChart } from '../../composites/donut-chart/component'
 import { LineChart } from '../../composites/line-chart/component'
 import { Sparkline } from '../../composites/sparkline/component'
@@ -102,6 +103,14 @@ function StatCard({ icon, slot, label, value, trend, invert, data }: { icon: Com
   )
 }
 
+const TOUR: TourStep[] = [
+  { title: 'Welcome to Acme Console', description: 'A one-minute tour of the dashboard. Esc skips at any time.' },
+  { target: '[data-tour="range"]', title: 'Pick a date range', description: 'Presets from 7 days to a year, or any custom range. Every card on this page follows it.' },
+  { target: '[data-tour="kpis"]', title: 'Your numbers at a glance', description: 'Revenue, active users and orders, with the trend against the previous period.' },
+  { target: '[data-tour="performance"]', title: 'Compare periods', description: 'Switch the metric; the dashed line is the previous period. Hover for exact values, or open the table view.' },
+  { target: '[data-tour="search"]', title: 'Find anything', description: 'Press Ctrl+K to jump to any page, service or teammate.' },
+]
+
 const STEPS = [
   { id: 'invite', label: 'Invite your team', done: true },
   { id: 'connect', label: 'Connect a data source', done: true },
@@ -109,15 +118,20 @@ const STEPS = [
   { id: 'status', label: 'Publish a status page', done: false },
 ]
 
-function Onboarding() {
+function Onboarding({ onTour }: { onTour: () => void }) {
   const [done, setDone] = useState(new Set(STEPS.filter((s) => s.done).map((s) => s.id)))
   return (
     <Card>
-      <Card.Header>
-        <Card.Title>Get started</Card.Title>
-        <Card.Description>
-          {done.size} of {STEPS.length} steps complete
-        </Card.Description>
+      <Card.Header className="flex-row items-start justify-between gap-2">
+        <div>
+          <Card.Title>Get started</Card.Title>
+          <Card.Description>
+            {done.size} of {STEPS.length} steps complete
+          </Card.Description>
+        </div>
+        <Button size="sm" variant="secondary" onPress={onTour}>
+          Take the tour
+        </Button>
       </Card.Header>
       <Card.Content className="flex flex-col gap-4">
         <ProgressBar aria-label="Onboarding progress" size="sm" value={done.size} maxValue={STEPS.length} color={done.size === STEPS.length ? 'success' : 'accent'}>
@@ -157,6 +171,7 @@ function Onboarding() {
 export function Dashboard() {
   const [range, setRange] = useState<DateRange | null>({ start: DAYS[0], end: APP_TODAY })
   const [metric, setMetric] = useState<SeriesKey>('revenue')
+  const [touring, setTouring] = useState(false)
   const critical = alerts.find((a) => a.severity === 'critical' && a.state === 'firing')
   const s = SERIES[metric]
   const team = users.slice(0, 6)
@@ -174,7 +189,9 @@ export function Dashboard() {
         description="Here is how Acme is doing. Everything below follows the date range on the right."
         actions={
           <>
-            <DateRangeFilter value={range} onChange={setRange} today={APP_TODAY} aria-label="Dashboard range" />
+            <span data-tour="range" className="inline-flex">
+              <DateRangeFilter value={range} onChange={setRange} today={APP_TODAY} aria-label="Dashboard range" />
+            </span>
             <Button variant="secondary" size="sm">
               <ArrowDownToLine />
               Export
@@ -190,12 +207,12 @@ export function Dashboard() {
       <div className="grid gap-5 xl:grid-cols-12">
         {/* Left: balances + main chart */}
         <div className="flex flex-col gap-5 xl:col-span-8">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div data-tour="kpis" className="grid gap-5 md:grid-cols-3">
             <HeroCard />
             <StatCard icon={Persons} slot={2} label="Active users" value="48.2k" trend={12.4} data={SERIES.users.current} />
             <StatCard icon={ShoppingCart} slot={1} label="Orders" value="1,284" trend={-2.1} data={SERIES.orders.current} />
           </div>
-          <Card>
+          <Card data-tour="performance">
             <Card.Header className="flex-row flex-wrap items-start justify-between gap-3">
               <div>
                 <Card.Title>Performance</Card.Title>
@@ -346,7 +363,7 @@ export function Dashboard() {
           </Card.Content>
         </Card>
         <div className="xl:col-span-4">
-          <Onboarding />
+          <Onboarding onTour={() => setTouring(true)} />
         </div>
 
         <Card className="xl:col-span-8">
@@ -422,6 +439,7 @@ export function Dashboard() {
           </Card.Content>
         </Card>
       </div>
+      <Tour steps={TOUR} isOpen={touring} onOpenChange={setTouring} />
     </AppLayout>
   )
 }

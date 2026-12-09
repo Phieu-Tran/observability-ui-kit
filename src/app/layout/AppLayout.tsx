@@ -47,7 +47,7 @@ function GlobalSearch() {
   const results = (q ? entries.filter((e) => norm(e.label).includes(norm(q)) || norm(e.hint).includes(norm(q))) : entries.slice(0, 12)).slice(0, 30)
   return (
     <Modal>
-      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts="Control+K">
+      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts="Control+K" data-tour="search">
         <Magnifier />
         <span className="flex-1 text-start">Search…</span>
         <Kbd className="hidden sm:inline-flex">
