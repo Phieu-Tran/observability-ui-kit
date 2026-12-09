@@ -28,7 +28,7 @@ export const composites: CatalogItem[] = withStatus([
   ...planned('Priority 2', [
     'Cascader', 'Transfer', 'TreeSelect', 'Mentions', 'TimePicker', 'Carousel', 'Image + Lightbox', 'Tour',
     'ScrollSpy', 'Splitter', 'Masonry', 'EventCalendar', 'SortableList', 'ChatMessage', 'FileIcon', 'Shape',
-    'Signal', 'UptimeBar', 'SwitchIcon', 'TextShimmer', 'Ribbon / ImageLabel', 'MockupBrowser / Affix',
+    'Signal', 'UptimeBar', 'SwitchIcon', 'TextShimmer', 'Ribbon', 'MockupBrowser / Affix',
   ]),
 ])
 

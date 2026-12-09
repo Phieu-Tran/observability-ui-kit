@@ -34,6 +34,7 @@ import { PasswordStrength } from '../../composites/password-strength/component'
 import { PhoneInput } from '../../composites/phone-input/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
 import { TimePicker } from '../../composites/time-picker/component'
+import { SortableList } from '../../composites/sortable-list/component'
 import { Transfer } from '../../composites/transfer/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
@@ -167,6 +168,43 @@ function QuietHours() {
   )
 }
 
+const ESCALATION = [
+  { id: 'primary', name: 'Primary on-call', who: 'Mai Tran this week', channel: 'Push + SMS' },
+  { id: 'secondary', name: 'Secondary on-call', who: 'Duc Do this week', channel: 'Push + SMS' },
+  { id: 'lead', name: 'Team lead', who: 'Linh Bui', channel: 'Phone call' },
+  { id: 'director', name: 'Engineering director', who: 'Huy Tanaka', channel: 'Phone call' },
+]
+
+function Escalation() {
+  const [list, setList] = useState(ESCALATION)
+  return (
+    <Section
+      title="Escalation order"
+      description="Who gets paged when an alert is not acknowledged. Drag the handles, or focus one and use Space and the arrow keys."
+      footer={<Button onPress={() => toast.success('Escalation order saved')}>Save order</Button>}
+    >
+      <SortableList
+        aria-label="Escalation order"
+        items={list}
+        getKey={(x) => x.id}
+        getLabel={(x) => x.name}
+        onReorder={setList}
+        render={(x, { index }) => (
+          <div className="flex items-center gap-3">
+            <span className="w-16 shrink-0 text-xs font-medium text-muted tabular-nums">{index === 0 ? 'At once' : `+${index * 10} min`}</span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-sm font-medium">{x.name}</span>
+              <span className="truncate text-xs text-muted">
+                {x.who} · {x.channel}
+              </span>
+            </span>
+          </div>
+        )}
+      />
+    </Section>
+  )
+}
+
 function Notifications() {
   return (
     <>
@@ -178,6 +216,8 @@ function Notifications() {
       </Section>
       <Separator />
       <QuietHours />
+      <Separator />
+      <Escalation />
       <Separator />
       <Section title="Weekly digest" description="A summary of incidents, deploys and SLOs.">
         <RadioGroup defaultValue="monday" name="digest">

@@ -7,6 +7,7 @@ import { StatusDot } from '../../composites/status-dot/component'
 import { Statistic } from '../../composites/statistic/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { fmtDate, money } from '../data/seed'
+import { Ribbon } from '../../composites/ribbon/component'
 import { invoices, plans } from '../data/workspace'
 import { AppLayout } from '../layout/AppLayout'
 import { NotFoundPage } from './ErrorPages'
@@ -33,12 +34,8 @@ function Pricing({ current, onChoose }: { current: string; onChoose: (id: string
           const price = yearly ? Math.round(p.monthly * 0.8) : p.monthly
           const isCurrent = p.id === current
           return (
-            <Card key={p.id} className={p.popular ? 'relative ring-2 ring-accent' : 'relative'}>
-              {p.popular && (
-                <Chip size="sm" color="accent" className="absolute end-4 top-4">
-                  Most popular
-                </Chip>
-              )}
+            <Ribbon key={p.id} text={p.popular ? 'Most popular' : null} className="flex">
+            <Card className={`flex-1 ${p.popular ? 'ring-2 ring-accent' : ''}`}>
               <Card.Header>
                 <Card.Title>{p.name}</Card.Title>
                 <Card.Description>{p.desc}</Card.Description>
@@ -63,6 +60,7 @@ function Pricing({ current, onChoose }: { current: string; onChoose: (id: string
                 </Button>
               </Card.Footer>
             </Card>
+            </Ribbon>
           )
         })}
       </div>

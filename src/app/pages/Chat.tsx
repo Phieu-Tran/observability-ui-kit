@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Avatar, Badge, Button, Card, Form, ListBox, ScrollShadow } from '@heroui/react'
 import { PaperPlane } from '@gravity-ui/icons'
+import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
 import { Mentions, renderMentions, type MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { PageHeader } from '../blocks/PageHeader'
-import { fmtTime, NOW, relative } from '../data/seed'
+import { NOW, relative } from '../data/seed'
 import { chats as seed } from '../data/workspace'
 import { me, users } from '../data/people'
 import { AppLayout } from '../layout/AppLayout'
@@ -25,6 +26,16 @@ export function Chat() {
   const [threads, setThreads] = useState(seed)
   const [active, setActive] = useState(seed[0].id)
   const [draft, setDraft] = useState('')
+  const [reactions, setReactions] = useState<Record<string, Reaction[]>>({ [`${seed[0].id}:3`]: [{ emoji: '👀', count: 1 }, { emoji: '🙏', count: 2, mine: true }] })
+  const react = (key: string, emoji: string) =>
+    setReactions((all) => {
+      const rs = all[key] ?? []
+      const r = rs.find((x) => x.emoji === emoji)
+      const next = !r
+        ? [...rs, { emoji, count: 1, mine: true }]
+        : rs.map((x) => (x.emoji === emoji ? { ...x, mine: !x.mine, count: x.count + (x.mine ? -1 : 1) } : x)).filter((x) => x.count > 0)
+      return { ...all, [key]: next }
+    })
   const end = useRef<HTMLDivElement>(null)
   const t = threads.find((x) => x.id === active)!
   useEffect(() => {
@@ -86,18 +97,32 @@ export function Chat() {
               </div>
             </header>
             <ScrollShadow className="flex-1 overflow-y-auto p-4">
-              <ol className="flex flex-col gap-3" aria-live="polite">
-                {t.messages.map((m) => (
-                  <li key={m.id} className={`flex items-end gap-2 ${m.mine ? 'flex-row-reverse' : ''}`}>
-                    <Avatar size="sm" className="size-7">
-                      <Avatar.Fallback className="text-[10px]">{m.mine ? me.initials : t.initials}</Avatar.Fallback>
-                    </Avatar>
-                    <div className={`max-w-[70%] rounded-2xl px-3 py-2 text-sm ${m.mine ? 'rounded-ee-sm bg-accent text-accent-foreground' : 'rounded-es-sm bg-surface-secondary'}`}>
-                      <p>{renderMentions(m.text, PEOPLE, m.mine ? { className: 'font-semibold underline decoration-1 underline-offset-2' } : {})}</p>
-                      <p className={`mt-1 text-[11px] ${m.mine ? 'opacity-80' : 'text-muted'}`}>{fmtTime(m.time).slice(0, 5)}</p>
-                    </div>
+              <ol className="flex flex-col gap-3" aria-live="polite" aria-label={`Messages with ${t.name}`}>
+                <ChatDivider>Today</ChatDivider>
+                {t.messages.map((m, i) => {
+                  const prev = t.messages[i - 1]
+                  const lastMine = [...t.messages].reverse().find((x) => x.mine)
+                  const key = `${t.id}:${m.id}`
+                  return (
+                    <ChatMessage
+                      key={m.id}
+                      author={m.mine ? me : { name: t.name, initials: t.initials }}
+                      mine={m.mine}
+                      time={m.time}
+                      grouped={Boolean(prev && prev.mine === m.mine)}
+                      status={m.mine ? (m === lastMine ? (t.online ? 'delivered' : 'sent') : 'read') : undefined}
+                      reactions={reactions[key] ?? []}
+                      onReact={(e) => react(key, e)}
+                    >
+                      {renderMentions(m.text, PEOPLE, m.mine ? { className: 'font-semibold underline decoration-1 underline-offset-2' } : {})}
+                    </ChatMessage>
+                  )
+                })}
+                {t.online && !t.messages[t.messages.length - 1]?.mine && (
+                  <li>
+                    <ChatTyping name={t.name.split(' ')[0]} />
                   </li>
-                ))}
+                )}
               </ol>
               <div ref={end} />
             </ScrollShadow>

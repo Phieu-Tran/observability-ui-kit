@@ -199,5 +199,5 @@ export const alerts: AlertEvent[] = [
 export const hosts = Array.from({ length: 9 }, (_, i) => {
   const r = rng(900 + i)
   r() // consecutive small seeds make the first draw near zero: skip it
-  return { id: `node-${i + 1}`, zone: ['eu-west-1a', 'eu-west-1b', 'ap-southeast-1a'][i % 3], cpu: Math.round(20 + r() * 75), mem: Math.round(35 + r() * 60), disk: i === 6 ? 88 : Math.round(20 + r() * 60), pods: Math.round(8 + r() * 30) }
+  return { id: `node-${i + 1}`, zone: ['eu-west-1a', 'eu-west-1b', 'ap-southeast-1a'][i % 3], cpu: Math.round(20 + r() * 75), mem: Math.round(35 + r() * 60), disk: i === 6 ? 88 : Math.round(20 + r() * 60), pods: Math.round(8 + r() * 30), net: [4, 3, 4, 2, 4, 3, 1, 4, 3][i % 9] }
 })

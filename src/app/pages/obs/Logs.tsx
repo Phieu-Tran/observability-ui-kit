@@ -6,6 +6,8 @@ import { ArrowDownToLine } from '@gravity-ui/icons'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { CodeBlock } from '../../../composites/code-block/component'
 import { DescriptionList } from '../../../composites/description-list/component'
+import { Affix } from '../../../composites/mockup-affix/component'
+import { TextShimmer } from '../../../composites/text-shimmer/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { LevelChip } from '../../blocks/ObsBits'
 import { PageHeader } from '../../blocks/PageHeader'
@@ -78,6 +80,8 @@ export function Logs() {
       />
       <Card>
         <Card.Content className="flex flex-col gap-4">
+          {/* The query bar stays under the app header while you scroll through lines. */}
+          <Affix offsetTop={56} className="-mx-3 rounded-2xl px-3 py-2" stuckClassName="bg-surface shadow-overlay">
           <div className="flex flex-wrap items-end gap-3">
             <SearchField
               aria-label="Search logs"
@@ -123,8 +127,14 @@ export function Logs() {
                 Live tail
               </Switch.Content>
             </Switch>
-            {live && <StatusDot status="running" label="streaming" size="sm" />}
+            {live && (
+              <span className="flex items-center gap-2 text-sm" aria-live="polite">
+                <StatusDot status="running" label="streaming" size="sm" />
+                <TextShimmer>Waiting for new lines…</TextShimmer>
+              </span>
+            )}
           </div>
+          </Affix>
           <TagGroup aria-label="Levels" selectionMode="multiple" selectedKeys={levels} onSelectionChange={setLevels} className="flex flex-col items-start gap-2">
             <Label className="text-xs text-muted">Levels</Label>
             <TagGroup.List>

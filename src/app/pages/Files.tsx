@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Breadcrumbs, Button, Card, Dropdown, Label, Table, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
-import { EllipsisVertical, File, FileText, Folder, LayoutCells, LayoutList, Picture, FileZipper, FileLetterX } from '@gravity-ui/icons'
+import { EllipsisVertical, LayoutCells, LayoutList, Picture } from '@gravity-ui/icons'
 import { PHOTOS } from '../../composites/_demo/art'
 import { Dropzone, formatBytes, type UploadItem } from '../../composites/dropzone/component'
+import { FileIcon } from '../../composites/file-icon/component'
 import { Image, Lightbox } from '../../composites/image/component'
 import { Masonry } from '../../composites/masonry/component'
 import { Statistic } from '../../composites/statistic/component'
@@ -11,8 +12,6 @@ import { relative } from '../data/seed'
 import { files as seed, type FileItem } from '../data/workspace'
 import { AppLayout } from '../layout/AppLayout'
 
-const ICON = { folder: Folder, pdf: FileText, image: Picture, sheet: FileLetterX, doc: File, zip: FileZipper }
-const TONE = { folder: 'text-warning', pdf: 'text-danger', image: 'text-accent', sheet: 'text-success', doc: 'text-accent', zip: 'text-muted' }
 
 function RowMenu({ f, onDelete }: { f: FileItem; onDelete: () => void }) {
   return (
@@ -88,12 +87,11 @@ export function Files() {
                     </Table.Header>
                     <Table.Body>
                       {list.map((f) => {
-                        const I = ICON[f.kind]
                         return (
                           <Table.Row key={f.id} id={f.id}>
                             <Table.Cell>
-                              <span className="flex items-center gap-2">
-                                <I className={`size-5 ${TONE[f.kind]}`} aria-hidden />
+                              <span className="flex items-center gap-3">
+                                <FileIcon name={f.name} isFolder={f.kind === 'folder'} size="sm" />
                                 {f.name}
                               </span>
                             </Table.Cell>
@@ -126,12 +124,11 @@ export function Files() {
             ) : (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Files">
                 {list.map((f) => {
-                  const I = ICON[f.kind]
                   return (
                     <li key={f.id}>
                       <Card variant="secondary">
                         <Card.Content className="flex flex-col items-center gap-2 p-4 text-center">
-                          <I className={`size-10 ${TONE[f.kind]}`} aria-hidden />
+                          <FileIcon name={f.name} isFolder={f.kind === 'folder'} size="lg" />
                           <span className="w-full truncate text-sm font-medium">{f.name}</span>
                           <span className="text-xs text-muted">{f.size ? formatBytes(f.size) : 'Folder'}</span>
                           <RowMenu f={f} onDelete={() => setList((l) => l.filter((x) => x.id !== f.id))} />

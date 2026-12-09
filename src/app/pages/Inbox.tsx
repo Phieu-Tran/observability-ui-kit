@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, ScrollShadow, SearchField, Separator, TextArea, TextField, ToggleButton, Tooltip, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, ScrollShadow, SearchField, Separator, TextArea, TextField, Tooltip, toast } from '@heroui/react'
 import { Archive, ArrowShapeTurnUpLeft, Envelope, PencilToSquare, Star, StarFill, TrashBin } from '@gravity-ui/icons'
 import { Result } from '../../composites/result/component'
 import { Splitter } from '../../composites/splitter/component'
+import { SwitchIcon } from '../../composites/switch-icon/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { relative } from '../data/seed'
 import { mails as seed, type Mail } from '../data/workspace'
@@ -215,9 +216,7 @@ export function Inbox() {
                         <p>Delete</p>
                       </Tooltip.Content>
                     </Tooltip>
-                    <ToggleButton isIconOnly size="sm" variant="ghost" aria-label="Star" isSelected={open.starred} onChange={(v) => patch(open.id, { starred: v })} className="ms-auto">
-                      {open.starred ? <StarFill className="text-warning" /> : <Star />}
-                    </ToggleButton>
+                    <SwitchIcon off={<Star />} on={<StarFill />} aria-label="Star" isSelected={open.starred} onChange={(v) => patch(open.id, { starred: v })} className="ms-auto" />
                   </div>
                   <div className="flex flex-col gap-4 p-6">
                     <h2 className="text-xl font-semibold">{open.subject}</h2>

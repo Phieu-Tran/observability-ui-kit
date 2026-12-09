@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Card, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
+import { Signal } from '../../../composites/signal/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { hosts } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
@@ -71,6 +72,7 @@ export function Hosts() {
                   <Table.Column>CPU</Table.Column>
                   <Table.Column>Memory</Table.Column>
                   <Table.Column>Disk</Table.Column>
+                  <Table.Column>Network</Table.Column>
                   <Table.Column className="text-end">Pods</Table.Column>
                 </Table.Header>
                 <Table.Body>
@@ -86,6 +88,9 @@ export function Hosts() {
                       </Table.Cell>
                       <Table.Cell>
                         <Gauge label={`${h.id} disk`} value={h.disk} />
+                      </Table.Cell>
+                      <Table.Cell>
+                        <Signal value={h.net} label={`${h.id} network`} showLabel size="sm" />
                       </Table.Cell>
                       <Table.Cell className="text-end tabular-nums">{h.pods}</Table.Cell>
                     </Table.Row>

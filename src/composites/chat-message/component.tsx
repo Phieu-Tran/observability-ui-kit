@@ -1,0 +1,133 @@
+import type { ReactNode } from 'react'
+import { Avatar, Button, Popover, ToggleButton } from '@heroui/react'
+import { Check, CheckDouble, Clock, FaceSmile } from '@gravity-ui/icons'
+
+export interface Reaction {
+  emoji: string
+  count: number
+  /** The current user reacted with this emoji. */
+  mine?: boolean
+}
+
+export interface ChatMessageProps {
+  author: { name: string; initials: string }
+  /** Sent by the current user: right-aligned, accent bubble. */
+  mine?: boolean
+  time: Date
+  children: ReactNode
+  /** Delivery state of the user's own messages. */
+  status?: 'sending' | 'sent' | 'delivered' | 'read'
+  reactions?: Reaction[]
+  /** Toggle a reaction; shows the reaction picker when set. */
+  onReact?: (emoji: string) => void
+  /** Same author as the previous message: no avatar or name. */
+  grouped?: boolean
+  /** Show the author's name above the bubble (group chats). */
+  showName?: boolean
+  quickReactions?: string[]
+}
+
+const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+const STATUS = {
+  sending: { icon: Clock, text: 'Sending' },
+  sent: { icon: Check, text: 'Sent' },
+  delivered: { icon: CheckDouble, text: 'Delivered' },
+  read: { icon: CheckDouble, text: 'Read' },
+}
+
+/**
+ * One chat message (Tabler chat, Slack-style reactions): avatar, bubble, time, delivery ticks, emoji reactions
+ * as toggle buttons, and a reaction picker. Consecutive messages from one author can be grouped.
+ */
+export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'] }: ChatMessageProps) {
+  const S = status ? STATUS[status] : null
+  return (
+    <li className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
+      {grouped ? (
+        <span className="w-7 shrink-0" aria-hidden />
+      ) : (
+        <Avatar size="sm" className="size-7 shrink-0" aria-hidden>
+          <Avatar.Fallback className="text-[10px]">{author.initials}</Avatar.Fallback>
+        </Avatar>
+      )}
+      <div className={`flex max-w-[75%] flex-col gap-1 ${mine ? 'items-end' : 'items-start'}`}>
+        {showName && !grouped && !mine && <span className="px-1 text-xs font-medium text-muted">{author.name}</span>}
+        <div className={`flex items-center gap-1 ${mine ? 'flex-row-reverse' : ''}`}>
+          <div className={`rounded-2xl px-3 py-2 text-sm ${mine ? 'rounded-ee-sm bg-accent text-accent-foreground' : 'rounded-es-sm bg-surface-secondary'}`}>
+            <span className="sr-only">{mine ? 'You' : author.name}: </span>
+            <div className="break-words">{children}</div>
+            <p className={`mt-1 flex items-center gap-1 text-[11px] ${mine ? 'justify-end opacity-80' : 'text-muted'}`}>
+              <time dateTime={time.toISOString()}>{fmt(time)}</time>
+              {mine && S && (
+                <>
+                  <S.icon className={`size-3.5 ${status === 'read' ? 'opacity-100' : 'opacity-70'}`} aria-hidden />
+                  <span className="sr-only">{S.text}</span>
+                </>
+              )}
+            </p>
+          </div>
+          {onReact && (
+            <Popover>
+              <Button isIconOnly size="sm" variant="ghost" aria-label={`React to ${mine ? 'your' : `${author.name}’s`} message`} className="size-7 min-w-7 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 data-[pressed=true]:opacity-100">
+                <FaceSmile className="size-4" />
+              </Button>
+              <Popover.Content placement="top">
+                <Popover.Dialog aria-label="Reactions" className="flex gap-1 p-1.5">
+                  {quickReactions.map((e) => (
+                    <Button key={e} isIconOnly size="sm" variant="ghost" aria-label={`React ${e}`} onPress={() => onReact(e)} className="text-base">
+                      {e}
+                    </Button>
+                  ))}
+                </Popover.Dialog>
+              </Popover.Content>
+            </Popover>
+          )}
+        </div>
+        {reactions.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {reactions.map((r) => (
+              <ToggleButton
+                key={r.emoji}
+                size="sm"
+                isSelected={Boolean(r.mine)}
+                onChange={() => onReact?.(r.emoji)}
+                isDisabled={!onReact}
+                aria-label={`${r.emoji} ${r.count}${r.mine ? ', including you' : ''}`}
+                className="h-6 min-w-0 gap-1 rounded-full px-2 text-xs tabular-nums"
+              >
+                <span aria-hidden>{r.emoji}</span>
+                <span aria-hidden>{r.count}</span>
+              </ToggleButton>
+            ))}
+          </div>
+        )}
+      </div>
+    </li>
+  )
+}
+
+/** A centred label between groups of messages, e.g. "Today". */
+export function ChatDivider({ children }: { children: ReactNode }) {
+  return (
+    // A plain list item (a list may only hold list items); the rules either side are decoration.
+    <li className="flex items-center gap-3 py-1 text-xs text-muted">
+      <span className="h-px flex-1 bg-separator" aria-hidden />
+      <span>{children}</span>
+      <span className="h-px flex-1 bg-separator" aria-hidden />
+    </li>
+  )
+}
+
+/** "Linh is typing…" with three bouncing dots (static with reduced motion). */
+export function ChatTyping({ name }: { name: string }) {
+  return (
+    <p className="flex items-center gap-2 px-1 text-xs text-muted" aria-live="polite">
+      <span className="flex gap-0.5" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="size-1.5 animate-bounce rounded-full bg-muted motion-reduce:animate-none" style={{ animationDelay: `${i * 120}ms` }} />
+        ))}
+      </span>
+      {name} is typing…
+    </p>
+  )
+}

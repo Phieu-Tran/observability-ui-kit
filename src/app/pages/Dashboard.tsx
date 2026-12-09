@@ -5,6 +5,7 @@ import { ArrowDownToLine, ArrowUpRight, Persons, Plus, ShoppingCart, Wallet } fr
 import { Banner } from '../../composites/banner/component'
 import { BarChart } from '../../composites/bar-chart/component'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
+import { Shape } from '../../composites/shape/component'
 import { Tour, type TourStep } from '../../composites/tour/component'
 import { DonutChart } from '../../composites/donut-chart/component'
 import { LineChart } from '../../composites/line-chart/component'
@@ -49,14 +50,6 @@ const ORDERS = users.slice(2, 8).map((u, i) => ({
 const ORDER_KIND = { paid: 'success', pending: 'pending', refunded: 'offline', failed: 'error' } as const
 
 /** Soft tinted icon tile (Tabler "avatar bg-*-lt"), colored by a chart slot so it works in both themes. */
-function IconTile({ icon: Icon, slot }: { icon: ComponentType<{ className?: string }>; slot: number }) {
-  const c = `var(--chart-${slot + 1})`
-  return (
-    <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl" style={{ background: `color-mix(in oklch, ${c} 14%, transparent)`, color: c }} aria-hidden>
-      <Icon className="size-5" />
-    </span>
-  )
-}
 
 /** The highlighted balance card: accent gradient, white text, soft decorative circles. */
 function HeroCard() {
@@ -83,12 +76,14 @@ function HeroCard() {
   )
 }
 
-function StatCard({ icon, slot, label, value, trend, invert, data }: { icon: ComponentType<{ className?: string }>; slot: number; label: string; value: ReactNode; trend: number; invert?: boolean; data: number[] }) {
+function StatCard({ icon: Icon, slot, label, value, trend, invert, data }: { icon: ComponentType<{ className?: string }>; slot: number; label: string; value: ReactNode; trend: number; invert?: boolean; data: number[] }) {
   return (
     <Card>
       <Card.Content className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <IconTile icon={icon} slot={slot} />
+          <Shape color={slot}>
+            <Icon />
+          </Shape>
           <span className="text-sm text-muted">{label}</span>
         </div>
         <div className="flex items-end justify-between gap-3">

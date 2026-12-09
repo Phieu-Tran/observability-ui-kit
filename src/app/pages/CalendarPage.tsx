@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { CalendarDate, getLocalTimeZone } from '@internationalized/date'
-import { Button, Card, Popover, RangeCalendar } from '@heroui/react'
+import { Button, Card, RangeCalendar } from '@heroui/react'
 import { ChevronLeft, ChevronRight, Plus } from '@gravity-ui/icons'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
+import { EventCalendar } from '../../composites/event-calendar/component'
 import { NewEventModal } from '../blocks/NewEventModal'
 import { PageHeader } from '../blocks/PageHeader'
 import { APP_TODAY } from '../blocks/TimeRangePicker'
@@ -11,33 +12,11 @@ import { AppLayout } from '../layout/AppLayout'
 
 const KIND_COLOR: Record<CalEvent['kind'], string> = { meeting: 'var(--chart-1)', deploy: 'var(--chart-2)', oncall: 'var(--chart-3)', holiday: 'var(--chart-7)' }
 const KIND_LABEL: Record<CalEvent['kind'], string> = { meeting: 'Meeting', deploy: 'Release', oncall: 'On-call', holiday: 'Holiday' }
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const FAR = new CalendarDate(2030, 12, 31)
 
 const iso = (d: CalendarDate) => d.toString()
 const inRange = (d: CalendarDate, r: DateRange | null) => Boolean(r && d.compare(r.start) >= 0 && d.compare(r.end) <= 0)
 
-function EventPill({ e }: { e: CalEvent }) {
-  return (
-    <Popover>
-      <Button size="sm" variant="ghost" className="h-auto min-h-0 w-full justify-start rounded-md p-0" aria-label={`${e.title}${e.time ? ` at ${e.time}` : ''}`}>
-        <span className="flex w-full items-center gap-1.5 truncate rounded-md bg-surface-secondary py-0.5 ps-1.5 pe-1 text-start text-[11px] font-medium" style={{ boxShadow: `inset 2px 0 0 ${KIND_COLOR[e.kind]}` }}>
-          {e.time && <span className="text-muted tabular-nums">{e.time}</span>}
-          <span className="truncate">{e.title}</span>
-        </span>
-      </Button>
-      <Popover.Content className="max-w-64">
-        <Popover.Dialog>
-          <Popover.Heading className="font-semibold">{e.title}</Popover.Heading>
-          <p className="mt-1 text-sm text-muted">
-            {e.date}
-            {e.time ? ` · ${e.time}${e.end ? `–${e.end}` : ''}` : ' · all day'} · {KIND_LABEL[e.kind]}
-          </p>
-        </Popover.Dialog>
-      </Popover.Content>
-    </Popover>
-  )
-}
 
 /** Month calendar with a selectable date range: range highlight, agenda for the range, presets. */
 export function CalendarPage() {
@@ -45,13 +24,6 @@ export function CalendarPage() {
   const [events, setEvents] = useState<CalEvent[]>(seedEvents)
   const [creating, setCreating] = useState(false)
   const [range, setRange] = useState<DateRange | null>({ start: new CalendarDate(2026, 12, 7), end: new CalendarDate(2026, 12, 13) })
-  const weeks = useMemo(() => {
-    const first = new CalendarDate(focus.year, focus.month, 1)
-    const offset = (first.toDate(getLocalTimeZone()).getDay() + 6) % 7
-    const start = first.subtract({ days: offset })
-    return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => start.add({ days: w * 7 + d })))
-  }, [focus])
-  const byDay = (d: CalendarDate) => events.filter((e) => e.date === iso(d))
   const agenda = events.filter((e) => range && e.date >= iso(range.start) && e.date <= iso(range.end)).sort((a, b) => (a.date + (a.time ?? '')).localeCompare(b.date + (b.time ?? '')))
   const monthName = focus.toDate(getLocalTimeZone()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
   return (
@@ -83,52 +55,13 @@ export function CalendarPage() {
       />
       <div className="grid gap-4 xl:grid-cols-[1fr_20rem]">
         <Card className="overflow-hidden p-0">
-          <table className="w-full table-fixed border-collapse" aria-label={monthName}>
-            <thead>
-              <tr>
-                {WEEKDAYS.map((d) => (
-                  <th key={d} scope="col" className="border-b border-separator px-3 py-2.5 text-start text-xs font-medium text-muted">
-                    {d}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {weeks.map((week) => (
-                <tr key={iso(week[0])}>
-                  {week.map((d) => {
-                    const items = byDay(d)
-                    const outside = d.month !== focus.month
-                    const isToday = d.compare(APP_TODAY) === 0
-                    const sel = inRange(d, range)
-                    return (
-                      <td
-                        key={iso(d)}
-                        className={`h-28 border-e border-b border-separator p-1.5 align-top last:border-e-0 ${sel ? 'bg-accent-soft/60' : ''} ${outside ? 'text-muted' : ''}`}
-                      >
-                        <Button
-                          isIconOnly
-                          size="sm"
-                          variant={isToday ? 'primary' : 'ghost'}
-                          onPress={() => setRange({ start: d, end: d })}
-                          aria-label={`Select ${d.toDate(getLocalTimeZone()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`}
-                          aria-current={isToday ? 'date' : undefined}
-                          className="size-7 min-w-0 rounded-full text-xs tabular-nums"
-                        >
-                          {d.day}
-                        </Button>
-                        <div className="mt-1 flex flex-col gap-1">
-                          {items.map((e) => (
-                            <EventPill key={e.id} e={e} />
-                          ))}
-                        </div>
-                      </td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <EventCalendar
+            month={focus}
+            today={APP_TODAY}
+            events={events.map((e) => ({ ...e, color: KIND_COLOR[e.kind], description: KIND_LABEL[e.kind] }))}
+            selected={range}
+            onDayPress={(d) => setRange({ start: d, end: d })}
+          />
         </Card>
         <div className="flex flex-col gap-4">
           <Card>
