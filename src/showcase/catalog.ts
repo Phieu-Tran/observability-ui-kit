@@ -1,18 +1,27 @@
-// Planned items for layers 2-4 (see docs/PLAN.md). Status flips to "done" as each ships.
+// Planned items for layers 2-4 (see the plan). Status flips to "done" when a showcase page exists.
+import { composites as builtComposites } from './composites'
+
 export type Status = 'done' | 'planned'
 
 export interface CatalogItem {
   name: string
   group: string
   status: Status
+  /** Showcase route when built. */
+  to?: string
 }
 
 const planned = (group: string, names: string[]): CatalogItem[] => names.map((name) => ({ name, group, status: 'planned' }))
 
-export const composites: CatalogItem[] = [
+
+const BUILT: Record<string, string> = Object.fromEntries(builtComposites.map((c) => [c.name, c.slug]))
+const withStatus = (items: CatalogItem[]): CatalogItem[] =>
+  items.map((i) => (BUILT[i.name] ? { ...i, status: 'done', to: `/composites/${BUILT[i.name]}` } : i))
+
+export const composites: CatalogItem[] = withStatus([
   ...planned('Priority 1', [
     'Stack / Grid', 'AppShell', 'SideNav', 'ThemeSwitcher', 'Statistic', 'Trending', 'Steps', 'Timeline',
-    'DescriptionList', 'Result', 'List', 'StatusDot', 'Popconfirm', 'Dropzone', 'Rating', 'Tree',
+    'DescriptionList', 'Result', 'List', 'StatusDot', 'Popconfirm', 'Dropzone / Upload', 'Rating', 'Tree',
     'PasswordStrength', 'PhoneInput', 'Sparkline', 'LineChart / AreaChart', 'BarChart', 'DonutChart',
     'ChartLegend', 'CodeBlock', 'Banner', 'FloatButton / BackTop',
   ]),
@@ -21,7 +30,7 @@ export const composites: CatalogItem[] = [
     'ScrollSpy', 'Splitter', 'Masonry', 'EventCalendar', 'SortableList', 'ChatMessage', 'FileIcon', 'Shape',
     'Signal', 'UptimeBar', 'SwitchIcon', 'TextShimmer', 'Ribbon / ImageLabel', 'MockupBrowser / Affix',
   ]),
-]
+])
 
 export const observability: CatalogItem[] = planned('Observability', [
   'TimeRangePicker', 'MetricCard', 'TimeSeriesChart', 'LatencyHeatmap', 'LogViewer', 'QueryBar',

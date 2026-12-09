@@ -10,3 +10,35 @@ body,
 body {
   font-feature-settings: "tnum" 1;
 }
+
+/*
+ * Categorical chart palette (8 slots, fixed order). HeroUI ships no chart colors and its
+ * status colors are reserved for meaning, so series use these. Validated with the dataviz
+ * validator against HeroUI surfaces: light #ffffff and dark #1c1c20 — CVD ΔE ≥ 10.1,
+ * normal-vision ΔE ≥ 20.5. Slots 2–5 sit under 3:1 on the light surface, so every chart
+ * ships direct labels or a table view.
+ */
+:root,
+.light,
+[data-theme='light'] {
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #008a17;
+  --chart-7: #6a4ce2;
+  --chart-8: #ec4647;
+}
+
+.dark,
+[data-theme='dark'] {
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-6: #0aac23;
+  --chart-7: #9887ef;
+  --chart-8: #eb6263;
+}

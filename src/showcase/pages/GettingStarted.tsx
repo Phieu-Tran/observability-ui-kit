@@ -1,7 +1,7 @@
 import { Card, Link } from '@heroui/react'
 import { AppShell } from '../AppShell'
 import { HEROUI_VERSION } from '../registry'
-import { CodeBlock } from '../ui/CodeBlock'
+import { CodeBlock } from '../../composites/code-block/component'
 
 // Semantic tokens from @heroui/styles default theme (see DESIGN.md).
 const TOKENS = [

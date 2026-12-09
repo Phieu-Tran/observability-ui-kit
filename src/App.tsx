@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router
 import { RouterProvider, Toast } from '@heroui/react'
 import type { ReactNode } from 'react'
 import { blocks, composites, observability, templates } from './showcase/catalog'
+import { CompositePage } from './showcase/pages/CompositePage'
 import { GettingStarted } from './showcase/pages/GettingStarted'
 import { LayerList } from './showcase/pages/LayerList'
 import { NotFound } from './showcase/pages/NotFound'
@@ -32,6 +33,7 @@ export function AppRoutes() {
       <Route path="/" element={<Overview />} />
       <Route path="/getting-started" element={<GettingStarted />} />
       <Route path="/primitives/:slug" element={<PrimitivePage />} />
+      <Route path="/composites/:slug" element={<CompositePage />} />
       <Route
         path="/composites"
         element={<LayerList title="Layer 2 · Composites" intro="Components HeroUI does not ship, built from HeroUI primitives to cover Ant Design and Tabler." items={[...composites, ...observability]} />}

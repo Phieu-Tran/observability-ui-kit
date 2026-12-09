@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { AppRoutes, HeroRouter } from '../App'
 import { CATEGORY_ORDER, exampleTotal, primitives } from './registry'
 import { Inline } from './ui/Markdown'
-import { ThemeSwitcher } from './ui/ThemeSwitcher'
+import { ThemeSwitcher } from '../composites/theme-switcher/component'
 
 function renderAt(path: string) {
   return render(

@@ -1,4 +1,4 @@
-import { Alert, Chip, Table } from '@heroui/react'
+import { Alert, Chip, Link, Table } from '@heroui/react'
 import { AppShell } from '../AppShell'
 import type { CatalogItem } from '../catalog'
 
@@ -31,7 +31,7 @@ export function LayerList({ title, intro, items }: { title: string; intro: strin
               <Table.Body>
                 {items.map((i) => (
                   <Table.Row key={i.group + i.name} id={i.group + i.name}>
-                    <Table.Cell>{i.name}</Table.Cell>
+                    <Table.Cell>{i.to ? <Link href={i.to}>{i.name}</Link> : i.name}</Table.Cell>
                     <Table.Cell>{i.group}</Table.Cell>
                     <Table.Cell>
                       <Chip size="sm" variant="soft" color={i.status === 'done' ? 'success' : 'default'}>

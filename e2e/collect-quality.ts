@@ -7,7 +7,7 @@ export default function collect() {
   const target = 'src/showcase/quality.json'
   const merged = JSON.parse(readFileSync(target, 'utf8'))
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    merged[f.replace(/\.json$/, '')] = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
+    merged[f.replace(/\.json$/, '').replace('__', ':')] = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
   }
   writeFileSync(target, JSON.stringify(merged, null, 1) + '\n')
 }

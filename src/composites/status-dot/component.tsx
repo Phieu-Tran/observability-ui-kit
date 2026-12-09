@@ -1,0 +1,58 @@
+import type { ReactNode } from 'react'
+import { tv } from 'tailwind-variants'
+
+export type StatusKind = 'online' | 'offline' | 'busy' | 'away' | 'running' | 'stopped' | 'pending' | 'error' | 'success' | 'warning' | 'info'
+
+const KIND: Record<StatusKind, { color: 'success' | 'muted' | 'danger' | 'warning' | 'accent'; label: string; pulse?: boolean }> = {
+  online: { color: 'success', label: 'Online' },
+  offline: { color: 'muted', label: 'Offline' },
+  busy: { color: 'danger', label: 'Busy' },
+  away: { color: 'warning', label: 'Away' },
+  running: { color: 'success', label: 'Running', pulse: true },
+  stopped: { color: 'muted', label: 'Stopped' },
+  pending: { color: 'accent', label: 'Pending', pulse: true },
+  error: { color: 'danger', label: 'Error' },
+  success: { color: 'success', label: 'Success' },
+  warning: { color: 'warning', label: 'Warning' },
+  info: { color: 'accent', label: 'Info' },
+}
+
+const dot = tv({
+  slots: { root: 'inline-flex items-center gap-2 text-foreground', dot: 'relative inline-flex shrink-0 rounded-full', ping: 'absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden' },
+  variants: {
+    color: {
+      success: { dot: 'bg-success', ping: 'bg-success' },
+      muted: { dot: 'bg-muted', ping: 'bg-muted' },
+      danger: { dot: 'bg-danger', ping: 'bg-danger' },
+      warning: { dot: 'bg-warning', ping: 'bg-warning' },
+      accent: { dot: 'bg-accent', ping: 'bg-accent' },
+    },
+    size: { sm: { root: 'text-xs', dot: 'size-1.5' }, md: { root: 'text-sm', dot: 'size-2' }, lg: { root: 'text-base', dot: 'size-2.5' } },
+  },
+  defaultVariants: { size: 'md' },
+})
+
+export interface StatusDotProps {
+  status: StatusKind
+  /** Visible text; defaults to the status name. Pass `null` for a dot only (still labelled for screen readers). */
+  label?: ReactNode | null
+  /** Animated ring; defaults on for running/pending. Disabled under reduced motion. */
+  pulse?: boolean
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+}
+
+/** Colored dot with a label for live states (Tabler status, AntD Badge status). */
+export function StatusDot({ status, label, pulse, size, className }: StatusDotProps) {
+  const k = KIND[status]
+  const s = dot({ color: k.color, size })
+  const text = label === undefined ? k.label : label
+  return (
+    <span className={s.root({ className })} role="status" aria-label={label === null ? k.label : undefined}>
+      <span className={s.dot()} aria-hidden>
+        {(pulse ?? k.pulse) && <span className={s.ping()} />}
+      </span>
+      {text !== null && <span>{text}</span>}
+    </span>
+  )
+}

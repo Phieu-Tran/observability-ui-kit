@@ -4,8 +4,9 @@ import { Breadcrumbs, Button, Chip, Drawer, Link, ScrollShadow, Separator } from
 import { Bars, LogoGithub } from '@gravity-ui/icons'
 import { HEROUI_VERSION, primitives, primitivesByCategory } from './registry'
 import { blocks, composites, templates } from './catalog'
+import { COMPOSITE_GROUPS, composites as builtComposites } from './composites'
 import { CommandPalette } from './ui/CommandPalette'
-import { ThemeSwitcher } from './ui/ThemeSwitcher'
+import { ThemeSwitcher } from '../composites/theme-switcher/component'
 
 function NavLink({ to, children, count }: { to: string; children: ReactNode; count?: number }) {
   const { pathname } = useLocation()
@@ -51,8 +52,20 @@ function SidebarNav() {
         </div>
       ))}
 
-      <SectionTitle extra={<Chip size="sm" variant="soft">{composites.length}</Chip>}>Layer 2 · Composites</SectionTitle>
-      <NavLink to="/composites">Planned list</NavLink>
+      <SectionTitle extra={<Chip size="sm" variant="soft">{builtComposites.length}/{composites.length}</Chip>}>Layer 2 · Composites</SectionTitle>
+      <NavLink to="/composites">All composites</NavLink>
+      {COMPOSITE_GROUPS.map((g) => (
+        <div key={g} className="flex flex-col gap-0.5">
+          <span className="mt-2 px-2 text-xs font-medium text-muted">{g}</span>
+          {builtComposites
+            .filter((c) => c.group === g)
+            .map((c) => (
+              <NavLink key={c.slug} to={`/composites/${c.slug}`} count={c.demos.length}>
+                {c.name}
+              </NavLink>
+            ))}
+        </div>
+      ))}
       <SectionTitle extra={<Chip size="sm" variant="soft">{blocks.length}</Chip>}>Layer 3 · Blocks</SectionTitle>
       <NavLink to="/blocks">Planned list</NavLink>
       <SectionTitle extra={<Chip size="sm" variant="soft">{templates.length}</Chip>}>Layer 4 · Templates</SectionTitle>
