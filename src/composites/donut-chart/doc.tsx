@@ -5,9 +5,9 @@ export const doc: CompositeDoc = {
   slug: 'donut-chart',
   name: 'DonutChart',
   group: 'Charts',
-  description: 'Parts of a whole as a ring with a center total, 2px gaps between segments, hover focus, legend with values and shares, and a table view.',
+  description: 'Parts of a whole as a rounded ring (Recharts Pie) with a center total that follows hover, gaps between segments, legend with values and shares, and a table view.',
   covers: ['Tabler chart (donut, pie)'],
-  builtFrom: ['SVG', 'ChartLegend', 'Table (data view)', 'chart palette tokens'],
+  builtFrom: ['Recharts (as in HeroUI Pro)', 'ChartLegend', 'Table (data view)', 'chart palette tokens'],
   props: [
     {
       component: 'DonutChart',
@@ -19,7 +19,7 @@ export const doc: CompositeDoc = {
       ],
     },
   ],
-  a11y: ['The SVG label lists every segment with its share; the legend repeats values as text.'],
+  a11y: ['The ring is role="img" named with every segment and its share; the legend repeats values as text.'],
   demos: [
     {
       title: 'Traffic sources',

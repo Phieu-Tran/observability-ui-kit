@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Card, Label, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { Card, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { DonutChart } from '../../../composites/donut-chart/component'
-import { Statistic } from '../../../composites/statistic/component'
+import { RadialGauge } from '../../../composites/radial-gauge/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { hosts } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
@@ -45,20 +45,18 @@ export function Hosts() {
       <div className="grid gap-4 lg:grid-cols-4">
         {(['cpu', 'mem', 'disk'] as const).map((k) => (
           <Card key={k}>
-            <Card.Content className="flex flex-col gap-3">
-              <Statistic label={`Avg ${k === 'mem' ? 'memory' : k.toUpperCase()}`} value={avg(k)} suffix="%" size="sm" />
-              <Meter aria-label={`Average ${k}`} value={avg(k)} color={tone(avg(k))}>
-                <Label className="sr-only">{k}</Label>
-                <Meter.Track>
-                  <Meter.Fill />
-                </Meter.Track>
-              </Meter>
+            <Card.Header>
+              <Card.Title>Avg {k === 'cpu' ? 'CPU' : k === 'mem' ? 'memory' : 'disk'}</Card.Title>
+              <Card.Description>{zone === 'all' ? 'All zones' : zone} · {list.length} nodes</Card.Description>
+            </Card.Header>
+            <Card.Content className="flex items-center justify-center">
+              <RadialGauge value={avg(k)} tone={tone(avg(k))} label={((n) => `${n} ${n === 1 ? "node" : "nodes"} at 70% or more`)(list.filter((h) => h[k] >= 70).length)} size={132} />
             </Card.Content>
           </Card>
         ))}
         <Card>
           <Card.Content>
-            <DonutChart title="Pods by zone" size={110} thickness={14} segments={zones.map((z) => ({ id: z, label: z, value: hosts.filter((h) => h.zone === z).reduce((a, h) => a + h.pods, 0) }))} />
+            <DonutChart title="Pods by zone" size={132} thickness={16} segments={zones.map((z) => ({ id: z, label: z, value: hosts.filter((h) => h.zone === z).reduce((a, h) => a + h.pods, 0) }))} />
           </Card.Content>
         </Card>
       </div>

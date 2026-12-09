@@ -23,7 +23,7 @@ export const composites: CatalogItem[] = withStatus([
     'Stack / Grid', 'AppShell', 'SideNav', 'ThemeSwitcher', 'Statistic', 'Trending', 'Steps', 'Timeline',
     'DescriptionList', 'Result', 'List', 'StatusDot', 'Popconfirm', 'Dropzone / Upload', 'Rating', 'Tree',
     'PasswordStrength', 'PhoneInput', 'Sparkline', 'LineChart / AreaChart', 'BarChart', 'DonutChart',
-    'ChartLegend', 'CodeBlock', 'Banner', 'FloatButton / BackTop', 'DateRangeFilter',
+    'ChartLegend', 'CodeBlock', 'Banner', 'FloatButton / BackTop', 'DateRangeFilter', 'RadialGauge',
   ]),
   ...planned('Priority 2', [
     'Cascader', 'Transfer', 'TreeSelect', 'Mentions', 'TimePicker', 'Carousel', 'Image + Lightbox', 'Tour',

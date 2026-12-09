@@ -6,9 +6,9 @@ export const doc: CompositeDoc = {
   slug: 'line-chart',
   name: 'LineChart / AreaChart',
   group: 'Charts',
-  description: 'Time series with 2px lines, recessive grid, crosshair tooltip, direct end labels (≤ 4 series), toggleable legend, threshold line and a table view.',
+  description: 'Time series on Recharts: smooth monotone lines or gradient areas (stacked or not), dashed comparison series, recessive dashed grid, HeroUI tooltip card, toggleable legend, threshold line and a table view.',
   covers: ['Tabler chart (line, area)', 'Tabler charts-advanced'],
-  builtFrom: ['SVG', 'ChartLegend', 'Table (data view)', 'Button', 'chart palette tokens'],
+  builtFrom: ['Recharts (as in HeroUI Pro)', 'ChartLegend', 'Table (data view)', 'Button', 'chart palette tokens'],
   props: [
     {
       component: 'LineChart',
@@ -17,8 +17,11 @@ export const doc: CompositeDoc = {
         { name: 'labels', type: 'string[]', description: 'X labels, one per point.' },
         { name: 'title / description', type: 'ReactNode', description: 'Caption above the chart.' },
         { name: 'area', type: 'boolean', default: 'false', description: 'Gradient fill under lines.' },
+        { name: 'stacked', type: 'boolean', default: 'false', description: 'Stack areas that are parts of one total; the tooltip adds a Total row.' },
+        { name: 'series[].dashed', type: 'boolean', default: 'false', description: 'Comparison series (previous period): dashed line, no fill.' },
+        { name: 'curve', type: '"smooth" | "linear"', default: '"smooth"', description: 'Monotone curve that never overshoots the data, or straight segments.' },
         { name: 'threshold', type: '{ value, label }', description: 'Dashed reference line (SLO, budget).' },
-        { name: 'height', type: 'number', default: '240', description: 'Height in px; width follows the container.' },
+        { name: 'height', type: 'number', default: '260', description: 'Height in px; width follows the container.' },
         { name: 'formatValue', type: '(v) => string', description: 'Axis and tooltip format.' },
         { name: 'zeroBaseline', type: 'boolean', default: 'true', description: 'Start the axis at 0.' },
         { name: 'toggleable', type: 'boolean', default: 'true', description: 'Legend hides/shows series (at least one stays).' },
@@ -28,7 +31,7 @@ export const doc: CompositeDoc = {
   a11y: [
     'Every chart has a data-table toggle (icon button, aria-pressed).',
     'Identity never relies on color alone: legend + direct labels; palette validated for color-vision deficiency.',
-    'SVG has role="img" with the series names; tooltips repeat values as text.',
+    'The plot is wrapped in role="img" named with the title and series; tooltips repeat values as text.',
   ],
   demos: [
     {

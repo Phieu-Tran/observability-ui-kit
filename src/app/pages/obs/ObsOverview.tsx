@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Alert, Button, Card, Link, Table } from '@heroui/react'
 import { BarChart } from '../../../composites/bar-chart/component'
+import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
+import { RadialGauge } from '../../../composites/radial-gauge/component'
 import { Sparkline } from '../../../composites/sparkline/component'
 import { Statistic } from '../../../composites/statistic/component'
 import { PageHeader } from '../../blocks/PageHeader'
@@ -48,7 +50,7 @@ export function ObsOverview() {
           { label: 'Requests / s', value: last(rps), data: rps, trend: 6.2, slot: 0 },
           { label: 'Error rate', value: last(err), suffix: '%', data: err, trend: 18, invert: true, slot: 7 },
           { label: 'p95 latency', value: last(p95), suffix: 'ms', data: p95, trend: 4.1, invert: true, slot: 6 },
-          { label: 'Apdex', value: 0.94, data: walk(5, 20, 0.94, 0.02), trend: -1.2, slot: 2, precision: 2 },
+          { label: 'Apdex', value: 0.94, data: walk(5, 20, 94, 2.5).map((v) => v / 100), trend: -1.2, slot: 2, precision: 2 },
         ].map((k) => (
           <Card key={k.label}>
             <Card.Content className="flex flex-row items-end justify-between gap-3">
@@ -77,6 +79,18 @@ export function ObsOverview() {
           </Card.Content>
         </Card>
         <Card>
+          <Card.Header>
+            <Card.Title>Objectives</Card.Title>
+            <Card.Description>30-day SLOs</Card.Description>
+          </Card.Header>
+          <Card.Content className="grid grid-cols-2 gap-4">
+            <RadialGauge value={99.71} label="Availability" valueLabel="99.71%" size={124} />
+            <RadialGauge value={62} tone="accent" label="Error budget left" size={124} />
+            <RadialGauge value={0.94} max={1} label="Apdex" valueLabel="0.94" size={124} />
+            <RadialGauge value={88} invert label="Disk on node-7" size={124} />
+          </Card.Content>
+        </Card>
+        <Card className="xl:col-span-2">
           <Card.Content>
             <BarChart
               title="Error rate by service"
@@ -86,6 +100,23 @@ export function ObsOverview() {
               formatValue={(v) => `${v.toFixed(1)}%`}
               categories={services.filter((s) => s.status !== 'outage').map((s) => s.name)}
               series={[{ id: 'err', name: 'Error rate', data: services.filter((s) => s.status !== 'outage').map((s) => s.errorRate), slot: 7 }]}
+            />
+          </Card.Content>
+        </Card>
+        <Card>
+          <Card.Content>
+            <DonutChart
+              title="Responses"
+              description="By status class, last hour"
+              size={150}
+              thickness={18}
+              centerCaption="Requests"
+              segments={[
+                { id: '2xx', label: '2xx success', value: 2_418_300, slot: 2 },
+                { id: '3xx', label: '3xx redirect', value: 186_400, slot: 0 },
+                { id: '4xx', label: '4xx client', value: 52_900, slot: 3 },
+                { id: '5xx', label: '5xx server', value: 23_700, slot: 7 },
+              ]}
             />
           </Card.Content>
         </Card>

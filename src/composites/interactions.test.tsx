@@ -15,6 +15,7 @@ import { List } from './list/component'
 import { PasswordStrength, scorePassword } from './password-strength/component'
 import { PhoneInput } from './phone-input/component'
 import { Popconfirm } from './popconfirm/component'
+import { RadialGauge } from './radial-gauge/component'
 import { Rating } from './rating/component'
 import { Result } from './result/component'
 import { SideNav } from './side-nav/component'
@@ -289,6 +290,42 @@ describe('charts', () => {
   it('DonutChart labels every share', () => {
     render(<DonutChart title="Mix" segments={[{ id: 'a', label: 'A', value: 3 }, { id: 'b', label: 'B', value: 1 }]} />)
     expect(screen.getByRole('img', { name: 'Mix: A 75.0%, B 25.0%' })).toBeInTheDocument()
+  })
+
+  it('Sparkline fills its parent when width is 100%', () => {
+    render(<Sparkline data={[0.93, 0.95, 0.94]} width="100%" aria-label="Apdex" />)
+    expect(screen.getByRole('img', { name: 'Apdex' })).toHaveStyle({ width: '100%' })
+  })
+
+  it('LineChart keeps a dashed comparison series in the legend and the table', async () => {
+    render(
+      <LineChart
+        title="Revenue"
+        area
+        labels={['a', 'b']}
+        series={[
+          { id: 'now', name: 'This period', data: [3, 4] },
+          { id: 'prev', name: 'Previous period', data: [2, 3], dashed: true },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('img', { name: 'Revenue: This period, Previous period' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Previous period' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Show data table' }))
+    expect(within(screen.getByRole('grid')).getByRole('columnheader', { name: 'Previous period' })).toBeInTheDocument()
+  })
+
+  it('RadialGauge names its value and inverts the scale for "lower is better"', () => {
+    render(
+      <>
+        <RadialGauge value={0.94} max={1} label="Apdex" valueLabel="0.94" />
+        <RadialGauge value={88} invert label="Disk" />
+      </>,
+    )
+    expect(screen.getByRole('img', { name: 'Apdex: 94%' })).toBeInTheDocument()
+    expect(screen.getByText('0.94')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Disk: 88%' })).toBeInTheDocument()
+    expect(screen.getByText('88%')).toBeInTheDocument()
   })
 
   it('ChartLegend toggles are buttons with aria-pressed', async () => {

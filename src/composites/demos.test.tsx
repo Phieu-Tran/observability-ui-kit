@@ -7,7 +7,7 @@ const docs = import.meta.glob<{ doc: CompositeDoc }>('./*/doc.tsx', { eager: tru
 
 describe('composite demos', () => {
   it('discovers every composite (26 priority-1 + DateRangeFilter)', () => {
-    expect(Object.keys(docs).length).toBeGreaterThanOrEqual(27)
+    expect(Object.keys(docs).length).toBeGreaterThanOrEqual(28)
   })
 
   for (const [path, { doc }] of Object.entries(docs)) {

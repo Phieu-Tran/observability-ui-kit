@@ -11,9 +11,9 @@ export const doc: CompositeDoc = {
   slug: 'sparkline',
   name: 'Sparkline',
   group: 'Charts',
-  description: 'A word-sized trend without axes: line, area or bars, colored by a fixed palette slot.',
+  description: 'A word-sized trend without axes on Recharts: line, area or bars, scaled to the data range, colored by a fixed palette slot.',
   covers: ['Tabler sparkline', 'Tabler card with chart'],
-  builtFrom: ['SVG', 'chart palette tokens'],
+  builtFrom: ['Recharts', 'chart palette tokens'],
   props: [
     {
       component: 'Sparkline',
@@ -21,7 +21,7 @@ export const doc: CompositeDoc = {
         { name: 'data', type: 'number[]', description: 'Values in order.' },
         { name: 'type', type: '"line" | "area" | "bar"', default: '"line"', description: 'Mark type.' },
         { name: 'color', type: 'number | string', default: '0', description: 'Palette slot 0–7 or a CSS color.' },
-        { name: 'width / height', type: 'number', default: '120 / 32', description: 'Size in px.' },
+        { name: 'width / height', type: 'number | "100%" / number', default: '120 / 32', description: 'Size in px; width "100%" fills the parent.' },
         { name: 'showLast', type: 'boolean', default: 'false', description: 'Dot on the last value.' },
         { name: 'aria-label', type: 'string', description: 'Summary; defaults to “Trend from first to last”.' },
       ],

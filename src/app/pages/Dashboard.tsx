@@ -13,7 +13,7 @@ import { Trending } from '../../composites/trending/component'
 import { PageHeader } from '../blocks/PageHeader'
 import { APP_TODAY } from '../blocks/TimeRangePicker'
 import { me, users } from '../data/people'
-import { money, walk } from '../data/seed'
+import { daily, money, monthly } from '../data/seed'
 import { alerts, services } from '../data/telemetry'
 import { AppLayout } from '../layout/AppLayout'
 
@@ -23,10 +23,17 @@ const avatarColor = (i: number) => AVATAR_COLORS[i % AVATAR_COLORS.length]
 
 const DAYS = Array.from({ length: 30 }, (_, i) => APP_TODAY.subtract({ days: 29 - i }))
 const dayLabel = (d: CalendarDate) => `${d.day}/${d.month}`
+/** 1.5k, 3k, 0: short thousands without a trailing .0 */
+const thousands = (v: number, prefix = '') => (v === 0 ? `${prefix}0` : `${prefix}${Number((v / 1000).toFixed(1))}k`)
+
+/** 7-day rolling mean (full windows only): card sparklines show the trend, not the weekend dips. */
+const rolling = (data: readonly number[], n = 7) =>
+  data.slice(n - 1).map((_, i) => data.slice(i, i + n).reduce((a, v) => a + v, 0) / n)
+
 const SERIES = {
-  revenue: { label: 'Revenue', unit: '$', current: walk(31, 30, 4200, 420, 1500), previous: walk(37, 30, 3800, 380, 1500), fmt: (v: number) => `$${(v / 1000).toFixed(1)}k` },
-  users: { label: 'Active users', unit: '', current: walk(41, 30, 1600, 140, 400), previous: walk(43, 30, 1450, 130, 400), fmt: (v: number) => `${(v / 1000).toFixed(1)}k` },
-  orders: { label: 'Orders', unit: '', current: walk(51, 30, 42, 6, 5), previous: walk(53, 30, 38, 6, 5), fmt: (v: number) => `${Math.round(v)}` },
+  revenue: { label: 'Revenue', unit: '$', current: daily(31, 30, 4300, { growth: 0.3 }), previous: daily(37, 30, 3900, { growth: 0.12 }), fmt: (v: number) => thousands(v, '$') },
+  users: { label: 'Active users', unit: '', current: daily(41, 30, 1650, { growth: 0.25, weekend: 0.34 }), previous: daily(43, 30, 1480, { growth: 0.1, weekend: 0.34 }), fmt: (v: number) => thousands(v) },
+  orders: { label: 'Orders', unit: '', current: daily(51, 30, 44, { growth: -0.08, noise: 0.1 }), previous: daily(53, 30, 45, { growth: 0.05, noise: 0.1 }), fmt: (v: number) => `${Math.round(v)}` },
 } as const
 type SeriesKey = keyof typeof SERIES
 
@@ -69,7 +76,7 @@ function HeroCard() {
         <span className="opacity-90">vs $118,800 last month</span>
       </div>
       <div className="relative mt-4">
-        <Sparkline data={SERIES.revenue.current} color="rgba(255,255,255,0.95)" type="area" width={260} height={44} aria-label="Revenue, last 30 days, rising" className="w-full" />
+        <Sparkline data={rolling(SERIES.revenue.current)} color="rgba(255,255,255,0.95)" type="area" width="100%" height={48} aria-label="Revenue, last 30 days, rising" />
       </div>
     </div>
   )
@@ -88,7 +95,7 @@ function StatCard({ icon, slot, label, value, trend, invert, data }: { icon: Com
             <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
             <Trending value={trend} invert={invert} size="sm" />
           </div>
-          <Sparkline data={data} color={slot} type="area" width={96} height={36} aria-label={`${label} trend`} />
+          <Sparkline data={rolling(data)} color={slot} type="area" width={96} height={36} aria-label={`${label} trend`} />
         </div>
       </Card.Content>
     </Card>
@@ -213,7 +220,7 @@ export function Dashboard() {
                 toggleable
                 series={[
                   { id: 'current', name: 'This period', data: [...s.current], slot: 0 },
-                  { id: 'previous', name: 'Previous', data: [...s.previous], slot: 6 },
+                  { id: 'previous', name: 'Previous period', data: [...s.previous], slot: 6, dashed: true },
                 ]}
               />
             </Card.Content>
@@ -285,6 +292,25 @@ export function Dashboard() {
             </Card.Content>
           </Card>
         </div>
+
+        {/* Full-width "Statistics" card, like nextui-dashboard-template: big stacked smooth area */}
+        <Card className="xl:col-span-12">
+          <Card.Content>
+            <LineChart
+              title="Statistics"
+              description="Sessions by channel, last 12 months"
+              height={340}
+              stacked
+              labels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+              formatValue={(v) => thousands(v)}
+              series={[
+                { id: 'organic', name: 'Organic', data: monthly(61, 12, 7200, 11800), slot: 0 },
+                { id: 'paid', name: 'Paid', data: monthly(62, 12, 4800, 6400, 0.12), slot: 2 },
+                { id: 'referral', name: 'Referral', data: monthly(63, 12, 1900, 3600, 0.05), slot: 6 },
+              ]}
+            />
+          </Card.Content>
+        </Card>
 
         {/* Bottom row */}
         <Card className="xl:col-span-4">

@@ -7,9 +7,9 @@ export const doc: CompositeDoc = {
   slug: 'bar-chart',
   name: 'BarChart',
   group: 'Charts',
-  description: 'Columns or horizontal bars, grouped or stacked, with 4px rounded data ends, a 2px gap between stacked segments, hover tooltip and table view.',
+  description: 'Columns or horizontal bars on Recharts, grouped or stacked, with rounded data ends, a 2px surface gap between stacked segments, a soft hover cursor, HeroUI tooltip card and table view.',
   covers: ['Tabler chart (bar, column, stacked)', 'AntD Progress list (ranking)'],
-  builtFrom: ['SVG', 'ChartLegend', 'Table (data view)', 'chart palette tokens'],
+  builtFrom: ['Recharts (as in HeroUI Pro)', 'ChartLegend', 'Table (data view)', 'chart palette tokens'],
   props: [
     {
       component: 'BarChart',
