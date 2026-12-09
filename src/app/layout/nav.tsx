@@ -1,4 +1,4 @@
-import { Bell, Calendar, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import { Bell, Briefcase, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
 import type { SideNavSection } from '../../composites/side-nav/component'
 import { alerts } from '../data/telemetry'
 import { mails } from '../data/workspace'
@@ -8,7 +8,13 @@ const unread = mails.filter((m) => m.unread).length
 
 export const appNav: SideNavSection[] = [
   {
-    items: [{ id: '/', label: 'Dashboard', href: '/', icon: <House /> }],
+    title: 'Dashboards',
+    items: [
+      { id: '/', label: 'Overview', href: '/', icon: <House /> },
+      { id: '/dashboards/analytics', label: 'Analytics', href: '/dashboards/analytics', icon: <ChartColumn /> },
+      { id: '/dashboards/crm', label: 'CRM', href: '/dashboards/crm', icon: <Briefcase /> },
+      { id: '/dashboards/finance', label: 'Finance', href: '/dashboards/finance', icon: <ChartPie /> },
+    ],
   },
   {
     title: 'Observability',
