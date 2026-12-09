@@ -54,6 +54,23 @@ export function serviceMetric(service: string, name: MetricKey, range: TimeRange
   return walk(seed, n, BASE[name] * k, SPREAD[name] * Math.sqrt(k), 0, CEIL[name])
 }
 
+export const LATENCY_BUCKETS = ['<25 ms', '25–50', '50–100', '100–200', '200–400', '400–800', '0.8–1.6 s', '>1.6 s']
+
+/** Requests per latency bucket per interval for the range; the slow tail grows over the last third. */
+export function latencyHeatmap(range: TimeRange): number[][] {
+  const n = RANGE_SPEC[range].points
+  const r = rng(4242 + n)
+  return Array.from({ length: n }, (_, c) => {
+    const tail = c >= (n * 2) / 3 ? 1.7 : 1
+    const base = 800 + Math.sin(c / 4) * 160
+    return LATENCY_BUCKETS.map((_, b) => {
+      const centre = 2.2 + (tail - 1) * 1.8
+      const w = Math.exp(-((b - centre) ** 2) / (2 * (1.05 * tail) ** 2))
+      return Math.round(base * w * (0.85 + r() * 0.3))
+    })
+  })
+}
+
 export type ServiceStatus = 'operational' | 'degraded' | 'outage'
 
 export interface Service {

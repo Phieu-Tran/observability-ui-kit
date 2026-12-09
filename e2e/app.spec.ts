@@ -4,7 +4,7 @@ import { checkPage } from './check-page'
 // Every page of the Acme Console demo app: no console errors in light/dark, axe-clean (strict).
 const ROUTES = [
   '/', '/observability', '/observability/metrics', '/observability/logs', '/observability/traces', '/observability/traces/9f3a31af',
-  '/observability/alerts', '/observability/hosts', '/status', '/inbox', '/chat', '/tasks', '/calendar', '/files',
+  '/observability/alerts', '/observability/incidents', '/observability/incidents/INC-213', '/observability/hosts', '/status', '/inbox', '/chat', '/tasks', '/calendar', '/files',
   '/users', '/users/u5', '/profile', '/settings', '/billing', '/billing/invoices/INV-2026-012', '/changelog',
   '/sign-in', '/sign-up', '/forgot-password', '/two-factor', '/404', '/500', '/maintenance',
 ]

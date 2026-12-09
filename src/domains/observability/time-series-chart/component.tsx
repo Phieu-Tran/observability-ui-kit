@@ -1,0 +1,163 @@
+import { useId, useMemo, useState, type ReactNode } from 'react'
+import { Button } from '@heroui/react'
+import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ArrowRotateLeft } from '@gravity-ui/icons'
+import { ChartLegend } from '../../../composites/chart-legend/component'
+import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
+import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
+
+export interface TimeSeries {
+  id: string
+  name: string
+  data: number[]
+  slot?: number
+}
+
+export interface TimeSeriesChartProps {
+  series: TimeSeries[]
+  /** One label per point (time). */
+  labels: string[]
+  title?: ReactNode
+  description?: ReactNode
+  /** Appended to values, e.g. "ms" or "%". */
+  unit?: string
+  height?: number
+  /** Areas instead of lines; stacked when the series are parts of a total. */
+  mode?: 'line' | 'area' | 'stacked'
+  /** Horizontal lines for SLOs or limits; warning is amber, critical red. */
+  thresholds?: { value: number; label: string; level?: 'warning' | 'critical' }[]
+  /** Called with the selected label range after a drag; the chart also zooms itself. */
+  onZoom?: (from: string, to: string) => void
+  formatValue?: (v: number) => string
+}
+
+/**
+ * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
+ * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
+ */
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue }: TimeSeriesChartProps) {
+  const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
+  const [hidden, setHidden] = useState<Set<string>>(new Set())
+  const [zoom, setZoom] = useState<[number, number] | null>(null)
+  const [drag, setDrag] = useState<{ a: number; b: number } | null>(null)
+  const motion = useChartMotion()
+  const gid = useId().replace(/:/g, '')
+  const [lo, hi] = zoom ?? [0, labels.length - 1]
+  const slotOf = (s: TimeSeries) => s.slot ?? series.indexOf(s)
+  const visible = series.filter((s) => !hidden.has(s.id))
+
+  const rows = useMemo(
+    () => labels.slice(lo, hi + 1).map((l, i) => Object.fromEntries([['label', l], ...series.map((s) => [s.id, s.data[lo + i]])])),
+    [labels, series, lo, hi],
+  )
+  const indexOf = (label: unknown) => labels.indexOf(String(label))
+
+  const finish = () => {
+    if (drag && Math.abs(drag.b - drag.a) >= 2) {
+      const a = Math.min(drag.a, drag.b)
+      const b = Math.max(drag.a, drag.b)
+      setZoom([a, b])
+      onZoom?.(labels[a], labels[b])
+    }
+    setDrag(null)
+  }
+
+  return (
+    <ChartFrame
+      title={title}
+      description={description}
+      table={{ columns: ['Time', ...series.map((s) => s.name)], rows: labels.slice(lo, hi + 1).map((l, i) => [l, ...series.map((s) => fmt(s.data[lo + i]))]) }}
+      actions={
+        zoom ? (
+          <Button size="sm" variant="ghost" onPress={() => setZoom(null)}>
+            <ArrowRotateLeft />
+            Reset zoom
+          </Button>
+        ) : undefined
+      }
+    >
+      <div
+        role="img"
+        aria-label={`${typeof title === 'string' ? title : 'Time series'}: ${visible.map((s) => s.name).join(', ')}, ${labels[lo]} to ${labels[hi]}${zoom ? ' (zoomed)' : ''}`}
+        className="w-full cursor-crosshair select-none"
+        style={{ height }}
+      >
+        <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
+          <ComposedChart
+            data={rows}
+            margin={{ top: 8, right: 8, bottom: 0, left: 0 }}
+            accessibilityLayer={false}
+            onMouseDown={(s) => {
+              const i = indexOf(s?.activeLabel)
+              if (i >= 0) setDrag({ a: i, b: i })
+            }}
+            onMouseMove={(s) => {
+              const i = indexOf(s?.activeLabel)
+              if (drag && i >= 0) setDrag({ ...drag, b: i })
+            }}
+            onMouseUp={finish}
+            onMouseLeave={() => setDrag(null)}
+          >
+            <defs>
+              {series.map((s) => (
+                <linearGradient key={s.id} id={`${gid}-${s.id}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor={seriesColor(slotOf(s))} stopOpacity={mode === 'stacked' ? 0.5 : 0.28} />
+                  <stop offset="95%" stopColor={seriesColor(slotOf(s))} stopOpacity={mode === 'stacked' ? 0.08 : 0.01} />
+                </linearGradient>
+              ))}
+            </defs>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="label" {...xAxisProps} />
+            <YAxis {...yAxisProps} tickFormatter={(v: number) => fmt(v)} width={56} />
+            <Tooltip cursor={areaCursor} content={(p) => <TooltipCard active={p.active && !drag} payload={p.payload} label={p.label} formatValue={fmt} showTotal={mode === 'stacked'} />} />
+            {thresholds.map((t) => (
+              <ReferenceLine
+                key={t.label}
+                y={t.value}
+                stroke={t.level === 'critical' ? 'var(--danger)' : t.level === 'warning' ? 'var(--warning)' : 'var(--foreground)'}
+                strokeOpacity={t.level ? 0.8 : 0.45}
+                strokeDasharray="6 4"
+                label={{ value: t.label, position: 'insideTopRight', fill: 'var(--muted)', fontSize: 11 }}
+              />
+            ))}
+            {visible.map((s) =>
+              mode === 'line' ? (
+                <Line key={s.id} dataKey={s.id} name={s.name} type="monotone" stroke={seriesColor(slotOf(s))} strokeWidth={2} dot={false} activeDot={{ ...activeDot, fill: seriesColor(slotOf(s)) }} {...motion} />
+              ) : (
+                <Area
+                  key={s.id}
+                  dataKey={s.id}
+                  name={s.name}
+                  type="monotone"
+                  stackId={mode === 'stacked' ? 'a' : undefined}
+                  stroke={seriesColor(slotOf(s))}
+                  strokeWidth={2}
+                  fill={`url(#${gid}-${s.id})`}
+                  dot={false}
+                  activeDot={{ ...activeDot, fill: seriesColor(slotOf(s)) }}
+                  {...motion}
+                />
+              ),
+            )}
+            {drag && drag.a !== drag.b && <ReferenceArea x1={labels[Math.min(drag.a, drag.b)]} x2={labels[Math.max(drag.a, drag.b)]} fill="var(--accent)" fillOpacity={0.12} stroke="var(--accent)" strokeOpacity={0.4} />}
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+      {series.length > 1 && (
+        <ChartLegend
+          shape="dot"
+          items={series.map((s) => ({ id: s.id, name: s.name, color: seriesColor(slotOf(s)) }))}
+          hidden={hidden}
+          onToggle={(id) =>
+            setHidden((h) => {
+              const n = new Set(h)
+              if (n.has(id)) n.delete(id)
+              else if (series.length - n.size > 1) n.add(id)
+              return n
+            })
+          }
+        />
+      )}
+    </ChartFrame>
+  )
+}

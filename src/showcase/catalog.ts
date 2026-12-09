@@ -32,10 +32,12 @@ export const composites: CatalogItem[] = withStatus([
   ]),
 ])
 
-export const observability: CatalogItem[] = planned('Observability', [
-  'TimeRangePicker', 'MetricCard', 'TimeSeriesChart', 'LatencyHeatmap', 'LogViewer', 'QueryBar',
-  'TraceWaterfall', 'SpanDetail', 'ServiceHealthList', 'AlertList / AlertRuleForm', 'IncidentTimeline', 'UptimeBar (obs)',
-])
+export const observability: CatalogItem[] = withStatus(
+  planned('Observability', [
+    'TimeRangePicker', 'MetricCard', 'TimeSeriesChart', 'LatencyHeatmap', 'LogViewer', 'QueryBar',
+    'TraceWaterfall', 'SpanDetail', 'ServiceHealthList', 'AlertList / AlertRuleForm', 'IncidentTimeline', 'UptimeBar',
+  ]),
+)
 
 export const blocks: CatalogItem[] = [
   ...planned('Page frame', ['Navbar', 'Sidebar', 'PageHeader', 'Footer', 'CommandPalette', 'UserMenu / NotificationMenu']),

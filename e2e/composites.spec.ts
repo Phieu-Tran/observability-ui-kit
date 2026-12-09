@@ -2,10 +2,12 @@ import { expect, test } from '@playwright/test'
 import { readdirSync } from 'node:fs'
 import { checkPage } from './check-page'
 
-// Discover composites and their demo counts from src/composites/*/doc.tsx.
-const slugs = readdirSync('src/composites', { withFileTypes: true })
-  .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
-  .map((d) => d.name)
+const dirs = (root: string) =>
+  readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+    .map((d) => d.name)
+// Composites plus every domain pack (src/domains/<domain>/<slug>), which share the composite pages.
+const slugs = [...dirs('src/composites'), ...dirs('src/domains').flatMap((d) => dirs(`src/domains/${d}`))]
 
 for (const slug of slugs) {
   test(`composite ${slug}: light + dark, axe (strict)`, async ({ page }) => {

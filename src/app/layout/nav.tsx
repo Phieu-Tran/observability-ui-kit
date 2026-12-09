@@ -18,6 +18,7 @@ export const appNav: SideNavSection[] = [
       { id: '/observability/logs', label: 'Logs', href: '/observability/logs', icon: <ListCheck /> },
       { id: '/observability/traces', label: 'Traces', href: '/observability/traces', icon: <TimelineIcon /> },
       { id: '/observability/alerts', label: 'Alerts', href: '/observability/alerts', icon: <Bell />, badge: firing },
+      { id: '/observability/incidents', label: 'Incidents', href: '/observability/incidents', icon: <TriangleExclamation /> },
       { id: '/observability/hosts', label: 'Hosts', href: '/observability/hosts', icon: <Server /> },
       { id: '/status', label: 'Status page', href: '/status', icon: <ShieldExclamation /> },
     ],

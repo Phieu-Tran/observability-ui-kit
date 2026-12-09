@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Selection } from '@heroui/react'
 import { Button, Card, Label, ListBox, Select, Tag, TagGroup, toast } from '@heroui/react'
 import { Plus } from '@gravity-ui/icons'
-import { LineChart } from '../../../composites/line-chart/component'
+import { TimeSeriesChart } from '../../../domains/observability/time-series-chart/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { TimeRangePicker, type Refresh } from '../../blocks/TimeRangePicker'
 import type { DateRange } from '../../../composites/date-range-filter/component'
@@ -10,10 +10,19 @@ import { axis, RANGE_SPEC, serviceMetric, services, type TimeRange } from '../..
 import { AppLayout } from '../../layout/AppLayout'
 
 const PANELS = [
-  { id: 'rps', title: 'Throughput', unit: 'req/s', key: 'rps' as const },
-  { id: 'errors', title: 'Error rate', unit: '%', key: 'errors' as const },
-  { id: 'cpu', title: 'CPU', unit: '%', key: 'cpu' as const },
-  { id: 'mem', title: 'Memory', unit: '%', key: 'mem' as const },
+  { id: 'rps', title: 'Throughput', unit: 'req/s', key: 'rps' as const, thresholds: [] },
+  { id: 'errors', title: 'Error rate', unit: '%', key: 'errors' as const, thresholds: [{ value: 1, label: 'SLO 1%', level: 'warning' as const }] },
+  {
+    id: 'cpu',
+    title: 'CPU',
+    unit: '%',
+    key: 'cpu' as const,
+    thresholds: [
+      { value: 70, label: 'warning 70%', level: 'warning' as const },
+      { value: 90, label: 'critical 90%', level: 'critical' as const },
+    ],
+  },
+  { id: 'mem', title: 'Memory', unit: '%', key: 'mem' as const, thresholds: [{ value: 85, label: 'critical 85%', level: 'critical' as const }] },
 ]
 
 /** Metrics explorer: time range, service filter, group-by, a grid of panels with per-service series. */
@@ -79,13 +88,15 @@ export function Metrics() {
         {PANELS.map((p) => (
           <Card key={p.id}>
             <Card.Content>
-              <LineChart
+              <TimeSeriesChart
                 title={p.title}
-                description={p.unit}
+                description={`${p.unit} · drag to zoom`}
                 height={220}
-                area={chosen.length <= 2}
+                mode={chosen.length <= 2 ? 'area' : 'line'}
                 labels={axis(range)}
-                formatValue={(v) => (p.unit === '%' ? `${v.toFixed(p.key === 'errors' ? 1 : 0)}` : `${Math.round(v)}`)}
+                thresholds={p.thresholds}
+                formatValue={(v) => (p.unit === '%' ? `${v.toFixed(p.key === 'errors' ? 1 : 0)}%` : `${Math.round(v)}`)}
+                onZoom={(a, b) => toast(`${p.title}: zoomed to ${a} – ${b}`)}
                 series={chosen.map((s) => ({
                   id: s.id,
                   name: s.name,

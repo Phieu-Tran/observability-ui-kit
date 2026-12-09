@@ -11,6 +11,7 @@ import { Files } from './app/pages/Files'
 import { Inbox } from './app/pages/Inbox'
 import { Tasks } from './app/pages/Tasks'
 import { Alerts } from './app/pages/obs/Alerts'
+import { IncidentDetail, IncidentList } from './app/pages/obs/Incidents'
 import { Hosts } from './app/pages/obs/Hosts'
 import { Logs } from './app/pages/obs/Logs'
 import { Metrics } from './app/pages/obs/Metrics'
@@ -58,6 +59,8 @@ export function AppRoutes() {
       <Route path="/observability/traces" element={<TraceList />} />
       <Route path="/observability/traces/:id" element={<TraceDetail />} />
       <Route path="/observability/alerts" element={<Alerts />} />
+      <Route path="/observability/incidents" element={<IncidentList />} />
+      <Route path="/observability/incidents/:id" element={<IncidentDetail />} />
       <Route path="/observability/hosts" element={<Hosts />} />
       <Route path="/status" element={<StatusPage />} />
       <Route path="/users" element={<Users />} />

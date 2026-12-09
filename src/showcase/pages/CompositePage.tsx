@@ -3,7 +3,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { Chip, Separator, Table, Tabs } from '@heroui/react'
 import { CodeBlock } from '../../composites/code-block/component'
 import { AppShell } from '../AppShell'
-import { findComposite, loadComponentSource, loadDocSource } from '../composites'
+import { findComposite, importPath, loadComponentSource, loadDocSource } from '../composites'
 import { DemoFrame } from '../ui/DemoFrame'
 import { Inline } from '../ui/Markdown'
 import { PreviewBar, widthValue } from '../ui/PreviewBar'
@@ -11,7 +11,7 @@ import { QualityPanel } from '../ui/QualityPanel'
 import { NotFound } from './NotFound'
 
 // Interaction tests import each component they cover; demo renders are covered for all.
-const testSources = import.meta.glob<string>('../../composites/*.test.tsx', { query: '?raw', import: 'default', eager: true })
+const testSources = import.meta.glob<string>(['../../composites/*.test.tsx', '../../domains/*/*.test.tsx'], { query: '?raw', import: 'default', eager: true })
 const tested = (slug: string) => Object.values(testSources).some((src) => src.includes(`./${slug}/component'`))
 
 function SourceTab({ slug }: { slug: string }) {
@@ -73,7 +73,7 @@ export function CompositePage() {
               </Chip>
             ))}
           </div>
-          <p className="font-mono text-xs text-muted">import {'{ … }'} from '@/composites/{c.slug}/component'</p>
+          <p className="font-mono text-xs text-muted">import {'{ … }'} from '{importPath(c.slug)}'</p>
         </header>
 
         <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} note={`${c.demos.length} demos · theme switch in the header`} />

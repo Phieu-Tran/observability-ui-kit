@@ -6,14 +6,28 @@ import { StatusDot } from '../../../composites/status-dot/component'
 import { Statistic } from '../../../composites/statistic/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { relative } from '../../data/seed'
+import { QueryBar, type ParsedQuery, type QueryField } from '../../../domains/observability/query-bar/component'
 import { traces, type Span } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 import { NotFoundPage } from '../ErrorPages'
 
+const TRACE_FIELDS: QueryField[] = [
+  { key: 'service', values: [...new Set(traces.flatMap((t) => t.spans.map((sp) => sp.service)))], description: 'Any span in this service' },
+  { key: 'status', values: ['ok', 'error'], description: 'Trace status' },
+  { key: 'min_ms', values: ['200', '500', '800', '1200'], description: 'Slower than (ms)' },
+]
+
 export function TraceList() {
   const navigate = useNavigate()
   const [status, setStatus] = useState('all')
-  const list = traces.filter((t) => status === 'all' || t.status === status)
+  const [query, setQuery] = useState<ParsedQuery>({ filters: [], text: '' })
+  // A trace matches when every filter matches (negated ones must not), and the free text is in its id or root span.
+  const matches = (t: (typeof traces)[number]) =>
+    query.filters.every((f) => {
+      const hit = f.key === 'service' ? t.spans.some((sp) => sp.service === f.value) : f.key === 'status' ? t.status === f.value : f.key === 'min_ms' ? t.duration >= Number(f.value) : true
+      return f.negate ? !hit : hit
+    }) && (!query.text || `${t.id} ${t.root}`.toLowerCase().includes(query.text.toLowerCase()))
+  const list = traces.filter((t) => (status === 'all' || t.status === status) && matches(t))
   const max = Math.max(...traces.map((t) => t.duration))
   const sorted = [...traces].map((t) => t.duration).sort((a, b) => a - b)
   return (
@@ -54,7 +68,17 @@ export function TraceList() {
         </Card>
       </div>
       <Card>
-        <Card.Content>
+        <Card.Content className="flex flex-col gap-4">
+          <QueryBar
+            aria-label="Filter traces"
+            fields={TRACE_FIELDS}
+            placeholder="Filter traces, e.g. service:billing status:error min_ms:800"
+            onSubmit={(_, p) => setQuery(p)}
+            onChange={(q) => !q && setQuery({ filters: [], text: '' })}
+          />
+          <p className="text-sm text-muted" aria-live="polite">
+            {list.length} of {traces.length} traces
+          </p>
           <Table variant="secondary">
             <Table.ScrollContainer>
               <Table.Content aria-label="Traces" className="min-w-[760px]" onRowAction={(k) => navigate(`/observability/traces/${k}`)}>
@@ -66,7 +90,7 @@ export function TraceList() {
                   <Table.Column className="w-64">Duration</Table.Column>
                   <Table.Column>Started</Table.Column>
                 </Table.Header>
-                <Table.Body>
+                <Table.Body renderEmptyState={() => <p className="p-8 text-center text-sm text-muted">No traces match this filter.</p>}>
                   {list.map((t) => (
                     <Table.Row key={t.id} id={t.id}>
                       <Table.Cell className="font-mono text-xs">{t.id}</Table.Cell>

@@ -17,7 +17,7 @@ export interface CompositeDemo {
 export interface CompositeDoc {
   slug: string
   name: string
-  group: 'Layout' | 'Data display' | 'Charts' | 'Inputs & feedback'
+  group: 'Layout' | 'Data display' | 'Charts' | 'Inputs & feedback' | 'Observability'
   description: string
   /** Which Ant Design / Tabler items this covers. */
   covers: string[]

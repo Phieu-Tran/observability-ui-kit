@@ -5,13 +5,13 @@ import { BarChart } from '../../../composites/bar-chart/component'
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
-import { Sparkline } from '../../../composites/sparkline/component'
-import { Statistic } from '../../../composites/statistic/component'
+import { LatencyHeatmap } from '../../../domains/observability/latency-heatmap/component'
+import { MetricCard } from '../../../domains/observability/metric-card/component'
 import { PageHeader } from '../../blocks/PageHeader'
 import { ServiceState } from '../../blocks/ObsBits'
 import { TimeRangePicker, type Refresh } from '../../blocks/TimeRangePicker'
 import { walk } from '../../data/seed'
-import { alerts, axis, metric, RANGE_SPEC, services, type TimeRange } from '../../data/telemetry'
+import { alerts, axis, LATENCY_BUCKETS, latencyHeatmap, metric, RANGE_SPEC, services, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 
 export function ObsOverview() {
@@ -39,25 +39,31 @@ export function ObsOverview() {
             <Alert.Title>{firing.length} alerts firing</Alert.Title>
             <Alert.Description>{firing.map((a) => a.title).join(' · ')}</Alert.Description>
           </Alert.Content>
-          <Button size="sm" variant="danger" onPress={() => navigate('/observability/alerts')}>
-            Triage
+          <Button size="sm" variant="danger" onPress={() => navigate('/observability/incidents/INC-213')}>
+            Open incident
           </Button>
         </Alert>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: 'Requests / s', value: last(rps), data: rps, trend: 6.2, slot: 0 },
-          { label: 'Error rate', value: last(err), suffix: '%', data: err, trend: 18, invert: true, slot: 7 },
-          { label: 'p95 latency', value: last(p95), suffix: 'ms', data: p95, trend: 4.1, invert: true, slot: 6 },
-          { label: 'Apdex', value: 0.94, data: walk(5, 20, 94, 2.5).map((v) => v / 100), trend: -1.2, slot: 2, precision: 2 },
+          { label: 'Requests / s', value: last(rps), suffix: undefined, data: rps, trend: 6.2, slot: 0, invert: false, precision: 1, thresholds: undefined },
+          { label: 'Error rate', value: last(err), suffix: '%', data: err, trend: 18, invert: true, slot: 7, thresholds: { warning: 1, critical: 2 } },
+          { label: 'p95 latency', value: last(p95), suffix: 'ms', data: p95, trend: 4.1, invert: true, slot: 6, thresholds: { warning: 300, critical: 500 } },
+          { label: 'Apdex', value: 0.94, data: walk(5, 20, 94, 2.5).map((v) => v / 100), trend: -1.2, slot: 2, precision: 2, thresholds: { warning: 0.9, critical: 0.8 } },
         ].map((k) => (
-          <Card key={k.label}>
-            <Card.Content className="flex flex-row items-end justify-between gap-3">
-              <Statistic label={k.label} value={k.value} suffix={k.suffix} precision={k.precision ?? 1} trend={k.trend} invertTrend={k.invert} size="sm" />
-              <Sparkline data={k.data} color={k.slot} type="area" aria-label={`${k.label} over ${RANGE_SPEC[range].title.toLowerCase()}`} />
-            </Card.Content>
-          </Card>
+          <MetricCard
+            key={k.label}
+            label={k.label}
+            value={k.value}
+            unit={k.suffix}
+            precision={k.precision ?? 1}
+            data={k.data}
+            trend={k.trend}
+            invert={k.invert}
+            slot={k.slot}
+            thresholds={k.thresholds}
+          />
         ))}
       </div>
 
@@ -121,6 +127,19 @@ export function ObsOverview() {
           </Card.Content>
         </Card>
       </div>
+
+      <Card className="mt-4">
+        <Card.Content>
+          <LatencyHeatmap
+            title="checkout latency distribution"
+            description={`${RANGE_SPEC[range].title}, requests per interval · the slow tail grows after the 2.14 deploy`}
+            columns={axis(range)}
+            buckets={LATENCY_BUCKETS}
+            counts={latencyHeatmap(range)}
+            labelEvery={Math.max(1, Math.round(axis(range).length / 8))}
+          />
+        </Card.Content>
+      </Card>
 
       <Card className="mt-4">
         <Card.Header className="flex-row items-center justify-between">
