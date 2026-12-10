@@ -67,3 +67,7 @@ npm run docs:sync  # regenerate examples from node_modules/@heroui/react/docs af
 ```
 
 Rules for AI agents: [CLAUDE.md](./CLAUDE.md) · Theme: [DESIGN.md](./DESIGN.md)
+
+## License
+
+[MIT](LICENSE) © 2026 Phieu-Tran. Built on [HeroUI](https://heroui.com) (MIT); this is not an official HeroUI project.

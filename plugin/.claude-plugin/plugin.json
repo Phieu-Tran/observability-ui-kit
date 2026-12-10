@@ -6,5 +6,6 @@
   "author": { "name": "Phieu-Tran", "url": "https://github.com/Phieu-Tran" },
   "homepage": "https://github.com/Phieu-Tran/observability-ui-kit",
   "repository": "https://github.com/Phieu-Tran/observability-ui-kit",
+  "license": "MIT",
   "keywords": ["heroui", "ui-kit", "react", "tailwind", "shadcn-registry", "observability", "dashboard"]
 }
