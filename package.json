@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "docs:sync": "node scripts/extract-heroui-docs.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "usage:build": "node scripts/build-usage.mjs",
+    "usage:check": "node scripts/build-usage.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

@@ -7,7 +7,8 @@ Observability is one domain pack, not the purpose of the kit.
 - Component API: `node_modules/@heroui/react/docs/components/*.md` (always the installed version), or the HeroUI MCP server in `.mcp.json`.
 - Visual language: follow [DESIGN.md](./DESIGN.md) for all visual and interaction decisions. Use semantic tokens
   (`bg-background`, `bg-surface`, `text-muted`, `border-separator`, `text-success`…), never hard-coded colors.
-- Skills: `.claude/skills/heroui-react`, `.claude/skills/heroui-theming`.
+- Skills: `.claude/skills/ui-kit` (how to choose, adopt, extend, upgrade the kit), `.claude/skills/heroui-react`, `.claude/skills/heroui-theming`.
+- After adding or changing a component: add its note to `scripts/usage-notes.json`, run `npm run usage:build`, add a `CHANGELOG.md` line.
 - Plan: https://claude.ai/artifact/Y2mTtjK5KECmBoxNfexzH6
 
 ## Layers (import only downwards)

@@ -4,6 +4,14 @@ A UI kit built only from [HeroUI v3](https://heroui.com) (default theme), presen
 as a complete product. **`/` is "Acme Console"**, a working admin + observability app where every page is a feature
 composed from the kit. **`/kit`** is the component reference.
 
+## Using, adopting and updating the kit
+
+The guide lives outside the app, as a Claude skill and plain Markdown, readable by people and AI tools alike:
+
+- [`.claude/skills/ui-kit/SKILL.md`](.claude/skills/ui-kit/SKILL.md): layers and how to choose
+- [components.md](.claude/skills/ui-kit/references/components.md): every component with *use when / don't use when / instead*, dependencies and where the app uses it (generated: `npm run usage:build`)
+- [recipes.md](.claude/skills/ui-kit/references/recipes.md) · [adopt.md](.claude/skills/ui-kit/references/adopt.md) · [extend.md](.claude/skills/ui-kit/references/extend.md) · [upgrade.md](.claude/skills/ui-kit/references/upgrade.md) · [CHANGELOG.md](CHANGELOG.md) · [llms.txt](llms.txt)
+
 ## The demo app (`src/app`)
 
 | Area | Pages | Built from |

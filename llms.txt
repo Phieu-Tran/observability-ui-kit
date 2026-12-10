@@ -1,0 +1,77 @@
+# HeroUI UI Kit
+
+> A general-purpose UI kit built only from HeroUI v3 (default theme), in four layers: HeroUI primitives, kit components (composites and domain packs), blocks, templates. A demo app (Acme Console) shows every component inside a real feature.
+
+## Guides
+- [Skill: how to use and extend the kit](.claude/skills/ui-kit/SKILL.md)
+- [Choosing components by feature](.claude/skills/ui-kit/references/recipes.md)
+- [Bringing the kit into another project](.claude/skills/ui-kit/references/adopt.md)
+- [Adding or changing a component](.claude/skills/ui-kit/references/extend.md)
+- [Upgrading packages and replacing technology](.claude/skills/ui-kit/references/upgrade.md) · [Changelog](CHANGELOG.md)
+- [Design rules](DESIGN.md) · [Agent rules](CLAUDE.md)
+
+## Components
+- [AlertList / AlertRuleForm](src/domains/observability/alert-list/component.tsx): Alert triage with acknowledge/silence/resolve, and the alert rule form.
+- [AppShell](src/composites/app-shell/component.tsx): The frame of a signed-in app: sidebar, header, content, collapsible on desktop and a drawer on phones.
+- [Banner](src/composites/banner/component.tsx): Page-wide notices: incidents, trial ending, maintenance.
+- [BarChart](src/composites/bar-chart/component.tsx): Comparing categories, rankings (horizontal), parts per category (stacked).
+- [Carousel](src/composites/carousel/component.tsx): Highlights, testimonials, photos: a few items where only some fit.
+- [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
+- [ChartLegend](src/composites/chart-legend/component.tsx): Legends that toggle series; built into the chart components already.
+- [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator.
+- [CodeBlock](src/composites/code-block/component.tsx): Code or config with copy button and line numbers.
+- [DateRangeFilter](src/composites/date-range-filter/component.tsx): Pick a date range with presets for reports, calendars and dashboards.
+- [DescriptionList](src/composites/description-list/component.tsx): Label / value details of one record: an invoice, a user, a span.
+- [DonutChart](src/composites/donut-chart/component.tsx): Parts of one whole with 2–6 segments.
+- [Dropzone / Upload](src/composites/dropzone/component.tsx): Drag-and-drop or browse uploads with type/size checks and progress.
+- [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'.
+- [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
+- [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
+- [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
+- [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
+- [LatencyHeatmap](src/domains/observability/latency-heatmap/component.tsx): Distributions over time: latency buckets, request sizes.
+- [LineChart / AreaChart](src/composites/line-chart/component.tsx): Values over time, comparisons with a previous period (dashed), stacked parts of a total.
+- [List](src/composites/list/component.tsx): Rows with avatar, title, description and right-side meta: people, deals, files.
+- [LogViewer](src/domains/observability/log-viewer/component.tsx): Streaming or searched log lines with expand, highlight and follow mode.
+- [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
+- [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
+- [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with thresholds (healthy/warning/critical), trend and sparkline.
+- [MockupBrowser / Affix](src/composites/mockup-affix/component.tsx): MockupBrowser frames screenshots on marketing pages; Affix makes toolbars stick while scrolling.
+- [PasswordStrength](src/composites/password-strength/component.tsx): Sign-up and change-password forms.
+- [PhoneInput](src/composites/phone-input/component.tsx): Phone numbers with country code.
+- [Popconfirm](src/composites/popconfirm/component.tsx): Confirm a small destructive action next to its button (delete a row).
+- [QueryBar](src/domains/observability/query-bar/component.tsx): Search with key:value filters: logs, traces, issues, any filterable list.
+- [RadialGauge](src/composites/radial-gauge/component.tsx): One value against a max: SLOs, quotas, runway, win rate.
+- [Rating](src/composites/rating/component.tsx): Star ratings for reviews and feedback, read-only or editable.
+- [Result](src/composites/result/component.tsx): Whole-page or whole-card outcomes: success, empty, 403/404/500.
+- [Ribbon](src/composites/ribbon/component.tsx): Highlight one card in a set: 'Most popular', 'New'.
+- [ScrollSpy](src/composites/scroll-spy/component.tsx): 'On this page' navigation on long docs, FAQ, changelog.
+- [ServiceHealthList](src/domains/observability/service-health-list/component.tsx): Services or components with status, uptime and latency, worst first.
+- [Shape](src/composites/shape/component.tsx): Tinted icon tiles and avatar shapes in stat cards and feature grids.
+- [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell.
+- [Signal](src/composites/signal/component.tsx): Quality in a few levels: network, sync, data freshness.
+- [SortableList](src/composites/sortable-list/component.tsx): Let users order items: escalation order, priorities, menu order.
+- [SpanDetail](src/domains/observability/span-detail/component.tsx): Side panel for one span or step: timing, attributes, events.
+- [Sparkline](src/composites/sparkline/component.tsx): A word-sized trend beside a number.
+- [Splitter](src/composites/splitter/component.tsx): Two resizable panes: mail list + message, editor + console.
+- [Stack / Grid](src/composites/stack-grid/component.tsx): Spacing and responsive columns without hand-writing flex/grid classes.
+- [Statistic](src/composites/statistic/component.tsx): A number with label, prefix/suffix, trend and count-up: KPI tiles.
+- [StatusDot](src/composites/status-dot/component.tsx): A state with a word: online, running, error, paid. variant=badge in tables.
+- [Steps](src/composites/steps/component.tsx): Progress through a wizard, checkout or order status.
+- [SwitchIcon](src/composites/switch-icon/component.tsx): Icon toggles with a nice swap: star, like, mute, pin.
+- [TextShimmer](src/composites/text-shimmer/component.tsx): In-progress labels: 'Generating report…', 'Waiting for logs…'.
+- [ThemeSwitcher](src/composites/theme-switcher/component.tsx): Light / dark / system switch in a header or settings page.
+- [Timeline](src/composites/timeline/component.tsx): A chronological list of events: activity feed, release history, order tracking.
+- [TimePicker](src/composites/time-picker/component.tsx): Pick a time of day: meetings, quiet hours, schedules.
+- [TimeRangePicker](src/domains/observability/time-range-picker/component.tsx): Every observability page: 15m–14d presets, custom range, auto refresh.
+- [TimeSeriesChart](src/domains/observability/time-series-chart/component.tsx): Metric panels: units, warning/critical lines, legend toggles, drag to zoom.
+- [Tour](src/composites/tour/component.tsx): A short guided walkthrough for first-time users or new features.
+- [TraceWaterfall](src/domains/observability/trace-waterfall/component.tsx): Distributed traces or any nested timed steps (CI pipelines, request phases).
+- [Transfer](src/composites/transfer/component.tsx): Move many items between two lists: permissions, columns to show, team members.
+- [Tree](src/composites/tree/component.tsx): Hierarchies: folders, permissions with tri-state checkboxes, org charts.
+- [TreeSelect](src/composites/tree-select/component.tsx): Choose nodes from a tree in a form field, with tri-state multiple selection.
+- [Trending](src/composites/trending/component.tsx): Up/down percentage with the right colour (invert when lower is better).
+- [UptimeBar](src/composites/uptime-bar/component.tsx): Daily availability for status pages and service cards.
+
+## HeroUI primitives
+- Official docs for the installed version: node_modules/@heroui/react/docs/components/*.md

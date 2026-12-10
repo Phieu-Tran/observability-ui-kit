@@ -1,0 +1,40 @@
+# Changelog
+
+Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
+
+## Unreleased
+
+### Added
+- Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
+
+## 0.4.0 · 2026-12-10
+
+### Added
+- Dashboards: Analytics, CRM, Finance. Public site: Landing, Pricing, FAQ, Checkout, Onboarding (`SiteLayout`).
+- Observability pack (`src/domains/observability`, 12 components): TimeRangePicker, MetricCard, TimeSeriesChart, LatencyHeatmap, LogViewer, QueryBar, TraceWaterfall, SpanDetail, ServiceHealthList, AlertList / AlertRuleForm, IncidentTimeline, plus Incidents pages.
+- 22 composites: TimePicker, Cascader, TreeSelect, Transfer, Mentions, Image + Lightbox, Carousel, Masonry, Splitter, ScrollSpy, Tour, ChatMessage, EventCalendar, SortableList, FileIcon, Shape, Signal, SwitchIcon, TextShimmer, Ribbon, UptimeBar, MockupBrowser / Affix.
+
+### Changed
+- `/kit` overview: templates link to the app pages that implement them.
+
+### Fixed
+- Steps: the horizontal connector no longer runs through titles.
+- Checkboxes in Tree and the Alerts table rendered no input without `Checkbox.Content` (HeroUI 3.2).
+- Header buttons now meet WCAG 2.5.3 (label in name); chat list layout.
+
+## 0.3.0 · 2026-12-09
+
+### Changed
+- **Breaking (internal):** charts moved from hand-made SVG to Recharts, styled like HeroUI Pro. Props of LineChart / BarChart / DonutChart / Sparkline kept; LineChart gains `stacked` and series `dashed`. New RadialGauge.
+- Design pass: Inter and JetBrains Mono, softer dashboard, date ranges, HeroUI v3 controls everywhere.
+
+## 0.2.0 · 2026-12-09
+
+### Added
+- Acme Console demo app (28 routes) using every composite in real features; component library moved to `/kit`.
+- 26 priority-1 composites with showcase pages, unit tests and strict axe e2e.
+
+## 0.1.0 · 2026-12-09
+
+### Added
+- HeroUI v3 foundation (Vite, React 19, Tailwind v4) and a showcase of all 73 primitives with 699 official examples (`npm run docs:sync`).
