@@ -34,12 +34,12 @@ export const SITES = ['Singapore (sgp-1)', 'Frankfurt (fra-1)', 'Ho Chi Minh Cit
 const PLAN: { site: (typeof SITES)[number]; kind: HostKind; prefix: string; n: number; os: string }[] = [
   { site: SITES[0], kind: 'Kubernetes node', prefix: 'sgp-k8s', n: 12, os: 'Ubuntu 24.04' },
   { site: SITES[0], kind: 'VM', prefix: 'sgp-vm', n: 10, os: 'Ubuntu 24.04' },
-  { site: SITES[0], kind: 'Database', prefix: 'sgp-pg', n: 4, os: 'PostgreSQL 17' },
+  { site: SITES[0], kind: 'Database', prefix: 'sgp-pg', n: 4, os: 'Ubuntu 24.04' },
   { site: SITES[0], kind: 'Network', prefix: 'sgp-sw', n: 4, os: 'Arista EOS' },
   { site: SITES[1], kind: 'Kubernetes node', prefix: 'fra-k8s', n: 8, os: 'Ubuntu 24.04' },
   { site: SITES[1], kind: 'VM', prefix: 'fra-vm', n: 6, os: 'Debian 12' },
-  { site: SITES[1], kind: 'Database', prefix: 'fra-redis', n: 3, os: 'Redis 7.4' },
-  { site: SITES[1], kind: 'Storage', prefix: 'fra-nfs', n: 2, os: 'TrueNAS 25' },
+  { site: SITES[1], kind: 'Database', prefix: 'fra-redis', n: 3, os: 'Debian 12' },
+  { site: SITES[1], kind: 'Storage', prefix: 'fra-nfs', n: 2, os: 'TrueNAS SCALE 25' },
   { site: SITES[2], kind: 'Network', prefix: 'hcm-fw', n: 2, os: 'FortiOS 7.6' },
   { site: SITES[2], kind: 'VM', prefix: 'hcm-win', n: 3, os: 'Windows Server 2025' },
 ]

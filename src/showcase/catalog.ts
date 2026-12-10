@@ -113,6 +113,8 @@ const TEMPLATE_ROUTES: Record<string, string> = {
   'Observability/Traces': '/observability/traces',
   'Observability/Trace detail': '/observability/traces/9f3a31af',
   'Observability/Hosts': '/observability/hosts',
+  'Observability/Host detail': '/observability/hosts/sgp-pg-03',
+  'Observability/Endpoints': '/observability/endpoints',
   'Observability/Alerts': '/observability/alerts',
   'Observability/Incident detail': '/observability/incidents/INC-213',
   'Observability/Status page': '/status',
@@ -132,7 +134,7 @@ export const templates: CatalogItem[] = withRoutes([
   ...planned('Apps', ['Inbox', 'Chat', 'Kanban', 'Task list', 'Calendar', 'Gallery', 'Job listing', 'Search results', 'Wizard', 'Onboarding']),
   ...planned('Content', ['FAQ', 'Changelog', 'Terms of service', 'Blank']),
   ...planned('Marketing', ['Landing', 'About', 'Pricing (marketing)']),
-  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Kubernetes', 'Issues', 'Issue detail', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
+  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Kubernetes', 'Issues', 'Issue detail', 'Hosts', 'Host detail', 'Endpoints', 'Alerts', 'Incident detail', 'Status page']),
 ])
 
 export const QUALITY_CRITERIA = [

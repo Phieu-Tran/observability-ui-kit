@@ -87,6 +87,7 @@
 - [PhoneInput](src/composites/phone-input/component.tsx): Phone numbers with country code.
 - [Popconfirm](src/composites/popconfirm/component.tsx): Confirm a small destructive action next to its button (delete a row).
 - [QueryBar](src/domains/observability/query-bar/component.tsx): Search with key:value filters: logs, traces, issues, any filterable list.
+- [QueryInspector](src/domains/observability/query-inspector/component.tsx): A panel whose number people may want to check or copy: shows the PromQL or log query behind it and whether it is mock or live.
 - [RadialGauge](src/composites/radial-gauge/component.tsx): One value against a max: SLOs, quotas, runway, win rate.
 - [Rating](src/composites/rating/component.tsx): Star ratings for reviews and feedback, read-only or editable.
 - [ResourceTimeline](src/domains/observability/resource-timeline/component.tsx): What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.

@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { Button, Card, Meter, Switch, toast } from '@heroui/react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Button, Card, Chip, Meter, Switch, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
 import { BellSlash, ChartLine, Database, Display, HardDrive, Server, SquareChartBar } from '@gravity-ui/icons'
 import { EntityDrawer } from '../../../blocks/entity-drawer/component'
 import { PageHeader } from '../../../blocks/page-header/component'
@@ -12,7 +12,12 @@ import { StatusDot, type StatusKind } from '../../../composites/status-dot/compo
 import { HEALTH_LABEL, HEALTH_ORDER, Honeycomb, type HealthStatus } from '../../../domains/observability/honeycomb/component'
 import { HostNavigator, type HostNavNode } from '../../../domains/observability/host-navigator/component'
 import { HOST_DETAIL, infraHosts, SITES, type HostKind, type InfraHost } from '../../data/infra'
+import { servicesOn, TARGETS, TECH, UP } from '../../data/exporters'
+import { useInstant } from '../../data/prom'
 import { AppLayout } from '../../layout/AppLayout'
+import { ServiceView } from './host/ServiceView'
+
+const ROLES = Object.fromEntries(TARGETS.map((t) => [t.instance, t.role]))
 import { meterColor, PAL } from '../../palette'
 
 const KIND_ICON: Record<HostKind, ReactNode> = {
@@ -102,6 +107,9 @@ export function Hosts() {
   const host = infraHosts.find((h) => h.id === openId)
   const problems = infraHosts.filter((h) => h.status === 'critical' || h.status === 'warning' || h.status === 'unknown').length
   const openHost = (id: string) => set({ host: id, tab: null })
+  const view = params.get('view') ?? 'hosts'
+  const up = useInstant(UP)
+  const navigate = useNavigate()
 
   return (
     <AppLayout crumbs={[{ label: 'Observability', to: '/observability' }, { label: 'Hosts' }]}>
@@ -119,8 +127,24 @@ export function Hosts() {
             </Switch.Content>
           </Switch>
         }
-      />
+      >
+        {/* Host first; the service view lists every Postgres, Redis… across hosts in one table. */}
+        <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => set({ view: String([...k][0]) === 'hosts' ? null : String([...k][0]) })} className="self-start">
+          <ToggleButton id="hosts">
+            <Server />
+            By host
+          </ToggleButton>
+          <ToggleButton id="services">
+            <ToggleButtonGroup.Separator />
+            <Database />
+            By service
+          </ToggleButton>
+        </ToggleButtonGroup>
+      </PageHeader>
 
+      {view === 'services' ? (
+        <ServiceView roles={ROLES} problemsOnly={problemsOnly} />
+      ) : (
       <div className="grid items-start gap-4 lg:grid-cols-[17rem_1fr]">
         <Card className="order-2 lg:order-1">
           <Card.Header>
@@ -171,6 +195,7 @@ export function Hosts() {
           </div>
         </div>
       </div>
+      )}
 
       <EntityDrawer
         isOpen={Boolean(host)}
@@ -183,9 +208,9 @@ export function Hosts() {
         actions={
           host && (
             <>
-              <Button size="sm" variant="secondary" onPress={() => toast('Opens Metrics filtered to this host (demo)')}>
+              <Button size="sm" variant="secondary" onPress={() => navigate(`/observability/hosts/${host.id}`)}>
                 <ChartLine />
-                Metrics
+                Open host
               </Button>
               <Button size="sm" variant="tertiary" onPress={() => toast(`Alerts for ${host.id} silenced for 1 hour (demo)`)}>
                 <BellSlash />
@@ -204,6 +229,15 @@ export function Hosts() {
                   label: 'Overview',
                   content: (
                     <div className="flex flex-col gap-6">
+                      <div className="flex flex-wrap items-center gap-1.5" aria-label="Services on this host">
+                        {servicesOn(up.data, host.id).map((svc) => (
+                          <Chip key={svc.tech} size="sm" variant="soft" color={svc.up ? 'default' : 'danger'}>
+                            {TECH[svc.tech].label}
+                            {!svc.up && ' · down'}
+                          </Chip>
+                        ))}
+                        {!servicesOn(up.data, host.id).length && <span className="text-sm text-muted">No exporter: watched by checks only.</span>}
+                      </div>
                       {host.problems.length > 0 && (
                         <ul className={`flex flex-col gap-1 rounded-xl px-3 py-2 text-sm ${host.status === 'critical' ? 'bg-danger-soft text-danger-soft-foreground' : host.status === 'warning' ? 'bg-warning-soft text-warning-soft-foreground' : 'bg-surface-secondary'}`} aria-label="Problems">
                           {host.problems.map((p) => (

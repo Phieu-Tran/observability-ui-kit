@@ -6,6 +6,8 @@ import { Blank } from './app/pages/Blank'
 import { About, Careers, Terms } from './app/pages/site/Company'
 import { ServiceCatalog } from './app/pages/obs/Services'
 import { Kubernetes } from './app/pages/obs/Kubernetes'
+import { HostDetail } from './app/pages/obs/HostDetail'
+import { Endpoints } from './app/pages/obs/Endpoints'
 import { IssueDetail, IssueList } from './app/pages/obs/Issues'
 import { DashboardBuilder } from './app/pages/dashboards/Builder'
 import { Billing, Invoice } from './app/pages/Billing'
@@ -82,6 +84,8 @@ export function AppRoutes() {
       <Route path="/observability/incidents" element={<IncidentList />} />
       <Route path="/observability/incidents/:id" element={<IncidentDetail />} />
       <Route path="/observability/hosts" element={<Hosts />} />
+      <Route path="/observability/hosts/:id" element={<HostDetail />} />
+      <Route path="/observability/endpoints" element={<Endpoints />} />
       <Route path="/status" element={<StatusPage />} />
       <Route path="/users" element={<Users />} />
       <Route path="/users/:id" element={<Profile />} />

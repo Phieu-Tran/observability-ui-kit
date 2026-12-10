@@ -6,6 +6,7 @@ import { AlertList, AlertRuleForm } from './alert-list/component'
 import { BreakdownGrid } from './breakdown-grid/component'
 import { CompareSelection } from './compare-selection/component'
 import { MetricPicker } from './metric-picker/component'
+import { QueryInspector } from './query-inspector/component'
 import { SeverityBadge, SeverityFilter } from './severity/component'
 import { Honeycomb } from './honeycomb/component'
 import { HostNavigator } from './host-navigator/component'
@@ -382,5 +383,16 @@ describe('TimeSeriesChart anomalies', () => {
   it('names the anomalous window in text', () => {
     render(<TimeSeriesChart labels={['a', 'b', 'c', 'd']} series={[{ id: 's', name: 's', data: [1, 1, 9, 1] }]} anomalies={[0, 0.2, 0.9, 0.8]} />)
     expect(screen.getByText('Anomalies: c–d')).toBeInTheDocument()
+  })
+})
+
+describe('QueryInspector', () => {
+  it('opens a dialog with the query and where the data comes from', async () => {
+    render(<QueryInspector query="rate(node_cpu_seconds_total[5m])" help="CPU busy" source="mock" label="Query for CPU" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Query for CPU' }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByText('rate(node_cpu_seconds_total[5m])')).toBeInTheDocument()
+    expect(within(dialog).getByText('mock')).toBeInTheDocument()
+    expect(within(dialog).getByText('CPU busy')).toBeInTheDocument()
   })
 })

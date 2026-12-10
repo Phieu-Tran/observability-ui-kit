@@ -12,10 +12,12 @@ import { Affix } from '../../../composites/mockup-affix/component'
 import { LogViewer } from '../../../domains/observability/log-viewer/component'
 import { TextShimmer } from '../../../composites/text-shimmer/component'
 import { StatusDot } from '../../../composites/status-dot/component'
+import { QueryInspector } from '../../../domains/observability/query-inspector/component'
 import { LevelChip } from '../../blocks/ObsBits'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { TimeRangePicker } from '../../blocks/TimeRangePicker'
 import type { DateRange } from '../../../composites/date-range-filter/component'
+import { GRAYLOG_STREAMS } from '../../data/exporters'
 import { fmtTime, NOW, rng } from '../../data/seed'
 import { logs as seedLogs, services, traces, type Level, type LogLine, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
@@ -31,6 +33,9 @@ export function Logs() {
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [levels, setLevels] = useState<Selection>(new Set(LEVELS))
   const [service, setService] = useState<Key | null>(params.get('service') ?? 'all')
+  // Graylog streams: the first one is Graylog's built-in "All messages".
+  const [stream, setStream] = useState<Key | null>(params.get('stream') ?? GRAYLOG_STREAMS[0].id)
+  const streamInfo = GRAYLOG_STREAMS.find((s) => s.id === stream) ?? GRAYLOG_STREAMS[0]
   const [live, setLive] = useState(false)
   const [view, setView] = useState<'table' | 'stream' | 'patterns'>((params.get('view') as 'patterns') ?? 'table')
   const [detailTab, setDetailTab] = useState('details')
@@ -55,8 +60,11 @@ export function Logs() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     const lv = levels === 'all' ? new Set(LEVELS) : levels
-    return lines.filter((l) => lv.has(l.level) && (service === 'all' || !service || l.service === service) && (!q || l.message.toLowerCase().includes(q) || l.traceId.includes(q) || l.service.includes(q)))
-  }, [lines, query, levels, service])
+    // Mock data has no streams; the errors stream keeps ERROR lines so picking it visibly narrows the list.
+    const inStream = (l: LogLine) => !streamInfo.title.includes('errors') || l.level === 'ERROR'
+    return lines.filter((l) => lv.has(l.level) && inStream(l) && (service === 'all' || !service || l.service === service) && (!q || l.message.toLowerCase().includes(q) || l.traceId.includes(q) || l.service.includes(q)))
+  }, [lines, query, levels, service, streamInfo])
+  const graylogRequest = `GET /api/search/universal/relative?query=${encodeURIComponent(query.trim() || '*')}&range=3600&limit=${PAGE}&filter=${encodeURIComponent(`streams:${streamInfo.id}`)}`
 
   // Histogram: 12 buckets stacked by level.
   const buckets = 12
@@ -73,7 +81,7 @@ export function Logs() {
       <PageHeader
         pretitle="Observability"
         title="Logs"
-        description={`${filtered.length.toLocaleString()} matching lines`}
+        description={`${filtered.length.toLocaleString()} matching lines · Graylog stream "${streamInfo.title}", about ${streamInfo.rate.toLocaleString()} msg/s`}
         actions={
           <>
             <TimeRangePicker value={range} onChange={setRange} custom={custom} onCustomChange={setCustom} />
@@ -109,6 +117,34 @@ export function Logs() {
                 <SearchField.ClearButton />
               </SearchField.Group>
             </SearchField>
+            <Select
+              aria-label="Graylog stream"
+              className="w-64"
+              value={stream}
+              onChange={(k) => {
+                setStream(k)
+                setParams((p) => {
+                  if (k && k !== GRAYLOG_STREAMS[0].id) p.set('stream', String(k))
+                  else p.delete('stream')
+                  return p
+                })
+              }}
+            >
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+              <Select.Popover>
+                <ListBox>
+                  {GRAYLOG_STREAMS.map((s) => (
+                    <ListBox.Item key={s.id} id={s.id} textValue={s.title}>
+                      {s.title}
+                      <ListBox.ItemIndicator />
+                    </ListBox.Item>
+                  ))}
+                </ListBox>
+              </Select.Popover>
+            </Select>
             <Select aria-label="Service" className="w-48" value={service} onChange={setService}>
               <Select.Trigger>
                 <Select.Value />
@@ -125,6 +161,7 @@ export function Logs() {
                 </ListBox>
               </Select.Popover>
             </Select>
+            <QueryInspector query={graylogRequest} language="http" help="Graylog REST search for this stream and query; set it up behind the same proxy as Prometheus." source="mock" label="Graylog request" />
             <Switch isSelected={live} onChange={setLive}>
               <Switch.Content>
                 <Switch.Control>

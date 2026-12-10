@@ -31,6 +31,9 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, ChartLegend, TimeSeriesChart (response time), StatusDot |
 | Kubernetes cluster | `obs/Kubernetes.tsx` (`/observability/kubernetes`) | PageHeader (cluster + namespace Selects), DataTable per tab, EntityDrawer (`?open=pod:name&tab=logs`) | CategoryBar (pod phases, node status), ResourceTimeline (`?view=timeline`), Meter, StatusDot, LogViewer, CodeBlock |
 | Many hosts across sites (VM, DB, network) | `obs/Hosts.tsx` (`/observability/hosts`) | PageHeader, EntityDrawer (`?host=id`) | HostNavigator (filters by site / kind), Honeycomb, CategoryBar, Meter top-N lists, Sparkline, Signal |
+| One host and what runs on it (Linux/Windows + Postgres, Redis, MongoDB, Kafka, Elasticsearch, Graylog) | `obs/HostDetail.tsx` (`/observability/hosts/:id?tab=postgres`), panels in `obs/host/panels.tsx` | PageHeader, Tabs built from the exporters `up` finds on the host | TimeSeriesChart `controls={<QueryInspector/>}`, Meter, DataTable (slow queries), LogViewer (Graylog) |
+| Every Postgres / Redis / … across hosts | `obs/host/ServiceView.tsx` (`/observability/hosts?view=services`) | FilterBar (one segment per exporter), DataTable | StatusDot, QueryInspector |
+| Endpoints, TLS certificates, domains (blackbox_exporter, domain_exporter) | `obs/Endpoints.tsx` (`/observability/endpoints?tab=certificates`) | PageHeader, DataTable, EntityDrawer (`?target=`) | CategoryBar (time-left buckets, HTTP phases), Sparkline, StatusDot, DescriptionList |
 | Service catalog and dependencies | `obs/Services.tsx` (`/observability/services`) | PageHeader, StatsRow, DataTable, EntityDrawer (`?service=id`) | ServiceMap, Tree (by team), CategoryBar, StatusDot |
 
 ## Apps and collaboration

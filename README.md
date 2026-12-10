@@ -26,6 +26,20 @@ The guide lives outside the app, as a Claude skill and plain Markdown, readable 
 
 Layout: AppShell (folding sidebar, drawer on mobile), SideNav, Ctrl+K search, notifications, user menu, light/dark.
 
+Infrastructure pages (Hosts, a host's page, Endpoints) are built on real exporter metrics: node_exporter, windows_exporter,
+postgres_exporter, redis_exporter, mongodb_exporter, kafka_exporter, elasticsearch_exporter, Graylog metrics,
+blackbox_exporter and domain_exporter. Each panel's code button shows its PromQL. They read mock data until you point
+them at a Prometheus:
+
+```bash
+PROMETHEUS_TARGET=http://your-prometheus:9090 VITE_PROMETHEUS_URL=/prom npm run dev
+```
+
+Queries live in `src/app/data/exporters.ts`. A host's tabs come from its `up` series: the host is `instance` without the
+port (relabel `instance` to the host name), the exporter is read from `job` by name (`node-exporter`, `pg_exporter`,
+`wmi`… all work; see `techOf`). Graylog search (host Logs tab, Logs page streams) shows the REST request but is not
+wired yet.
+
 ## The kit (`src/primitives`, `src/composites`)
 
 | Layer | Content | Status |

@@ -12,6 +12,10 @@ const ROUTES = [
   '/observability/kubernetes', '/observability/hosts?host=sgp-pg-02',
   '/observability/kubernetes?view=timeline', '/observability/logs?view=patterns', '/observability/services?service=billing',
   '/observability/issues', '/observability/issues/ACME-1F3', '/dashboards/production',
+  '/observability/hosts/sgp-pg-03', '/observability/hosts/sgp-pg-02?tab=postgres', '/observability/hosts/hcm-win-02', '/observability/hosts/sgp-vm-01?tab=kafka',
+  '/observability/hosts/sgp-vm-03?tab=graylog', '/observability/hosts/sgp-pg-04?tab=mongodb', '/observability/hosts/sgp-vm-02?tab=elasticsearch', '/observability/hosts/sgp-sw-01',
+  '/observability/hosts?view=services', '/observability/endpoints', '/observability/endpoints?tab=certificates', '/observability/endpoints?tab=domains',
+  '/observability/endpoints?target=https%3A%2F%2Fbilling.acme.io%2Fhealth', '/observability/logs?stream=61b2a0f3c1e4',
 ]
 
 for (const url of ROUTES) {

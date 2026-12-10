@@ -68,7 +68,7 @@ describe('features', () => {
   it('logs: filtering by a service updates the count', async () => {
     renderAt('/observability/logs?service=billing')
     const desc = await screen.findByText(/matching lines/)
-    const n = Number(desc.textContent!.replace(/\D/g, ''))
+    const n = Number(desc.textContent!.match(/^[\d,]+/)![0].replace(/,/g, ''))
     expect(n).toBeGreaterThan(0)
     expect(n).toBeLessThan(240)
   })

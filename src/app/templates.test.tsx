@@ -26,6 +26,8 @@ const PAGES: [string, string][] = [
   ['/blank', 'Blank page'],
   ['/observability/services', 'Service catalog'],
   ['/observability/kubernetes', 'Kubernetes'],
+  ['/observability/hosts/sgp-pg-03', 'sgp-pg-03'],
+  ['/observability/endpoints', 'Endpoints'],
 ]
 
 describe('templates added in batch D', () => {
@@ -109,6 +111,42 @@ describe('templates added in batch D', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /ConnectionRefusedError/ })).toBeInTheDocument()
     expect(screen.getByText('S1 Critical')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Stack trace' })).toBeInTheDocument()
+  })
+
+  it('host page: one tab per exporter found on the host, none for a host without one', async () => {
+    const { unmount } = renderAt('/observability/hosts/sgp-pg-03')
+    const tabs = await screen.findByRole('tablist', { name: 'Services on sgp-pg-03' })
+    expect(within(tabs).getAllByRole('tab').map((t) => t.textContent)).toEqual(['System', 'PostgreSQL', 'Redis', 'Logs'])
+    unmount()
+    renderAt('/observability/hosts/sgp-sw-01')
+    const only = await screen.findByRole('tablist', { name: 'Services on sgp-sw-01' })
+    expect(within(only).getAllByRole('tab').map((t) => t.textContent)).toEqual(['Checks', 'Logs'])
+    expect(screen.getByText(/No exporter on this host/)).toBeInTheDocument()
+  })
+
+  it('host page: a service that stopped answering says so', async () => {
+    renderAt('/observability/hosts/sgp-pg-02?tab=postgres')
+    expect(await screen.findByText(/The postgres_exporter target is down/)).toBeInTheDocument()
+  })
+
+  it('hosts by service: one table across hosts, filtered by kind', async () => {
+    renderAt('/observability/hosts?view=services')
+    const table = await screen.findByRole('grid', { name: 'Services across hosts' })
+    expect(within(table).getAllByRole('row').length).toBe(15)
+    await userEvent.click(screen.getByRole('radio', { name: /^Redis/ }))
+    expect(within(screen.getByRole('grid', { name: 'Services across hosts' })).getAllByRole('row').length).toBe(5)
+  })
+
+  it('endpoints: certificates sort soonest first and a check opens its drawer', async () => {
+    renderAt('/observability/endpoints?tab=certificates')
+    const table = await screen.findByRole('grid', { name: 'Certificates' })
+    expect(within(within(table).getAllByRole('row')[1]).getByText('grafana.internal.acme.io')).toBeInTheDocument()
+    expect(within(table).getByText('expired 2 d ago')).toBeInTheDocument()
+  })
+
+  it('logs: picking a Graylog stream narrows the lines', async () => {
+    renderAt('/observability/logs?stream=61b2a0f3c1e4')
+    expect(await screen.findByText(/Graylog stream "Production · errors"/)).toBeInTheDocument()
   })
 
   it('dashboard: renders tabs and rows', async () => {
