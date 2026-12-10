@@ -36,7 +36,7 @@ Application frame with sidebar, header, content and footer. The sidebar folds to
 - **Built from:** Drawer, ScrollShadow, Button, tailwind-variants
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ### FloatButton / BackTop
 
@@ -49,7 +49,7 @@ Floating round actions with tooltip and badge, grouped in a corner, plus a back-
 - **Replaces:** AntD FloatButton, AntD FloatButton.Group, AntD BackTop
 - **Built from:** Button, Tooltip, Badge
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** not yet (see the demos in doc.tsx)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ### Masonry
 
@@ -90,7 +90,7 @@ MockupBrowser frames a screenshot or live preview in a browser window. Affix sti
 - **Built from:** semantic tokens, native anchors
 - **Needs:** only HeroUI
 - **Used by blocks:** Changelog, FAQ
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### SideNav
 
@@ -104,7 +104,7 @@ Multi-level sidebar menu with sections, icons, badges, an active item and a fold
 - **Built from:** Link, Disclosure, Button, Chip, Tooltip
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ### Splitter
 
@@ -130,7 +130,7 @@ Layout primitives with the 4px spacing scale: Stack for one-dimensional flow, Gr
 - **Replaces:** AntD Flex, AntD Space, AntD Grid (Row/Col), Tabler grid, Tabler bento grid
 - **Built from:** Tailwind CSS layout, tailwind-variants
 - **Needs:** `tailwind-variants`
-- **Used in the app:** not yet (see the demos in doc.tsx)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ### ThemeSwitcher
 
@@ -143,7 +143,7 @@ Switch between HeroUI’s light and dark default theme or follow the OS. The cho
 - **Replaces:** AntD ConfigProvider (theme algorithm), Tabler color modes
 - **Built from:** useTheme, ToggleButtonGroup, Dropdown, Button, Tooltip
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor), `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 20 more pages
+- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), and 23 more pages
 
 ## Data display
 
@@ -159,7 +159,7 @@ Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) wit
 - **Built from:** Button, CSS scroll-snap, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`
 - **Used by blocks:** Hero / FeatureGrid / Testimonials / CTA
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### ChatMessage
 
@@ -254,7 +254,7 @@ Full-width outcome block for success, failure, info, warning, and 403/404/500 pa
 - **Built from:** Button, Alert, semantic soft colors, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** CookieBanner / TrialEndedBanner
-- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/Inbox.tsx` (/inbox), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/Inbox.tsx` (/inbox), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), and 1 more pages
 
 ### Ribbon
 
@@ -282,7 +282,7 @@ A tinted container for an icon, initials or a number: circle, rounded, square or
 - **Built from:** tailwind-variants, chart palette and semantic tokens
 - **Needs:** `tailwind-variants`
 - **Used by blocks:** EmptyBlock, Hero / FeatureGrid / Testimonials / CTA, StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 1 more pages
+- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), and 6 more pages
 
 ### Signal
 
@@ -308,7 +308,7 @@ A labelled figure with locale-aware formatting, prefix/suffix, count-up animatio
 - **Replaces:** AntD Statistic, AntD Statistic.Countdown (formatting), Tabler countup, Tabler card stats
 - **Built from:** Skeleton, Trending, Intl.NumberFormat
 - **Needs:** `tailwind-variants`, kit `trending`
-- **Used in the app:** `src/app/pages/Files.tsx` (/files), `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
+- **Used in the app:** `src/app/pages/Files.tsx` (/files), `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id), `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ### StatusDot
 
@@ -322,7 +322,7 @@ A colored dot with a label for live states: presence, job state, health. Running
 - **Built from:** semantic tokens, tailwind-variants
 - **Needs:** `tailwind-variants`
 - **Used by blocks:** ChatThread, Invoice, UserCard / UserGrid
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 6 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 8 more pages
 
 ### Steps
 
@@ -336,7 +336,7 @@ Shows where the user is in a sequence: horizontal or vertical, numbered, dot or 
 - **Built from:** semantic tokens, tailwind-variants, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** Wizard
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ### Timeline
 
@@ -363,7 +363,7 @@ Signed percentage change with an arrow. Color follows meaning, not direction: wi
 - **Built from:** @gravity-ui/icons, semantic color tokens
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance)
+- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ## Charts
 
@@ -391,7 +391,7 @@ Series key with dot, line or square swatches, optional values, and toggle button
 - **Replaces:** Tabler legend, chart legends
 - **Built from:** ToggleButton, chart palette tokens
 - **Needs:** only HeroUI
-- **Used in the app:** not yet (see the demos in doc.tsx)
+- **Used in the app:** `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### DonutChart
 
@@ -444,7 +444,7 @@ A word-sized trend without axes on Recharts: line, area or bars, scaled to the d
 - **Built from:** Recharts, chart palette tokens
 - **Needs:** `recharts`, kit `_chart/core`, kit `_chart/recharts`
 - **Used by blocks:** StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Services.tsx` (/observability/services), and 1 more pages
 
 ### UptimeBar
 
@@ -457,7 +457,7 @@ A row of availability bars, one per day, coloured by status with a tooltip each 
 - **Replaces:** Atlassian Statuspage uptime bars, Tabler status page
 - **Built from:** Tooltip, semantic tokens
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/ObsOverview.tsx` (/observability), `src/app/pages/obs/StatusPage.tsx` (/status)
+- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/ObsOverview.tsx` (/observability), `src/app/pages/obs/Services.tsx` (/observability/services), `src/app/pages/obs/StatusPage.tsx` (/status)
 
 ## Inputs & feedback
 
@@ -473,7 +473,7 @@ A one-line announcement across the page or a section: product news, cookie conse
 - **Built from:** CloseButton, Button, Link, semantic soft colors
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** CookieBanner / TrialEndedBanner
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/obs/StatusPage.tsx` (/status), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/obs/StatusPage.tsx` (/status), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Cascader
 
@@ -486,7 +486,7 @@ Pick a value from a hierarchy in cascading columns: each choice opens the next c
 - **Replaces:** AntD Cascader, AntD Cascader showSearch / changeOnSelect / expandTrigger
 - **Built from:** Popover, ListBox, SearchField, Label, Select trigger styles (selectVariants)
 - **Needs:** `@gravity-ui/icons`, kit `_field/picker-field`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### CodeBlock
 
@@ -552,7 +552,7 @@ Password field with show/hide toggle, a five-level strength meter and a checklis
 - **Replaces:** Tabler password strength, AntD Input.Password
 - **Built from:** TextField, InputGroup, Button, Meter, Description, FieldError
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor), `src/app/pages/Settings.tsx` (/settings)
+- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Settings.tsx` (/settings)
 
 ### PhoneInput
 
@@ -591,7 +591,7 @@ Star rating as a keyboard-accessible radio group, with hover preview, clear-on-r
 - **Replaces:** AntD Rate, Tabler star rating
 - **Built from:** Label, @gravity-ui/icons, semantic tokens
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** not yet (see the demos in doc.tsx)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ### SortableList
 
@@ -643,7 +643,7 @@ Type a time segment by segment (HeroUI TimeField) or pick it from hour and minut
 - **Replaces:** AntD TimePicker, AntD TimePicker minuteStep / disabledTime / use12Hours
 - **Built from:** TimeField, Popover, ListBox, Button, @internationalized/date Time
 - **Needs:** `@internationalized/date`, `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Settings.tsx` (/settings), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Settings.tsx` (/settings), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ### Tour
 
@@ -669,7 +669,7 @@ Move items between two lists: check items on either side and send them across. S
 - **Replaces:** AntD Transfer, AntD Transfer showSearch / oneWay
 - **Built from:** ListBox (multiple), Checkbox (indeterminate), SearchField, Button, Label, Description
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### Tree
 
@@ -682,7 +682,7 @@ Hierarchical list with expand/collapse, full keyboard navigation (WAI-ARIA tree)
 - **Replaces:** AntD Tree, AntD DirectoryTree, Tabler file tree
 - **Built from:** Checkbox (indeterminate), @gravity-ui/icons, ARIA tree pattern
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### TreeSelect
 
@@ -723,7 +723,7 @@ An incident from detection to resolution: typed events with icons, who did what,
 - **Replaces:** PagerDuty incident timeline, incident.io timeline, postmortem timelines
 - **Built from:** Avatar, @gravity-ui/icons, semantic tokens
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ### LatencyHeatmap
 

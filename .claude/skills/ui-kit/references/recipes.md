@@ -26,6 +26,7 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Triage alerts, edit rules | `obs/Alerts.tsx` | PageHeader | AlertList / AlertItem, AlertRuleForm in a Modal |
 | Run an incident | `obs/Incidents.tsx` | CommentBox | IncidentTimeline, TimeSeriesChart, DescriptionList |
 | Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, StatusDot |
+| Service catalog (who owns what) | `obs/Services.tsx` (`/observability/services`) | PageHeader, StatsRow, DataTable | Tree (by team), ChartLegend with a share bar, StatusDot |
 
 ## Apps and collaboration
 
@@ -45,7 +46,8 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 |---|---|---|
 | Users table with filters and bulk actions | `Users.tsx` | FilterBar + DataTable (+ EmptyBlock as its empty state), Drawer and Modal for details and invites |
 | A person's page | `Profile.tsx` (`/users/:id`) | ProfileHeader, StatsRow, ActivityFeed, UserGrid |
-| Settings | `Settings.tsx` | SettingsSection + SettingRow (`tone="danger"` for the danger zone) |
+| Settings | `Settings.tsx` | SettingsSection + SettingRow (`tone="danger"` for the danger zone); vertical tabs on desktop, horizontal on phones (`useWide`) |
+| A new empty screen | `Blank.tsx` (`/blank`) | AppLayout, PageHeader, EmptyBlock `dashed` |
 | Billing and invoices | `Billing.tsx` | PlanUsage, PricingTable (current plan), PaymentMethod, Invoice |
 
 ## Public site
@@ -57,9 +59,9 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | FAQ | `site/Marketing.tsx` (`/faq`) | Faq `searchable` `rail` |
 | Changelog | `Changelog.tsx` | Changelog `rail` with an FAQ in `extra` |
 | Checkout | `site/Flows.tsx` (`/checkout`) | Wizard, FormLayout (`id` + `hideActions`), CartSummary, PaymentMethod. **Never collect card numbers in your own form**: use the payment provider's hosted form. |
-| Auth pages | `Auth.tsx` | AuthLayout (+ SocialSignIn) |
+| Auth pages | `Auth.tsx` | AuthLayout (+ SocialSignIn). Variants: illustration half (`/sign-in/illustration`, Shape tiles instead of an image), magic link with resend countdown (`/sign-in/magic-link`), email code (`/verify-email`, InputOTP), lock screen (`/lock`) |
+| Cart | `site/Flows.tsx` (`/cart`) | CartSummary (promo code), EmptyBlock when empty; NumberField per line |
+| About the company | `site/Company.tsx` (`/about`) | Hero, FeatureGrid, UserGrid (`compact` on phones), CallToAction; Grid + Statistic for numbers, Rating `readOnly` |
+| Job listing | `site/Company.tsx` (`/careers`) | FilterBar (segments + selects), EmptyBlock; Stack for each role card |
+| Long legal text | `site/Company.tsx` (`/terms`) | ScrollSpy rail, FloatButtonGroup with BackTop, Rating for feedback |
 | Errors and trial end | `ErrorPages.tsx` (`/404`, `/trial-ended`) | TrialBanner (`state="ended"`) with PricingTable; Result for errors |
-
-## Not covered yet
-
-These templates do not exist: sign-in illustration and magic-link variants, email verification code, lock screen, Cart (CartSummary covers its summary), Job listing, Terms of service, Blank, About, Service catalog. Build them from the closest page above and follow references/extend.md.

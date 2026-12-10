@@ -1,12 +1,14 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, Checkbox, CheckboxGroup, Description, FieldError, Input, Label, ListBox, NumberField, Select, Switch, Tag, TagGroup, TextField } from '@heroui/react'
 import { Time } from '@internationalized/date'
-import { CreditCard, FileText } from '@gravity-ui/icons'
+import { CreditCard, FileText, Globe, Persons, ShoppingCart, TrashBin } from '@gravity-ui/icons'
 import { CartSummary, PaymentMethod } from '../../../blocks/cart-summary/component'
 import { FormLayout, FormSection } from '../../../blocks/form-layout/component'
 import { Wizard } from '../../../blocks/wizard/component'
+import { EmptyBlock } from '../../../blocks/empty-block/component'
 import { Result } from '../../../composites/result/component'
+import { Shape } from '../../../composites/shape/component'
 import { TimePicker } from '../../../composites/time-picker/component'
 import { plans } from '../../data/workspace'
 import { SiteLayout } from '../../layout/SiteLayout'
@@ -312,6 +314,94 @@ export function Onboarding() {
         </Wizard>
         </div>
       )}
+    </SiteLayout>
+  )
+}
+
+interface CartItem {
+  id: string
+  name: string
+  description: string
+  unit: number
+  unitLabel: string
+  qty: number
+  icon: ReactNode
+}
+
+const CART: CartItem[] = [
+  { id: 'seats', name: 'Team seats', description: 'Named people who can sign in.', unit: 39, unitLabel: 'seat / month', qty: 12, icon: <Persons /> },
+  { id: 'logs', name: 'Log retention pack', description: '+100 GB a month kept for 30 days.', unit: 60, unitLabel: 'pack / month', qty: 2, icon: <FileText /> },
+  { id: 'status', name: 'Custom status page domain', description: 'status.yourcompany.com with TLS.', unit: 15, unitLabel: 'domain / month', qty: 1, icon: <Globe /> },
+]
+
+/** Cart: add-ons with quantities and remove, an order summary with a promo code, then on to checkout. */
+export function Cart() {
+  const navigate = useNavigate()
+  const [items, setItems] = useState(CART)
+  const setQty = (id: string, qty: number) => setItems((list) => list.map((i) => (i.id === id ? { ...i, qty } : i)))
+  const remove = (id: string) => setItems((list) => list.filter((i) => i.id !== id))
+  const [promo, setPromo] = useState(false)
+  const subtotal = items.reduce((a, i) => a + i.unit * i.qty, 0)
+  return (
+    <SiteLayout>
+      <div className="mx-auto max-w-5xl px-4 py-10">
+        <h1 className="mb-6 text-3xl font-semibold tracking-tight">Your cart</h1>
+        {items.length === 0 ? (
+          <EmptyBlock
+            icon={<ShoppingCart />}
+            title="Your cart is empty"
+            description="Add seats or add-ons from the pricing page."
+            actions={<Button onPress={() => navigate('/pricing')}>See pricing</Button>}
+          />
+        ) : (
+          <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
+            <ul className="flex flex-col divide-y divide-separator rounded-2xl border border-separator" aria-label="Items in your cart">
+              {items.map((i) => (
+                <li key={i.id} className="flex flex-wrap items-center gap-4 p-4">
+                  <Shape color="accent">{i.icon}</Shape>
+                  <span className="flex min-w-0 flex-1 basis-48 flex-col">
+                    <span className="font-medium">{i.name}</span>
+                    <span className="text-sm text-muted">{i.description}</span>
+                    <span className="text-sm text-muted tabular-nums">
+                      {money(i.unit)} per {i.unitLabel}
+                    </span>
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <NumberField aria-label={`${i.name} quantity`} value={i.qty} onChange={(v) => setQty(i.id, v)} minValue={1} maxValue={500} className="w-32">
+                      <NumberField.Group>
+                        <NumberField.DecrementButton />
+                        <NumberField.Input />
+                        <NumberField.IncrementButton />
+                      </NumberField.Group>
+                    </NumberField>
+                    <span className="w-20 text-end font-medium tabular-nums">{money(i.unit * i.qty)}</span>
+                    <Button isIconOnly variant="tertiary" size="sm" aria-label={`Remove ${i.name}`} onPress={() => remove(i.id)}>
+                      <TrashBin />
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-3 lg:sticky lg:top-24">
+              <CartSummary
+                lines={items.map((i) => ({ id: i.id, label: i.name, detail: `${money(i.unit)} × ${i.qty}`, amount: i.unit * i.qty }))}
+                discounts={promo ? [{ id: 'promo', label: 'ONCALL20 (20% off)', amount: -Math.round(subtotal * 0.2) }] : []}
+                tax={{ label: 'Tax (10%)', amount: Math.round(subtotal * (promo ? 0.8 : 1) * 10) / 100 }}
+                totalLabel="Total per month"
+                onApplyPromo={(code) => {
+                  if (code.trim().toUpperCase() !== 'ONCALL20') return 'That code is not valid. Try ONCALL20.'
+                  setPromo(true)
+                  return undefined
+                }}
+                note="Billed monthly. Change quantities any time; we prorate the difference."
+              />
+              <Button fullWidth onPress={() => navigate('/checkout')}>
+                Continue to checkout
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
     </SiteLayout>
   )
 }

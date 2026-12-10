@@ -41,6 +41,7 @@ import { SettingRow, SettingsSection } from '../../blocks/settings-section/compo
 import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
 import { me } from '../data/people'
 import { ago, relative } from '../data/seed'
+import { useWide } from '../useWide'
 import { AppLayout } from '../layout/AppLayout'
 
 const TIMEZONES = ['Asia/Ho_Chi_Minh', 'Asia/Singapore', 'Europe/Berlin', 'America/New_York', 'UTC']
@@ -452,13 +453,15 @@ const TABS = [
 ]
 
 export function Settings() {
+  const wide = useWide()
   return (
     <AppLayout crumbs={[{ label: 'Admin' }, { label: 'Settings' }]}>
       <PageHeader pretitle="Admin" title="Settings" description="Your account and the Acme workspace." />
       <Card>
         <Card.Content>
-          <Tabs defaultSelectedKey="general" orientation="vertical" className="flex flex-col gap-6 md:flex-row">
-            <Tabs.ListContainer className="md:w-48 md:shrink-0">
+          {/* Vertical rail on desktop; a horizontal, scrolling tab row on phones. */}
+          <Tabs defaultSelectedKey="general" orientation={wide ? 'vertical' : 'horizontal'} className="flex min-w-0 flex-col gap-6 md:flex-row">
+            <Tabs.ListContainer className="min-w-0 md:w-48 md:shrink-0">
               <Tabs.List aria-label="Settings sections">
                 {TABS.map((t) => (
                   <Tabs.Tab key={t.id} id={t.id}>

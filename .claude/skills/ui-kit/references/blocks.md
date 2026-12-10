@@ -26,7 +26,7 @@ Global search for an app header: a trigger with the Ctrl/⌘+K hint opens a dial
 - **Replaces:** shadcn Command / command menu, Tabler search, Tailwind Plus command palettes
 - **Built from:** Modal, SearchField, ListBox, Kbd, Button
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ### Footer
 
@@ -39,7 +39,7 @@ Site footer: brand and a short blurb, link columns, and a bottom line for copyri
 - **Replaces:** Tailwind Plus footers, Tabler footer
 - **Built from:** Link
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Navbar
 
@@ -52,7 +52,7 @@ Top bar for public pages: brand, primary links with the current page marked, and
 - **Replaces:** Tailwind Plus navbars, Tabler navbar, AntD Layout.Header
 - **Built from:** Link, Button
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### PageHeader
 
@@ -65,7 +65,7 @@ The top of every page: optional breadcrumbs, a pretitle, the h1, a description a
 - **Replaces:** Tabler page header, Tailwind Plus page headings, AntD PageHeader
 - **Built from:** Breadcrumbs, Button
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 15 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 17 more pages
 
 ### SidebarLayout
 
@@ -78,7 +78,7 @@ The whole frame of a signed-in app in one block: folding sidebar with nav sectio
 - **Replaces:** shadcn sidebar blocks, Tabler vertical layout, Tailwind Plus sidebar application shells
 - **Built from:** AppShell, SideNav, Breadcrumbs
 - **Needs:** kit `composites/app-shell`, kit `composites/side-nav`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ### UserMenu / NotificationMenu
 
@@ -91,7 +91,7 @@ The two menus at the end of an app header: the account menu (avatar, name, role;
 - **Replaces:** Tabler user and notification dropdowns, Tailwind Plus profile dropdowns
 - **Built from:** Dropdown, Avatar, Badge, Button
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 18 more pages
 
 ## Data
 
@@ -132,7 +132,7 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### EmptyBlock
 
@@ -145,7 +145,7 @@ What a section shows before it has data: an icon, what will appear here, and the
 - **Replaces:** Tailwind Plus empty states, Tabler empty, AntD Empty
 - **Built from:** Card, Shape, Button
 - **Needs:** kit `composites/shape`
-- **Used in the app:** `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Blank.tsx` (/blank), `src/app/pages/Users.tsx` (/users), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ### FilterBar
 
@@ -158,7 +158,7 @@ The row of controls above a list or table: a status switch with counts, search, 
 - **Replaces:** Tailwind Plus filters, Tabler table toolbar, AntD Table filter bar
 - **Built from:** SearchField, Select, ToggleButtonGroup, Button
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Users.tsx` (/users)
+- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ### KanbanBoard
 
@@ -184,7 +184,7 @@ A row of KPI cards: label, value, change against the previous period, an optiona
 - **Replaces:** Tailwind Plus stats, Tabler stat cards, AntD Statistic in Card
 - **Built from:** Card, Shape, Sparkline, Trending
 - **Needs:** `@gravity-ui/icons`, kit `composites/shape`, kit `composites/sparkline`, kit `composites/trending`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance)
+- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### TaskList
 
@@ -212,7 +212,7 @@ The frame of sign-in, sign-up, password reset and verification pages: brand and 
 - **Replaces:** Tabler sign-in, sign-up, forgot password, Tailwind Plus sign-in and registration, Sign in (cover) / Sign in (illustration)
 - **Built from:** Card, Link, Button, Separator
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor)
+- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock)
 
 ### CommentBox
 
@@ -238,7 +238,7 @@ A form page or panel: title and purpose, sections of fields (one or two columns)
 - **Replaces:** Tailwind Plus form layouts, Tabler forms, AntD Form layout
 - **Built from:** Form, Card, Alert, Button, Separator
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ### SettingsSection
 
@@ -264,7 +264,7 @@ A multi-step flow: progress steps, the current step in a card titled after it, a
 - **Replaces:** Tabler wizard, Tailwind Plus step forms, AntD Steps + Form
 - **Built from:** Steps, Card, Button
 - **Needs:** kit `composites/steps`
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ## Commerce
 
@@ -279,7 +279,7 @@ The two halves of a checkout: an order summary with lines, discounts, tax, total
 - **Replaces:** Tailwind Plus checkout and order summaries, Tabler cart, Stripe-style saved payment methods
 - **Built from:** RadioGroup, TextField, Form, Button, Separator
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
 
 ### Invoice
 
@@ -424,7 +424,7 @@ People as cards: avatar, name linked to the profile, title, tags and presence, w
 - **Replaces:** Tailwind Plus grid lists, Tabler user cards, AntD Card.Meta with Avatar
 - **Built from:** Card, Avatar, Chip, Link, StatusDot
 - **Needs:** kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile)
+- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
 
 ## Marketing
 
@@ -439,7 +439,7 @@ The sections of a landing page, to stack in order: Hero (eyebrow, headline, acti
 - **Replaces:** Tailwind Plus hero, logo cloud, feature, testimonial and CTA sections, HeroUI Pro marketing blocks
 - **Built from:** Card, Chip, Avatar, Shape, Carousel
 - **Needs:** kit `composites/carousel`, kit `composites/shape`
-- **Used in the app:** `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ## Notices
 
@@ -454,7 +454,7 @@ Notices about the account or the visit. CookieBanner asks for consent with "Reje
 - **Replaces:** Tailwind Plus banners and cookie notices, Tabler trial ended page, AntD Alert banner
 - **Built from:** Banner, Result, Card, Button, Link
 - **Needs:** kit `composites/banner`, kit `composites/result`
-- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### OnboardingChecklist
 

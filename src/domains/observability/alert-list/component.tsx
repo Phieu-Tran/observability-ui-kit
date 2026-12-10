@@ -27,9 +27,10 @@ const ago = (d: Date, now = Date.now()) => {
 /** One alert as a HeroUI Alert with acknowledge, silence (for a duration) and resolve (with a confirm). */
 export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; onChange: (a: AlertItemData) => void; now?: number }) {
   return (
-    <Alert status={a.state === 'resolved' ? 'success' : STATUS[a.severity]}>
+    <Alert status={a.state === 'resolved' ? 'success' : STATUS[a.severity]} className="flex-wrap">
       <Alert.Indicator />
-      <Alert.Content>
+      {/* The basis lets the actions wrap under the text on narrow screens instead of squeezing it. */}
+      <Alert.Content className="min-w-0 basis-56">
         <Alert.Title className="flex flex-wrap items-center gap-2">
           {a.title}
           <Chip size="sm" variant="soft">
@@ -54,7 +55,7 @@ export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; o
         </Alert.Description>
       </Alert.Content>
       {a.state !== 'resolved' && (
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="ms-auto flex shrink-0 flex-wrap gap-2">
           {a.state === 'firing' && (
             <Button size="sm" variant="tertiary" onPress={() => onChange({ ...a, state: 'acknowledged' })}>
               Acknowledge

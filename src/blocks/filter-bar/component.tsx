@@ -52,7 +52,7 @@ export function FilterBar({ search, segments, filters, onClear, isFiltered, end,
             const next = [...k][0]
             if (next !== undefined) segments.onChange(String(next))
           }}
-          className="self-start overflow-x-auto"
+          className="max-w-full justify-start self-start overflow-x-auto"
         >
           {segments.options.map((o, i) => (
             <ToggleButton key={o.id} id={o.id}>

@@ -1,7 +1,10 @@
 import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
 import { RouterProvider, Toast } from '@heroui/react'
 import type { ReactNode } from 'react'
-import { ForgotPassword, SignIn, SignUp, TwoFactor } from './app/pages/Auth'
+import { ForgotPassword, LockScreen, MagicLink, SignIn, SignInIllustration, SignUp, TwoFactor, VerifyEmail } from './app/pages/Auth'
+import { Blank } from './app/pages/Blank'
+import { About, Careers, Terms } from './app/pages/site/Company'
+import { ServiceCatalog } from './app/pages/obs/Services'
 import { Billing, Invoice } from './app/pages/Billing'
 import { CalendarPage } from './app/pages/CalendarPage'
 import { Changelog } from './app/pages/Changelog'
@@ -13,7 +16,7 @@ import { Tasks } from './app/pages/Tasks'
 import { Alerts } from './app/pages/obs/Alerts'
 import { AnalyticsDashboard } from './app/pages/dashboards/Analytics'
 import { Faq, Landing, Pricing } from './app/pages/site/Marketing'
-import { Checkout, Onboarding } from './app/pages/site/Flows'
+import { Cart, Checkout, Onboarding } from './app/pages/site/Flows'
 import { CrmDashboard } from './app/pages/dashboards/Crm'
 import { FinanceDashboard } from './app/pages/dashboards/Finance'
 import { IncidentDetail, IncidentList } from './app/pages/obs/Incidents'
@@ -93,6 +96,16 @@ export function AppRoutes() {
       <Route path="/sign-up" element={<SignUp />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/two-factor" element={<TwoFactor />} />
+      <Route path="/sign-in/illustration" element={<SignInIllustration />} />
+      <Route path="/sign-in/magic-link" element={<MagicLink />} />
+      <Route path="/verify-email" element={<VerifyEmail />} />
+      <Route path="/lock" element={<LockScreen />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/blank" element={<Blank />} />
+      <Route path="/observability/services" element={<ServiceCatalog />} />
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/500" element={<ServerErrorPage />} />
       <Route path="/maintenance" element={<MaintenancePage />} />

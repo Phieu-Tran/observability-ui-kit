@@ -8,6 +8,7 @@ const ROUTES = [
   '/users', '/users/u5', '/profile', '/settings', '/billing', '/billing/invoices/INV-2026-012', '/changelog',
   '/landing', '/pricing', '/faq', '/checkout', '/onboarding',
   '/sign-in', '/sign-up', '/forgot-password', '/two-factor', '/404', '/500', '/maintenance', '/trial-ended', '/search?q=checkout', '/tasks?view=list',
+  '/sign-in/illustration', '/sign-in/magic-link', '/verify-email', '/lock', '/cart', '/careers', '/terms', '/about', '/blank', '/observability/services',
 ]
 
 for (const url of ROUTES) {

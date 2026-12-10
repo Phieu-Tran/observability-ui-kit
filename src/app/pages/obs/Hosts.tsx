@@ -33,6 +33,8 @@ export function Hosts() {
         title="Hosts"
         description={`${list.length} nodes · ${list.reduce((a, h) => a + h.pods, 0)} pods`}
         actions={
+          // Scrolls sideways on phones instead of pushing the page wider.
+          <div className="max-w-full overflow-x-auto">
           <ToggleButtonGroup aria-label="Zone" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[zone]} onSelectionChange={(k) => setZone(String([...k][0]))}>
             {['all', ...zones].map((z, i) => (
               <ToggleButton key={z} id={z}>
@@ -41,6 +43,7 @@ export function Hosts() {
               </ToggleButton>
             ))}
           </ToggleButtonGroup>
+          </div>
         }
       />
       <div className="grid gap-4 lg:grid-cols-4">
@@ -65,7 +68,7 @@ export function Hosts() {
         <Card.Content>
           <Table variant="secondary">
             <Table.ScrollContainer>
-              <Table.Content aria-label="Hosts" className="min-w-[680px]">
+              <Table.Content aria-label="Hosts" className="min-w-[820px]">
                 <Table.Header>
                   <Table.Column isRowHeader>Host</Table.Column>
                   <Table.Column>Zone</Table.Column>
@@ -78,8 +81,8 @@ export function Hosts() {
                 <Table.Body>
                   {list.map((h) => (
                     <Table.Row key={h.id} id={h.id}>
-                      <Table.Cell className="font-mono text-sm">{h.id}</Table.Cell>
-                      <Table.Cell className="text-sm">{h.zone}</Table.Cell>
+                      <Table.Cell className="font-mono text-sm whitespace-nowrap">{h.id}</Table.Cell>
+                      <Table.Cell className="text-sm whitespace-nowrap">{h.zone}</Table.Cell>
                       <Table.Cell>
                         <Gauge label={`${h.id} CPU`} value={h.cpu} />
                       </Table.Cell>

@@ -17,7 +17,7 @@ export interface SettingsSectionProps {
 export function SettingsSection({ title, description, children, footer, tone = 'default', className }: SettingsSectionProps) {
   const danger = tone === 'danger'
   return (
-    <section aria-label={title} className={['grid gap-4 py-6 first:pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]', className].filter(Boolean).join(' ')}>
+    <section aria-label={title} className={['grid grid-cols-[minmax(0,1fr)] gap-4 py-6 first:pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]', className].filter(Boolean).join(' ')}>
       <div className="flex flex-col gap-1">
         <h2 className={`font-semibold ${danger ? 'text-danger' : ''}`}>{title}</h2>
         {description && <p className="text-sm text-muted">{description}</p>}

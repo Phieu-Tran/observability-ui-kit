@@ -43,7 +43,9 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
   }, [slidesPerView])
 
   const last = Math.max(0, n - perView)
-  const overlay = perView === 1
+  // Arrows float over the slide only for one-up carousels (images). Text carousels that collapse to one slide on phones
+  // keep the arrows in the controls row, where they never cover words.
+  const overlay = slidesPerView === 1
 
   const goTo = useCallback(
     (i: number) => {

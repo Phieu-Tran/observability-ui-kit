@@ -63,7 +63,7 @@ export function SearchResults({ query, results, types, activeType = 'all', onTyp
             const next = [...k][0]
             if (next !== undefined) onTypeChange(String(next))
           }}
-          className="self-start overflow-x-auto"
+          className="max-w-full justify-start self-start overflow-x-auto"
         >
           {[{ id: 'all', label: 'All' }, ...types].map((t, i) => (
             <ToggleButton key={t.id} id={t.id}>

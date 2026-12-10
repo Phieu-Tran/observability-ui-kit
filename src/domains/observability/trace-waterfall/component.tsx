@@ -57,11 +57,12 @@ export function TraceWaterfall({ spans, selectedId, onSelect, serviceSlot, 'aria
           </li>
         ))}
       </ul>
+      {/* Phones show only the start and end of the axis; the middle ticks would overlap. */}
       <div className="grid grid-cols-[minmax(10rem,14rem)_1fr] gap-3 text-xs text-muted" aria-hidden>
         <span>Span</span>
         <div className="relative h-4">
           {ticks.map((v, i) => (
-            <span key={i} className={`absolute whitespace-nowrap tabular-nums ${i === 0 ? '' : i === 4 ? '-translate-x-full' : '-translate-x-1/2'}`} style={{ left: `${i * 25}%` }}>
+            <span key={i} className={`absolute whitespace-nowrap tabular-nums ${i === 0 ? '' : i === 4 ? '-translate-x-full' : 'hidden -translate-x-1/2 sm:inline'}`} style={{ left: `${i * 25}%` }}>
               {v} ms
             </span>
           ))}

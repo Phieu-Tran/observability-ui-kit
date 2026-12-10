@@ -31,14 +31,14 @@ export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, hei
   return (
     <div className={`flex flex-col gap-1 ${className ?? ''}`}>
       <div
-        className="flex items-stretch gap-[2px]"
+        className="flex items-stretch gap-px sm:gap-[2px]"
         style={{ height }}
         role="img"
         aria-label={`${name}: ${pct}% uptime over ${data.length} days${bad ? `, ${bad} day${bad === 1 ? '' : 's'} with an outage` : ''}`}
       >
         {data.map((v, i) => (
           <Tooltip key={i} delay={0} closeDelay={0}>
-            <span className={`min-w-[2px] flex-1 rounded-[2px] ${v >= good ? 'bg-success' : v >= warn ? 'bg-warning' : 'bg-danger'}`} aria-hidden />
+            <span className={`min-w-px flex-1 rounded-[2px] ${v >= good ? 'bg-success' : v >= warn ? 'bg-warning' : 'bg-danger'}`} aria-hidden />
             <Tooltip.Content>
               <p className="text-xs">{label(i, v)}</p>
             </Tooltip.Content>

@@ -15,7 +15,7 @@ const NAV = [
 
 const FOOTER = [
   { title: 'Product', links: [{ label: 'Overview', href: '/landing' }, { label: 'Pricing', href: '/pricing' }, { label: 'Changelog', href: '/changelog' }, { label: 'Status', href: '/status' }] },
-  { title: 'Company', links: [{ label: 'FAQ', href: '/faq' }, { label: 'Sign in', href: '/sign-in' }, { label: 'Start free', href: '/onboarding' }] },
+  { title: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Careers', href: '/careers' }, { label: 'Terms', href: '/terms' }, { label: 'FAQ', href: '/faq' }, { label: 'Sign in', href: '/sign-in' }, { label: 'Start free', href: '/onboarding' }] },
   { title: 'Kit', links: [{ label: 'Component library', href: '/kit' }, { label: 'Getting started', href: '/kit/getting-started' }] },
 ]
 

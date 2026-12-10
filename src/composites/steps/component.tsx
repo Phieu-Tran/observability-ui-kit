@@ -95,15 +95,16 @@ export function Steps({ items, current, orientation = 'horizontal', variant = 'd
             {variant === 'dot' ? null : it.icon ?? (status === 'finish' ? <Check className="size-4" /> : status === 'error' ? <Xmark className="size-4" /> : i + 1)}
           </span>
         )
+        // On phones a horizontal row keeps only the current step's title; the others stay in each step's label.
         const text = (
-          <span className="flex min-w-0 flex-col pt-1">
+          <span className={`${orientation === 'horizontal' && i !== current ? 'hidden sm:flex' : 'flex'} min-w-0 flex-col pt-1`}>
             <span className={s.title()}>{it.title}</span>
             {it.description && <span className={s.desc()}>{it.description}</span>}
           </span>
         )
         const label = `${typeof it.title === 'string' ? it.title : `Step ${i + 1}`}, ${status === 'finish' ? 'completed' : status === 'process' ? 'current' : status === 'error' ? 'error' : 'not started'}`
         return (
-          <li key={i} className={s.item()} aria-current={i === current ? 'step' : undefined}>
+          <li key={i} className={s.item({ className: orientation === 'horizontal' && i === current ? 'max-sm:flex-none' : undefined })} aria-current={i === current ? 'step' : undefined}>
             {orientation === 'vertical' && i < items.length - 1 && <span className={s.line()} aria-hidden />}
             {onChange && !it.disabled ? (
               <button type="button" className={s.button()} onClick={() => onChange(i)} aria-label={label}>

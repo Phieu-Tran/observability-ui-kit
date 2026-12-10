@@ -5,6 +5,8 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 ## Unreleased
 
 ### Added
+- Templates, batch D (all 53 built): Sign in (illustration), Sign in (magic link), Verification code, Lock screen, Cart, Job listing (`/careers`), Terms of service, Blank, About, Service catalog (`/observability/services`). Linked from the nav, `/kit/templates` and the site footer; covered by unit tests and `e2e/app.spec.ts`.
+- FloatButton / BackTop, Stack / Grid, ChartLegend, Rating and Tree are now used in app pages (Terms, About, Careers, Service catalog).
 - `npm run kit:add -- <slug...> --to <project>`: copies blocks and components into another project with every kit folder they need, writes `kit.css` (chart palette) and `KIT.md` (source commit), and prints the packages to install. Checked on a fresh Vite project (strict TypeScript, renders without errors).
 - Layer 3 blocks (`src/blocks`), first 14: SidebarLayout, Navbar, Footer, PageHeader, CommandPalette, UserMenu / NotificationMenu, StatsRow, ChartCard, DataTable, FilterBar, ActivityFeed, TaskList, KanbanBoard, EmptyBlock. Each has a page under `/kit/blocks`, tests, and a generated entry in `references/blocks.md`. The app now uses them: AppLayout and SiteLayout are blocks filled with app data, the dashboards, Users, Profile and Tasks (new List view) are assembled from them.
 - Blocks, forms and commerce: SettingsSection, FormLayout, Wizard, AuthLayout, CommentBox, PricingTable, PlanUsage, Invoice, CartSummary / PaymentMethod. Settings, Checkout, Onboarding, the auth pages, Billing, Invoice, Pricing, Incidents and Chat use them.
@@ -12,6 +14,9 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - Pages: Search (`/search`, reached from "See all results" in the header search), Trial ended (`/trial-ended`), Tasks list view (`/tasks?view=list`); a cookie consent banner on public pages.
 - Kit search (Ctrl+K in `/kit`) finds components and blocks, not only primitives.
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
+
+### Fixed
+- 375 px review of every page: AlertItem actions wrap under the text; FilterBar and SearchResults segments scroll from the start instead of being cut on the left; PageHeader actions no longer widen the page; SettingsSection grid no longer overflows; UptimeBar fits 90 days on a phone; TaskList meta wraps under the title; Steps shows only the current title on phones; TraceWaterfall drops the middle axis ticks on phones; Carousel keeps arrows in the controls row when a multi-slide carousel collapses to one slide; SocialSignIn buttons fill their cells; Settings tabs go horizontal on phones; Hosts table and zone switch scroll inside their cards.
 
 ## 0.4.0 · 2026-12-10
 

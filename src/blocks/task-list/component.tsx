@@ -35,8 +35,8 @@ const TONE = { low: 'default', medium: 'accent', high: 'warning', urgent: 'dange
 
 function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProps['onToggle']; actions?: TaskListProps['actions'] }) {
   return (
-    <li className="flex items-start gap-3 border-b border-separator py-2.5 last:border-b-0">
-      <Checkbox isSelected={Boolean(t.done)} onChange={(v) => onToggle(t.id, v)} className="mt-0.5 min-w-0 flex-1">
+    <li className="flex flex-wrap items-start gap-x-3 gap-y-1 border-b border-separator py-2.5 last:border-b-0">
+      <Checkbox isSelected={Boolean(t.done)} onChange={(v) => onToggle(t.id, v)} className="mt-0.5 min-w-0 flex-1 basis-52">
         <Checkbox.Content>
           <Checkbox.Control>
             <Checkbox.Indicator />
@@ -44,7 +44,7 @@ function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProp
           <Label className={t.done ? 'text-muted line-through' : undefined}>{t.title}</Label>
         </Checkbox.Content>
       </Checkbox>
-      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+      <div className="ms-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5">
         {t.tags?.map((g) => (
           <Chip key={g} size="sm" variant="secondary" className="hidden sm:inline-flex">
             {g}

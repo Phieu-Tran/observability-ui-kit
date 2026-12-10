@@ -74,7 +74,7 @@ export function SocialSignIn({ providers, onSelect, dividerText = 'or' }: Social
     <>
       <div className={`grid gap-2 ${providers.length > 1 ? 'grid-cols-2' : ''}`}>
         {providers.map((p) => (
-          <Button key={p.id} variant="secondary" onPress={() => onSelect(p.id)}>
+          <Button key={p.id} variant="secondary" fullWidth onPress={() => onSelect(p.id)}>
             {p.icon}
             {p.label}
           </Button>

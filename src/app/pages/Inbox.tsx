@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, TextArea, TextField, Tooltip, toast } from '@heroui/react'
 import { Archive, ArrowShapeTurnUpLeft, Envelope, PencilToSquare, Star, StarFill, TrashBin } from '@gravity-ui/icons'
 import { Result } from '../../composites/result/component'
@@ -8,19 +8,8 @@ import { MailList } from '../../blocks/mail-list/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { relative } from '../data/seed'
 import { mails as seed, type Mail } from '../data/workspace'
+import { useWide } from '../useWide'
 import { AppLayout } from '../layout/AppLayout'
-
-/** Side by side from the md breakpoint, stacked on phones. */
-function useWide(query = '(min-width: 768px)') {
-  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia(query).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(query)
-    const on = () => setWide(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [query])
-  return wide
-}
 
 const FOLDERS = [
   { id: 'inbox', label: 'Inbox' },
