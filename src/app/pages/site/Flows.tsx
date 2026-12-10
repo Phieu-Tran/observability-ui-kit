@@ -1,30 +1,17 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, Card, Checkbox, CheckboxGroup, Description, FieldError, Form, Input, Label, ListBox, NumberField, Radio, RadioGroup, Select, Separator, Switch, Tag, TagGroup, TextField } from '@heroui/react'
+import { Button, Checkbox, CheckboxGroup, Description, FieldError, Input, Label, ListBox, NumberField, Select, Switch, Tag, TagGroup, TextField } from '@heroui/react'
 import { Time } from '@internationalized/date'
 import { CreditCard, FileText } from '@gravity-ui/icons'
+import { CartSummary, PaymentMethod } from '../../../blocks/cart-summary/component'
+import { FormLayout, FormSection } from '../../../blocks/form-layout/component'
+import { Wizard } from '../../../blocks/wizard/component'
 import { Result } from '../../../composites/result/component'
-import { Steps } from '../../../composites/steps/component'
 import { TimePicker } from '../../../composites/time-picker/component'
 import { plans } from '../../data/workspace'
 import { SiteLayout } from '../../layout/SiteLayout'
 
 const money = (v: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(v)
-
-function WizardFrame({ steps, current, title, children, footer }: { steps: string[]; current: number; title: string; children: ReactNode; footer: ReactNode }) {
-  return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10">
-      <Steps aria-label={`${title} progress`} current={current} items={steps.map((s) => ({ title: s }))} />
-      <Card>
-        <Card.Header>
-          <Card.Title>{steps[current] ?? 'Done'}</Card.Title>
-        </Card.Header>
-        <Card.Content className="flex flex-col gap-5">{children}</Card.Content>
-        <Card.Footer className="justify-between gap-2">{footer}</Card.Footer>
-      </Card>
-    </div>
-  )
-}
 
 /** Checkout: plan and seats, billing details, payment method (saved card or invoice), then confirmation. */
 export function Checkout() {
@@ -43,26 +30,11 @@ export function Checkout() {
   const STEPS = ['Plan', 'Billing details', 'Payment', 'Done']
 
   const summary = (
-    <aside aria-label="Order summary" className="flex flex-col gap-2 rounded-2xl bg-surface-secondary p-4 text-sm">
-      <span className="font-medium">
-        {plan.name} · {seats} seats · {yearly ? 'yearly' : 'monthly'}
-      </span>
-      <span className="flex justify-between text-muted">
-        <span>
-          {money(unit)} × {seats} seats{yearly ? ' × 12 months' : ''}
-        </span>
-        <span className="tabular-nums">{money(subtotal)}</span>
-      </span>
-      <span className="flex justify-between text-muted">
-        <span>Tax (10%)</span>
-        <span className="tabular-nums">{money(tax)}</span>
-      </span>
-      <Separator />
-      <span className="flex justify-between font-semibold">
-        <span>Due today</span>
-        <span className="tabular-nums">{money(subtotal + tax)}</span>
-      </span>
-    </aside>
+    <CartSummary
+      lines={[{ id: plan.id, label: `${plan.name} · ${seats} seats · ${yearly ? 'yearly' : 'monthly'}`, detail: `${money(unit)} × ${seats} seats${yearly ? ' × 12 months' : ''}`, amount: subtotal }]}
+      tax={{ label: 'Tax (10%)', amount: tax }}
+      totalLabel="Due today"
+    />
   )
 
   return (
@@ -77,21 +49,16 @@ export function Checkout() {
           />
         </div>
       ) : (
-        <WizardFrame
-          title="Checkout"
+        <div className="mx-auto max-w-3xl px-4 py-10">
+        <Wizard
+          aria-label="Checkout progress"
           steps={STEPS}
           current={step}
-          footer={
-            <>
-              <Button variant="secondary" onPress={() => (step ? setStep(step - 1) : navigate('/pricing'))}>
-                {step ? 'Back' : 'Back to pricing'}
-              </Button>
-              {/* A fresh button per step: otherwise the click that leaves step 0 lands on step 1's submit button. */}
-              <Button key={step} type={step === 1 ? 'submit' : 'button'} form={step === 1 ? 'billing-form' : undefined} onPress={step === 1 ? undefined : () => setStep(step + 1)}>
-                {step === 2 ? `Pay ${money(subtotal + tax)}` : 'Continue'}
-              </Button>
-            </>
-          }
+          onBack={() => (step ? setStep(step - 1) : navigate('/pricing'))}
+          backLabel={step ? 'Back' : 'Back to pricing'}
+          onNext={() => setStep(step + 1)}
+          nextFormId={step === 1 ? 'billing-form' : undefined}
+          nextLabel={step === 2 ? `Pay ${money(subtotal + tax)}` : 'Continue'}
         >
           {step === 0 && (
             <>
@@ -118,16 +85,16 @@ export function Checkout() {
             </>
           )}
           {step === 1 && (
-            <Form
+            <FormLayout
               id="billing-form"
-              className="flex flex-col gap-4"
-              onSubmit={(e) => {
-                e.preventDefault()
-                setCompany(String(new FormData(e.currentTarget).get('company')))
+              card={false}
+              hideActions
+              onSubmit={(data) => {
+                setCompany(String(data.get('company')))
                 setStep(2)
               }}
             >
-              <div className="grid gap-4 sm:grid-cols-2">
+              <FormSection title="Company" columns={2}>
                 <TextField name="company" defaultValue={company} isRequired>
                   <Label>Company</Label>
                   <Input />
@@ -137,14 +104,14 @@ export function Checkout() {
                   <Label>VAT / tax ID</Label>
                   <Input placeholder="Optional" />
                 </TextField>
-              </div>
-              <TextField name="email" type="email" defaultValue="billing@acme.io" isRequired>
-                <Label>Billing email</Label>
-                <Input />
-                <Description>Invoices and receipts go here.</Description>
-                <FieldError />
-              </TextField>
-              <div className="grid gap-4 sm:grid-cols-2">
+                <TextField name="email" type="email" defaultValue="billing@acme.io" isRequired className="sm:col-span-2">
+                  <Label>Billing email</Label>
+                  <Input />
+                  <Description>Invoices and receipts go here.</Description>
+                  <FieldError />
+                </TextField>
+              </FormSection>
+              <FormSection title="Address" columns={2}>
                 <Select defaultValue="VN" isRequired fullWidth>
                   <Label>Country</Label>
                   <Select.Trigger>
@@ -172,37 +139,25 @@ export function Checkout() {
                   <Input />
                   <FieldError />
                 </TextField>
-              </div>
-            </Form>
+              </FormSection>
+            </FormLayout>
           )}
           {step === 2 && (
             <>
-              <RadioGroup value={pay} onChange={setPay} aria-label="Payment method">
-                {[
-                  ['card', <CreditCard key="c" />, 'Visa •• 4242', 'The card on file for this workspace · expires 08/28'],
-                  ['invoice', <FileText key="i" />, 'Pay by invoice', 'Net 30 by bank transfer · for 10 seats or more'],
-                ].map(([id, icon, title, desc]) => (
-                  <Radio key={String(id)} value={String(id)} isDisabled={id === 'invoice' && seats < 10} className="rounded-2xl border border-separator p-3 data-[selected=true]:border-accent">
-                    <Radio.Content>
-                      <Radio.Control>
-                        <Radio.Indicator />
-                      </Radio.Control>
-                      <span className="flex items-center gap-2">
-                        <span className="text-muted [&>svg]:size-4" aria-hidden>
-                          {icon}
-                        </span>
-                        {title}
-                      </span>
-                    </Radio.Content>
-                    <Description>{desc}</Description>
-                  </Radio>
-                ))}
-              </RadioGroup>
-              <p className="text-xs text-muted">This demo never asks for card numbers: new cards are added from Billing, through the payment provider’s own form.</p>
+              <PaymentMethod
+                value={pay}
+                onChange={setPay}
+                options={[
+                  { id: 'card', label: 'Visa •• 4242', description: 'The card on file for this workspace · expires 08/28', icon: <CreditCard /> },
+                  { id: 'invoice', label: 'Pay by invoice', description: 'Net 30 by bank transfer · for 10 seats or more', icon: <FileText />, isDisabled: seats < 10 },
+                ]}
+                note="This demo never asks for card numbers: new cards are added from Billing, through the payment provider’s own form."
+              />
               {summary}
             </>
           )}
-        </WizardFrame>
+        </Wizard>
+        </div>
       )}
     </SiteLayout>
   )
@@ -258,26 +213,20 @@ export function Onboarding() {
           />
         </div>
       ) : (
-        <WizardFrame
-          title="Onboarding"
+        <div className="mx-auto max-w-3xl px-4 py-10">
+        <Wizard
+          aria-label="Onboarding progress"
           steps={STEPS}
           current={step}
-          footer={
-            <>
-              <Button variant="secondary" isDisabled={step === 0} onPress={() => setStep(step - 1)}>
-                Back
+          onBack={step ? () => setStep(step - 1) : undefined}
+          onNext={() => setStep(step + 1)}
+          isNextDisabled={!valid}
+          extra={
+            step === 1 && (
+              <Button variant="ghost" onPress={() => setStep(2)}>
+                Skip
               </Button>
-              <span className="flex gap-2">
-                {step === 1 && (
-                  <Button variant="ghost" onPress={() => setStep(2)}>
-                    Skip
-                  </Button>
-                )}
-                <Button isDisabled={!valid} onPress={() => setStep(step + 1)}>
-                  {step === 3 ? 'Finish' : 'Continue'}
-                </Button>
-              </span>
-            </>
+            )
           }
         >
           {step === 0 && (
@@ -360,7 +309,8 @@ export function Onboarding() {
               </div>
             </>
           )}
-        </WizardFrame>
+        </Wizard>
+        </div>
       )}
     </SiteLayout>
   )

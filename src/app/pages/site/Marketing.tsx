@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Accordion, Avatar, Button, Card, Chip, SearchField, Switch, Table } from '@heroui/react'
-import { Bell, ChartLine, Check, CircleCheck, Layers, ListCheck, Magnifier, Pulse, Timeline as TimelineIcon } from '@gravity-ui/icons'
+import { Accordion, Avatar, Button, Card, Chip, SearchField } from '@heroui/react'
+import { Bell, ChartLine, Layers, ListCheck, Magnifier, Pulse, Timeline as TimelineIcon } from '@gravity-ui/icons'
 import { Carousel } from '../../../composites/carousel/component'
 import { MockupBrowser } from '../../../composites/mockup-affix/component'
-import { Ribbon } from '../../../composites/ribbon/component'
 import { ScrollSpy } from '../../../composites/scroll-spy/component'
 import { Shape } from '../../../composites/shape/component'
 import { Sparkline } from '../../../composites/sparkline/component'
 import { plans } from '../../data/workspace'
 import { daily } from '../../data/seed'
+import { PricingTable } from '../../../blocks/pricing-table/component'
 import { SiteLayout } from '../../layout/SiteLayout'
 
 const FEATURES = [
@@ -155,97 +155,19 @@ export function Pricing() {
   const [yearly, setYearly] = useState(true)
   return (
     <SiteLayout>
-      <section className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 pt-16 pb-8 text-center">
+      <section className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 pt-16 pb-6 text-center">
         <h1 className="text-4xl font-semibold tracking-tight">Simple, per-seat pricing</h1>
         <p className="max-w-xl text-lg text-muted">Start free. Upgrade when your team needs alerting, incidents and longer retention.</p>
-        <Switch isSelected={yearly} onChange={setYearly}>
-          <Switch.Content>
-            <Switch.Control>
-              <Switch.Thumb />
-            </Switch.Control>
-            Bill yearly
-            <Chip size="sm" variant="soft" color="success">
-              save 20%
-            </Chip>
-          </Switch.Content>
-        </Switch>
       </section>
-      <section aria-label="Plans" className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-3">
-        {plans.map((p) => {
-          const price = yearly ? Math.round(p.monthly * 0.8) : p.monthly
-          return (
-            <Ribbon key={p.id} text={p.popular ? 'Most popular' : undefined} className="flex">
-              <Card className={`flex-1 ${p.popular ? 'ring-2 ring-accent' : ''}`}>
-                <Card.Header>
-                  <Card.Title>{p.name}</Card.Title>
-                  <Card.Description>{p.desc}</Card.Description>
-                </Card.Header>
-                <Card.Content className="flex flex-col gap-4">
-                  <p>
-                    <span className="text-4xl font-semibold tabular-nums">${price}</span>
-                    <span className="text-sm text-muted"> / seat / month{yearly && p.monthly ? ', billed yearly' : ''}</span>
-                  </p>
-                  <ul className="flex flex-col gap-2 text-sm">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <Check className="size-4 text-success" aria-hidden />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </Card.Content>
-                <Card.Footer>
-                  <Button fullWidth variant={p.popular ? 'primary' : 'secondary'} onPress={() => navigate(p.monthly ? `/checkout?plan=${p.id}&yearly=${yearly}` : '/onboarding')}>
-                    {p.monthly ? `Choose ${p.name}` : 'Start free'}
-                  </Button>
-                </Card.Footer>
-              </Card>
-            </Ribbon>
-          )
-        })}
-      </section>
-      <section aria-labelledby="compare" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="compare" className="mb-6 text-2xl font-semibold">
-          Compare plans
-        </h2>
-        <Table variant="secondary">
-          <Table.ScrollContainer>
-            <Table.Content aria-label="Plan comparison" className="min-w-[640px]">
-              <Table.Header>
-                <Table.Column isRowHeader>Feature</Table.Column>
-                {plans.map((p) => (
-                  <Table.Column key={p.id} className="text-center">
-                    {p.name}
-                  </Table.Column>
-                ))}
-              </Table.Header>
-              <Table.Body>
-                {COMPARE.map(([f, vals]) => (
-                  <Table.Row key={f} id={f}>
-                    <Table.Cell className="text-sm">{f}</Table.Cell>
-                    {vals.map((v, i) => (
-                      <Table.Cell key={i} className="text-center text-sm">
-                        {v === true ? (
-                          <>
-                            <CircleCheck className="inline size-4 text-success" aria-hidden />
-                            <span className="sr-only">Included</span>
-                          </>
-                        ) : v === false ? (
-                          <span className="text-muted">
-                            —<span className="sr-only">Not included</span>
-                          </span>
-                        ) : (
-                          v
-                        )}
-                      </Table.Cell>
-                    ))}
-                  </Table.Row>
-                ))}
-              </Table.Body>
-            </Table.Content>
-          </Table.ScrollContainer>
-        </Table>
-      </section>
+      <div className="mx-auto max-w-6xl px-4 pb-16">
+        <PricingTable
+          plans={plans}
+          billing={yearly ? 'yearly' : 'monthly'}
+          onBillingChange={(b) => setYearly(b === 'yearly')}
+          onChoose={(id) => navigate(plans.find((p) => p.id === id)?.monthly ? `/checkout?plan=${id}&yearly=${yearly}` : '/onboarding')}
+          compare={COMPARE.map(([feature, values]) => ({ feature, values }))}
+        />
+      </div>
     </SiteLayout>
   )
 }

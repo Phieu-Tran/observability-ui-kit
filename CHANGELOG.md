@@ -6,6 +6,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 
 ### Added
 - Layer 3 blocks (`src/blocks`), first 14: SidebarLayout, Navbar, Footer, PageHeader, CommandPalette, UserMenu / NotificationMenu, StatsRow, ChartCard, DataTable, FilterBar, ActivityFeed, TaskList, KanbanBoard, EmptyBlock. Each has a page under `/kit/blocks`, tests, and a generated entry in `references/blocks.md`. The app now uses them: AppLayout and SiteLayout are blocks filled with app data, the dashboards, Users, Profile and Tasks (new List view) are assembled from them.
+- Blocks, forms and commerce: SettingsSection, FormLayout, Wizard, AuthLayout, CommentBox, PricingTable, PlanUsage, Invoice, CartSummary / PaymentMethod. Settings, Checkout, Onboarding, the auth pages, Billing, Invoice, Pricing, Incidents and Chat use them.
 - Kit search (Ctrl+K in `/kit`) finds components and blocks, not only primitives.
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
 

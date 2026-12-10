@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Avatar, Button, Card, Chip, Form, Link, Table, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Link, Table, toast } from '@heroui/react'
 import { CircleCheck, Hand } from '@gravity-ui/icons'
 import { DescriptionList } from '../../../composites/description-list/component'
-import { Mentions, renderMentions, type MentionOption } from '../../../composites/mentions/component'
+import { renderMentions, type MentionOption } from '../../../composites/mentions/component'
+import { CommentBox } from '../../../blocks/comment-box/component'
 import { Result } from '../../../composites/result/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { duration, IncidentTimeline, type IncidentEvent } from '../../../domains/observability/incident-timeline/component'
@@ -146,20 +147,20 @@ export function IncidentDetail() {
             <Card.Content className="flex flex-col gap-5">
               <IncidentTimeline events={events.map((e) => (e.kind === 'comment' && typeof e.body === 'string' ? { ...e, body: renderMentions(e.body, PEOPLE) } : e))} />
               {status !== 'resolved' && (
-                <Form
-                  className="flex items-end gap-2 border-t border-separator pt-4"
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    if (!note.trim()) return
-                    add({ kind: 'comment', title: 'Note', actor: ME, body: note.trim() })
+                <CommentBox
+                  className="border-t border-separator pt-4"
+                  aria-label="Add an update"
+                  mentionOptions={PEOPLE}
+                  value={note}
+                  onChange={setNote}
+                  placement="top"
+                  placeholder="Post an update, @mention people to loop them in (Ctrl+Enter posts)"
+                  submitLabel="Post"
+                  onSubmit={(text) => {
+                    add({ kind: 'comment', title: 'Note', actor: ME, body: text })
                     setNote('')
                   }}
-                >
-                  <Mentions aria-label="Add an update" options={PEOPLE} value={note} onChange={setNote} rows={2} placement="top" placeholder="Post an update, @mention people to loop them in" className="flex-1" />
-                  <Button type="submit" isDisabled={!note.trim()}>
-                    Post
-                  </Button>
-                </Form>
+                />
               )}
             </Card.Content>
           </Card>

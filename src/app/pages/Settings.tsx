@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import {
   AlertDialog,
   Avatar,
@@ -37,42 +37,11 @@ import { TimePicker } from '../../composites/time-picker/component'
 import { SortableList } from '../../composites/sortable-list/component'
 import { Transfer } from '../../composites/transfer/component'
 import { PageHeader } from '../../blocks/page-header/component'
+import { SettingRow, SettingsSection } from '../../blocks/settings-section/component'
 import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
 import { me } from '../data/people'
 import { ago, relative } from '../data/seed'
 import { AppLayout } from '../layout/AppLayout'
-
-/** Two-column settings row (Tabler settings): explanation left, fields right. */
-function Section({ title, description, children, footer }: { title: string; description: string; children: ReactNode; footer?: ReactNode }) {
-  return (
-    <section className="grid gap-4 py-6 first:pt-0 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <div className="flex flex-col gap-1">
-        <h2 className="font-semibold">{title}</h2>
-        <p className="text-sm text-muted">{description}</p>
-      </div>
-      <div className="flex flex-col gap-4">
-        {children}
-        {footer && <div className="flex justify-end gap-2">{footer}</div>}
-      </div>
-    </section>
-  )
-}
-
-function ToggleRow({ label, description, defaultSelected }: { label: string; description: string; defaultSelected?: boolean }) {
-  return (
-    <Switch defaultSelected={defaultSelected} className="justify-between">
-      <Switch.Content className="w-full justify-between">
-        <span className="flex flex-col">
-          <span className="text-sm font-medium">{label}</span>
-          <span className="text-xs text-muted">{description}</span>
-        </span>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
-      </Switch.Content>
-    </Switch>
-  )
-}
 
 const TIMEZONES = ['Asia/Ho_Chi_Minh', 'Asia/Singapore', 'Europe/Berlin', 'America/New_York', 'UTC']
 
@@ -84,7 +53,7 @@ function General() {
         toast.success('Profile saved')
       }}
     >
-      <Section title="Profile" description="How you appear to teammates in comments, alerts and on-call schedules." footer={<Button type="submit">Save changes</Button>}>
+      <SettingsSection title="Profile" description="How you appear to teammates in comments, alerts and on-call schedules." footer={<Button type="submit">Save changes</Button>}>
         <div className="flex items-center gap-4">
           <Avatar size="lg">
             <Avatar.Fallback>{me.initials}</Avatar.Fallback>
@@ -138,7 +107,7 @@ function General() {
             </Select.Popover>
           </Select>
         </div>
-      </Section>
+      </SettingsSection>
     </Form>
   )
 }
@@ -148,23 +117,13 @@ function QuietHours() {
   const [from, setFrom] = useState<Time | null>(new Time(22, 0))
   const [to, setTo] = useState<Time | null>(new Time(7, 0))
   return (
-    <Section title="Quiet hours" description="Hold non-critical notifications overnight. Critical pages always ring when you are on call.">
-      <Switch isSelected={on} onChange={setOn} className="justify-between">
-        <Switch.Content className="w-full justify-between">
-          <span className="flex flex-col">
-            <span className="text-sm font-medium">Hold notifications</span>
-            <span className="text-xs text-muted">{on && from && to ? `Every day from ${from.toString().slice(0, 5)} to ${to.toString().slice(0, 5)}` : 'Off'}</span>
-          </span>
-          <Switch.Control>
-            <Switch.Thumb />
-          </Switch.Control>
-        </Switch.Content>
-      </Switch>
+    <SettingsSection title="Quiet hours" description="Hold non-critical notifications overnight. Critical pages always ring when you are on call.">
+      <SettingRow label="Hold notifications" description={on && from && to ? `Every day from ${from.toString().slice(0, 5)} to ${to.toString().slice(0, 5)}` : 'Off'} isSelected={on} onChange={setOn} />
       <div className="flex flex-wrap gap-4">
         <TimePicker label="From" value={from} onChange={setFrom} minuteStep={15} isDisabled={!on} className="w-40" />
         <TimePicker label="Until" value={to} onChange={setTo} minuteStep={15} isDisabled={!on} className="w-40" />
       </div>
-    </Section>
+    </SettingsSection>
   )
 }
 
@@ -178,7 +137,7 @@ const ESCALATION = [
 function Escalation() {
   const [list, setList] = useState(ESCALATION)
   return (
-    <Section
+    <SettingsSection
       title="Escalation order"
       description="Who gets paged when an alert is not acknowledged. Drag the handles, or focus one and use Space and the arrow keys."
       footer={<Button onPress={() => toast.success('Escalation order saved')}>Save order</Button>}
@@ -201,25 +160,25 @@ function Escalation() {
           </div>
         )}
       />
-    </Section>
+    </SettingsSection>
   )
 }
 
 function Notifications() {
   return (
     <>
-      <Section title="Channels" description="Where Acme reaches you.">
-        <ToggleRow label="Email" description="Alerts, mentions and weekly digest" defaultSelected />
-        <ToggleRow label="SMS" description="Critical alerts only, when you are on call" defaultSelected />
-        <ToggleRow label="Slack" description="#incidents and direct messages" />
-        <ToggleRow label="Push" description="Mobile app notifications" defaultSelected />
-      </Section>
+      <SettingsSection title="Channels" description="Where Acme reaches you.">
+        <SettingRow label="Email" description="Alerts, mentions and weekly digest" defaultSelected />
+        <SettingRow label="SMS" description="Critical alerts only, when you are on call" defaultSelected />
+        <SettingRow label="Slack" description="#incidents and direct messages" />
+        <SettingRow label="Push" description="Mobile app notifications" defaultSelected />
+      </SettingsSection>
       <Separator />
       <QuietHours />
       <Separator />
       <Escalation />
       <Separator />
-      <Section title="Weekly digest" description="A summary of incidents, deploys and SLOs.">
+      <SettingsSection title="Weekly digest" description="A summary of incidents, deploys and SLOs.">
         <RadioGroup defaultValue="monday" name="digest">
           <Label>Send the digest</Label>
           {[
@@ -238,7 +197,7 @@ function Notifications() {
             </Radio>
           ))}
         </RadioGroup>
-      </Section>
+      </SettingsSection>
     </>
   )
 }
@@ -253,15 +212,15 @@ function Security() {
   ])
   return (
     <>
-      <Section title="Password" description="Use at least 12 characters with mixed case, a number and a symbol." footer={<Button onPress={() => toast.success('Password updated')}>Update password</Button>}>
+      <SettingsSection title="Password" description="Use at least 12 characters with mixed case, a number and a symbol." footer={<Button onPress={() => toast.success('Password updated')}>Update password</Button>}>
         <TextField type="password" className="max-w-sm">
           <Label>Current password</Label>
           <Input autoComplete="current-password" />
         </TextField>
         <PasswordStrength label="New password" />
-      </Section>
+      </SettingsSection>
       <Separator />
-      <Section title="Two-step verification" description="Require a code from your authenticator app at sign-in.">
+      <SettingsSection title="Two-step verification" description="Require a code from your authenticator app at sign-in.">
         <Switch isSelected={twoFa} onChange={(v) => (v ? setSetup(true) : setTwoFa(false))}>
           <Switch.Content>
             <Switch.Control>
@@ -307,9 +266,9 @@ function Security() {
             </Modal.Container>
           </Modal.Backdrop>
         </Modal>
-      </Section>
+      </SettingsSection>
       <Separator />
-      <Section title="Sessions" description="Devices signed in to your account.">
+      <SettingsSection title="Sessions" description="Devices signed in to your account.">
         <ul className="flex flex-col divide-y divide-separator rounded-xl border border-separator">
           {sessions.map((s) => (
             <li key={s.id} className="flex items-center justify-between gap-3 px-4 py-3">
@@ -329,14 +288,14 @@ function Security() {
             </li>
           ))}
         </ul>
-      </Section>
+      </SettingsSection>
     </>
   )
 }
 
 function Appearance() {
   return (
-    <Section title="Theme" description="HeroUI default theme in light or dark, or follow your system.">
+    <SettingsSection title="Theme" description="HeroUI default theme in light or dark, or follow your system.">
       <ThemeSwitcher variant="segmented" size="md" />
       <Slider defaultValue={14} minValue={12} maxValue={18} step={1} className="max-w-xs" formatOptions={{ style: 'unit', unit: 'pixel' }}>
         <Label>Chart label size</Label>
@@ -346,9 +305,9 @@ function Appearance() {
           <Slider.Thumb />
         </Slider.Track>
       </Slider>
-      <ToggleRow label="Compact tables" description="Smaller rows in logs, traces and users" />
-      <ToggleRow label="Reduce motion" description="Turn off count-up and chart transitions" />
-    </Section>
+      <SettingRow label="Compact tables" description="Smaller rows in logs, traces and users" />
+      <SettingRow label="Reduce motion" description="Turn off count-up and chart transitions" />
+    </SettingsSection>
   )
 }
 
@@ -358,7 +317,7 @@ function ApiKeys() {
     { id: 'k2', name: 'Grafana bridge', prefix: 'acme_live_19c0', created: ago(60 * 24 * 120), used: ago(60 * 3) },
   ])
   return (
-    <Section title="API keys" description="Keys act on behalf of the workspace. Treat them like passwords.">
+    <SettingsSection title="API keys" description="Keys act on behalf of the workspace. Treat them like passwords.">
       <div className="flex justify-end">
         <Button
           size="sm"
@@ -405,13 +364,13 @@ function ApiKeys() {
         </Table.ScrollContainer>
       </Table>
       <CodeBlock title="Example request" language="bash" code={`curl https://api.acme.io/v1/metrics \\\n  -H "Authorization: Bearer $ACME_API_KEY" \\\n  -d 'query=avg(http_p95{service="checkout"})'`} />
-    </Section>
+    </SettingsSection>
   )
 }
 
 function Danger() {
   return (
-    <Section title="Delete workspace" description="Removes all dashboards, logs, alert rules and members. This cannot be undone.">
+    <SettingsSection tone="danger" title="Delete workspace" description="Removes all dashboards, logs, alert rules and members. This cannot be undone.">
       <AlertDialog>
         <Button variant="danger" className="self-start">
           <TrashBin />
@@ -440,7 +399,7 @@ function Danger() {
           </AlertDialog.Container>
         </AlertDialog.Backdrop>
       </AlertDialog>
-    </Section>
+    </SettingsSection>
   )
 }
 
@@ -448,7 +407,7 @@ function Roles() {
   const [role, setRole] = useState<keyof typeof ROLE_DEFAULTS>('Editor')
   const [grants, setGrants] = useState(ROLE_DEFAULTS)
   return (
-    <Section
+    <SettingsSection
       title="Role permissions"
       description="What each role can do in this workspace. Owners can do everything; paying invoices stays with Owners."
       footer={
@@ -478,7 +437,7 @@ function Roles() {
         showSearch
         listHeight={280}
       />
-    </Section>
+    </SettingsSection>
   )
 }
 

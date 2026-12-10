@@ -13,19 +13,28 @@
 
 ## Blocks
 - [ActivityFeed](src/blocks/activity-feed/component.tsx): Who did what and when: audit log, profile activity, project history.
+- [AuthLayout](src/blocks/auth-layout/component.tsx): Sign in, sign up, password reset and two-step verification pages.
+- [CartSummary / PaymentMethod](src/blocks/cart-summary/component.tsx): Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
 - [ChartCard](src/blocks/chart-card/component.tsx): Any chart on a dashboard: title, period, metric switch, the chart and a takeaway.
 - [CommandPalette](src/blocks/command-palette/component.tsx): Global search in an app header when there are more than ~15 destinations or many records to jump to.
+- [CommentBox](src/blocks/comment-box/component.tsx): Comments, incident updates and chat messages, with @mentions.
 - [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
 - [FilterBar](src/blocks/filter-bar/component.tsx): Above a table or list: status with counts, search, 1–3 dropdown filters.
 - [Footer](src/blocks/footer/component.tsx): Public pages: link columns, legal and copyright.
+- [FormLayout](src/blocks/form-layout/component.tsx): Create or edit one record on its own page or panel: sections of fields, form-level error, Cancel / Save.
+- [Invoice](src/blocks/invoice/component.tsx): Viewing and printing one invoice or receipt.
 - [KanbanBoard](src/blocks/kanban-board/component.tsx): Work that moves through stages: tasks, deals, hiring pipelines.
 - [Navbar](src/blocks/navbar/component.tsx): Public pages (marketing, docs, status): brand, 3–6 links, sign in and the main call to action.
 - [PageHeader](src/blocks/page-header/component.tsx): The top of every page: h1, one-line description, the page's main actions; tabs or filters under it.
+- [PlanUsage](src/blocks/plan-usage/component.tsx): The top of a billing page: current plan, next invoice, usage against limits.
+- [PricingTable](src/blocks/pricing-table/component.tsx): Marketing pricing pages and the in-app plan picker.
+- [SettingsSection](src/blocks/settings-section/component.tsx): Settings pages: each group of related settings with what it affects, its fields and Save.
 - [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
 - [StatsRow](src/blocks/stats-row/component.tsx): 3–5 headline numbers at the top of a dashboard, with change against a period.
 - [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board.
 - [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
+- [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
 
 ## Components
 - [AlertList / AlertRuleForm](src/domains/observability/alert-list/component.tsx): Alert triage with acknowledge/silence/resolve, and the alert rule form.

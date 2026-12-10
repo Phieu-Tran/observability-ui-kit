@@ -45,7 +45,7 @@ const BUILT_BLOCKS: Record<string, string> = Object.fromEntries(builtBlocks.map(
 const PLANNED_BLOCKS: CatalogItem[] = [
   ...planned('Page frame', ['Navbar', 'SidebarLayout', 'PageHeader', 'Footer', 'CommandPalette', 'UserMenu / NotificationMenu']),
   ...planned('Data', ['StatsRow', 'ChartCard', 'DataTable', 'FilterBar', 'ActivityFeed', 'TaskList', 'KanbanBoard', 'EmptyBlock']),
-  ...planned('Forms', ['FormLayout', 'SettingsSection', 'Wizard', 'AuthForm', 'CommentBox']),
+  ...planned('Forms', ['FormLayout', 'SettingsSection', 'Wizard', 'AuthLayout', 'CommentBox']),
   ...planned('Commerce', ['PricingTable', 'PlanUsage', 'Invoice', 'CartSummary / PaymentMethod']),
   ...planned('Content', ['ProfileHeader', 'UserCard / UserGrid', 'Gallery', 'FAQ', 'Changelog', 'ChatThread', 'MailList', 'SearchResults']),
   ...planned('Marketing', ['Hero / FeatureGrid / Testimonials / CTA']),

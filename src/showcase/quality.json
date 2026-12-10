@@ -63,7 +63,7 @@
   }
  },
  "app:/": {
-  "checkedAt": "2026-12-10T02:21:11.262Z",
+  "checkedAt": "2026-12-10T02:40:54.390Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -84,7 +84,7 @@
   }
  },
  "app:/404": {
-  "checkedAt": "2026-12-10T02:22:29.179Z",
+  "checkedAt": "2026-12-10T02:42:07.663Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -105,7 +105,7 @@
   }
  },
  "app:/500": {
-  "checkedAt": "2026-12-10T02:22:35.326Z",
+  "checkedAt": "2026-12-10T02:42:14.479Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -126,7 +126,7 @@
   }
  },
  "app:/billing": {
-  "checkedAt": "2026-12-10T02:22:02.650Z",
+  "checkedAt": "2026-12-10T02:41:42.822Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -136,7 +136,7 @@
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrastNodes": 16,
    "details": []
   },
   "dark": {
@@ -147,7 +147,7 @@
   }
  },
  "app:/billing/invoices/INV-2026-012": {
-  "checkedAt": "2026-12-10T02:22:08.147Z",
+  "checkedAt": "2026-12-10T02:43:32.451Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -168,7 +168,7 @@
   }
  },
  "app:/calendar": {
-  "checkedAt": "2026-12-10T02:21:50.215Z",
+  "checkedAt": "2026-12-10T02:41:32.533Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -189,7 +189,7 @@
   }
  },
  "app:/changelog": {
-  "checkedAt": "2026-12-10T02:22:08.914Z",
+  "checkedAt": "2026-12-10T02:41:49.511Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -210,7 +210,7 @@
   }
  },
  "app:/chat": {
-  "checkedAt": "2026-12-10T02:21:44.110Z",
+  "checkedAt": "2026-12-10T02:41:25.165Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -231,7 +231,7 @@
   }
  },
  "app:/files": {
-  "checkedAt": "2026-12-10T02:21:51.865Z",
+  "checkedAt": "2026-12-10T02:41:33.501Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -252,7 +252,7 @@
   }
  },
  "app:/forgot-password": {
-  "checkedAt": "2026-12-10T02:22:26.515Z",
+  "checkedAt": "2026-12-10T02:42:05.907Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -273,7 +273,7 @@
   }
  },
  "app:/inbox": {
-  "checkedAt": "2026-12-10T02:21:42.723Z",
+  "checkedAt": "2026-12-10T02:41:24.720Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -294,7 +294,7 @@
   }
  },
  "app:/maintenance": {
-  "checkedAt": "2026-12-10T02:22:35.365Z",
+  "checkedAt": "2026-12-10T02:42:14.840Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -315,7 +315,7 @@
   }
  },
  "app:/observability": {
-  "checkedAt": "2026-12-10T02:21:21.176Z",
+  "checkedAt": "2026-12-10T02:41:04.128Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -336,7 +336,7 @@
   }
  },
  "app:/observability/alerts": {
-  "checkedAt": "2026-12-10T02:21:31.437Z",
+  "checkedAt": "2026-12-10T02:41:14.442Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -357,7 +357,7 @@
   }
  },
  "app:/observability/hosts": {
-  "checkedAt": "2026-12-10T02:21:39.658Z",
+  "checkedAt": "2026-12-10T02:41:22.953Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -378,7 +378,7 @@
   }
  },
  "app:/observability/logs": {
-  "checkedAt": "2026-12-10T02:21:22.633Z",
+  "checkedAt": "2026-12-10T02:41:05.749Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -399,7 +399,7 @@
   }
  },
  "app:/observability/metrics": {
-  "checkedAt": "2026-12-10T02:21:21.685Z",
+  "checkedAt": "2026-12-10T02:41:05.203Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -420,7 +420,7 @@
   }
  },
  "app:/observability/traces": {
-  "checkedAt": "2026-12-10T02:21:23.049Z",
+  "checkedAt": "2026-12-10T02:41:06.273Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -441,7 +441,7 @@
   }
  },
  "app:/observability/traces/9f3a31af": {
-  "checkedAt": "2026-12-10T02:21:30.329Z",
+  "checkedAt": "2026-12-10T02:41:14.341Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -462,7 +462,7 @@
   }
  },
  "app:/profile": {
-  "checkedAt": "2026-12-10T02:22:00.320Z",
+  "checkedAt": "2026-12-10T02:41:41.345Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -483,7 +483,7 @@
   }
  },
  "app:/settings": {
-  "checkedAt": "2026-12-10T02:22:01.158Z",
+  "checkedAt": "2026-12-10T02:41:42.197Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -504,7 +504,7 @@
   }
  },
  "app:/sign-in": {
-  "checkedAt": "2026-12-10T02:22:20.920Z",
+  "checkedAt": "2026-12-10T02:41:59.831Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -525,7 +525,7 @@
   }
  },
  "app:/sign-up": {
-  "checkedAt": "2026-12-10T02:22:26.216Z",
+  "checkedAt": "2026-12-10T02:42:05.823Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -546,7 +546,7 @@
   }
  },
  "app:/status": {
-  "checkedAt": "2026-12-10T02:21:41.074Z",
+  "checkedAt": "2026-12-10T02:41:23.063Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -567,7 +567,7 @@
   }
  },
  "app:/tasks": {
-  "checkedAt": "2026-12-10T02:21:49.915Z",
+  "checkedAt": "2026-12-10T02:41:31.579Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -588,7 +588,7 @@
   }
  },
  "app:/two-factor": {
-  "checkedAt": "2026-12-10T02:22:27.088Z",
+  "checkedAt": "2026-12-10T02:42:06.673Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -609,7 +609,7 @@
   }
  },
  "app:/users": {
-  "checkedAt": "2026-12-10T02:21:53.011Z",
+  "checkedAt": "2026-12-10T02:41:33.745Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -630,7 +630,7 @@
   }
  },
  "app:/users/u5": {
-  "checkedAt": "2026-12-10T02:21:59.488Z",
+  "checkedAt": "2026-12-10T02:41:39.918Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1087,7 +1087,7 @@
   }
  },
  "composite:app-shell": {
-  "checkedAt": "2026-12-10T02:22:57.849Z",
+  "checkedAt": "2026-12-10T02:42:51.258Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3225,7 +3225,7 @@
   }
  },
  "app:/observability/incidents": {
-  "checkedAt": "2026-12-10T02:21:33.471Z",
+  "checkedAt": "2026-12-10T02:41:16.104Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3246,7 +3246,7 @@
   }
  },
  "app:/observability/incidents/INC-213": {
-  "checkedAt": "2026-12-10T02:21:34.152Z",
+  "checkedAt": "2026-12-10T02:41:16.156Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3498,7 +3498,7 @@
   }
  },
  "app:/dashboards/analytics": {
-  "checkedAt": "2026-12-10T02:21:11.100Z",
+  "checkedAt": "2026-12-10T02:40:54.536Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3519,7 +3519,7 @@
   }
  },
  "app:/dashboards/crm": {
-  "checkedAt": "2026-12-10T02:21:10.883Z",
+  "checkedAt": "2026-12-10T02:40:54.358Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3540,7 +3540,7 @@
   }
  },
  "app:/dashboards/finance": {
-  "checkedAt": "2026-12-10T02:21:11.255Z",
+  "checkedAt": "2026-12-10T02:40:54.729Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3561,7 +3561,7 @@
   }
  },
  "app:/checkout": {
-  "checkedAt": "2026-12-10T02:22:17.999Z",
+  "checkedAt": "2026-12-10T02:41:57.695Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3571,7 +3571,7 @@
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 24,
+   "themeContrastNodes": 23,
    "details": []
   },
   "dark": {
@@ -3582,7 +3582,7 @@
   }
  },
  "app:/faq": {
-  "checkedAt": "2026-12-10T02:22:17.477Z",
+  "checkedAt": "2026-12-10T02:41:57.311Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3603,7 +3603,7 @@
   }
  },
  "app:/landing": {
-  "checkedAt": "2026-12-10T02:22:10.129Z",
+  "checkedAt": "2026-12-10T02:41:50.664Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3624,7 +3624,7 @@
   }
  },
  "app:/onboarding": {
-  "checkedAt": "2026-12-10T02:22:18.810Z",
+  "checkedAt": "2026-12-10T02:41:58.774Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3645,7 +3645,7 @@
   }
  },
  "app:/pricing": {
-  "checkedAt": "2026-12-10T02:22:11.982Z",
+  "checkedAt": "2026-12-10T02:41:51.429Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3666,7 +3666,7 @@
   }
  },
  "block:activity-feed": {
-  "checkedAt": "2026-12-10T02:22:35.692Z",
+  "checkedAt": "2026-12-10T02:43:31.900Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3687,7 +3687,7 @@
   }
  },
  "block:chart-card": {
-  "checkedAt": "2026-12-10T02:22:37.103Z",
+  "checkedAt": "2026-12-10T02:43:37.860Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3708,7 +3708,7 @@
   }
  },
  "block:command-palette": {
-  "checkedAt": "2026-12-10T02:22:41.408Z",
+  "checkedAt": "2026-12-10T02:43:38.541Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3729,7 +3729,7 @@
   }
  },
  "block:data-table": {
-  "checkedAt": "2026-12-10T02:22:43.601Z",
+  "checkedAt": "2026-12-10T02:43:43.175Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3750,7 +3750,7 @@
   }
  },
  "block:empty-block": {
-  "checkedAt": "2026-12-10T02:22:44.565Z",
+  "checkedAt": "2026-12-10T02:43:43.475Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3771,7 +3771,7 @@
   }
  },
  "block:filter-bar": {
-  "checkedAt": "2026-12-10T02:22:44.834Z",
+  "checkedAt": "2026-12-10T02:43:44.339Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3792,7 +3792,7 @@
   }
  },
  "block:footer": {
-  "checkedAt": "2026-12-10T02:22:47.120Z",
+  "checkedAt": "2026-12-10T02:43:44.495Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3813,7 +3813,7 @@
   }
  },
  "block:header-menus": {
-  "checkedAt": "2026-12-10T02:22:49.554Z",
+  "checkedAt": "2026-12-10T02:43:49.506Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3834,7 +3834,7 @@
   }
  },
  "block:kanban-board": {
-  "checkedAt": "2026-12-10T02:22:50.709Z",
+  "checkedAt": "2026-12-10T02:43:50.078Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3855,7 +3855,7 @@
   }
  },
  "block:navbar": {
-  "checkedAt": "2026-12-10T02:22:51.066Z",
+  "checkedAt": "2026-12-10T02:43:53.803Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3876,7 +3876,7 @@
   }
  },
  "block:page-header": {
-  "checkedAt": "2026-12-10T02:22:52.382Z",
+  "checkedAt": "2026-12-10T02:43:54.393Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3897,7 +3897,7 @@
   }
  },
  "block:sidebar-layout": {
-  "checkedAt": "2026-12-10T02:22:55.280Z",
+  "checkedAt": "2026-12-10T02:43:59.461Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3918,7 +3918,7 @@
   }
  },
  "block:stats-row": {
-  "checkedAt": "2026-12-10T02:22:56.408Z",
+  "checkedAt": "2026-12-10T02:44:00.775Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3939,7 +3939,7 @@
   }
  },
  "block:task-list": {
-  "checkedAt": "2026-12-10T02:22:56.408Z",
+  "checkedAt": "2026-12-10T02:44:01.481Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3950,6 +3950,195 @@
    "violations": 0,
    "ids": [],
    "themeContrastNodes": 15,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:auth-layout": {
+  "checkedAt": "2026-12-10T02:43:32.162Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 17,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:cart-summary": {
+  "checkedAt": "2026-12-10T02:43:32.472Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 22,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:comment-box": {
+  "checkedAt": "2026-12-10T02:43:38.601Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 16,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:form-layout": {
+  "checkedAt": "2026-12-10T02:43:48.649Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 16,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:invoice": {
+  "checkedAt": "2026-12-10T02:43:49.854Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 22,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:plan-usage": {
+  "checkedAt": "2026-12-10T02:43:55.389Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 18,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:pricing-table": {
+  "checkedAt": "2026-12-10T02:43:55.499Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 21,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:settings-section": {
+  "checkedAt": "2026-12-10T02:43:59.117Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 18,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:wizard": {
+  "checkedAt": "2026-12-10T02:44:04.946Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 16,
    "details": []
   },
   "dark": {

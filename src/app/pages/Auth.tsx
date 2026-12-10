@@ -1,59 +1,47 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Card, Checkbox, Description, FieldError, Form, Input, InputOTP, Label, Link, Separator, TextField, toast } from '@heroui/react'
+import { Button, Checkbox, Description, FieldError, Form, Input, InputOTP, Label, Link, TextField, toast } from '@heroui/react'
 import { LogoGithub, Envelope } from '@gravity-ui/icons'
+import { AuthLayout, SocialSignIn } from '../../blocks/auth-layout/component'
 import { PasswordStrength } from '../../composites/password-strength/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
 
+/** Acme's auth pages: the AuthLayout block with the brand, theme switch and a customer quote. */
 function AuthFrame({ title, subtitle, children, footer }: { title: string; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
-    <main className="grid min-h-screen bg-background lg:grid-cols-2">
-      <div className="flex flex-col p-6">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-foreground no-underline">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-sm text-accent-foreground">A</span>
-            Acme Console
-          </Link>
-          <ThemeSwitcher variant="toggle" />
-        </div>
-        <div className="flex flex-1 items-center justify-center py-10">
-          <Card className="w-full max-w-sm">
-            <Card.Header>
-              <Card.Title className="text-xl">{title}</Card.Title>
-              {subtitle && <Card.Description>{subtitle}</Card.Description>}
-            </Card.Header>
-            <Card.Content className="flex flex-col gap-4">{children}</Card.Content>
-          </Card>
-        </div>
-        {footer && <p className="text-center text-sm text-muted">{footer}</p>}
-      </div>
-      <aside className="hidden flex-col justify-end gap-3 bg-gradient-to-br from-accent/80 via-accent/50 to-success/40 p-12 text-accent-foreground lg:flex" aria-label="About Acme Console">
-        <p className="max-w-md text-3xl font-semibold leading-tight">“We cut time-to-acknowledge from 18 to 4 minutes.”</p>
-        <p className="text-sm opacity-90">Linh Pham, SRE lead at Globex</p>
-      </aside>
-    </main>
+    <AuthLayout
+      brand={
+        <>
+          <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-sm text-accent-foreground">A</span>
+          Acme Console
+        </>
+      }
+      corner={<ThemeSwitcher variant="toggle" />}
+      title={title}
+      subtitle={subtitle}
+      footer={footer}
+      asideLabel="About Acme Console"
+      aside={
+        <>
+          <p className="max-w-md text-3xl leading-tight font-semibold">“We cut time-to-acknowledge from 18 to 4 minutes.”</p>
+          <p className="text-sm opacity-90">Linh Pham, SRE lead at Globex</p>
+        </>
+      }
+    >
+      {children}
+    </AuthLayout>
   )
 }
 
 function SocialButtons() {
   return (
-    <>
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="secondary" onPress={() => toast('GitHub sign-in is not wired in the demo')}>
-          <LogoGithub />
-          GitHub
-        </Button>
-        <Button variant="secondary" onPress={() => toast('Magic link sent (demo)')}>
-          <Envelope />
-          Email link
-        </Button>
-      </div>
-      <div className="flex items-center gap-3 text-xs text-muted">
-        <Separator className="flex-1" />
-        or
-        <Separator className="flex-1" />
-      </div>
-    </>
+    <SocialSignIn
+      providers={[
+        { id: 'github', label: 'GitHub', icon: <LogoGithub /> },
+        { id: 'email', label: 'Email link', icon: <Envelope /> },
+      ]}
+      onSelect={(id) => toast(id === 'github' ? 'GitHub sign-in is not wired in the demo' : 'Magic link sent (demo)')}
+    />
   )
 }
 

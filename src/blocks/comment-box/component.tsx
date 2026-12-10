@@ -1,0 +1,99 @@
+import { useState, type ReactNode } from 'react'
+import { Avatar, Button, Form } from '@heroui/react'
+import { Mentions, type MentionOption } from '../../composites/mentions/component'
+
+export interface CommentBoxProps {
+  /** People (or anything) that can be @mentioned. */
+  mentionOptions?: MentionOption[]
+  /** Controlled text; leave out to let the box keep its own draft. */
+  value?: string
+  onChange?: (text: string) => void
+  /** Called with the trimmed text and the ids mentioned; the box clears itself when uncontrolled. */
+  onSubmit: (text: string, mentioned: string[]) => void
+  'aria-label': string
+  placeholder?: string
+  submitLabel?: string
+  /** Icon-only submit (chat); the label becomes its accessible name. */
+  submitIcon?: ReactNode
+  /** Enter sends, Shift+Enter adds a line (chat). Otherwise Ctrl/⌘+Enter sends. */
+  submitOnEnter?: boolean
+  /** Who is writing. */
+  author?: { name: string; initials: string }
+  /** Buttons before submit: attach, emoji. */
+  tools?: ReactNode
+  rows?: number
+  /** Opens mention suggestions upward, for a box at the bottom of a screen. */
+  placement?: 'top' | 'bottom'
+  isDisabled?: boolean
+  className?: string
+}
+
+/** Write a comment, update or message: avatar, @mentions, tools, and a send button that stays disabled until there is text (GitHub / Linear comment box, chat composer). */
+export function CommentBox({
+  mentionOptions = [],
+  value,
+  onChange,
+  onSubmit,
+  'aria-label': ariaLabel,
+  placeholder,
+  submitLabel = 'Comment',
+  submitIcon,
+  submitOnEnter,
+  author,
+  tools,
+  rows = 2,
+  placement = 'bottom',
+  isDisabled,
+  className,
+}: CommentBoxProps) {
+  const [own, setOwn] = useState('')
+  const [mentioned, setMentioned] = useState<string[]>([])
+  const text = value ?? own
+  const set = (t: string) => (onChange ? onChange(t) : setOwn(t))
+  const send = () => {
+    const t = text.trim()
+    if (!t || isDisabled) return
+    onSubmit(t, mentioned)
+    if (value === undefined) setOwn('')
+  }
+  return (
+    <Form
+      className={['flex w-full items-end gap-2', className].filter(Boolean).join(' ')}
+      onSubmit={(e) => {
+        e.preventDefault()
+        send()
+      }}
+    >
+      {author && (
+        <span className="mb-1 shrink-0" aria-hidden>
+          <Avatar size="sm">
+            <Avatar.Fallback>{author.initials}</Avatar.Fallback>
+          </Avatar>
+        </span>
+      )}
+      <Mentions
+        aria-label={ariaLabel}
+        options={mentionOptions}
+        value={text}
+        onChange={set}
+        onMentionsChange={setMentioned}
+        rows={rows}
+        placement={placement}
+        placeholder={placeholder}
+        isDisabled={isDisabled}
+        className="min-w-0 flex-1"
+        onKeyDown={(e) => {
+          const enter = e.key === 'Enter'
+          if (enter && (submitOnEnter ? !e.shiftKey : e.ctrlKey || e.metaKey)) {
+            e.preventDefault()
+            send()
+          }
+        }}
+      />
+      {tools}
+      <Button type="submit" isIconOnly={Boolean(submitIcon)} aria-label={submitIcon ? submitLabel : undefined} isDisabled={isDisabled || !text.trim()}>
+        {submitIcon ?? submitLabel}
+      </Button>
+    </Form>
+  )
+}

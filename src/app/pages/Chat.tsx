@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Avatar, Badge, Button, Card, Form, ListBox, ScrollShadow } from '@heroui/react'
+import { Avatar, Badge, Card, ListBox, ScrollShadow } from '@heroui/react'
 import { PaperPlane } from '@gravity-ui/icons'
 import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
-import { Mentions, renderMentions, type MentionOption } from '../../composites/mentions/component'
+import { renderMentions, type MentionOption } from '../../composites/mentions/component'
+import { CommentBox } from '../../blocks/comment-box/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { NOW, relative } from '../data/seed'
@@ -126,33 +127,20 @@ export function Chat() {
               </ol>
               <div ref={end} />
             </ScrollShadow>
-            <Form
-              className="flex items-end gap-2 border-t border-separator p-3"
-              onSubmit={(e) => {
-                e.preventDefault()
-                send()
-              }}
-            >
-              <Mentions
-                aria-label="Message"
-                options={PEOPLE}
-                value={draft}
-                onChange={setDraft}
-                rows={1}
-                placement="top"
-                placeholder={`Message ${t.name}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
-                className="flex-1"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault()
-                    send()
-                  }
-                }}
-              />
-              <Button type="submit" isIconOnly aria-label="Send" isDisabled={!draft.trim()}>
-                <PaperPlane />
-              </Button>
-            </Form>
+            <CommentBox
+              className="border-t border-separator p-3"
+              aria-label="Message"
+              mentionOptions={PEOPLE}
+              value={draft}
+              onChange={setDraft}
+              rows={1}
+              placement="top"
+              placeholder={`Message ${t.name}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
+              submitOnEnter
+              submitLabel="Send"
+              submitIcon={<PaperPlane />}
+              onSubmit={send}
+            />
           </section>
         </div>
       </Card>

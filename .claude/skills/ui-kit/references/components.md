@@ -174,6 +174,7 @@ Label/value pairs for detail pages, in 1–4 responsive columns, horizontal or s
 - **Replaces:** AntD Descriptions, Tabler datagrid
 - **Built from:** <dl> semantics, Chip, Link, tailwind-variants
 - **Needs:** `tailwind-variants`
+- **Used by blocks:** Invoice
 - **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/obs/Logs.tsx` (/observability/logs)
 
 ### EventCalendar
@@ -252,6 +253,7 @@ A ribbon that wraps over the edge of a card, with a fold underneath: "Most popul
 - **Replaces:** AntD Badge.Ribbon, Tabler ribbons
 - **Built from:** semantic tokens, any card (Card)
 - **Needs:** only HeroUI
+- **Used by blocks:** PricingTable
 - **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Shape
@@ -292,7 +294,7 @@ A labelled figure with locale-aware formatting, prefix/suffix, count-up animatio
 - **Replaces:** AntD Statistic, AntD Statistic.Countdown (formatting), Tabler countup, Tabler card stats
 - **Built from:** Skeleton, Trending, Intl.NumberFormat
 - **Needs:** `tailwind-variants`, kit `trending`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Files.tsx` (/files), `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
+- **Used in the app:** `src/app/pages/Files.tsx` (/files), `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
 
 ### StatusDot
 
@@ -305,6 +307,7 @@ A colored dot with a label for live states: presence, job state, health. Running
 - **Replaces:** Tabler status, Tabler status dot, AntD Badge (status)
 - **Built from:** semantic tokens, tailwind-variants
 - **Needs:** `tailwind-variants`
+- **Used by blocks:** Invoice
 - **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 6 more pages
 
 ### Steps
@@ -318,6 +321,7 @@ Shows where the user is in a sequence: horizontal or vertical, numbered, dot or 
 - **Replaces:** AntD Steps, Tabler steps, Tabler progress steps
 - **Built from:** semantic tokens, tailwind-variants, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Used by blocks:** Wizard
 - **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
 
 ### Timeline
@@ -519,6 +523,7 @@ A text area that suggests people after "@" and inserts their name. It reports wh
 - **Replaces:** AntD Mentions, Tabler chat composer
 - **Built from:** TextField, TextArea, Label, Description, Avatar, overlay tokens
 - **Needs:** only HeroUI
+- **Used by blocks:** CommentBox
 - **Used in the app:** `src/app/pages/Chat.tsx` (/chat), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id)
 
 ### PasswordStrength
