@@ -29,7 +29,7 @@ For a new page, a new section or a batch of features, build it in the demo app f
 3. A note in `scripts/usage-notes.json` (components) or `scripts/block-notes.json` (blocks): `use`, and `avoid` or `alternative`. Be concrete; this is what readers decide on.
 4. Unit test in `src/composites/*.test.tsx`, the domain's test file, or `src/blocks/*.test.tsx`: the behaviour, not the markup. Blocks also get `e2e` automatically (`/kit/blocks/<slug>`, light + dark + axe).
 5. Use it in the demo app where it belongs.
-6. Run, in order: `npm run usage:build` → `npm test` → `npm run e2e` → `npm run build`. `npm test` fails if the usage reference is stale or a component has no note.
+6. Run, in order: `npm run kit:build` (usage reference, `registry.json`, plugin skill) → `npm test` → `npm run e2e` → `npm run build`. `npm test` fails if any of the three is stale or a component has no note.
 7. Commit with a message that says what changed and which pages use it.
 
 ## Changing an existing component

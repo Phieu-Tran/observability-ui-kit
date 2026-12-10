@@ -14,7 +14,12 @@
     "e2e": "playwright test",
     "usage:build": "node scripts/build-usage.mjs",
     "usage:check": "node scripts/build-usage.mjs --check",
-    "kit:add": "node scripts/kit-add.mjs"
+    "kit:add": "node scripts/kit-add.mjs",
+    "registry:build": "node scripts/build-registry.mjs",
+    "registry:check": "node scripts/build-registry.mjs --check",
+    "plugin:build": "node scripts/build-plugin.mjs",
+    "plugin:check": "node scripts/build-plugin.mjs --check",
+    "kit:build": "npm run usage:build && npm run registry:build && npm run plugin:build"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

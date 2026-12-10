@@ -14,11 +14,10 @@
 // It never runs npm: it prints the install command for the packages the copied files import,
 // writes <base>/kit.css (chart palette and animations) and <base>/KIT.md (what was copied, from which kit commit).
 import { execSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { closure, KIT, shipped, SRC, units } from './kit-graph.mjs'
 
-const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const flag = (name) => args.includes(name)
 const opt = (name, fallback) => {
@@ -26,16 +25,6 @@ const opt = (name, fallback) => {
   return i >= 0 ? args[i + 1] : fallback
 }
 const names = args.filter((a, i) => !a.startsWith('--') && !['--to', '--base'].includes(args[i - 1]))
-
-const SRC = join(KIT, 'src')
-const dirsIn = (p) => (existsSync(join(SRC, p)) ? readdirSync(join(SRC, p), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [])
-
-// Every addable unit, keyed by its folder under src/ (e.g. "blocks/data-table").
-const units = [
-  ...dirsIn('blocks').filter((d) => !d.startsWith('_')).map((d) => ({ slug: d, dir: `blocks/${d}`, kind: 'block' })),
-  ...dirsIn('composites').filter((d) => !d.startsWith('_')).map((d) => ({ slug: d, dir: `composites/${d}`, kind: 'component' })),
-  ...dirsIn('domains').flatMap((dom) => dirsIn(`domains/${dom}`).filter((d) => !d.startsWith('_')).map((d) => ({ slug: d, dir: `domains/${dom}/${d}`, kind: `component (${dom})` }))),
-].filter((u) => existsSync(join(SRC, u.dir, 'component.tsx')))
 
 if (flag('--list') || (!names.length && !flag('--help'))) {
   for (const kind of ['block', 'component']) {
@@ -67,16 +56,8 @@ const find = (name) => {
   throw new Error(`"${name}" is ambiguous: ${hits.map((h) => h.dir).join(', ')}. Use the folder, e.g. ${hits[0].dir}.`)
 }
 
-// Files of a folder that ship: code only, never demos (doc.tsx) or tests.
-const shipped = (dir) =>
-  readdirSync(join(SRC, dir), { withFileTypes: true })
-    .filter((f) => f.isFile() && /\.(tsx?|css)$/.test(f.name) && f.name !== 'doc.tsx' && !/\.test\./.test(f.name))
-    .map((f) => `${dir}/${f.name}`)
-
 // Walk relative imports from the requested folders to every kit folder they need.
-const folders = new Set()
-const npm = new Set()
-const queue = names.map((n) => {
+const requested = names.map((n) => {
   try {
     return find(n).dir
   } catch (e) {
@@ -84,25 +65,7 @@ const queue = names.map((n) => {
     process.exit(1)
   }
 })
-while (queue.length) {
-  const dir = queue.shift()
-  if (folders.has(dir)) continue
-  folders.add(dir)
-  for (const file of shipped(dir)) {
-    const src = readFileSync(join(SRC, file), 'utf8')
-    for (const m of src.matchAll(/(?:from|import)\s+'([^']+)'/g)) {
-      const spec = m[1]
-      if (spec.startsWith('.')) {
-        const target = posix.normalize(posix.join(posix.dirname(file), spec))
-        const folder = posix.dirname(target.endsWith('.tsx') || target.endsWith('.ts') ? target : `${target}.tsx`)
-        if (folder.startsWith('app') || folder.startsWith('showcase')) throw new Error(`${file} imports app code (${spec}); kit code must not.`)
-        if (!folders.has(folder)) queue.push(folder)
-      } else if (!spec.startsWith('react') || spec.startsWith('react-aria')) {
-        npm.add(spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0])
-      }
-    }
-  }
-}
+const { folders, npm } = closure(requested)
 
 const files = [...folders].sort().flatMap(shipped)
 const kitPkg = JSON.parse(readFileSync(join(KIT, 'package.json'), 'utf8'))
@@ -127,8 +90,7 @@ for (const f of files) {
 }
 
 // Tokens the kit adds to the HeroUI theme: the chart palette and its animations.
-const css = readFileSync(join(SRC, 'styles/globals.css'), 'utf8')
-const tokens = css.slice(css.indexOf('/*\n * Categorical chart palette'))
+const tokens = readFileSync(join(SRC, 'styles/kit.css'), 'utf8')
 let commit = 'unknown'
 try {
   commit = execSync('git rev-parse --short HEAD', { cwd: KIT }).toString().trim()
@@ -149,7 +111,7 @@ ${all.map((f) => `- \`${f}\``).join('\n')}
 `
 if (!dry) {
   mkdirSync(join(TARGET, BASE), { recursive: true })
-  writeFileSync(join(TARGET, BASE, 'kit.css'), `/* Kit tokens on top of the HeroUI default theme. Import after @heroui/styles. */\n${tokens}`)
+  writeFileSync(join(TARGET, BASE, 'kit.css'), tokens)
   writeFileSync(manifestPath, manifest)
 }
 

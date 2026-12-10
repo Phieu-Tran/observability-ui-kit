@@ -28,3 +28,13 @@ describe('kit:add', () => {
     }
   })
 })
+
+// registry.json (shadcn) and plugin/ (Claude Code) are generated too: they must match the code and the skill.
+describe('distribution', () => {
+  it('registry.json is up to date (npm run registry:build)', () => {
+    expect(() => execFileSync(process.execPath, ['scripts/build-registry.mjs', '--check'], { stdio: 'pipe' })).not.toThrow()
+  })
+  it('the plugin carries the current skill (npm run plugin:build)', () => {
+    expect(() => execFileSync(process.execPath, ['scripts/build-plugin.mjs', '--check'], { stdio: 'pipe' })).not.toThrow()
+  })
+})

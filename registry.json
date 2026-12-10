@@ -1,0 +1,2765 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "heroui-ui-kit",
+  "homepage": "https://github.com/Phieu-Tran/heroui-ui-kit",
+  "items": [
+    {
+      "name": "kit-tokens",
+      "type": "registry:file",
+      "title": "Kit tokens",
+      "description": "The 8-slot chart palette (light and dark) and chart animations, on top of the HeroUI default theme. Import src/ui/kit.css after @heroui/styles.",
+      "files": [
+        {
+          "path": "src/styles/kit.css",
+          "type": "registry:file",
+          "target": "~/src/ui/kit.css"
+        }
+      ]
+    },
+    {
+      "name": "chart-core",
+      "type": "registry:lib",
+      "title": "Chart Core",
+      "description": "Shared code for kit components (composites/_chart).",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/_chart/core.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_chart/core.tsx"
+        },
+        {
+          "path": "src/composites/_chart/recharts.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_chart/recharts.tsx"
+        }
+      ],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "picker-field",
+      "type": "registry:lib",
+      "title": "Picker Field",
+      "description": "Shared code for kit components (composites/_field).",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/_field/picker-field.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_field/picker-field.tsx"
+        }
+      ],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
+      "name": "activity-feed",
+      "type": "registry:block",
+      "title": "Activity Feed",
+      "description": "Who did what to what, and when: avatar with an event icon, the actor, verb and target, an optional quoted comment, grouped by day, with \"Load more\".",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/activity-feed/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/activity-feed/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "auth-layout",
+      "type": "registry:block",
+      "title": "Auth Layout",
+      "description": "The frame of sign-in, sign-up, password reset and verification pages: brand and a corner control, the form in a centered card with the page heading, a footer link, and an optional cover half with a quote or product shot. SocialSignIn adds single sign-on buttons with an \"or\" divider.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/auth-layout/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/auth-layout/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "cart-summary",
+      "type": "registry:block",
+      "title": "Cart Summary",
+      "description": "The two halves of a checkout: an order summary with lines, discounts, tax, total and a promo code field, and a payment method picker of saved cards, invoice and other methods. New cards are added through the payment provider’s own form, never typed here.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/cart-summary/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/cart-summary/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "Releases newest first, each a card with its version as a heading, a kind chip (upcoming, latest, feature, fix, breaking), the date, a summary and notes. Every release has an anchor; an optional rail follows the reader.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/scroll-spy"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/changelog/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/changelog/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "chart-card",
+      "type": "registry:block",
+      "title": "Chart Card",
+      "description": "The frame around one chart on a dashboard: title and description, a metric switch or other controls in the header, the chart, and an optional takeaway line under it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/chart-card/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/chart-card/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:block",
+      "title": "Chat Thread",
+      "description": "A conversation: header with presence and actions, messages grouped by author with reactions and delivery ticks, a typing indicator, and a composer with @mentions that sends on Enter. ConversationList is the list beside it, with presence, last message and unread counts.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chat-message",
+        "Phieu-Tran/heroui-ui-kit/comment-box",
+        "Phieu-Tran/heroui-ui-kit/mentions",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/chat-thread/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/chat-thread/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "Command Palette",
+      "description": "Global search for an app header: a trigger with the Ctrl/⌘+K hint opens a dialog that filters pages and records as you type, ignoring accents and punctuation.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/command-palette/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/command-palette/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "comment-box",
+      "type": "registry:block",
+      "title": "Comment Box",
+      "description": "Write a comment, incident update or chat message: author avatar, @mentions with suggestions, optional tools (attach), and a send button that stays disabled until there is text. Ctrl/⌘+Enter sends, or Enter in chat mode.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/mentions"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/comment-box/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/comment-box/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "dashboard-board",
+      "type": "registry:block",
+      "title": "Dashboard Board",
+      "description": "A dashboard as tabs of collapsible rows of panels: an outline to jump to any panel, \"Hide empty panels\", and a TV mode that goes full screen and rotates the tabs, with pause.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/tree"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/dashboard-board/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/dashboard-board/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/data-table/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/data-table/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "empty-block",
+      "type": "registry:block",
+      "title": "Empty Block",
+      "description": "What a section shows before it has data: an icon, what will appear here, and the first step to take. Dashed for areas that fill up, small for cards and table bodies.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/shape"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/empty-block/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/empty-block/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "entity-drawer",
+      "type": "registry:block",
+      "title": "Entity Drawer",
+      "description": "The detail panel for any row: it slides in from the end and keeps the list visible, has the same header for every kind (kind, status, title, subtitle, actions), takes the content per kind as tabs, and can be widened by dragging its edge. The page owns which object and tab are open, so it can keep them in the URL.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/entity-drawer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/entity-drawer/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "Faq",
+      "description": "Questions and answers in titled sections: one accordion per section, an optional search across questions and answers with a live count, and an optional \"On this page\" rail on wide screens.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/scroll-spy"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/faq/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/faq/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:block",
+      "title": "Filter Bar",
+      "description": "The row of controls above a list or table: a status switch with counts, search, dropdown filters with an \"any\" choice, one \"Clear filters\", and a slot at the end for exports or a view switch.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/filter-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/filter-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:block",
+      "title": "Footer",
+      "description": "Site footer: brand and a short blurb, link columns, and a bottom line for copyright and legal links. Columns stack on phones.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/footer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/footer/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "form-layout",
+      "type": "registry:block",
+      "title": "Form Layout",
+      "description": "A form page or panel: title and purpose, sections of fields (one or two columns), a form-level error for server problems, and Cancel / Save with a busy state. Can be submitted from a button elsewhere by id.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/form-layout/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/form-layout/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "gallery",
+      "type": "registry:block",
+      "title": "Gallery",
+      "description": "Pictures in a masonry (each keeps its shape) or an even grid (cropped to one ratio). Any picture opens full screen with ← / → browsing, thumbnails, captions and optional download.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/image",
+        "Phieu-Tran/heroui-ui-kit/masonry"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/gallery/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/gallery/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "header-menus",
+      "type": "registry:block",
+      "title": "Header Menus",
+      "description": "The two menus at the end of an app header: the account menu (avatar, name, role; sign out set apart) and the notification bell with an unread count.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/header-menus/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/header-menus/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "A printable invoice: seller and buyer, invoice number, dates and status, line items with quantities and unit prices, subtotal, tax and total, and a closing note. Totals are computed from the lines.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/description-list",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/invoice/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/invoice/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Kanban Board",
+      "description": "Columns of cards that move by drag and drop, or with the card's \"Move to\" menu on keyboard and touch. Optional work-in-progress limits and an add button per column.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/kanban-board/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/kanban-board/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "mail-list",
+      "type": "registry:block",
+      "title": "Mail List",
+      "description": "A list of messages beside a reading pane: sender, subject, preview and time, unread in bold with a dot, small markers (attachment, star), one selected, with search above and an empty state.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/mail-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/mail-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "marketing-sections",
+      "type": "registry:block",
+      "title": "Marketing Sections",
+      "description": "The sections of a landing page, to stack in order: Hero (eyebrow, headline, actions, product shot), LogoCloud (trusted by), FeatureGrid (icon, title, sentence), Testimonials (quotes in a carousel) and CallToAction (closing band on the accent color).",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/carousel",
+        "Phieu-Tran/heroui-ui-kit/shape"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/marketing-sections/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/marketing-sections/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "navbar",
+      "type": "registry:block",
+      "title": "Navbar",
+      "description": "Top bar for public pages: brand, primary links with the current page marked, and actions. On phones the links fold into a menu button.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/navbar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/navbar/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "notice-banners",
+      "type": "registry:block",
+      "title": "Notice Banners",
+      "description": "Notices about the account or the visit. CookieBanner asks for consent with \"Reject non-essential\" exactly as easy as \"Accept all\". TrialBanner warns while trial days remain, then becomes the page shown when the trial has ended, keeping data and pointing to plans and export.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/banner",
+        "Phieu-Tran/heroui-ui-kit/result"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/notice-banners/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/notice-banners/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:block",
+      "title": "Onboarding Checklist",
+      "description": "A getting-started card for new workspaces: progress, each step with a short why and the button that does it, ticked steps struck through, and a way to hide the card once everything is done.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/onboarding-checklist/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/onboarding-checklist/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "The top of every page: optional breadcrumbs, a pretitle, the h1, a description and the page actions, with an optional row for tabs or filters.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/page-header/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/page-header/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "plan-usage",
+      "type": "registry:block",
+      "title": "Plan Usage",
+      "description": "The current plan with its price, status and next invoice, and a meter for each limit that turns to a warning near it and to danger at it, with a plain-text note of what is near the limit.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/plan-usage/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/plan-usage/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing Table",
+      "description": "Plans side by side: price for the chosen billing period, what each includes, the popular plan ribboned and outlined, a button per plan (disabled on the current one), a monthly / yearly switch with the saving, and an optional comparison table.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/ribbon"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/pricing-table/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/pricing-table/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "profile-header",
+      "type": "registry:block",
+      "title": "Profile Header",
+      "description": "The top of a profile or team page: a cover band, a large avatar overlapping it, the name as the page heading with a meta line (title, place, presence), and actions. An optional row inside the card holds stats or tabs.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/profile-header/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/profile-header/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "search-results",
+      "type": "registry:block",
+      "title": "Search Results",
+      "description": "A full search results page: how many results for the query, filters by kind with counts, each result with its kind, a linked title and snippet with the matching words marked, and loading and empty states.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/search-results/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/search-results/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "settings-section",
+      "type": "registry:block",
+      "title": "Settings Section",
+      "description": "One group of settings: what it is and who it affects on the left, the fields on the right, save buttons under them. A danger tone for destructive settings, and SettingRow for labelled on/off switches.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/settings-section/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/settings-section/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "sidebar-layout",
+      "type": "registry:block",
+      "title": "Sidebar Layout",
+      "description": "The whole frame of a signed-in app in one block: folding sidebar with nav sections, a header with breadcrumbs, search and menus, a footer, and the page in a capped content column. A drawer replaces the sidebar on narrow screens.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/app-shell",
+        "Phieu-Tran/heroui-ui-kit/side-nav"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/sidebar-layout/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/sidebar-layout/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "stats-row",
+      "type": "registry:block",
+      "title": "Stats Row",
+      "description": "A row of KPI cards: label, value, change against the previous period, an optional icon tile and sparkline, and one highlighted card for the number that matters most.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/shape",
+        "Phieu-Tran/heroui-ui-kit/sparkline",
+        "Phieu-Tran/heroui-ui-kit/trending"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/stats-row/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/stats-row/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:block",
+      "title": "Task List",
+      "description": "A to-do list: check off tasks, see priority, due date (overdue in red with the word), assignee and tags, grouped, with done items sinking to the bottom and a quick-add field.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/task-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "user-grid",
+      "type": "registry:block",
+      "title": "User Grid",
+      "description": "People as cards: avatar, name linked to the profile, title, tags and presence, with actions at the bottom. UserGrid lays them out responsively; compact cards fit sidebars and dense team lists.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/user-grid/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/user-grid/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:block",
+      "title": "Wizard",
+      "description": "A multi-step flow: progress steps, the current step in a card titled after it, and Back / Continue / Finish. Next can be disabled until the step is valid, or submit the step's form so its validation runs first.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/steps"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/wizard/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/wizard/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:component",
+      "title": "App Shell",
+      "description": "Application frame with sidebar, header, content and footer. The sidebar folds to icons on desktop and becomes a drawer below 1024px.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/app-shell/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/app-shell/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "A one-line announcement across the page or a section: product news, cookie consent, trial ending, maintenance, outages.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/banner/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/banner/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar Chart",
+      "description": "Columns or horizontal bars on Recharts, grouped or stacked, with rounded data ends, a 2px surface gap between stacked segments, a soft hover cursor, HeroUI tooltip card and table view.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core",
+        "Phieu-Tran/heroui-ui-kit/chart-legend"
+      ],
+      "files": [
+        {
+          "path": "src/composites/bar-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/bar-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) with arrows, dots, several slides per view and accessible autoplay with a pause button.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/carousel/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/carousel/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "cascader",
+      "type": "registry:component",
+      "title": "Cascader",
+      "description": "Pick a value from a hierarchy in cascading columns: each choice opens the next column. Search finds any path; disabled branches stay visible but cannot be chosen.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/picker-field"
+      ],
+      "files": [
+        {
+          "path": "src/composites/cascader/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/cascader/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "category-bar",
+      "type": "registry:component",
+      "title": "Category Bar",
+      "description": "Parts of one total as a single stacked bar with a legend: pod phases, traffic by team, storage by type. Status parts use semantic tones, categories use the chart palette.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core",
+        "Phieu-Tran/heroui-ui-kit/chart-legend"
+      ],
+      "files": [
+        {
+          "path": "src/composites/category-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/category-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "chart-legend",
+      "type": "registry:component",
+      "title": "Chart Legend",
+      "description": "Series key with dot, line or square swatches, optional values, and toggle buttons. Also shows the kit’s 8-slot categorical palette.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/chart-legend/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/chart-legend/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:component",
+      "title": "Chat Message",
+      "description": "A chat message with avatar, bubble, time and delivery ticks; emoji reactions as toggle buttons and a reaction picker; grouping for consecutive messages; plus a day divider and a typing indicator.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/chat-message/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/chat-message/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Read-only code with a copy button, optional header with title and language, line numbers and highlighted lines; scrolls horizontally with shadows.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/code-block/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/code-block/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "date-range-filter",
+      "type": "registry:component",
+      "title": "Date Range Filter",
+      "description": "A button that opens date presets and a two-month range calendar, shows the chosen From / To, and commits with Apply. Supports locales, a max length and min/max dates.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/date-range-filter/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/date-range-filter/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:component",
+      "title": "Description List",
+      "description": "Label/value pairs for detail pages, in 1–4 responsive columns, horizontal or stacked, plain or bordered.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/description-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/description-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut Chart",
+      "description": "Parts of a whole as a rounded ring (Recharts Pie) with a center total that follows hover, gaps between segments, legend with values and shares, and a table view.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core",
+        "Phieu-Tran/heroui-ui-kit/chart-legend"
+      ],
+      "files": [
+        {
+          "path": "src/composites/donut-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/donut-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:component",
+      "title": "Dropzone",
+      "description": "Drag-and-drop or browse, with type and size validation, a file list with progress, error and remove. Upload transport stays with the caller.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/dropzone/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/dropzone/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:component",
+      "title": "Event Calendar",
+      "description": "A month grid with events: six weeks as a real table, today marked, a highlighted range, event pills with a details popover, and \"+N more\" when a day is busy.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/event-calendar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/event-calendar/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "file-icon",
+      "type": "registry:component",
+      "title": "File Icon",
+      "description": "An icon tile for a file: the extension picks the icon, the tint and an extension badge. Folders, documents, sheets, slides, media, archives and code.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/file-icon/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/file-icon/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "float-button",
+      "type": "registry:component",
+      "title": "Float Button",
+      "description": "Floating round actions with tooltip and badge, grouped in a corner, plus a back-to-top button that appears after scrolling.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/float-button/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/float-button/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:component",
+      "title": "Image",
+      "description": "An image with a HeroUI Skeleton while loading, a fallback on error, fixed ratios, hover zoom and captions; plus a full-screen Lightbox with arrows, keyboard, thumbnails and download.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/image/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/image/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "Time series on Recharts: smooth monotone lines or gradient areas (stacked or not), dashed comparison series, recessive dashed grid, HeroUI tooltip card, toggleable legend, threshold line and a table view.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core",
+        "Phieu-Tran/heroui-ui-kit/chart-legend"
+      ],
+      "files": [
+        {
+          "path": "src/composites/line-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/line-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:component",
+      "title": "List",
+      "description": "Rows with avatar, title, description, meta and actions; header/footer, bordered card style, three densities, loading and empty states.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/list/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "masonry",
+      "type": "registry:component",
+      "title": "Masonry",
+      "description": "Items of different heights packed into columns, each going to the shortest one. Columns follow the container width; DOM and tab order stay in item order.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/masonry/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/masonry/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "mentions",
+      "type": "registry:component",
+      "title": "Mentions",
+      "description": "A text area that suggests people after \"@\" and inserts their name. It reports who was mentioned and can highlight mentions in sent text.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/mentions/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/mentions/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "mockup-affix",
+      "type": "registry:component",
+      "title": "Mockup Affix",
+      "description": "MockupBrowser frames a screenshot or live preview in a browser window. Affix sticks content to the top while scrolling and knows when it is stuck, so it can gain a shadow.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/mockup-affix/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/mockup-affix/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:component",
+      "title": "Password Strength",
+      "description": "Password field with show/hide toggle, a five-level strength meter and a checklist of rules that update as the user types.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/password-strength/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/password-strength/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:component",
+      "title": "Phone Input",
+      "description": "A phone field with a searchable country / dial-code picker, per-country length validation and E.164 output.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/phone-input/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/phone-input/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "popconfirm",
+      "type": "registry:component",
+      "title": "Popconfirm",
+      "description": "A small confirmation bubble anchored to the action, with async confirm (spinner until done) and a danger tone.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/popconfirm/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/popconfirm/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "radial-gauge",
+      "type": "registry:component",
+      "title": "Radial Gauge",
+      "description": "A rounded radial progress gauge (dial or full circle) for SLOs, quotas and scores, colored by meaning: success, warning or danger.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core"
+      ],
+      "files": [
+        {
+          "path": "src/composites/radial-gauge/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/radial-gauge/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "Star rating as a keyboard-accessible radio group, with hover preview, clear-on-reclick, read-only display and three sizes.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/rating/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/rating/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "result",
+      "type": "registry:component",
+      "title": "Result",
+      "description": "Full-width outcome block for success, failure, info, warning, and 403/404/500 pages, with actions and details.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/result/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/result/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "ribbon",
+      "type": "registry:component",
+      "title": "Ribbon",
+      "description": "A ribbon that wraps over the edge of a card, with a fold underneath: \"Most popular\", \"New\", \"Beta\". Start or end, four tones, RTL-aware.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/ribbon/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/ribbon/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "scroll-spy",
+      "type": "registry:component",
+      "title": "Scroll Spy",
+      "description": "\"On this page\" navigation that follows the reader: the section under the header is highlighted, links scroll smoothly (or jump with reduced motion) and focus the section.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/scroll-spy/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/scroll-spy/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "shape",
+      "type": "registry:component",
+      "title": "Shape",
+      "description": "A tinted container for an icon, initials or a number: circle, rounded, square or hexagon, in a chart palette slot or a semantic tone, soft or solid, four sizes.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/shape/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/shape/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "side-nav",
+      "type": "registry:component",
+      "title": "Side Nav",
+      "description": "Multi-level sidebar menu with sections, icons, badges, an active item and a folded icon-only mode.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/side-nav/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/side-nav/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "signal",
+      "type": "registry:component",
+      "title": "Signal",
+      "description": "Signal-strength bars for connection or data quality: rising bars lit by level, coloured by meaning, with a spoken summary.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/signal/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/signal/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:component",
+      "title": "Sortable List",
+      "description": "Reorder a list by dragging the handle, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/sortable-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/sortable-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A word-sized trend without axes on Recharts: line, area or bars, scaled to the data range, colored by a fixed palette slot.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core"
+      ],
+      "files": [
+        {
+          "path": "src/composites/sparkline/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/sparkline/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "splitter",
+      "type": "registry:component",
+      "title": "Splitter",
+      "description": "Two resizable panes side by side or stacked. Drag the handle, or use the keyboard: arrows, Home/End, Enter to collapse and restore; min and max limits.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/splitter/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/splitter/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "stack-grid",
+      "type": "registry:component",
+      "title": "Stack Grid",
+      "description": "Layout primitives with the 4px spacing scale: Stack for one-dimensional flow, Grid for responsive columns.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/stack-grid/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/stack-grid/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "statistic",
+      "type": "registry:component",
+      "title": "Statistic",
+      "description": "A labelled figure with locale-aware formatting, prefix/suffix, count-up animation, trend and loading state.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/trending"
+      ],
+      "files": [
+        {
+          "path": "src/composites/statistic/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/statistic/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:component",
+      "title": "Status Dot",
+      "description": "A colored dot with a label for live states: presence, job state, health. Running and pending pulse unless reduced motion is on.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/status-dot/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/status-dot/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "description": "Shows where the user is in a sequence: horizontal or vertical, numbered, dot or segmented progress, with error state and clickable navigation.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/steps/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/steps/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "switch-icon",
+      "type": "registry:component",
+      "title": "Switch Icon",
+      "description": "An icon toggle that animates between two icons (star → filled star, bell → muted bell). It is a HeroUI ToggleButton, so it is a real toggle; four animations, all off with reduced motion.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/switch-icon/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/switch-icon/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:component",
+      "title": "Text Shimmer",
+      "description": "Text with a light band sweeping across it for in-progress states: \"Generating report…\", \"Waiting for new log lines…\". Plain muted text with reduced motion.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/text-shimmer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/text-shimmer/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "theme-switcher",
+      "type": "registry:component",
+      "title": "Theme Switcher",
+      "description": "Switch between HeroUI’s light and dark default theme or follow the OS. The choice is stored in localStorage by HeroUI’s useTheme.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/theme-switcher/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/theme-switcher/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:component",
+      "title": "Time Picker",
+      "description": "Type a time segment by segment (HeroUI TimeField) or pick it from hour and minute columns. Presets, Now, minute steps, min/max limits and a 12-hour clock.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/time-picker/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/time-picker/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:component",
+      "title": "Timeline",
+      "description": "A vertical list of events with colored dots or custom markers, alternate layout, pending item and reverse order.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/timeline/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/timeline/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:component",
+      "title": "Tour",
+      "description": "A guided product tour: the page dims, a spotlight follows each target, and a step card offers Back, Next and Skip with a progress indicator. Targets scroll into view and are tracked on scroll and resize.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/tour/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/tour/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "transfer",
+      "type": "registry:component",
+      "title": "Transfer",
+      "description": "Move items between two lists: check items on either side and send them across. Select-all with a mixed state, search per side, counts, disabled items, stacked layout on phones.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/transfer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/transfer/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:component",
+      "title": "Tree",
+      "description": "Hierarchical list with expand/collapse, full keyboard navigation (WAI-ARIA tree), single selection, and tri-state checkboxes that propagate between parents and children.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/tree/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/tree/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:component",
+      "title": "Tree Select",
+      "description": "A select whose dropdown is a tree: pick one node, or check leaves with tri-state parents. Checked branches collapse into one chip, search keeps matching branches.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/picker-field",
+        "Phieu-Tran/heroui-ui-kit/tree"
+      ],
+      "files": [
+        {
+          "path": "src/composites/tree-select/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/tree-select/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "trending",
+      "type": "registry:component",
+      "title": "Trending",
+      "description": "Signed percentage change with an arrow. Color follows meaning, not direction: with `invert`, a rise is shown in danger.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/trending/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/trending/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "uptime-bar",
+      "type": "registry:component",
+      "title": "Uptime Bar",
+      "description": "A row of availability bars, one per day, coloured by status with a tooltip each and one spoken summary. The building block of status pages.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/uptime-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/uptime-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "alert-group",
+      "type": "registry:component",
+      "title": "Alert Group",
+      "description": "Alerts that share labels as one card: the shared labels sit in the footer, each alert shows only what differs, a 24-hour strip shows how often it fired. One click acknowledges the group with a short silence; silenced and inhibited alerts stay in view, dimmed, with the reason.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/alert-group/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/alert-group/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "alert-list",
+      "type": "registry:component",
+      "title": "Alert List",
+      "description": "AlertList shows alerts worst first as HeroUI Alerts with acknowledge, silence and resolve (confirmed), plus a link to the incident. AlertRuleForm is the body of a rule editor with a live one-line summary.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/popconfirm"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/alert-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/alert-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "breakdown-grid",
+      "type": "registry:component",
+      "title": "Breakdown Grid",
+      "description": "One metric split by every value of a label as small multiples, highest first: see which service, region or status code moves without writing a query, then filter to it.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/sparkline"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/breakdown-grid/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/breakdown-grid/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "compare-selection",
+      "type": "registry:component",
+      "title": "Compare Selection",
+      "description": "What is different about the events you selected (a box on a heatmap) compared with all the others, attribute by attribute, most different first. Selection and baseline keep fixed colours; every share is also written out.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/compare-selection/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/compare-selection/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "forecast-chart",
+      "type": "registry:component",
+      "title": "Forecast Chart",
+      "description": "A measured series and where its trend is heading: solid history, a dashed trend with a range that widens with distance, a \"now\" divider, the capacity line and the day the trend reaches it. For disks, memory, quotas, certificates.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/forecast-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/forecast-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "honeycomb",
+      "type": "registry:component",
+      "title": "Honeycomb",
+      "description": "Many hosts, pods or devices at a glance: one hexagon each, worst first, with a glyph on every problem cell and a count per status. Arrow keys move between cells; a tooltip names the host.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/honeycomb/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/honeycomb/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "host-navigator",
+      "type": "registry:component",
+      "title": "Host Navigator",
+      "description": "Sites, groups and hosts as a tree with a status dot on every row. A group shows the worst status below it and \"problems / hosts\", so a collapsed tree still says where to look. Pairs with Honeycomb.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/honeycomb",
+        "Phieu-Tran/heroui-ui-kit/tree"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/host-navigator/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/host-navigator/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "incident-timeline",
+      "type": "registry:component",
+      "title": "Incident Timeline",
+      "description": "An incident from detection to resolution: typed events with icons, who did what, the gap since the previous step, and time to acknowledge, mitigate and resolve on top.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/incident-timeline/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/incident-timeline/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "latency-heatmap",
+      "type": "registry:component",
+      "title": "Latency Heatmap",
+      "description": "Request latency over time as a heatmap: columns are time, rows are latency buckets (slow at the top), colour is how many requests landed there. Shows bimodal latency and tail growth that a p95 line hides.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/latency-heatmap/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/latency-heatmap/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "log-patterns",
+      "type": "registry:component",
+      "title": "Log Patterns",
+      "description": "Log lines folded into patterns: numbers, ids, IPs and durations become <*>, then each pattern shows its count, share, worst level, services and a trend. The fastest way to see what a flood of lines is saying.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/log-viewer",
+        "Phieu-Tran/heroui-ui-kit/sparkline"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/log-patterns/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/log-patterns/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "log-viewer",
+      "type": "registry:component",
+      "title": "Log Viewer",
+      "description": "A terminal-style log stream: monospace lines with level, service and highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode with \"Jump to latest\" when you scroll away.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/log-viewer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/log-viewer/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:component",
+      "title": "Metric Card",
+      "description": "A KPI card for one metric: value with unit, change vs last period, a status from warning and critical thresholds (ring + dot), a sparkline, and a link to explore it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/sparkline",
+        "Phieu-Tran/heroui-ui-kit/status-dot",
+        "Phieu-Tran/heroui-ui-kit/trending"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/metric-card/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/metric-card/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "metric-correlations",
+      "type": "registry:component",
+      "title": "Metric Correlations",
+      "description": "\"What else changed then?\" Every metric ranked by how much a selected window differs from the stretch just before it (4× as long), with the window shaded on a sparkline, before → during values and a one-hue score. Pair it with a chart in select mode.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/sparkline"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/metric-correlations/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/metric-correlations/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "metric-picker",
+      "type": "registry:component",
+      "title": "Metric Picker",
+      "description": "Find a metric by name or description and see what it is before you query it: type, unit, help, how many series it has (flagged when high) and which labels drive that.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/metric-picker/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/metric-picker/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "query-bar",
+      "type": "registry:component",
+      "title": "Query Bar",
+      "description": "A search bar that understands filters: type a field name to get its values, committed filters become removable tags, \"-key:value\" excludes, free text stays free text. Backspace in an empty box removes the last filter.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/query-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/query-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "query-inspector",
+      "type": "registry:component",
+      "title": "Query Inspector",
+      "description": "A small code button on a panel that shows the query behind it, with copy, and where the numbers come from (mock or Prometheus). People can check a number, paste the query into Prometheus or Graylog, and trust the panel.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/code-block"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/query-inspector/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/query-inspector/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "resource-timeline",
+      "type": "registry:component",
+      "title": "Resource Timeline",
+      "description": "What each resource was doing over time, one swimlane per pod, job or host: phase bars, deploys and config changes as lines across all lanes, hover synced with a table beside it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/resource-timeline/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/resource-timeline/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "service-health-list",
+      "type": "registry:component",
+      "title": "Service Health List",
+      "description": "Services at a glance, worst first: status badge, uptime, p95 and error rate, owner and a small trend. Compact rows for dashboard cards.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/sparkline",
+        "Phieu-Tran/heroui-ui-kit/status-dot"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/service-health-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/service-health-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "service-map",
+      "type": "registry:component",
+      "title": "Service Map",
+      "description": "Services and what they call, left to right by call depth: a status bar on every node, failing or slow calls in colour, groups boxed, unmonitored dependencies dashed, and quiet healthy nodes folded into \"+N\".",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/service-map/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/service-map/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "severity",
+      "type": "registry:component",
+      "title": "Severity",
+      "description": "One 5-level severity scale for alerts, incidents, problems and issues: Critical, High, Medium, Low, Info, each with its own icon and word, plus a filter with counts per level.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/severity/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/severity/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "span-detail",
+      "type": "registry:component",
+      "title": "Span Detail",
+      "description": "Everything about one span: share of the trace, timing, status with the error text, attributes as monospace key/value rows, and in-span events on a mini timeline.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/description-list",
+        "Phieu-Tran/heroui-ui-kit/status-dot",
+        "Phieu-Tran/heroui-ui-kit/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/span-detail/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/span-detail/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "time-range-picker",
+      "type": "registry:component",
+      "title": "Time Range Picker",
+      "description": "The time picker of every observability page: quick ranges 15m–14d (segmented on wide screens, a select on narrow ones), an optional custom date range, and auto refresh.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/date-range-filter"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/time-range-picker/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/time-range-picker/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "time-series-chart",
+      "type": "registry:component",
+      "title": "Time Series Chart",
+      "description": "A metric panel: lines, areas or stacked areas with units, warning and critical thresholds, toggleable series, and drag across the plot to zoom into a time window (with reset).",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens",
+        "Phieu-Tran/heroui-ui-kit/chart-core",
+        "Phieu-Tran/heroui-ui-kit/chart-legend"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/time-series-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/time-series-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace Waterfall",
+      "description": "A distributed trace as a waterfall: spans in tree order on one time axis, coloured by service with a legend, errors in red with an icon, durations beside the bars, and keyboard selection.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/trace-waterfall/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/trace-waterfall/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,11 @@ A general-purpose UI kit built **only** from HeroUI v3 with its default theme. O
 
 ### Building another project with the kit
 
-The kit is copy-in source. From the kit repo, `npm run kit:add -- <slug...> --to <project>` copies the blocks and components you name plus every kit folder they need into `<project>/src/ui/`, writes `kit.css` (chart palette) and `KIT.md` (source commit), and prints the `npm i` line. Details and the manual route: [references/adopt.md](references/adopt.md).
+The kit is copy-in source, in `src/ui/` of the project that uses it. Two ways in:
+- **shadcn CLI from GitHub** (any project): `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/<slug>`; needs a hand-made `components.json` (never `shadcn init`) and `@import "./ui/kit.css";` after `@heroui/styles`. The `heroui-ui-kit` Claude Code plugin's `/heroui-ui-kit:kit-add <slugs>` does it all.
+- **kit:add from a kit checkout**: `npm run kit:add -- <slug...> --to <project>` copies the pieces plus every kit folder they need, writes `kit.css` and `KIT.md` (source commit), and prints the `npm i` line.
+
+Details: [references/adopt.md](references/adopt.md).
 
 ### Should I use the kit at all?
 
@@ -71,4 +75,4 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 
 ## Commands
 
-`npm run dev` (app at `/`, component library at `/kit`) · `npm test` · `npm run e2e` · `npm run build` · `npm run usage:build` / `usage:check` · `npm run kit:add -- --list`
+`npm run dev` (app at `/`, component library at `/kit`) · `npm test` · `npm run e2e` · `npm run build` · `npm run kit:build` (usage reference + `registry.json` + plugin skill) · `npm run kit:add -- --list`
