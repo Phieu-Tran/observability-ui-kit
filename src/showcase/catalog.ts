@@ -79,6 +79,9 @@ const TEMPLATE_ROUTES: Record<string, string> = {
   'Marketing/About': '/about',
   'Observability/Service catalog': '/observability/services',
   'Observability/Kubernetes': '/observability/kubernetes',
+  'Observability/Issues': '/observability/issues',
+  'Observability/Issue detail': '/observability/issues/ACME-1F3',
+  'Dashboards/Dashboard (tabs, rows, TV)': '/dashboards/production',
   'Errors & states/404': '/404',
   'Errors & states/500': '/500',
   'Errors & states/Maintenance': '/maintenance',
@@ -121,7 +124,7 @@ const withRoutes = (items: CatalogItem[]): CatalogItem[] =>
   })
 
 export const templates: CatalogItem[] = withRoutes([
-  ...planned('Dashboards', ['Overview', 'CRM', 'Finance', 'Analytics']),
+  ...planned('Dashboards', ['Overview', 'CRM', 'Finance', 'Analytics', 'Dashboard (tabs, rows, TV)']),
   ...planned('Auth', ['Sign in', 'Sign in (cover)', 'Sign in (illustration)', 'Sign in (magic link)', 'Sign up', 'Forgot password', '2-step verification', 'Verification code', 'Lock screen']),
   ...planned('Errors & states', ['404', '500', 'Maintenance', 'Trial ended']),
   ...planned('Account', ['Profile', 'Settings', 'Plan', 'Billing', 'Users']),
@@ -129,7 +132,7 @@ export const templates: CatalogItem[] = withRoutes([
   ...planned('Apps', ['Inbox', 'Chat', 'Kanban', 'Task list', 'Calendar', 'Gallery', 'Job listing', 'Search results', 'Wizard', 'Onboarding']),
   ...planned('Content', ['FAQ', 'Changelog', 'Terms of service', 'Blank']),
   ...planned('Marketing', ['Landing', 'About', 'Pricing (marketing)']),
-  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Kubernetes', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
+  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Kubernetes', 'Issues', 'Issue detail', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
 ])
 
 export const QUALITY_CRITERIA = [

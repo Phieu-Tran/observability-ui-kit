@@ -139,5 +139,9 @@
   "entity-drawer": {
     "use": "Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.",
     "avoid": "Editing forms with many fields (use a page or Modal) and anything people compare side by side (use a Splitter)."
+  },
+  "dashboard-board": {
+    "use": "Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.",
+    "avoid": "A single overview page with a fixed layout (compose StatsRow and ChartCard directly) or editing layouts by drag and drop (not supported)."
   }
 }

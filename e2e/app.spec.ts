@@ -11,6 +11,7 @@ const ROUTES = [
   '/sign-in/illustration', '/sign-in/magic-link', '/verify-email', '/lock', '/cart', '/careers', '/terms', '/about', '/blank', '/observability/services',
   '/observability/kubernetes', '/observability/hosts?host=sgp-pg-02',
   '/observability/kubernetes?view=timeline', '/observability/logs?view=patterns', '/observability/services?service=billing',
+  '/observability/issues', '/observability/issues/ACME-1F3', '/dashboards/production',
 ]
 
 for (const url of ROUTES) {

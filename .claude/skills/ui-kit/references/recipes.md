@@ -20,13 +20,15 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Job | Copy from | Blocks | Components |
 |---|---|---|---|
 | Ops overview with health KPIs | `obs/ObsOverview.tsx` (`/observability`) | PageHeader | TimeRangePicker, MetricCard, TimeSeriesChart, LatencyHeatmap, RadialGauge |
-| Explore metrics | `obs/Metrics.tsx` | PageHeader | TimeSeriesChart (thresholds, drag to zoom) |
+| Explore metrics | `obs/Metrics.tsx` | PageHeader | TimeSeriesChart (thresholds, drag to zoom, per-chart `controls`, `anomalies`), BreakdownGrid, MetricPicker in a Modal (Add panel) |
 | Search and tail logs | `obs/Logs.tsx` | PageHeader, EntityDrawer (Details / Context / Raw) | QueryBar, BarChart (volume), LogViewer or Table, LogPatterns (`?view=patterns`), Affix |
 | Find and read traces | `obs/Traces.tsx` | PageHeader | QueryBar, TraceWaterfall, SpanDetail |
+| Errors grouped by cause | `obs/Issues.tsx` (`/observability/issues`, `/observability/issues/:id`) | PageHeader, DataTable | SeverityBadge / SeverityFilter, TimeSeriesChart with a release marker, CategoryBar per tag, CodeBlock, Timeline (breadcrumbs) |
+| A saved dashboard, wall screen | `dashboards/Builder.tsx` (`/dashboards/production`) | DashboardBoard (tabs, rows, outline, hide empty, TV mode) | any chart in the panels |
 | Triage alerts, edit rules | `obs/Alerts.tsx` | PageHeader | AlertList / AlertItem, AlertRuleForm in a Modal |
 | Run an incident | `obs/Incidents.tsx` | CommentBox | IncidentTimeline, TimeSeriesChart with deploy `markers` and trace `exemplars`, DescriptionList |
 | Why are these requests slow? | `obs/ObsOverview.tsx` (heatmap card) | — | LatencyHeatmap `onSelectionChange` + CompareSelection (BubbleUp) |
-| Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, StatusDot |
+| Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, ChartLegend, TimeSeriesChart (response time), StatusDot |
 | Kubernetes cluster | `obs/Kubernetes.tsx` (`/observability/kubernetes`) | PageHeader (cluster + namespace Selects), DataTable per tab, EntityDrawer (`?open=pod:name&tab=logs`) | CategoryBar (pod phases, node status), ResourceTimeline (`?view=timeline`), Meter, StatusDot, LogViewer, CodeBlock |
 | Many hosts across sites (VM, DB, network) | `obs/Hosts.tsx` (`/observability/hosts`) | PageHeader, EntityDrawer (`?host=id`) | HostNavigator (filters by site / kind), Honeycomb, CategoryBar, Meter top-N lists, Sparkline, Signal |
 | Service catalog and dependencies | `obs/Services.tsx` (`/observability/services`) | PageHeader, StatsRow, DataTable, EntityDrawer (`?service=id`) | ServiceMap, Tree (by team), CategoryBar, StatusDot |

@@ -67,5 +67,8 @@
   "resource-timeline": { "use": "What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.", "alternative": "incident-timeline for a list of events; trace-waterfall for spans of one request." },
   "service-map": { "use": "Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.", "avoid": "Hundreds of nodes or exact numbers per call; use a table of dependencies or filter to one service first." },
   "compare-selection": { "use": "After selecting slow or failing events (a heatmap box), show which attribute values are over-represented compared with the rest.", "avoid": "Comparing two time periods of one metric; use time-series-chart with a dashed previous series." },
-  "log-patterns": { "use": "A flood of log lines: fold them into templates with counts and trends before reading single lines.", "alternative": "log-viewer to read the lines of one pattern." }
+  "log-patterns": { "use": "A flood of log lines: fold them into templates with counts and trends before reading single lines.", "alternative": "log-viewer to read the lines of one pattern." },
+  "severity": { "use": "Any severity or priority: alerts, incidents, problems, issues. One scale everywhere, filter by level with counts.", "avoid": "Health of a thing right now (use StatusDot or Honeycomb statuses); severity is how bad an event is." },
+  "metric-picker": { "use": "Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.", "alternative": "query-bar when people type filters on known fields." },
+  "breakdown-grid": { "use": "One metric across every value of a label (service, region, status) to spot the one that moves, without writing a query.", "avoid": "More than ~24 values; filter first or use a table sorted by the metric." }
 }

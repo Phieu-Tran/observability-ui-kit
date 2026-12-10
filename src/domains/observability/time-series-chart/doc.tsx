@@ -45,6 +45,8 @@ export const doc: CompositeDoc = {
         { name: 'thresholds', type: '{ value, label, level? }[]', description: 'Dashed limits, amber or red by level.' },
         { name: 'onZoom', type: '(from, to) => void', description: 'After a drag selection; the chart zooms itself too.' },
         { name: 'markers', type: '{ at, label, kind? }[]', description: 'Deploys, config changes, incidents: a neutral dashed line (red for incidents), also listed under the chart.' },
+        { name: 'anomalies', type: 'number[] (0–1)', description: 'Anomaly score per point: a ribbon above the plot, windows named in text.' },
+        { name: 'controls', type: 'ReactNode', description: 'Chart header controls, e.g. group by and aggregate Selects (Netdata).' },
         { name: 'exemplars / onExemplar', type: '{ id, at, value, label? }[] / (id) => void', description: 'Points that open a trace; dots on the plot and buttons under it.' },
         { name: 'height', type: 'number', default: '240', description: 'Plot height.' },
       ],

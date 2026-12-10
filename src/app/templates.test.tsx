@@ -103,4 +103,18 @@ describe('templates added in batch D', () => {
     await userEvent.click(within(list).getAllByRole('button', { name: /^Show the/ })[0])
     expect(await screen.findByRole('grid', { name: 'Log lines' })).toBeInTheDocument()
   })
+
+  it('issues: the list filters by severity and the detail shows the stack trace', async () => {
+    renderAt('/observability/issues/ACME-1F3')
+    expect(await screen.findByRole('heading', { level: 1, name: /ConnectionRefusedError/ })).toBeInTheDocument()
+    expect(screen.getByText('S1 Critical')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Stack trace' })).toBeInTheDocument()
+  })
+
+  it('dashboard: renders tabs and rows', async () => {
+    renderAt('/dashboards/production')
+    expect(await screen.findByRole('heading', { level: 1, name: 'Production overview' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Infrastructure' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Golden signals/ })).toHaveAttribute('aria-expanded', 'true')
+  })
 })

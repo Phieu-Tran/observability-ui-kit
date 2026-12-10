@@ -34,6 +34,10 @@ export interface TimeSeriesChartProps {
   /** Sample points that link to a trace (Grafana exemplars): a dot on the plot, listed under the chart as buttons. */
   exemplars?: Exemplar[]
   onExemplar?: (id: string) => void
+  /** Anomaly score per point, 0–1 (Netdata anomaly rate): a thin ribbon above the plot, darker where it is higher. */
+  anomalies?: number[]
+  /** Controls in the chart header: group by, aggregate (Netdata NIDL dropdowns). */
+  controls?: ReactNode
 }
 
 export interface ChartMarker {
@@ -57,7 +61,7 @@ const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <Tr
  * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
  * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
  */
-export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue, markers = [], exemplars = [], onExemplar }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [zoom, setZoom] = useState<[number, number] | null>(null)
@@ -90,14 +94,22 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
       description={description}
       table={{ columns: ['Time', ...series.map((s) => s.name)], rows: labels.slice(lo, hi + 1).map((l, i) => [l, ...series.map((s) => fmt(s.data[lo + i]))]) }}
       actions={
-        zoom ? (
-          <Button size="sm" variant="ghost" onPress={() => setZoom(null)}>
-            <ArrowRotateLeft />
-            Reset zoom
-          </Button>
+        zoom || controls ? (
+          <span className="flex flex-wrap items-center gap-2">
+            {controls}
+            {zoom && (
+              <Button size="sm" variant="ghost" onPress={() => setZoom(null)}>
+                <ArrowRotateLeft />
+                Reset zoom
+              </Button>
+            )}
+          </span>
         ) : undefined
       }
     >
+      {anomalies && (
+        <AnomalyRibbon scores={anomalies.slice(lo, hi + 1)} labels={labels.slice(lo, hi + 1)} />
+      )}
       <div
         role="img"
         aria-label={`${typeof title === 'string' ? title : 'Time series'}: ${visible.map((s) => s.name).join(', ')}, ${labels[lo]} to ${labels[hi]}${zoom ? ' (zoomed)' : ''}`}
@@ -218,5 +230,29 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
         />
       )}
     </ChartFrame>
+  )
+}
+
+/** Thin strip of cells over the plot; the spoken text names the windows above 0.5. */
+function AnomalyRibbon({ scores, labels }: { scores: number[]; labels: string[] }) {
+  const windows: string[] = []
+  let start = -1
+  scores.forEach((v, i) => {
+    if (v >= 0.5 && start < 0) start = i
+    if ((v < 0.5 || i === scores.length - 1) && start >= 0) {
+      const end = v >= 0.5 ? i : i - 1
+      windows.push(start === end ? labels[start] : `${labels[start]}–${labels[end]}`)
+      start = -1
+    }
+  })
+  return (
+    <div className="flex items-center gap-2 ps-14 pe-2">
+      <div className="flex h-1.5 flex-1 gap-px overflow-hidden rounded-full" aria-hidden>
+        {scores.map((v, i) => (
+          <span key={i} className="flex-1" style={{ background: v < 0.05 ? 'var(--default)' : `color-mix(in srgb, var(--warning) ${Math.round(25 + v * 75)}%, var(--default))` }} />
+        ))}
+      </div>
+      <span className="text-[11px] text-muted">{windows.length ? `Anomalies: ${windows.join(', ')}` : 'No anomalies'}</span>
+    </div>
   )
 }

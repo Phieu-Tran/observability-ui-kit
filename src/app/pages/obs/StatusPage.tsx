@@ -4,9 +4,10 @@ import { Banner } from '../../../composites/banner/component'
 import { ChartLegend } from '../../../composites/chart-legend/component'
 import { ThemeSwitcher } from '../../../composites/theme-switcher/component'
 import { Timeline } from '../../../composites/timeline/component'
+import { TimeSeriesChart } from '../../../domains/observability/time-series-chart/component'
 import { ServiceState, UptimeBar } from '../../blocks/ObsBits'
 import { relative } from '../../data/seed'
-import { services } from '../../data/telemetry'
+import { axis, serviceMetric, services } from '../../data/telemetry'
 import { activity } from '../../data/workspace'
 
 /** Public status page (no app chrome): overall banner, 90-day uptime per service, incident history, subscribe. */
@@ -50,6 +51,19 @@ export function StatusPage() {
                 <UptimeBar service={s} />
               </section>
             ))}
+          </Card.Content>
+        </Card>
+        <Card>
+          <Card.Content>
+            {/* Better Stack / Uptime Kuma: response time next to uptime, measured from outside. */}
+            <TimeSeriesChart
+              title="Response time"
+              description="Last 24 hours, p95 from our probes in 3 regions"
+              unit="ms"
+              height={200}
+              labels={axis('24h')}
+              series={['api-gateway', 'checkout', 'auth'].map((id) => ({ id, name: id, slot: services.findIndex((x) => x.id === id), data: serviceMetric(id, 'p95', '24h') }))}
+            />
           </Card.Content>
         </Card>
         <Card>

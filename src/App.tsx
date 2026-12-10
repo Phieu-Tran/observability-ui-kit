@@ -6,6 +6,8 @@ import { Blank } from './app/pages/Blank'
 import { About, Careers, Terms } from './app/pages/site/Company'
 import { ServiceCatalog } from './app/pages/obs/Services'
 import { Kubernetes } from './app/pages/obs/Kubernetes'
+import { IssueDetail, IssueList } from './app/pages/obs/Issues'
+import { DashboardBuilder } from './app/pages/dashboards/Builder'
 import { Billing, Invoice } from './app/pages/Billing'
 import { CalendarPage } from './app/pages/CalendarPage'
 import { Changelog } from './app/pages/Changelog'
@@ -108,6 +110,9 @@ export function AppRoutes() {
       <Route path="/blank" element={<Blank />} />
       <Route path="/observability/services" element={<ServiceCatalog />} />
       <Route path="/observability/kubernetes" element={<Kubernetes />} />
+      <Route path="/observability/issues" element={<IssueList />} />
+      <Route path="/observability/issues/:id" element={<IssueDetail />} />
+      <Route path="/dashboards/production" element={<DashboardBuilder />} />
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/500" element={<ServerErrorPage />} />
       <Route path="/maintenance" element={<MaintenancePage />} />

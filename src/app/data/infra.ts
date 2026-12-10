@@ -1,6 +1,8 @@
 // Infrastructure and Kubernetes mock data for the Hosts and Kubernetes pages. Deterministic like the rest of src/app/data.
 import type { CompareDimension } from '../../domains/observability/compare-selection/component'
 import type { HeatmapSelection } from '../../domains/observability/latency-heatmap/component'
+import type { MetricInfo } from '../../domains/observability/metric-picker/component'
+import type { Severity } from '../../domains/observability/severity/component'
 import type { HealthStatus } from '../../domains/observability/honeycomb/component'
 import type { TimelineLane, TimelineMarker } from '../../domains/observability/resource-timeline/component'
 import type { MapEdge, MapNode } from '../../domains/observability/service-map/component'
@@ -354,3 +356,178 @@ export function compareFor(sel: HeatmapSelection, columns: number, buckets: numb
     values: a.values.map((v, i) => ({ value: v, selected: Math.round(((a.base[i] * (1 - w) + a.slow[i] * w) / 100) * n), baseline: Math.round((a.base[i] / 100) * total) })),
   }))
 }
+
+// ---------------------------------------------------------------- metrics catalog and anomaly scores
+
+
+export const METRIC_CATALOG: MetricInfo[] = [
+  { name: 'http_server_requests_total', type: 'counter', unit: 'requests', help: 'HTTP requests served, by route and status code', series: 18_400, labels: [{ name: 'http_route', values: 412 }, { name: 'pod', values: 63 }, { name: 'status_code', values: 9 }, { name: 'service', values: 7 }] },
+  { name: 'http_server_duration_seconds', type: 'histogram', unit: 's', help: 'Latency of HTTP requests', series: 52_300, labels: [{ name: 'le', values: 14 }, { name: 'http_route', values: 412 }, { name: 'pod', values: 63 }, { name: 'service', values: 7 }] },
+  { name: 'process_cpu_seconds_total', type: 'counter', unit: 's', help: 'CPU time used by the process', series: 63, labels: [{ name: 'pod', values: 63 }, { name: 'service', values: 7 }] },
+  { name: 'process_resident_memory_bytes', type: 'gauge', unit: 'bytes', help: 'Resident memory of the process', series: 63, labels: [{ name: 'pod', values: 63 }, { name: 'service', values: 7 }] },
+  { name: 'db_client_connections_usage', type: 'gauge', unit: 'connections', help: 'Connections in use per pool and state', series: 126, labels: [{ name: 'pool', values: 9 }, { name: 'state', values: 2 }] },
+  { name: 'kafka_consumer_lag', type: 'gauge', unit: 'messages', help: 'Messages behind the latest offset', series: 840, labels: [{ name: 'partition', values: 48 }, { name: 'topic', values: 12 }, { name: 'group', values: 6 }] },
+  { name: 'payment_attempts_total', type: 'counter', unit: 'attempts', help: 'Card payments by provider and outcome', series: 36, labels: [{ name: 'provider', values: 3 }, { name: 'outcome', values: 4 }, { name: 'region', values: 3 }] },
+  { name: 'user_session_events_total', type: 'counter', help: 'Front-end events per user session', series: 1_250_000, labels: [{ name: 'session_id', values: 1_240_000 }, { name: 'event', values: 22 }] },
+]
+
+/** 0–1 per point: how far each point sits from a rolling median, for an anomaly ribbon. */
+export function anomalyScores(data: number[], window = 8) {
+  return data.map((v, i) => {
+    const w = data.slice(Math.max(0, i - window), i).sort((a, b) => a - b)
+    if (w.length < 3) return 0
+    const med = w[Math.floor(w.length / 2)]
+    const mad = w.map((x) => Math.abs(x - med)).sort((a, b) => a - b)[Math.floor(w.length / 2)] || med * 0.05 || 1
+    return Math.min(1, Math.max(0, (Math.abs(v - med) / mad - 2) / 4))
+  })
+}
+
+// ---------------------------------------------------------------- issues (grouped errors, Sentry style)
+
+
+export interface Issue {
+  id: string
+  title: string
+  culprit: string
+  service: string
+  severity: Severity
+  status: 'unresolved' | 'resolved' | 'ignored'
+  events: number
+  users: number
+  firstSeen: Date
+  lastSeen: Date
+  release: string
+  /** Events per hour, last 24 h. */
+  trend: number[]
+  tags: { key: string; values: { value: string; count: number }[] }[]
+  stack: string
+  breadcrumbs: { id: string; at: Date; category: string; message: string; level: 'info' | 'warning' | 'error' }[]
+  assignee?: string
+}
+
+const hourly = (seed: number, base: number, spikeFrom = 24) => Array.from({ length: 24 }, (_, i) => Math.round(base * (0.6 + rng(seed + i)() * 0.8) * (i >= spikeFrom ? 9 : 1)))
+
+export const issues: Issue[] = [
+  {
+    id: 'ACME-1F3',
+    title: 'ConnectionRefusedError: connect ECONNREFUSED sgp-pg-02:5432',
+    culprit: 'billing/src/db/pool.ts in acquire',
+    service: 'billing',
+    severity: 'critical',
+    status: 'unresolved',
+    events: 18_204,
+    users: 2_311,
+    firstSeen: ago(41),
+    lastSeen: ago(0.3),
+    release: 'billing@5.0.3',
+    trend: hourly(4100, 3, 23),
+    assignee: 'Mai Tran',
+    tags: [
+      { key: 'release', values: [{ value: 'billing@5.0.3', count: 18_204 }] },
+      { key: 'pod', values: [{ value: 'billing-api-82q7-16l0', count: 6_310 }, { value: 'billing-api-82q7-e4gg', count: 6_102 }, { value: 'billing-api-82q7-6xa6', count: 5_792 }] },
+      { key: 'region', values: [{ value: 'ap-southeast-1', count: 11_480 }, { value: 'eu-central-1', count: 4_120 }, { value: 'us-east-1', count: 2_604 }] },
+      { key: 'http.route', values: [{ value: '/charge', count: 14_900 }, { value: '/invoices', count: 3_304 }] },
+    ],
+    stack: `ConnectionRefusedError: connect ECONNREFUSED 10.0.4.12:5432
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1607:16)
+    at Pool.acquire (billing/src/db/pool.ts:88:11)
+    at ChargeService.charge (billing/src/charge/service.ts:41:24)
+    at ChargeController.post (billing/src/charge/controller.ts:19:18)
+    at Router.handle (node_modules/express/lib/router/index.js:284:9)`,
+    breadcrumbs: [
+      { id: 'b1', at: ago(0.9), category: 'http', message: 'POST /charge 202 from checkout', level: 'info' },
+      { id: 'b2', at: ago(0.8), category: 'db', message: 'pool.acquire timeout=2000ms (0 idle, 20 in use)', level: 'warning' },
+      { id: 'b3', at: ago(0.7), category: 'db', message: 'connect sgp-pg-02:5432 refused', level: 'error' },
+      { id: 'b4', at: ago(0.6), category: 'retry', message: 'retry 1/3 after 200ms', level: 'warning' },
+      { id: 'b5', at: ago(0.5), category: 'exception', message: 'ConnectionRefusedError thrown', level: 'error' },
+    ],
+  },
+  {
+    id: 'ACME-1E9',
+    title: 'TimeoutError: ChargeCard request exceeded 3000 ms',
+    culprit: 'checkout/src/payments/chargecard.ts in authorize',
+    service: 'checkout',
+    severity: 'high',
+    status: 'unresolved',
+    events: 3_982,
+    users: 1_027,
+    firstSeen: ago(60 * 26),
+    lastSeen: ago(2),
+    release: 'checkout@2.14.0',
+    trend: hourly(4200, 120, 20),
+    tags: [
+      { key: 'release', values: [{ value: 'checkout@2.14.0', count: 3_620 }, { value: 'checkout@2.13.2', count: 362 }] },
+      { key: 'payment.provider', values: [{ value: 'ChargeCard', count: 3_982 }] },
+      { key: 'region', values: [{ value: 'ap-southeast-1', count: 2_100 }, { value: 'eu-central-1', count: 1_200 }, { value: 'us-east-1', count: 682 }] },
+    ],
+    stack: `TimeoutError: ChargeCard request exceeded 3000 ms
+    at Timeout._onTimeout (checkout/src/payments/http.ts:52:15)
+    at ChargeCardClient.authorize (checkout/src/payments/chargecard.ts:73:9)
+    at CheckoutService.pay (checkout/src/checkout/service.ts:118:30)`,
+    breadcrumbs: [
+      { id: 'c1', at: ago(2.3), category: 'http', message: 'POST /checkout 200', level: 'info' },
+      { id: 'c2', at: ago(2.2), category: 'http', message: 'POST api.chargecard.example/authorize', level: 'info' },
+      { id: 'c3', at: ago(2.1), category: 'exception', message: 'TimeoutError after 3000 ms', level: 'error' },
+    ],
+  },
+  {
+    id: 'ACME-1D2',
+    title: "TypeError: Cannot read properties of undefined (reading 'total')",
+    culprit: 'web/src/cart/Summary.tsx in CartSummary',
+    service: 'web',
+    severity: 'medium',
+    status: 'unresolved',
+    events: 412,
+    users: 388,
+    firstSeen: ago(60 * 24 * 3),
+    lastSeen: ago(14),
+    release: 'web@8.3.1',
+    trend: hourly(4300, 17),
+    tags: [
+      { key: 'browser', values: [{ value: 'Safari 19', count: 301 }, { value: 'Chrome 143', count: 96 }, { value: 'Firefox 146', count: 15 }] },
+      { key: 'os', values: [{ value: 'iOS 20', count: 288 }, { value: 'macOS 16', count: 104 }, { value: 'Windows 11', count: 20 }] },
+    ],
+    stack: `TypeError: Cannot read properties of undefined (reading 'total')
+    at CartSummary (web/src/cart/Summary.tsx:24:31)
+    at renderWithHooks (react-dom.production.js:5321:22)`,
+    breadcrumbs: [
+      { id: 'd1', at: ago(14.2), category: 'navigation', message: '/products → /cart', level: 'info' },
+      { id: 'd2', at: ago(14.1), category: 'fetch', message: 'GET /api/cart 204 (empty body)', level: 'warning' },
+      { id: 'd3', at: ago(14), category: 'exception', message: 'TypeError in CartSummary', level: 'error' },
+    ],
+  },
+  {
+    id: 'ACME-1C7',
+    title: 'Slow query: SELECT * FROM search_documents WHERE … (1.8 s)',
+    culprit: 'search/src/index/query.ts in run',
+    service: 'search',
+    severity: 'low',
+    status: 'unresolved',
+    events: 96,
+    users: 0,
+    firstSeen: ago(60 * 24 * 9),
+    lastSeen: ago(55),
+    release: 'search@1.30.2',
+    trend: hourly(4400, 4),
+    tags: [{ key: 'index', values: [{ value: 'products_v7', count: 80 }, { value: 'help_v2', count: 16 }] }],
+    stack: 'SlowQueryWarning: 1812 ms\n    at QueryRunner.run (search/src/index/query.ts:41:7)',
+    breadcrumbs: [{ id: 'e1', at: ago(55), category: 'db', message: 'query took 1812 ms', level: 'warning' }],
+  },
+  {
+    id: 'ACME-1A0',
+    title: 'Deprecated API: /v1/invoices called by an old mobile app',
+    culprit: 'api-gateway/src/routes/legacy.ts',
+    service: 'api-gateway',
+    severity: 'info',
+    status: 'ignored',
+    events: 2_140,
+    users: 640,
+    firstSeen: ago(60 * 24 * 30),
+    lastSeen: ago(7),
+    release: 'api-gateway@4.12.1',
+    trend: hourly(4500, 90),
+    tags: [{ key: 'app.version', values: [{ value: '3.9.0', count: 1_800 }, { value: '3.8.2', count: 340 }] }],
+    stack: 'DeprecationNotice\n    at legacyRoute (api-gateway/src/routes/legacy.ts:12:5)',
+    breadcrumbs: [{ id: 'f1', at: ago(7), category: 'http', message: 'GET /v1/invoices 200', level: 'info' }],
+  },
+]

@@ -1,4 +1,4 @@
-import { Cubes3, Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import { Bug, Display, Cubes3, Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
 import type { SideNavSection } from '../../composites/side-nav/component'
 import { alerts } from '../data/telemetry'
 import { mails } from '../data/workspace'
@@ -14,6 +14,7 @@ export const appNav: SideNavSection[] = [
       { id: '/dashboards/analytics', label: 'Analytics', href: '/dashboards/analytics', icon: <ChartColumn /> },
       { id: '/dashboards/crm', label: 'CRM', href: '/dashboards/crm', icon: <Briefcase /> },
       { id: '/dashboards/finance', label: 'Finance', href: '/dashboards/finance', icon: <ChartPie /> },
+      { id: '/dashboards/production', label: 'Production (TV)', href: '/dashboards/production', icon: <Display /> },
     ],
   },
   {
@@ -24,6 +25,7 @@ export const appNav: SideNavSection[] = [
       { id: '/observability/logs', label: 'Logs', href: '/observability/logs', icon: <ListCheck /> },
       { id: '/observability/traces', label: 'Traces', href: '/observability/traces', icon: <TimelineIcon /> },
       { id: '/observability/alerts', label: 'Alerts', href: '/observability/alerts', icon: <Bell />, badge: firing },
+      { id: '/observability/issues', label: 'Issues', href: '/observability/issues', icon: <Bug /> },
       { id: '/observability/incidents', label: 'Incidents', href: '/observability/incidents', icon: <TriangleExclamation /> },
       { id: '/observability/services', label: 'Services', href: '/observability/services', icon: <Layers /> },
       { id: '/observability/kubernetes', label: 'Kubernetes', href: '/observability/kubernetes', icon: <Cubes3 /> },

@@ -21,6 +21,7 @@
 - [CommandPalette](src/blocks/command-palette/component.tsx): Global search in an app header when there are more than ~15 destinations or many records to jump to.
 - [CommentBox](src/blocks/comment-box/component.tsx): Comments, incident updates and chat messages, with @mentions.
 - [CookieBanner / TrialEndedBanner](src/blocks/notice-banners/component.tsx): Cookie consent on public pages; trial ending (bar) and trial ended (full page).
+- [DashboardBoard](src/blocks/dashboard-board/component.tsx): Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.
 - [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
 - [EntityDrawer](src/blocks/entity-drawer/component.tsx): Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.
@@ -53,6 +54,7 @@
 - [AppShell](src/composites/app-shell/component.tsx): The frame of a signed-in app: sidebar, header, content, collapsible on desktop and a drawer on phones.
 - [Banner](src/composites/banner/component.tsx): Page-wide notices: incidents, trial ending, maintenance.
 - [BarChart](src/composites/bar-chart/component.tsx): Comparing categories, rankings (horizontal), parts per category (stacked).
+- [BreakdownGrid](src/domains/observability/breakdown-grid/component.tsx): One metric across every value of a label (service, region, status) to spot the one that moves, without writing a query.
 - [Carousel](src/composites/carousel/component.tsx): Highlights, testimonials, photos: a few items where only some fit.
 - [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
 - [CategoryBar](src/composites/category-bar/component.tsx): Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).
@@ -79,6 +81,7 @@
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
 - [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with thresholds (healthy/warning/critical), trend and sparkline.
+- [MetricPicker](src/domains/observability/metric-picker/component.tsx): Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.
 - [MockupBrowser / Affix](src/composites/mockup-affix/component.tsx): MockupBrowser frames screenshots on marketing pages; Affix makes toolbars stick while scrolling.
 - [PasswordStrength](src/composites/password-strength/component.tsx): Sign-up and change-password forms.
 - [PhoneInput](src/composites/phone-input/component.tsx): Phone numbers with country code.
@@ -92,6 +95,7 @@
 - [ScrollSpy](src/composites/scroll-spy/component.tsx): 'On this page' navigation on long docs, FAQ, changelog.
 - [ServiceHealthList](src/domains/observability/service-health-list/component.tsx): Services or components with status, uptime and latency, worst first.
 - [ServiceMap](src/domains/observability/service-map/component.tsx): Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.
+- [SeverityBadge / SeverityFilter](src/domains/observability/severity/component.tsx): Any severity or priority: alerts, incidents, problems, issues. One scale everywhere, filter by level with counts.
 - [Shape](src/composites/shape/component.tsx): Tinted icon tiles and avatar shapes in stat cards and feature grids.
 - [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell.
 - [Signal](src/composites/signal/component.tsx): Quality in a few levels: network, sync, data freshness.

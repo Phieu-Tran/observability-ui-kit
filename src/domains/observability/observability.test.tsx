@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { CompositeDoc } from '../../composites/types'
 import { AlertList, AlertRuleForm } from './alert-list/component'
+import { BreakdownGrid } from './breakdown-grid/component'
 import { CompareSelection } from './compare-selection/component'
+import { MetricPicker } from './metric-picker/component'
+import { SeverityBadge, SeverityFilter } from './severity/component'
 import { Honeycomb } from './honeycomb/component'
 import { HostNavigator } from './host-navigator/component'
 import { IncidentTimeline } from './incident-timeline/component'
@@ -325,5 +328,59 @@ describe('TimeSeriesChart markers and exemplars', () => {
     expect(within(list).getByText('v2 deployed')).toBeInTheDocument()
     await userEvent.click(within(list).getByRole('button', { name: /trace t1/ }))
     expect(onExemplar).toHaveBeenCalledWith('t1')
+  })
+})
+
+describe('Severity', () => {
+  it('writes the level and filters by it with counts', async () => {
+    const onChange = vi.fn()
+    render(
+      <>
+        <SeverityBadge severity="critical" showLevel />
+        <SeverityFilter value={[]} onChange={onChange} counts={{ critical: 2, high: 5 }} />
+      </>,
+    )
+    expect(screen.getByText('S1 Critical')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /High\s*5/ }))
+    expect(onChange).toHaveBeenCalledWith(['high'])
+  })
+})
+
+describe('MetricPicker', () => {
+  it('searches by name or help, flags high cardinality and reports the pick', async () => {
+    const onChange = vi.fn()
+    render(
+      <MetricPicker
+        onChange={onChange}
+        metrics={[
+          { name: 'http_requests_total', type: 'counter', help: 'requests served', series: 50_000 },
+          { name: 'process_memory_bytes', type: 'gauge', help: 'resident memory', series: 12 },
+        ]}
+      />,
+    )
+    expect(screen.getByText(/50K series · high cardinality/)).toBeInTheDocument()
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Search metrics' }), 'memory')
+    const list = screen.getByRole('listbox', { name: 'Metrics' })
+    expect(within(list).getAllByRole('option')).toHaveLength(1)
+    await userEvent.click(within(list).getByRole('option'))
+    expect(onChange).toHaveBeenCalledWith('process_memory_bytes')
+  })
+})
+
+describe('BreakdownGrid', () => {
+  it('sorts values highest first and filters by one', async () => {
+    const onFilter = vi.fn()
+    render(<BreakdownGrid label="service" onFilter={onFilter} items={[{ value: 'a', data: [1, 1] }, { value: 'b', data: [1, 9] }]} />)
+    const tiles = within(screen.getByRole('list', { name: 'Broken down by service' })).getAllByRole('listitem')
+    expect(tiles[0]).toHaveTextContent('b')
+    await userEvent.click(screen.getByRole('button', { name: 'Filter by service a' }))
+    expect(onFilter).toHaveBeenCalledWith('a')
+  })
+})
+
+describe('TimeSeriesChart anomalies', () => {
+  it('names the anomalous window in text', () => {
+    render(<TimeSeriesChart labels={['a', 'b', 'c', 'd']} series={[{ id: 's', name: 's', data: [1, 1, 9, 1] }]} anomalies={[0, 0.2, 0.9, 0.8]} />)
+    expect(screen.getByText('Anomalies: c–d')).toBeInTheDocument()
   })
 })

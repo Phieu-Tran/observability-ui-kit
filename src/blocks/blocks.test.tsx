@@ -7,6 +7,7 @@ import { ChartCard } from './chart-card/component'
 import { CommandPalette } from './command-palette/component'
 import { DataTable, pageList } from './data-table/component'
 import { EmptyBlock } from './empty-block/component'
+import { DashboardBoard } from './dashboard-board/component'
 import { EntityDrawer } from './entity-drawer/component'
 import { FilterBar } from './filter-bar/component'
 import { NotificationMenu, UserMenu } from './header-menus/component'
@@ -219,5 +220,22 @@ describe('EntityDrawer', () => {
     await userEvent.keyboard('{ArrowLeft}')
     expect(Number(handle.getAttribute('aria-valuenow'))).toBe(before + 24)
     window.matchMedia = mm
+  })
+})
+
+describe('DashboardBoard', () => {
+  const tabs = [
+    { id: 't1', label: 'One', rows: [{ id: 'r1', title: 'Row', panels: [{ id: 'p1', title: 'Full', content: <p>data</p> }, { id: 'p2', title: 'Empty panel', empty: true, content: null }] }] },
+    { id: 't2', label: 'Two', rows: [] },
+  ]
+  it('collapses rows and hides empty panels', async () => {
+    render(<DashboardBoard tabs={tabs} outline={false} />)
+    expect(screen.getByRole('heading', { name: 'Empty panel' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('switch', { name: 'Hide empty panels' }))
+    expect(screen.queryByRole('heading', { name: 'Empty panel' })).toBeNull()
+    const row = screen.getByRole('button', { name: /Row/ })
+    expect(row).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.click(row)
+    expect(row).toHaveAttribute('aria-expanded', 'false')
   })
 })
