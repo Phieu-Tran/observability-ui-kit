@@ -5,6 +5,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 ## Unreleased
 
 ### Added
+- Investigation tools, batch 2 of the observability UI research: `ServiceMap` (call depth layout, failing calls in colour, groups, dashed unmonitored dependencies, "+N" folding) on the Service catalog with a service drawer; `ResourceTimeline` (pod swimlanes with deploys and config changes) as Kubernetes › Timeline; `CompareSelection` with drag-to-select on `LatencyHeatmap` (BubbleUp) on the Observability overview; `LogPatterns` as Logs › Patterns, and a Context tab (±5 lines) in the log drawer; deploy `markers` and trace `exemplars` on `TimeSeriesChart` (Incident detail).
 - Infrastructure, batch 1 of the observability UI research: **Kubernetes** page (`/observability/kubernetes`: cluster and namespace switch, pods by phase, nodes, capacity, Workloads / Pods / Nodes / Events) and a new **Hosts** page (54 hosts in 3 sites: HostNavigator tree, Honeycomb, top CPU / memory / disk). New pieces: `CategoryBar` (composite), `Honeycomb` and `HostNavigator` (observability pack), `EntityDrawer` (block: one resizable detail panel for any kind, object and tab kept in the URL).
 - Templates, batch D (all 53 built): Sign in (illustration), Sign in (magic link), Verification code, Lock screen, Cart, Job listing (`/careers`), Terms of service, Blank, About, Service catalog (`/observability/services`). Linked from the nav, `/kit/templates` and the site footer; covered by unit tests and `e2e/app.spec.ts`.
 - FloatButton / BackTop, Stack / Grid, ChartLegend, Rating and Tree are now used in app pages (Terms, About, Careers, Service catalog).
@@ -17,6 +18,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
 
 ### Changed
+- The Logs line drawer is now an `EntityDrawer` (Details / Context / Raw).
 - Status colours on infrastructure pages (picked from four options): normal states use the HeroUI accent, problems danger / warning, maintenance and no data grey. The theme itself is unchanged.
 - Hosts page rebuilt for many hosts across sites; the per-node table moved to Kubernetes › Nodes. Service catalog uses `CategoryBar` for traffic by team.
 - `Tree` labels can stretch to the row end (for trailing counts).

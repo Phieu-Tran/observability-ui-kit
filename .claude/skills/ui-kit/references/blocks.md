@@ -158,7 +158,7 @@ The detail panel for any row: it slides in from the end and keeps the list visib
 - **Replaces:** Grafana Traces Drilldown drawer, AWS CloudWatch side panel, Komodor / Headlamp resource drawer, Datadog side panel
 - **Built from:** Drawer, Tabs
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes)
+- **Used in the app:** `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/Services.tsx` (/observability/services)
 
 ### FilterBar
 

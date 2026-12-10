@@ -83,4 +83,24 @@ describe('templates added in batch D', () => {
     expect(within(dialog).getByRole('heading', { name: 'sgp-pg-02' })).toBeInTheDocument()
     expect(within(dialog).getByText('PostgreSQL is down')).toBeInTheDocument()
   })
+
+  it('services: a node in the URL opens the service drawer with its calls', async () => {
+    renderAt('/observability/services?service=billing')
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'billing' })).toBeInTheDocument()
+    expect(within(dialog).getByText('postgres (sgp-pg-02)')).toBeInTheDocument()
+  })
+
+  it('kubernetes: the timeline tab draws a lane per pod', async () => {
+    renderAt('/observability/kubernetes?view=timeline')
+    const lanes = await screen.findByRole('list', { name: 'Pods over the last hour' })
+    expect(within(lanes).getAllByRole('listitem').length).toBeGreaterThan(5)
+  })
+
+  it('logs: the patterns view groups lines and "Show lines" filters them', async () => {
+    renderAt('/observability/logs?view=patterns')
+    const list = await screen.findByRole('list', { name: 'Log patterns' })
+    await userEvent.click(within(list).getAllByRole('button', { name: /^Show the/ })[0])
+    expect(await screen.findByRole('grid', { name: 'Log lines' })).toBeInTheDocument()
+  })
 })

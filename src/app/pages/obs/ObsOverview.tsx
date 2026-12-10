@@ -5,7 +5,9 @@ import { BarChart } from '../../../composites/bar-chart/component'
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
-import { LatencyHeatmap } from '../../../domains/observability/latency-heatmap/component'
+import { CompareSelection } from '../../../domains/observability/compare-selection/component'
+import { LatencyHeatmap, type HeatmapSelection } from '../../../domains/observability/latency-heatmap/component'
+import { compareFor } from '../../data/infra'
 import { MetricCard } from '../../../domains/observability/metric-card/component'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { ServiceState } from '../../blocks/ObsBits'
@@ -18,6 +20,7 @@ export function ObsOverview() {
   const navigate = useNavigate()
   const [range, setRange] = useState<TimeRange>('1h')
   const [refresh, setRefresh] = useState<Refresh>('30s')
+  const [sel, setSel] = useState<HeatmapSelection | null>(null)
   const rps = metric('rps', range)
   const err = metric('errors', range)
   const p95 = metric('p95', range)
@@ -137,7 +140,28 @@ export function ObsOverview() {
             buckets={LATENCY_BUCKETS}
             counts={latencyHeatmap(range)}
             labelEvery={Math.max(1, Math.round(axis(range).length / 8))}
+            selection={sel}
+            onSelectionChange={setSel}
           />
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-sm text-muted">{sel ? 'Compared with every other request in the window:' : 'Drag a box over the slow cells to see what those requests have in common.'}</span>
+            <Button size="sm" variant="secondary" onPress={() => setSel({ from: Math.floor(axis(range).length * 0.6), to: axis(range).length - 1, minBucket: LATENCY_BUCKETS.length - 3, maxBucket: LATENCY_BUCKETS.length - 1 })}>
+              Select the slow tail
+            </Button>
+            {sel && (
+              <Button size="sm" variant="ghost" onPress={() => setSel(null)}>
+                Clear selection
+              </Button>
+            )}
+          </div>
+          {sel && (
+            <CompareSelection
+              className="mt-4"
+              dimensions={compareFor(sel, axis(range).length, LATENCY_BUCKETS.length, 48_000)}
+              maxValues={4}
+              onFilter={(k, v) => navigate(`/observability/traces?q=${encodeURIComponent(`${k}:${v}`)}`)}
+            />
+          )}
         </Card.Content>
       </Card>
 

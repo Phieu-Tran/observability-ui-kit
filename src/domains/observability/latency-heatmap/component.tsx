@@ -15,7 +15,20 @@ export interface LatencyHeatmapProps {
   /** Show every Nth column label. */
   labelEvery?: number
   formatCount?: (n: number) => string
+  /** A box of columns × buckets, drawn by dragging across the cells (Honeycomb BubbleUp). */
+  selection?: HeatmapSelection | null
+  onSelectionChange?: (selection: HeatmapSelection | null) => void
 }
+
+/** Column and bucket indexes, inclusive. */
+export interface HeatmapSelection {
+  from: number
+  to: number
+  minBucket: number
+  maxBucket: number
+}
+
+const norm = (a: { c: number; b: number }, z: { c: number; b: number }): HeatmapSelection => ({ from: Math.min(a.c, z.c), to: Math.max(a.c, z.c), minBucket: Math.min(a.b, z.b), maxBucket: Math.max(a.b, z.b) })
 
 /** Sequential colour from one hue: the surface at zero, the full chart blue at the max (square-root scale). */
 const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mix(in oklch, var(--chart-1) ${Math.round(15 + 85 * Math.sqrt(n / max))}%, var(--surface))`)
@@ -25,8 +38,12 @@ const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mi
  * buckets (slow at the top), colour is how many requests landed there. Hover a cell for the count;
  * the table view lists every number.
  */
-export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount = (n) => n.toLocaleString('en-US') }: LatencyHeatmapProps) {
+export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount = (n) => n.toLocaleString('en-US'), selection, onSelectionChange }: LatencyHeatmapProps) {
   const [hover, setHover] = useState<{ c: number; b: number } | null>(null)
+  const [anchor, setAnchor] = useState<{ c: number; b: number } | null>(null)
+  const [draft, setDraft] = useState<HeatmapSelection | null>(null)
+  const box = draft ?? selection ?? null
+  const selectable = Boolean(onSelectionChange)
   const max = Math.max(1, ...counts.flat())
   const total = counts.flat().reduce((a, n) => a + n, 0)
   // Share of requests in the slowest third of the buckets, for the spoken summary.
@@ -45,7 +62,16 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
           role="img"
           aria-label={`${typeof title === 'string' ? title : 'Latency heatmap'}: ${formatCount(total)} requests over ${columns.length} intervals, ${total ? ((slow / total) * 100).toFixed(1) : 0}% slower than ${buckets[slowFrom - 1] ?? ''}`}
           className="relative flex w-full gap-2"
-          onMouseLeave={() => setHover(null)}
+          onMouseLeave={() => {
+            setHover(null)
+            setAnchor(null)
+            setDraft(null)
+          }}
+          onMouseUp={() => {
+            if (anchor && draft) onSelectionChange?.(draft.from === draft.to && draft.minBucket === draft.maxBucket ? null : draft)
+            setAnchor(null)
+            setDraft(null)
+          }}
         >
           <div className="flex flex-col justify-between py-px text-end text-[11px] text-muted" aria-hidden>
             {rows.map((b) => (
@@ -54,7 +80,7 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
               </span>
             ))}
           </div>
-          <div className="grid min-w-0 flex-1 gap-px" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }} aria-hidden>
+          <div className={`relative grid min-w-0 flex-1 gap-px ${selectable ? 'cursor-crosshair select-none' : ''}`} style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }} aria-hidden>
             {rows.map((b) =>
               columns.map((_, c) => {
                 const n = counts[c]?.[b] ?? 0
@@ -62,12 +88,34 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
                 return (
                   <span
                     key={`${c}-${b}`}
-                    onMouseEnter={() => setHover({ c, b })}
+                    onMouseEnter={() => {
+                      setHover({ c, b })
+                      if (anchor) setDraft(norm(anchor, { c, b }))
+                    }}
+                    onMouseDown={(e) => {
+                      if (!selectable) return
+                      e.preventDefault()
+                      setAnchor({ c, b })
+                      setDraft(norm({ c, b }, { c, b }))
+                    }}
                     className={`rounded-[3px] transition-shadow ${on ? 'ring-2 ring-foreground/60' : ''}`}
                     style={{ height: cellHeight, background: shade(n, max) }}
                   />
                 )
               }),
+            )}
+            {box && (
+              <span
+                className="pointer-events-none absolute rounded-md border-2"
+                style={{
+                  borderColor: 'var(--chart-2)',
+                  background: 'color-mix(in oklch, var(--chart-2) 14%, transparent)',
+                  left: `${(box.from / columns.length) * 100}%`,
+                  width: `${((box.to - box.from + 1) / columns.length) * 100}%`,
+                  top: (buckets.length - 1 - box.maxBucket) * (cellHeight + 1) - 2,
+                  height: (box.maxBucket - box.minBucket + 1) * (cellHeight + 1) + 3,
+                }}
+              />
             )}
           </div>
           {hover && (
@@ -89,6 +137,11 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
             ))}
           </div>
         </div>
+        {selectable && (
+          <p className="sr-only" aria-live="polite">
+            {selection ? `Selected ${columns[selection.from]} to ${columns[selection.to]}, ${buckets[selection.minBucket]} to ${buckets[selection.maxBucket]}` : 'No selection'}
+          </p>
+        )}
         <div className="flex items-center justify-end gap-2 text-[11px] text-muted" aria-hidden>
           <span>0</span>
           <span className="h-2 w-28 rounded-full" style={{ background: `linear-gradient(90deg, ${shade(0.0001, 1)}, ${shade(1, 1)})` }} />

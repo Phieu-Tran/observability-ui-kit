@@ -1,16 +1,21 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { CompositeDoc } from '../../composites/types'
 import { AlertList, AlertRuleForm } from './alert-list/component'
+import { CompareSelection } from './compare-selection/component'
 import { Honeycomb } from './honeycomb/component'
 import { HostNavigator } from './host-navigator/component'
 import { IncidentTimeline } from './incident-timeline/component'
 import { LatencyHeatmap } from './latency-heatmap/component'
+import { findPatterns, templateOf } from './log-patterns/component'
 import { LogViewer } from './log-viewer/component'
+import { ResourceTimeline } from './resource-timeline/component'
+import { ServiceMap } from './service-map/component'
 import { MetricCard } from './metric-card/component'
 import { parseQuery, QueryBar } from './query-bar/component'
 import { ServiceHealthList } from './service-health-list/component'
+import { TimeSeriesChart } from './time-series-chart/component'
 import { TraceWaterfall } from './trace-waterfall/component'
 
 // Every observability demo must render, like the composites.
@@ -215,5 +220,110 @@ describe('HostNavigator', () => {
     expect(screen.queryByRole('treeitem', { name: /^h1/ })).toBeNull()
     await userEvent.click(screen.getByText('h2'))
     expect(onSelect).toHaveBeenCalledWith('h2')
+  })
+})
+
+describe('ResourceTimeline', () => {
+  it('reads each lane as a sentence and lets a lane be selected', async () => {
+    const onSelect = vi.fn()
+    render(
+      <ResourceTimeline
+        aria-label="Pods"
+        range={[-60, 0]}
+        formatTime={(t) => (t ? `${-t}m` : 'now')}
+        onSelect={onSelect}
+        markers={[{ at: -30, label: 'deploy' }]}
+        lanes={[{ id: 'p1', label: 'pod-1', segments: [{ from: -60, to: -10, state: 'Running', tone: 'accent' }, { from: -10, to: 0, state: 'Failed', tone: 'danger' }] }]}
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'pod-1: Running 60m to 10m, Failed 10m to now' }))
+    expect(onSelect).toHaveBeenCalledWith('p1')
+    expect(within(screen.getByRole('list', { name: 'Changes' })).getByText('deploy')).toBeInTheDocument()
+  })
+})
+
+describe('ServiceMap', () => {
+  const nodes = [
+    { id: 'gw', label: 'gateway', status: 'ok' as const },
+    { id: 'a', label: 'a', status: 'critical' as const, metric: '100% errors' },
+    { id: 'b', label: 'b', status: 'ok' as const },
+    { id: 'c', label: 'c', status: 'ok' as const },
+    { id: 'x', label: 'cards', status: 'unknown' as const, instrumented: false },
+  ]
+  const edges = [{ from: 'gw', to: 'a', status: 'critical' as const }, { from: 'gw', to: 'b' }, { from: 'gw', to: 'c' }, { from: 'a', to: 'x' }]
+
+  it('names nodes with status and what they call, and folds quiet nodes into +N', async () => {
+    const onSelect = vi.fn()
+    render(<ServiceMap aria-label="Map" nodes={nodes} edges={edges} onSelect={onSelect} maxPerColumn={2} />)
+    await userEvent.click(screen.getByRole('button', { name: 'gateway: OK, calls a, b, c' }))
+    expect(onSelect).toHaveBeenCalledWith('gw')
+    expect(screen.getByRole('button', { name: 'cards: No data, not instrumented' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^c: / })).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: '+2 healthy services' }))
+    expect(screen.getByRole('button', { name: /^c: OK/ })).toBeInTheDocument()
+  })
+})
+
+describe('CompareSelection', () => {
+  it('ranks attributes by difference and filters by a value', async () => {
+    const onFilter = vi.fn()
+    render(
+      <CompareSelection
+        onFilter={onFilter}
+        dimensions={[
+          { key: 'plan', values: [{ value: 'team', selected: 50, baseline: 50 }, { value: 'free', selected: 50, baseline: 50 }] },
+          { key: 'route', values: [{ value: '/charge', selected: 90, baseline: 10 }, { value: '/cart', selected: 10, baseline: 90 }] },
+        ]}
+      />,
+    )
+    const cards = within(screen.getByRole('list', { name: 'Attributes, most different first' })).getAllByRole('heading')
+    expect(cards.map((h) => h.textContent)).toEqual(['route', 'plan'])
+    await userEvent.click(screen.getByRole('button', { name: 'route = /charge: 90% of selection, 10% of baseline. Filter by it' }))
+    expect(onFilter).toHaveBeenCalledWith('route', '/charge')
+  })
+})
+
+describe('LogPatterns', () => {
+  it('turns variables into <*> and groups lines by template', () => {
+    expect(templateOf('Upstream timeout after 30000ms calling 10.0.4.12:5432')).toBe('Upstream timeout after <*> calling <*>')
+    const t = (m: string, level: 'INFO' | 'ERROR' = 'INFO') => ({ id: m + Math.random(), time: new Date(), level, service: 's', message: m })
+    const p = findPatterns([t('took 12ms'), t('took 80ms', 'ERROR'), t('hello')])
+    expect(p.map((x) => [x.template, x.count, x.level])).toEqual([
+      ['took <*>', 2, 'ERROR'],
+      ['hello', 1, 'INFO'],
+    ])
+  })
+})
+
+describe('LatencyHeatmap selection', () => {
+  it('reports a box dragged over the cells', () => {
+    const onSel = vi.fn()
+    const { container } = render(<LatencyHeatmap columns={['a', 'b', 'c']} buckets={['fast', 'slow']} counts={[[1, 2], [3, 4], [5, 6]]} onSelectionChange={onSel} />)
+    const cells = container.querySelectorAll('.cursor-crosshair > span')
+    // Rows are drawn slow first: cells[0..2] are "slow", cells[3..5] "fast".
+    fireEvent.mouseDown(cells[1])
+    fireEvent.mouseEnter(cells[5])
+    fireEvent.mouseUp(cells[5])
+    expect(onSel).toHaveBeenCalledWith({ from: 1, to: 2, minBucket: 0, maxBucket: 1 })
+  })
+})
+
+describe('TimeSeriesChart markers and exemplars', () => {
+  it('lists changes and makes exemplars pressable', async () => {
+    const onExemplar = vi.fn()
+    render(
+      <TimeSeriesChart
+        title="p95"
+        labels={['a', 'b', 'c']}
+        series={[{ id: 's', name: 's', data: [1, 2, 3] }]}
+        markers={[{ at: 'b', label: 'v2 deployed', kind: 'deploy' }]}
+        exemplars={[{ id: 't1', at: 'c', value: 3, label: 'trace t1' }]}
+        onExemplar={onExemplar}
+      />,
+    )
+    const list = screen.getByRole('list', { name: 'Events on this chart' })
+    expect(within(list).getByText('v2 deployed')).toBeInTheDocument()
+    await userEvent.click(within(list).getByRole('button', { name: /trace t1/ }))
+    expect(onExemplar).toHaveBeenCalledWith('t1')
   })
 })

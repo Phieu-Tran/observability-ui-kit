@@ -83,6 +83,7 @@ export function IncidentDetail() {
   const [events, setEvents] = useState<IncidentEvent[]>(base?.events ?? [])
   const [status, setStatus] = useState(base?.status ?? 'investigating')
   const [note, setNote] = useState('')
+  const navigate = useNavigate()
   if (!base) {
     return (
       <AppLayout crumbs={[{ label: 'Observability', to: '/observability' }, { label: 'Incidents', to: '/observability/incidents' }, { label: 'Not found' }]}>
@@ -92,6 +93,20 @@ export function IncidentDetail() {
   }
   const add = (e: Omit<IncidentEvent, 'id' | 'time'>) => setEvents((l) => [...l, { ...e, id: `n${l.length}`, time: new Date(NOW.getTime() + l.length * 60_000) }])
   const acked = events.some((e) => e.kind === 'acknowledged')
+  // What changed around the incident, and two slow requests to open as traces.
+  const hour = axis('1h')
+  const errs = serviceMetric(base.services[0], 'errors', '1h')
+  const peak = errs.indexOf(Math.max(...errs))
+  const chartEvents = {
+    markers: [
+      { at: hour[Math.max(0, hour.length - 10)], label: `${base.services[0]} deploy`, kind: 'deploy' as const },
+      { at: hour[Math.max(0, hour.length - 8)], label: base.id, kind: 'incident' as const },
+    ],
+    exemplars: [
+      { id: '9f3a31af', at: hour[peak], value: errs[peak], label: 'trace 9f3a31af' },
+      { id: '9f3a12c0', at: hour[Math.max(0, peak - 3)], value: errs[Math.max(0, peak - 3)], label: 'trace 9f3a12c0' },
+    ],
+  }
   const started = events.find((e) => e.kind === 'detected')?.time ?? base.started
   const last = events[events.length - 1]?.time ?? started
 
@@ -174,6 +189,9 @@ export function IncidentDetail() {
                 labels={axis('1h')}
                 thresholds={[{ value: 1, label: 'SLO 1%', level: 'warning' }]}
                 series={base.services.map((s, i) => ({ id: s, name: s, data: serviceMetric(s, 'errors', '1h'), slot: i === 0 ? 7 : 1 }))}
+                markers={chartEvents.markers}
+                exemplars={chartEvents.exemplars}
+                onExemplar={(id) => navigate(`/observability/traces/${id}`)}
               />
             </Card.Content>
           </Card>

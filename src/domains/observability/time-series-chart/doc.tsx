@@ -44,6 +44,8 @@ export const doc: CompositeDoc = {
         { name: 'mode', type: '"line" | "area" | "stacked"', default: '"line"', description: 'Marks.' },
         { name: 'thresholds', type: '{ value, label, level? }[]', description: 'Dashed limits, amber or red by level.' },
         { name: 'onZoom', type: '(from, to) => void', description: 'After a drag selection; the chart zooms itself too.' },
+        { name: 'markers', type: '{ at, label, kind? }[]', description: 'Deploys, config changes, incidents: a neutral dashed line (red for incidents), also listed under the chart.' },
+        { name: 'exemplars / onExemplar', type: '{ id, at, value, label? }[] / (id) => void', description: 'Points that open a trace; dots on the plot and buttons under it.' },
         { name: 'height', type: 'number', default: '240', description: 'Plot height.' },
       ],
     },
@@ -51,6 +53,32 @@ export const doc: CompositeDoc = {
   a11y: ['role="img" names the series and the visible window ("zoomed"); the table view follows the zoom.', 'Zoom is a pointer shortcut; the page time range picker is the keyboard path.'],
   demos: [
     { title: 'Thresholds and zoom', Demo: Zoom },
+    {
+      title: 'Deploy markers and exemplars',
+      description: 'What changed, and slow requests to open as traces.',
+      Demo: function Markers() {
+        const [opened, setOpened] = useState<string>()
+        const p95 = wave(4, 30, 240, 60).map((v, i) => (i >= 18 ? v * 2.4 : v))
+        return (
+          <div className="flex w-full flex-col gap-2">
+            <TimeSeriesChart
+              title="checkout p95"
+              unit="ms"
+              labels={MINUTES}
+              series={[{ id: 'p95', name: 'p95', data: p95 }]}
+              thresholds={[{ value: 400, label: 'SLO 400 ms', level: 'warning' }]}
+              markers={[
+                { at: MINUTES[17], label: 'v2.14.0', kind: 'deploy' },
+                { at: MINUTES[22], label: 'INC-212', kind: 'incident' },
+              ]}
+              exemplars={[{ id: '9f3a31af', at: MINUTES[24], value: p95[24], label: 'trace 9f3a31af' }]}
+              onExemplar={setOpened}
+            />
+            <p className="text-sm text-muted" aria-live="polite">{opened ? `Would open trace ${opened}` : 'Press the exemplar under the chart.'}</p>
+          </div>
+        )
+      },
+    },
     {
       title: 'Stacked requests',
       Demo: () => (

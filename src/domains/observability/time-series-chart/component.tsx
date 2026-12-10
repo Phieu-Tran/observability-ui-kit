@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Button } from '@heroui/react'
-import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { ArrowRotateLeft } from '@gravity-ui/icons'
+import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { ArrowRotateLeft, ArrowUpFromLine, Gear, Sparkles, TriangleExclamation } from '@gravity-ui/icons'
 import { ChartLegend } from '../../../composites/chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
@@ -29,13 +29,35 @@ export interface TimeSeriesChartProps {
   /** Called with the selected label range after a drag; the chart also zooms itself. */
   onZoom?: (from: string, to: string) => void
   formatValue?: (v: number) => string
+  /** Changes on the time axis (Sentry releases, Coroot deploys): a vertical line, listed under the chart too. */
+  markers?: ChartMarker[]
+  /** Sample points that link to a trace (Grafana exemplars): a dot on the plot, listed under the chart as buttons. */
+  exemplars?: Exemplar[]
+  onExemplar?: (id: string) => void
 }
+
+export interface ChartMarker {
+  /** The label (time) it sits on. */
+  at: string
+  label: string
+  kind?: 'deploy' | 'config' | 'incident'
+}
+
+export interface Exemplar {
+  id: string
+  at: string
+  value: number
+  /** "trace 9f3a31af". */
+  label?: string
+}
+
+const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <TriangleExclamation /> } as const
 
 /**
  * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
  * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
  */
-export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue, markers = [], exemplars = [], onExemplar }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [zoom, setZoom] = useState<[number, number] | null>(null)
@@ -139,10 +161,47 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
                 />
               ),
             )}
+            {markers
+              .filter((m) => labels.indexOf(m.at) >= lo && labels.indexOf(m.at) <= hi)
+              .map((m, i) => (
+                <ReferenceLine
+                  key={`${m.at}-${m.label}`}
+                  x={m.at}
+                  // Changes are context, not alarms: neutral unless they are an incident.
+                  stroke={m.kind === 'incident' ? 'var(--danger)' : 'var(--foreground)'}
+                  strokeOpacity={m.kind === 'incident' ? 0.7 : 0.35}
+                  strokeDasharray="3 3"
+                  // Alternate top and bottom so labels of close markers do not overlap.
+                  label={{ value: m.label, position: i % 2 ? 'insideBottomLeft' : 'insideTopLeft', fill: 'var(--muted)', fontSize: 11 }}
+                />
+              ))}
+            {exemplars
+              .filter((e) => labels.indexOf(e.at) >= lo && labels.indexOf(e.at) <= hi)
+              .map((e) => (
+                <ReferenceDot key={e.id} x={e.at} y={e.value} r={4} fill="var(--surface)" stroke="var(--accent)" strokeWidth={2} style={{ cursor: onExemplar ? 'pointer' : undefined }} onClick={() => onExemplar?.(e.id)} />
+              ))}
             {drag && drag.a !== drag.b && <ReferenceArea x1={labels[Math.min(drag.a, drag.b)]} x2={labels[Math.max(drag.a, drag.b)]} fill="var(--accent)" fillOpacity={0.12} stroke="var(--accent)" strokeOpacity={0.4} />}
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      {(markers.length > 0 || exemplars.length > 0) && (
+        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-label="Events on this chart">
+          {markers.map((m) => (
+            <li key={`${m.at}-${m.label}`} className={`flex items-center gap-1 [&>svg]:size-3.5 ${m.kind === 'incident' ? 'text-danger' : ''}`}>
+              {MARK_ICON[m.kind ?? 'deploy']}
+              <span className="text-foreground">{m.label}</span> at {m.at}
+            </li>
+          ))}
+          {exemplars.map((e) => (
+            <li key={e.id}>
+              <Button size="sm" variant="ghost" className="h-6 gap-1 px-1.5 text-xs" isDisabled={!onExemplar} onPress={() => onExemplar?.(e.id)}>
+                <Sparkles className="size-3.5 text-accent" />
+                {e.label ?? e.id} · {fmt(e.value)} at {e.at}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
       {series.length > 1 && (
         <ChartLegend
           shape="dot"

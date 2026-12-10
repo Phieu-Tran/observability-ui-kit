@@ -63,5 +63,9 @@
   "incident-timeline": { "use": "Incident and postmortem timelines with MTTA / time to mitigate / MTTR.", "alternative": "timeline for generic activity." },
   "category-bar": { "use": "Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).", "alternative": "donut-chart when the total itself is the headline; bar-chart to compare totals across items." },
   "honeycomb": { "use": "The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.", "avoid": "Fewer than ~12 items or when the numbers matter: use a Table or service-health-list." },
-  "host-navigator": { "use": "Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.", "alternative": "tree for hierarchies without status; tree-select to pick hosts inside a form." }
+  "host-navigator": { "use": "Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.", "alternative": "tree for hierarchies without status; tree-select to pick hosts inside a form." },
+  "resource-timeline": { "use": "What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.", "alternative": "incident-timeline for a list of events; trace-waterfall for spans of one request." },
+  "service-map": { "use": "Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.", "avoid": "Hundreds of nodes or exact numbers per call; use a table of dependencies or filter to one service first." },
+  "compare-selection": { "use": "After selecting slow or failing events (a heatmap box), show which attribute values are over-represented compared with the rest.", "avoid": "Comparing two time periods of one metric; use time-series-chart with a dashed previous series." },
+  "log-patterns": { "use": "A flood of log lines: fold them into templates with counts and trends before reading single lines.", "alternative": "log-viewer to read the lines of one pattern." }
 }

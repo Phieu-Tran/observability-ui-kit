@@ -1,0 +1,190 @@
+import { useMemo, useState, type ReactNode } from 'react'
+import { tv } from 'tailwind-variants'
+
+export type MapStatus = 'ok' | 'warning' | 'critical' | 'unknown'
+
+export interface MapNode {
+  id: string
+  label: string
+  status: MapStatus
+  /** One short line: "612 ms p95 · 2.4% errors". */
+  metric?: string
+  /** Nodes with the same group are boxed together in each column (team, environment, namespace). */
+  group?: string
+  /** False for things you call but do not monitor (an external API, a managed DB): drawn dashed. */
+  instrumented?: boolean
+  icon?: ReactNode
+}
+
+export interface MapEdge {
+  from: string
+  to: string
+  /** Calls failing or slow: the line turns warning / danger. */
+  status?: MapStatus
+}
+
+export interface ServiceMapProps {
+  nodes: MapNode[]
+  edges: MapEdge[]
+  'aria-label': string
+  onSelect?: (id: string) => void
+  selectedId?: string
+  /** Per column, show at most this many healthy nodes; the rest fold into a "+N services" node you can open (New Relic clustering). */
+  maxPerColumn?: number
+}
+
+const NODE_W = 168
+const NODE_H = 58
+const COL_GAP = 48
+const ROW_GAP = 20
+const PAD = 18
+
+const card = tv({
+  base: 'absolute flex items-center gap-2.5 overflow-hidden rounded-xl bg-surface ps-3 pe-2 text-start shadow-surface outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-focus',
+  variants: {
+    instrumented: { true: '', false: 'border border-dashed border-muted bg-transparent shadow-none' },
+    selected: { true: 'ring-2 ring-accent' },
+  },
+})
+const BAR: Record<MapStatus, string> = { ok: 'bg-accent', warning: 'bg-warning', critical: 'bg-danger', unknown: 'bg-default' }
+const WORD: Record<MapStatus, string> = { ok: 'OK', warning: 'Warning', critical: 'Critical', unknown: 'No data' }
+const EDGE: Record<MapStatus, string> = { ok: 'var(--muted)', warning: 'var(--warning)', critical: 'var(--danger)', unknown: 'var(--muted)' }
+const RANK: Record<MapStatus, number> = { critical: 0, warning: 1, unknown: 2, ok: 3 }
+
+/** Columns by call depth: callers on the left, what they call to the right. */
+function layers(nodes: MapNode[], edges: MapEdge[]) {
+  const depth = new Map(nodes.map((n) => [n.id, 0]))
+  // Longest path from a root, bounded so a cycle cannot loop forever.
+  for (let pass = 0; pass < nodes.length; pass++) {
+    let changed = false
+    for (const e of edges) {
+      const d = (depth.get(e.from) ?? 0) + 1
+      if (depth.has(e.to) && d > depth.get(e.to)! && d < nodes.length) {
+        depth.set(e.to, d)
+        changed = true
+      }
+    }
+    if (!changed) break
+  }
+  const cols: MapNode[][] = []
+  for (const n of nodes) (cols[depth.get(n.id)!] ??= []).push(n)
+  // Group members together, worst first inside a group.
+  return cols.map((c) => c.sort((a, b) => (a.group ?? '').localeCompare(b.group ?? '') || RANK[a.status] - RANK[b.status]))
+}
+
+/**
+ * Services and what they call, laid out left to right by call depth (CloudWatch Application Map, New Relic trace map):
+ * status bar on every node, failing calls in colour, groups boxed, unmonitored dependencies dashed, quiet healthy nodes
+ * folded into "+N". Nodes are buttons whose names say what they call, so the map also works without seeing the lines.
+ */
+export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6 }: ServiceMapProps) {
+  const [expanded, setExpanded] = useState<Set<number>>(new Set())
+  const cols = useMemo(() => layers(nodes, edges), [nodes, edges])
+
+  // Fold the quiet tail of a long column into one node.
+  const shown = cols.map((c, ci) => {
+    if (expanded.has(ci) || c.length <= maxPerColumn) return { list: c, folded: 0 }
+    const keep = [...c].sort((a, b) => RANK[a.status] - RANK[b.status]).slice(0, maxPerColumn - 1)
+    return { list: c.filter((n) => keep.includes(n)), folded: c.length - keep.length }
+  })
+
+  const pos = new Map<string, { x: number; y: number }>()
+  shown.forEach(({ list }, ci) => list.forEach((n, ri) => pos.set(n.id, { x: PAD + ci * (NODE_W + COL_GAP), y: PAD + ri * (NODE_H + ROW_GAP) })))
+  const rowsMax = Math.max(1, ...shown.map((s) => s.list.length + (s.folded ? 1 : 0)))
+  const width = PAD * 2 + cols.length * NODE_W + (cols.length - 1) * COL_GAP
+  const height = PAD * 2 + rowsMax * NODE_H + (rowsMax - 1) * ROW_GAP
+
+  // Group boxes, per column, only where two or more members sit together (a box around one node is noise).
+  const boxes = shown.flatMap(({ list }, ci) => {
+    const groups = [...new Set(list.map((n) => n.group).filter(Boolean))] as string[]
+    return groups.filter((g) => list.filter((n) => n.group === g).length > 1).map((g) => {
+      const ys = list.filter((n) => n.group === g).map((n) => pos.get(n.id)!.y)
+      return { key: `${ci}-${g}`, label: g, x: PAD + ci * (NODE_W + COL_GAP) - 6, y: Math.min(...ys) - 6, h: Math.max(...ys) - Math.min(...ys) + NODE_H + 12 }
+    })
+  })
+
+  const byId = new Map(nodes.map((n) => [n.id, n]))
+  const calls = (id: string) => edges.filter((e) => e.from === id).map((e) => byId.get(e.to)?.label ?? e.to)
+
+  return (
+    <div className="w-full overflow-x-auto" role="group" aria-label={ariaLabel}>
+      <div className="relative" style={{ width, height: height + 8 }}>
+        {boxes.map((b) => (
+          <div key={b.key} className="absolute rounded-2xl border border-dashed border-separator" style={{ left: b.x, top: b.y, width: NODE_W + 12, height: b.h }} aria-hidden>
+            <span className="absolute -top-2 start-3 bg-surface px-1 text-[10px] font-medium tracking-wide text-muted uppercase">{b.label}</span>
+          </div>
+        ))}
+        <svg className="pointer-events-none absolute inset-0" width={width} height={height} aria-hidden>
+          <defs>
+            {(['ok', 'warning', 'critical'] as MapStatus[]).map((s) => (
+              <marker key={s} id={`sm-arrow-${s}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0 L8 4 L0 8 z" fill={EDGE[s]} />
+              </marker>
+            ))}
+          </defs>
+          {edges.map((e) => {
+            const a = pos.get(e.from)
+            const b = pos.get(e.to)
+            if (!a || !b) return null
+            const x1 = a.x + NODE_W
+            const y1 = a.y + NODE_H / 2
+            const x2 = b.x
+            const y2 = b.y + NODE_H / 2
+            const mid = (x1 + x2) / 2
+            const st = e.status ?? 'ok'
+            return (
+              <path
+                key={`${e.from}-${e.to}`}
+                d={`M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2 - 2},${y2}`}
+                fill="none"
+                stroke={EDGE[st]}
+                strokeOpacity={st === 'ok' ? 0.45 : 0.9}
+                strokeWidth={st === 'ok' ? 1.25 : 2}
+                markerEnd={`url(#sm-arrow-${st === 'unknown' ? 'ok' : st})`}
+              />
+            )
+          })}
+        </svg>
+        {shown.map(({ list, folded }, ci) => (
+          <div key={ci}>
+            {list.map((n) => {
+              const p = pos.get(n.id)!
+              const out = calls(n.id)
+              const name = `${n.label}: ${WORD[n.status]}${n.metric ? `, ${n.metric}` : ''}${n.instrumented === false ? ', not instrumented' : ''}${out.length ? `, calls ${out.join(', ')}` : ''}`
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  aria-label={name}
+                  aria-current={selectedId === n.id ? 'true' : undefined}
+                  onClick={() => onSelect?.(n.id)}
+                  className={card({ instrumented: n.instrumented !== false, selected: selectedId === n.id })}
+                  style={{ left: p.x, top: p.y, width: NODE_W, height: NODE_H }}
+                >
+                  <span className={`absolute inset-y-0 start-0 w-1 ${n.instrumented === false ? 'bg-transparent' : BAR[n.status]}`} aria-hidden />
+                  {n.icon && <span className="flex text-muted [&>svg]:size-4" aria-hidden>{n.icon}</span>}
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-mono text-[13px]">{n.label}</span>
+                    <span className={`truncate text-xs ${n.status === 'critical' ? 'text-danger' : n.status === 'warning' ? 'text-warning' : 'text-muted'}`}>
+                      {n.instrumented === false ? 'not instrumented' : (n.metric ?? WORD[n.status])}
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+            {folded > 0 && (
+              <button
+                type="button"
+                onClick={() => setExpanded((s) => new Set(s).add(ci))}
+                className="absolute flex items-center justify-center rounded-xl bg-surface-secondary text-sm text-muted outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-focus"
+                style={{ left: PAD + ci * (NODE_W + COL_GAP), top: PAD + list.length * (NODE_H + ROW_GAP), width: NODE_W, height: NODE_H }}
+              >
+                +{folded} healthy services
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

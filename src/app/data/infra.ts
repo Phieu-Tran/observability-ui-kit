@@ -1,6 +1,11 @@
 // Infrastructure and Kubernetes mock data for the Hosts and Kubernetes pages. Deterministic like the rest of src/app/data.
+import type { CompareDimension } from '../../domains/observability/compare-selection/component'
+import type { HeatmapSelection } from '../../domains/observability/latency-heatmap/component'
 import type { HealthStatus } from '../../domains/observability/honeycomb/component'
+import type { TimelineLane, TimelineMarker } from '../../domains/observability/resource-timeline/component'
+import type { MapEdge, MapNode } from '../../domains/observability/service-map/component'
 import { ago, pick, rng, walk } from './seed'
+import { services } from './telemetry'
 
 // ---------------------------------------------------------------- hosts across sites
 
@@ -232,3 +237,120 @@ spec:
 status:
   phase: ${p.phase === 'CrashLoopBackOff' ? 'Running' : p.phase}
   restartCount: ${p.restarts}`
+
+// ---------------------------------------------------------------- what each pod did in the last hour (minutes, -60 … 0)
+
+
+export const TIMELINE_MARKERS: TimelineMarker[] = [
+  { at: -41, label: 'billing-api v5.0.3 deployed', kind: 'deploy' },
+  { at: -24, label: 'checkout-api scaled 4 → 6', kind: 'config' },
+  { at: -9, label: 'sgp-k8s-07 NotReady', kind: 'incident' },
+]
+
+export function podTimeline(list: Pod[]): TimelineLane[] {
+  return list.map((p, i) => {
+    const r = rng(3100 + i)
+    r()
+    const meta = `${p.workload} · ${p.node || 'unscheduled'}`
+    if (p.phase === 'CrashLoopBackOff') {
+      // Up after the deploy, then a crash loop: short runs, growing back-off.
+      const segs: TimelineLane['segments'] = [{ from: -41, to: -40, state: 'Pending', tone: 'warning' }, { from: -40, to: -22, state: 'Running', tone: 'accent' }]
+      let t = -22
+      let wait = 1
+      while (t < 0) {
+        const run = Math.min(0.6, -t)
+        segs.push({ from: t, to: t + run, state: 'Running', tone: 'accent' })
+        t += run
+        const back = Math.min(wait, -t)
+        if (back > 0) segs.push({ from: t, to: t + back, state: 'CrashLoopBackOff', tone: 'danger' })
+        t += back
+        wait = Math.min(wait * 2, 5)
+      }
+      return { id: p.name, label: p.name, meta, segments: [{ from: -60, to: -41, state: 'Not created', tone: 'neutral' }, ...segs] }
+    }
+    if (p.phase === 'Pending') return { id: p.name, label: p.name, meta, segments: [{ from: -60, to: -6, state: 'Not created', tone: 'neutral' }, { from: -6, to: 0, state: 'Pending', tone: 'warning' }] }
+    if (p.phase === 'Failed') return { id: p.name, label: p.name, meta, segments: [{ from: -60, to: -7, state: 'Running', tone: 'accent' }, { from: -7, to: 0, state: 'Failed (Evicted)', tone: 'danger' }] }
+    if (p.phase === 'Succeeded') return { id: p.name, label: p.name, meta, segments: [{ from: -60, to: -52, state: 'Running', tone: 'accent' }, { from: -52, to: 0, state: 'Completed', tone: 'neutral' }] }
+    const start = p.ageMin < 60 ? -p.ageMin : -60
+    const segs: TimelineLane['segments'] = start > -60 ? [{ from: -60, to: start, state: 'Not created', tone: 'neutral' }] : []
+    // An occasional restart, so the lanes are not all the same.
+    if (p.restarts && r() < 0.8) {
+      const at = -Math.round(10 + r() * 40)
+      segs.push({ from: start, to: at, state: 'Running', tone: 'accent' }, { from: at, to: at + 0.5, state: 'Restarting', tone: 'warning' }, { from: at + 0.5, to: 0, state: 'Running', tone: 'accent' })
+    } else segs.push({ from: start, to: 0, state: 'Running', tone: 'accent' })
+    return { id: p.name, label: p.name, meta, segments: segs }
+  })
+}
+
+// ---------------------------------------------------------------- service map
+
+
+const svcStatus = (id: string): MapNode['status'] => {
+  const s = services.find((x) => x.id === id)
+  return !s ? 'unknown' : s.status === 'outage' ? 'critical' : s.status === 'degraded' ? 'warning' : 'ok'
+}
+const svcMetric = (id: string) => {
+  const s = services.find((x) => x.id === id)
+  return s ? (s.status === 'outage' ? `${s.errorRate}% errors` : `${s.p95} ms p95 · ${s.errorRate}% err`) : undefined
+}
+const node = (id: string, group: string): MapNode => ({ id, label: id, status: svcStatus(id), metric: svcMetric(id), group })
+
+export const MAP_NODES: MapNode[] = [
+  { id: 'web', label: 'web (browser)', status: 'ok', metric: '1.2 s LCP', group: 'Edge' },
+  { id: 'mobile', label: 'mobile app', status: 'ok', metric: '0.4% crash', group: 'Edge' },
+  node('api-gateway', 'Platform'),
+  node('auth', 'Platform'),
+  node('notifications', 'Platform'),
+  node('checkout', 'Payments'),
+  node('billing', 'Payments'),
+  node('search', 'Growth'),
+  node('recommendations', 'Data'),
+  { id: 'sgp-pg-02', label: 'postgres (sgp-pg-02)', status: 'critical', metric: 'down', group: 'Datastores' },
+  { id: 'cart-cache', label: 'redis cart-cache', status: 'ok', metric: '0.3 ms p95', group: 'Datastores' },
+  { id: 'kafka', label: 'kafka events', status: 'ok', metric: '1.1k msg/s', group: 'Datastores' },
+  { id: 'elastic', label: 'elasticsearch', status: 'ok', metric: '41 ms p95', group: 'Datastores' },
+  { id: 'card-processor', label: 'card processor', status: 'unknown', instrumented: false, group: 'External' },
+  { id: 'smtp', label: 'email provider', status: 'unknown', instrumented: false, group: 'External' },
+]
+
+export const MAP_EDGES: MapEdge[] = [
+  { from: 'web', to: 'api-gateway' },
+  { from: 'mobile', to: 'api-gateway' },
+  { from: 'api-gateway', to: 'auth' },
+  { from: 'api-gateway', to: 'checkout', status: 'warning' },
+  { from: 'api-gateway', to: 'search' },
+  { from: 'api-gateway', to: 'recommendations' },
+  { from: 'api-gateway', to: 'notifications' },
+  { from: 'checkout', to: 'billing', status: 'critical' },
+  { from: 'checkout', to: 'cart-cache' },
+  { from: 'billing', to: 'sgp-pg-02', status: 'critical' },
+  { from: 'billing', to: 'card-processor' },
+  { from: 'auth', to: 'sgp-pg-02', status: 'warning' },
+  { from: 'search', to: 'elastic' },
+  { from: 'recommendations', to: 'kafka' },
+  { from: 'notifications', to: 'kafka' },
+  { from: 'notifications', to: 'smtp' },
+]
+
+// ---------------------------------------------------------------- BubbleUp: what is different about the selected requests
+
+
+const ATTRS: { key: string; values: string[]; base: number[]; slow: number[] }[] = [
+  { key: 'http.route', values: ['/charge', '/cart', '/checkout', '/session', '/search'], base: [10, 30, 25, 20, 15], slow: [62, 10, 18, 6, 4] },
+  { key: 'service.version', values: ['v2.14.0', 'v2.13.2'], base: [45, 55], slow: [91, 9] },
+  { key: 'region', values: ['ap-southeast-1', 'eu-central-1', 'us-east-1'], base: [40, 35, 25], slow: [52, 28, 20] },
+  { key: 'payment.provider', values: ['ChargeCard', 'Wallet', 'Invoice'], base: [50, 35, 15], slow: [88, 8, 4] },
+  { key: 'k8s.node', values: ['sgp-k8s-04', 'sgp-k8s-07', 'sgp-k8s-01', 'sgp-k8s-10'], base: [25, 25, 25, 25], slow: [29, 27, 23, 21] },
+  { key: 'user.plan', values: ['Team', 'Business', 'Starter'], base: [50, 30, 20], slow: [49, 32, 19] },
+]
+
+/** Distributions for a selection: the slower and later the box, the more it looks like the regression. */
+export function compareFor(sel: HeatmapSelection, columns: number, buckets: number, total: number): CompareDimension[] {
+  const slowness = ((sel.minBucket + sel.maxBucket) / 2 / (buckets - 1)) * Math.min(1, (sel.to + 1) / (columns * 0.6))
+  const w = Math.min(1, Math.max(0, (slowness - 0.25) / 0.5))
+  const n = Math.max(1, Math.round(total * 0.04 * (sel.to - sel.from + 1) * (sel.maxBucket - sel.minBucket + 1)))
+  return ATTRS.map((a) => ({
+    key: a.key,
+    values: a.values.map((v, i) => ({ value: v, selected: Math.round(((a.base[i] * (1 - w) + a.slow[i] * w) / 100) * n), baseline: Math.round((a.base[i] / 100) * total) })),
+  }))
+}

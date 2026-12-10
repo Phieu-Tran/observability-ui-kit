@@ -59,6 +59,7 @@
 - [ChartLegend](src/composites/chart-legend/component.tsx): Legends that toggle series; built into the chart components already.
 - [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator.
 - [CodeBlock](src/composites/code-block/component.tsx): Code or config with copy button and line numbers.
+- [CompareSelection](src/domains/observability/compare-selection/component.tsx): After selecting slow or failing events (a heatmap box), show which attribute values are over-represented compared with the rest.
 - [DateRangeFilter](src/composites/date-range-filter/component.tsx): Pick a date range with presets for reports, calendars and dashboards.
 - [DescriptionList](src/composites/description-list/component.tsx): Label / value details of one record: an invoice, a user, a span.
 - [DonutChart](src/composites/donut-chart/component.tsx): Parts of one whole with 2–6 segments.
@@ -73,6 +74,7 @@
 - [LatencyHeatmap](src/domains/observability/latency-heatmap/component.tsx): Distributions over time: latency buckets, request sizes.
 - [LineChart / AreaChart](src/composites/line-chart/component.tsx): Values over time, comparisons with a previous period (dashed), stacked parts of a total.
 - [List](src/composites/list/component.tsx): Rows with avatar, title, description and right-side meta: people, deals, files.
+- [LogPatterns](src/domains/observability/log-patterns/component.tsx): A flood of log lines: fold them into templates with counts and trends before reading single lines.
 - [LogViewer](src/domains/observability/log-viewer/component.tsx): Streaming or searched log lines with expand, highlight and follow mode.
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
@@ -84,10 +86,12 @@
 - [QueryBar](src/domains/observability/query-bar/component.tsx): Search with key:value filters: logs, traces, issues, any filterable list.
 - [RadialGauge](src/composites/radial-gauge/component.tsx): One value against a max: SLOs, quotas, runway, win rate.
 - [Rating](src/composites/rating/component.tsx): Star ratings for reviews and feedback, read-only or editable.
+- [ResourceTimeline](src/domains/observability/resource-timeline/component.tsx): What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.
 - [Result](src/composites/result/component.tsx): Whole-page or whole-card outcomes: success, empty, 403/404/500.
 - [Ribbon](src/composites/ribbon/component.tsx): Highlight one card in a set: 'Most popular', 'New'.
 - [ScrollSpy](src/composites/scroll-spy/component.tsx): 'On this page' navigation on long docs, FAQ, changelog.
 - [ServiceHealthList](src/domains/observability/service-health-list/component.tsx): Services or components with status, uptime and latency, worst first.
+- [ServiceMap](src/domains/observability/service-map/component.tsx): Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.
 - [Shape](src/composites/shape/component.tsx): Tinted icon tiles and avatar shapes in stat cards and feature grids.
 - [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell.
 - [Signal](src/composites/signal/component.tsx): Quality in a few levels: network, sync, data freshness.

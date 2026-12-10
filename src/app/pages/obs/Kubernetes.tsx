@@ -1,7 +1,7 @@
 import { useMemo, type Key, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Button, Card, ListBox, Meter, Select, Tabs, toast } from '@heroui/react'
-import { ArrowRotateRight, Box, Cubes3, LayoutCellsLarge, ListUl, Server } from '@gravity-ui/icons'
+import { ArrowRotateRight, Box, ChartAreaStacked, Cubes3, LayoutCellsLarge, ListUl, Server } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../../blocks/data-table/component'
 import { EntityDrawer } from '../../../blocks/entity-drawer/component'
 import { PageHeader } from '../../../blocks/page-header/component'
@@ -10,7 +10,8 @@ import { CodeBlock } from '../../../composites/code-block/component'
 import { DescriptionList } from '../../../composites/description-list/component'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
 import { LogViewer } from '../../../domains/observability/log-viewer/component'
-import { CLUSTERS, k8sEvents, k8sNodeList, NAMESPACES, podLogs, pods, podYaml, workloads, type K8sEvent, type K8sNode, type Pod, type PodPhase, type Workload } from '../../data/infra'
+import { ResourceTimeline } from '../../../domains/observability/resource-timeline/component'
+import { CLUSTERS, podTimeline, TIMELINE_MARKERS, k8sEvents, k8sNodeList, NAMESPACES, podLogs, pods, podYaml, workloads, type K8sEvent, type K8sNode, type Pod, type PodPhase, type Workload } from '../../data/infra'
 import { NOW } from '../../data/seed'
 import { AppLayout } from '../../layout/AppLayout'
 import { meterColor, PAL } from '../../palette'
@@ -293,7 +294,9 @@ export function Kubernetes() {
     return null
   })()
 
-  const counts = { workloads: wlList.length, pods: podList.length, nodes: k8sNodeList.length, events: events.length }
+  const counts = { workloads: wlList.length, pods: podList.length, timeline: undefined, nodes: k8sNodeList.length, events: events.length }
+  // Problems first, then a sample of healthy pods, so the timeline stays readable.
+  const timelinePods = [...podList].sort((a, b) => SEVERITY.indexOf(a.phase) - SEVERITY.indexOf(b.phase)).slice(0, 14)
 
   return (
     <AppLayout crumbs={[{ label: 'Observability', to: '/observability' }, { label: 'Kubernetes' }]}>
@@ -405,6 +408,7 @@ export function Kubernetes() {
                 ['workloads', 'Workloads', <LayoutCellsLarge key="i" />],
                 ['pods', 'Pods', <Box key="i" />],
                 ['nodes', 'Nodes', <Server key="i" />],
+                ['timeline', 'Timeline', <ChartAreaStacked key="i" />],
                 ['events', 'Events', <ListUl key="i" />],
               ] as const
             ).map(([id, label, icon]) => (
@@ -437,6 +441,24 @@ export function Kubernetes() {
         </Tabs.Panel>
         <Tabs.Panel id="nodes" className="px-0 pt-4">
           <DataTable aria-label="Nodes" columns={nodeColumns} rows={k8sNodeList} getRowId={(n) => n.name} getRowLabel={(n) => n.name} minWidth={760} onRowAction={(n) => set({ open: `node:${n.name}`, tab: null })} />
+        </Tabs.Panel>
+        <Tabs.Panel id="timeline" className="px-0 pt-4">
+          <Card>
+            <Card.Header>
+              <Card.Title>Last hour</Card.Title>
+              <Card.Description>What each pod did, problems first · select a pod to open it</Card.Description>
+            </Card.Header>
+            <Card.Content>
+              <ResourceTimeline
+                aria-label="Pods over the last hour"
+                lanes={podTimeline(timelinePods)}
+                range={[-60, 0]}
+                formatTime={(t) => (t >= 0 ? 'now' : `${Math.round(-t)} min ago`)}
+                markers={TIMELINE_MARKERS}
+                onSelect={(id) => set({ open: `pod:${id}`, tab: null })}
+              />
+            </Card.Content>
+          </Card>
         </Tabs.Panel>
         <Tabs.Panel id="events" className="px-0 pt-4">
           <Card>

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { Key, Selection } from '@heroui/react'
-import { Button, Card, Drawer, Kbd, Label, ListBox, SearchField, Select, Switch, Table, Tag, TagGroup, ToggleButton, ToggleButtonGroup } from '@heroui/react'
-import { ArrowDownToLine } from '@gravity-ui/icons'
+import { Button, Card, Kbd, Label, ListBox, SearchField, Select, Switch, Table, Tag, TagGroup, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { ArrowDownToLine, FileText } from '@gravity-ui/icons'
+import { EntityDrawer } from '../../../blocks/entity-drawer/component'
+import { LogPatterns } from '../../../domains/observability/log-patterns/component'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { CodeBlock } from '../../../composites/code-block/component'
 import { DescriptionList } from '../../../composites/description-list/component'
@@ -30,7 +32,8 @@ export function Logs() {
   const [levels, setLevels] = useState<Selection>(new Set(LEVELS))
   const [service, setService] = useState<Key | null>(params.get('service') ?? 'all')
   const [live, setLive] = useState(false)
-  const [view, setView] = useState<'table' | 'stream'>('table')
+  const [view, setView] = useState<'table' | 'stream' | 'patterns'>((params.get('view') as 'patterns') ?? 'table')
+  const [detailTab, setDetailTab] = useState('details')
   const navigate = useNavigate()
   const [lines, setLines] = useState<LogLine[]>(seedLogs)
   const [open, setOpen] = useState<LogLine | null>(null)
@@ -149,14 +152,27 @@ export function Logs() {
             </TagGroup.List>
           </TagGroup>
           <BarChart title="Volume" stacked height={140} categories={Array.from({ length: buckets }, (_, i) => `-${(buckets - i) * 5}m`)} series={hist} />
-          <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView(String([...k][0]) as 'table' | 'stream')} className="self-start">
+          <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView(String([...k][0]) as 'table' | 'stream' | 'patterns')} className="self-start">
             <ToggleButton id="table">Table</ToggleButton>
             <ToggleButton id="stream">
               <ToggleButtonGroup.Separator />
               Stream
             </ToggleButton>
+            <ToggleButton id="patterns">
+              <ToggleButtonGroup.Separator />
+              Patterns
+            </ToggleButton>
           </ToggleButtonGroup>
-          {view === 'stream' ? (
+          {view === 'patterns' ? (
+            <LogPatterns
+              lines={filtered}
+              onSelect={(p) => {
+                // Filter by the longest fixed part of the template, then show the lines.
+                setQuery(p.template.split('<*>').map((x) => x.trim()).sort((a, b) => b.length - a.length)[0] ?? '')
+                setView('table')
+              }}
+            />
+          ) : view === 'stream' ? (
             <LogViewer
               lines={[...filtered.slice(0, limit)].reverse()}
               highlight={query}
@@ -167,7 +183,10 @@ export function Logs() {
           ) : (
           <Table variant="secondary">
             <Table.ScrollContainer className="max-h-[560px]">
-              <Table.Content aria-label="Log lines" className="min-w-[860px]" onRowAction={(k) => setOpen(lines.find((l) => l.id === k) ?? null)}>
+              <Table.Content aria-label="Log lines" className="min-w-[860px]" onRowAction={(k) => {
+                setDetailTab('details')
+                setOpen(lines.find((l) => l.id === k) ?? null)
+              }}>
                 <Table.Header>
                   <Table.Column isRowHeader className="w-28">
                     Time
@@ -207,44 +226,75 @@ export function Logs() {
         </Card.Content>
       </Card>
 
-      <Drawer>
-        <Drawer.Backdrop isOpen={Boolean(open)} onOpenChange={(o) => !o && setOpen(null)}>
-          <Drawer.Content placement="right">
-            <Drawer.Dialog className="w-full sm:max-w-lg">
-              <Drawer.CloseTrigger />
-              {open && (
-                <>
-                  <Drawer.Header>
-                    <Drawer.Heading className="flex items-center gap-2">
-                      <LevelChip level={open.level} /> {open.service}
-                    </Drawer.Heading>
-                  </Drawer.Header>
-                  <Drawer.Body className="flex flex-col gap-4">
-                    <p className="font-mono text-sm">{open.message}</p>
-                    <DescriptionList
-                      columns={1}
-                      size="sm"
-                      bordered
-                      items={[
-                        { label: 'Time', value: open.time.toISOString() },
-                        { label: 'Trace', value: <span className="font-mono">{open.traceId}</span> },
-                        ...Object.entries(open.attributes).map(([k, v]) => ({ label: k, value: <span className="font-mono">{String(v)}</span> })),
-                      ]}
-                    />
-                    <CodeBlock title="Raw event" language="json" code={JSON.stringify({ ...open, time: open.time.toISOString() }, null, 2)} />
-                  </Drawer.Body>
-                  <Drawer.Footer>
-                    <Button variant="secondary" onPress={() => setQuery(open.traceId)}>
-                      Filter by trace
-                    </Button>
-                    <Button slot="close">Close</Button>
-                  </Drawer.Footer>
-                </>
-              )}
-            </Drawer.Dialog>
-          </Drawer.Content>
-        </Drawer.Backdrop>
-      </Drawer>
+      <EntityDrawer
+        isOpen={Boolean(open)}
+        onOpenChange={(o) => !o && setOpen(null)}
+        kind="Log line"
+        icon={<FileText />}
+        title={open?.service ?? ''}
+        subtitle={open ? `${fmtTime(open.time)} · trace ${open.traceId}` : undefined}
+        status={open && <LevelChip level={open.level} />}
+        defaultWidth={600}
+        selectedTab={detailTab}
+        onTabChange={setDetailTab}
+        actions={
+          open && (
+            <Button size="sm" variant="secondary" onPress={() => setQuery(open.traceId)}>
+              Filter by trace
+            </Button>
+          )
+        }
+        tabs={
+          open
+            ? [
+                {
+                  id: 'details',
+                  label: 'Details',
+                  content: (
+                    <div className="flex flex-col gap-4">
+                      <p className="font-mono text-sm">{open.message}</p>
+                      <DescriptionList
+                        columns={1}
+                        size="sm"
+                        bordered
+                        items={[
+                          { label: 'Time', value: open.time.toISOString() },
+                          { label: 'Trace', value: <span className="font-mono">{open.traceId}</span> },
+                          ...Object.entries(open.attributes).map(([k, v]) => ({ label: k, value: <span className="font-mono">{String(v)}</span> })),
+                        ]}
+                      />
+                    </div>
+                  ),
+                },
+                {
+                  id: 'context',
+                  label: 'Context',
+                  content: (() => {
+                    // The 5 lines before and after this one from the same service (VictoriaLogs "show context").
+                    const same = lines.filter((l) => l.service === open.service).sort((a, b) => a.time.getTime() - b.time.getTime())
+                    const at = same.findIndex((l) => l.id === open.id)
+                    const around = same.slice(Math.max(0, at - 5), at + 6)
+                    return (
+                      <div className="flex flex-col gap-2">
+                        <p className="text-sm text-muted">5 lines before and after, from {open.service}. The selected line is marked.</p>
+                        <ol className="flex flex-col font-mono text-xs" aria-label="Lines around the selected one">
+                          {around.map((l) => (
+                            <li key={l.id} aria-current={l.id === open.id ? 'true' : undefined} className={`flex gap-3 rounded-md px-2 py-1 ${l.id === open.id ? 'bg-accent-soft text-accent-soft-foreground' : ''}`}>
+                              <span className="shrink-0 text-muted">{fmtTime(l.time)}</span>
+                              <span className="w-12 shrink-0">{l.level}</span>
+                              <span className="min-w-0 break-words">{l.message}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )
+                  })(),
+                },
+                { id: 'raw', label: 'Raw', content: <CodeBlock title="Raw event" language="json" code={JSON.stringify({ ...open, time: open.time.toISOString() }, null, 2)} /> },
+              ]
+            : undefined
+        }
+      />
     </AppLayout>
   )
 }
