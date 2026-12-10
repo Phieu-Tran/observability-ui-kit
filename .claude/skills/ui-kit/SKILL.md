@@ -1,6 +1,6 @@
 ---
 name: ui-kit
-description: "How to use, adopt and extend this repo's HeroUI v3 UI kit (Acme Console demo). Use when building a screen or feature with the kit, choosing which component/block/page to use (and which not to), copying kit pieces into another project, or adding/updating a kit component. Keywords: ui kit, composite, domain pack, observability components, which component, should I use, adopt kit, add component, update kit."
+description: "How to use, adopt and extend this repo's HeroUI v3 UI kit (Acme Console demo). Use when building a screen or feature with the kit, choosing which component/block/page to use (and which not to), copying kit pieces into another project, or adding/updating a kit component. Keywords: ui kit, composite, domain pack, observability components, monitoring, exporters, hosts, alerts, which component, should I use, adopt kit, add component, update kit."
 ---
 
 # HeroUI UI Kit: use, adopt, extend
@@ -46,6 +46,18 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - A row's details open in the EntityDrawer, with the open object and tab in the URL, rather than on a new page.
 - Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
 - Every component and block: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
+
+## Monitoring screens (observability pack)
+
+Lessons from building the infrastructure pages; follow them for any monitoring UI made with the kit.
+
+- **Host first, not one page per exporter.** A host runs one, a few or many services. Give each host one page whose tabs are built from the exporters found on it (the `job` of its `up` series: System, then PostgreSQL, Redis, Kafka…, then Checks and Logs), plus one cross-host "by service" view (every Postgres, every Redis). Example: `obs/HostDetail.tsx`, `obs/host/ServiceView.tsx`.
+- **Integrate before adding a menu entry.** A new capability goes where the job already happens: a tab, a view toggle, a card, a drawer (forecast on the host's System tab, coverage as a view of Hosts, silences as a tab of Alerts). Add a page only when no existing page owns the job.
+- **Show the query.** Every data panel carries a `QueryInspector` with its PromQL (or API request) and where the data comes from.
+- **Real metric names, sample data.** Panels are written against real exporter metrics and APIs (node, windows, postgres, redis, mongodb, kafka, elasticsearch, Graylog, blackbox, domain_exporter, Alertmanager v2) with deterministic samples in `src/app/data/exporters.ts` and `alertmanager.ts`. The kit ships sample data; it is not tuned to one installation.
+- **Say it in words.** Capacity as "full in about 40 days" (`forecast()`), alert groups as "2 of 3 active", certificates as "expires in 5 days"; the chart is the detail, not the answer.
+- **Alerts:** group by shared labels (`AlertGroup`), Ack is a short silence in the user's name, silenced and inhibited alerts stay visible with the reason, and a missing Watchdog alert is shown as a problem.
+- **Investigate by selecting:** drag a window on a chart, then rank what is different in it (`MetricCorrelations` for metrics, `CompareSelection` for event attributes).
 
 ## References (load only what you need)
 

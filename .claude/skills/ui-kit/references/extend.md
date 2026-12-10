@@ -18,6 +18,10 @@ Do **not** add: wrappers that only rename HeroUI props, one-off page sections (k
 - A page section reused by 2+ pages → `src/blocks/<slug>/` (layer 3). A block takes data through props and reports actions through callbacks; it never fetches, routes (`useNavigate`) or imports from `src/app`. Prefer extending a block with a prop over a near-duplicate block.
 - A whole page → `src/app/pages/` + a route in `src/App.tsx` + `e2e/app.spec.ts`
 
+## Large changes: prototype first
+
+For a new page, a new section or a batch of features, build it in the demo app first, screenshot it (light, dark, 375 px; headless with `reducedMotion: 'reduce'` so charts below the fold draw), and get the owner's OK before writing docs and tests. Ask whether it should be a new page or part of an existing one; the owner prefers integrating into existing pages.
+
 ## The checklist (one change = all of it)
 
 1. `component.tsx`: HeroUI primitives first, tokens only, `tailwind-variants` for variants, RTL-safe (`start`/`end`, mirrored arrows), reduced motion respected, a real accessible name and keyboard path.
