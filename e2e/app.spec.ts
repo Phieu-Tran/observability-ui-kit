@@ -9,6 +9,7 @@ const ROUTES = [
   '/landing', '/pricing', '/faq', '/checkout', '/onboarding',
   '/sign-in', '/sign-up', '/forgot-password', '/two-factor', '/404', '/500', '/maintenance', '/trial-ended', '/search?q=checkout', '/tasks?view=list',
   '/sign-in/illustration', '/sign-in/magic-link', '/verify-email', '/lock', '/cart', '/careers', '/terms', '/about', '/blank', '/observability/services',
+  '/observability/kubernetes', '/observability/hosts?host=sgp-pg-02',
 ]
 
 for (const url of ROUTES) {

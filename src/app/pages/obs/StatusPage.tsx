@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, Card, Form, Input, Label, Link, TextField, toast } from '@heroui/react'
 import { Banner } from '../../../composites/banner/component'
+import { ChartLegend } from '../../../composites/chart-legend/component'
 import { ThemeSwitcher } from '../../../composites/theme-switcher/component'
 import { Timeline } from '../../../composites/timeline/component'
 import { ServiceState, UptimeBar } from '../../blocks/ObsBits'
@@ -27,6 +28,18 @@ export function StatusPage() {
           {outage ? 'Billing is unavailable. Payments are queued and will be retried.' : 'Updated every minute.'}
         </Banner>
         <Card>
+          <Card.Header className="flex flex-row flex-wrap items-center justify-between gap-2">
+            <Card.Title>Last 90 days</Card.Title>
+            {/* What each day's cell means: the bars below carry no labels of their own. */}
+            <ChartLegend
+              shape="square"
+              items={[
+                { id: 'up', name: 'Operational', color: 'var(--success)' },
+                { id: 'partial', name: 'Degraded', color: 'var(--warning)' },
+                { id: 'down', name: 'Down', color: 'var(--danger)' },
+              ]}
+            />
+          </Card.Header>
           <Card.Content className="flex flex-col divide-y divide-separator">
             {services.map((s) => (
               <section key={s.id} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0" aria-label={s.name}>

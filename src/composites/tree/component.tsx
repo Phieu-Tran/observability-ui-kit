@@ -183,7 +183,7 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
               </span>
             )}
             {n.icon && <span className="flex text-muted [&>svg]:size-4" aria-hidden>{n.icon}</span>}
-            <span className="truncate">{n.label}</span>
+            <span className="flex min-w-0 flex-1 truncate">{n.label}</span>
           </div>
           {has && open && (
             <ul role="group" className="flex flex-col">

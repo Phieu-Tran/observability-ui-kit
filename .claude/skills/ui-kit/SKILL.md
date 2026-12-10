@@ -38,7 +38,8 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - HeroUI v3 only: no Provider, compound parts (`Card.Header`), React Aria props (`onPress`, `isDisabled`, `isSelected`).
 - Colours from tokens only (`bg-surface`, `text-muted`, `border-separator`, `text-success`, `var(--chart-1..8)`); never hex in components. Do not change the default theme. Visual rules: `DESIGN.md`.
 - Charts: Recharts styled through `src/composites/_chart/recharts.tsx`; categorical colours are palette slots, fixed per entity.
-- Status is never colour alone: a word or icon goes with it.
+- Status is never colour alone: a word or icon goes with it. On monitoring pages the normal state (Running, Ready, OK) uses the accent, problems use danger / warning, and done, maintenance or no data stay grey (`src/app/palette.ts`).
+- A row's details open in the EntityDrawer, with the open object and tab in the URL, rather than on a new page.
 - Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
 - Every component and block: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
 

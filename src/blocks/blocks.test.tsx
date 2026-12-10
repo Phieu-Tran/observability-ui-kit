@@ -7,6 +7,7 @@ import { ChartCard } from './chart-card/component'
 import { CommandPalette } from './command-palette/component'
 import { DataTable, pageList } from './data-table/component'
 import { EmptyBlock } from './empty-block/component'
+import { EntityDrawer } from './entity-drawer/component'
 import { FilterBar } from './filter-bar/component'
 import { NotificationMenu, UserMenu } from './header-menus/component'
 import { KanbanBoard } from './kanban-board/component'
@@ -176,5 +177,47 @@ describe('data blocks', () => {
     render(<EmptyBlock title="No dashboards yet" actions={<button>New dashboard</button>} />)
     expect(screen.getByRole('heading', { name: 'No dashboards yet' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'New dashboard' })).toBeInTheDocument()
+  })
+})
+
+describe('EntityDrawer', () => {
+  function Harness({ onTab }: { onTab?: (id: string) => void }) {
+    const [open, setOpen] = useState(true)
+    return (
+      <EntityDrawer
+        isOpen={open}
+        onOpenChange={setOpen}
+        kind="Pod"
+        title="billing-api-1"
+        subtitle="billing"
+        onTabChange={onTab}
+        tabs={[
+          { id: 'overview', label: 'Overview', content: <p>Overview body</p> },
+          { id: 'logs', label: 'Logs', count: 3, content: <p>Logs body</p> },
+        ]}
+      />
+    )
+  }
+
+  it('shows the same header for any kind and the content per kind as tabs', async () => {
+    const onTab = vi.fn()
+    render(<Harness onTab={onTab} />)
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'billing-api-1' })).toBeInTheDocument()
+    expect(within(dialog).getByText('Overview body')).toBeInTheDocument()
+    await userEvent.click(within(dialog).getByRole('tab', { name: /Logs/ }))
+    expect(onTab).toHaveBeenCalledWith('logs')
+  })
+
+  it('resizes from the keyboard on its edge (from sm up)', async () => {
+    const mm = window.matchMedia
+    window.matchMedia = ((q: string) => ({ ...mm(q), matches: true })) as typeof window.matchMedia
+    render(<Harness />)
+    const handle = await screen.findByRole('separator', { name: 'Resize panel' })
+    const before = Number(handle.getAttribute('aria-valuenow'))
+    handle.focus()
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(Number(handle.getAttribute('aria-valuenow'))).toBe(before + 24)
+    window.matchMedia = mm
   })
 })

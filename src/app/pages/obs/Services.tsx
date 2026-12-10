@@ -5,8 +5,7 @@ import { Plus } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../../blocks/data-table/component'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { StatsRow } from '../../../blocks/stats-row/component'
-import { seriesColor } from '../../../composites/_chart/core'
-import { ChartLegend } from '../../../composites/chart-legend/component'
+import { CategoryBar } from '../../../composites/category-bar/component'
 import { Tree } from '../../../composites/tree/component'
 import { SERVICE_TREE } from '../../data/org'
 import { services, type Service } from '../../data/telemetry'
@@ -26,7 +25,7 @@ export function ServiceCatalog() {
     return services.filter((s) => s.id === picked)
   }, [picked])
 
-  const traffic = TEAMS.map((t, i) => ({ id: t, name: t, color: seriesColor(i), rps: services.filter((s) => s.owner === t).reduce((a, s) => a + s.rps, 0) }))
+  const traffic = TEAMS.map((t) => ({ id: t, name: t, rps: services.filter((s) => s.owner === t).reduce((a, s) => a + s.rps, 0) }))
   const totalRps = traffic.reduce((a, t) => a + t.rps, 0)
 
   const columns: DataTableColumn<Service>[] = [
@@ -98,12 +97,7 @@ export function ServiceCatalog() {
               <Card.Description>Share of {fmt.format(totalRps)} requests / s</Card.Description>
             </Card.Header>
             <Card.Content className="flex flex-col gap-3">
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-default" aria-hidden>
-                {traffic.map((t) => (
-                  <span key={t.id} style={{ width: `${(t.rps / totalRps) * 100}%`, background: t.color }} />
-                ))}
-              </div>
-              <ChartLegend orientation="vertical" shape="square" items={traffic.map((t) => ({ id: t.id, name: t.name, color: t.color, value: `${Math.round((t.rps / totalRps) * 100)}%` }))} />
+              <CategoryBar aria-label="Requests by team" legend="vertical" segments={traffic.map((t, i) => ({ id: t.id, label: t.name, value: t.rps, slot: i }))} />
             </Card.Content>
           </Card>
         </div>

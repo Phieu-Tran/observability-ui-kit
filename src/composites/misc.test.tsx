@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { CalendarDate } from '@internationalized/date'
 import { Star, StarFill } from '@gravity-ui/icons'
 import { describe, expect, it, vi } from 'vitest'
+import { CategoryBar } from './category-bar/component'
 import { ChatMessage } from './chat-message/component'
 import { EventCalendar } from './event-calendar/component'
 import { FileIcon, fileKind } from './file-icon/component'
@@ -143,5 +144,24 @@ describe('SortableList', () => {
     await userEvent.keyboard('{Escape}')
     expect(onChange).toHaveBeenLastCalledWith(['a', 'b', 'c'])
     expect(screen.getByText(/Cancelled. A returned to position 1 of 3/)).toBeInTheDocument()
+  })
+})
+
+describe('CategoryBar', () => {
+  it('reads every part with its share and lists them in the legend', () => {
+    render(
+      <CategoryBar
+        aria-label="Pods by phase"
+        show="both"
+        segments={[
+          { id: 'run', label: 'Running', value: 6, tone: 'accent' },
+          { id: 'pend', label: 'Pending', value: 2, tone: 'warning' },
+          { id: 'fail', label: 'Failed', value: 0, tone: 'danger' },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('img', { name: 'Pods by phase: Running 6 (75%), Pending 2 (25%), Failed 0 (0%)' })).toBeInTheDocument()
+    const legend = within(screen.getByRole('list', { name: 'Legend' })).getAllByRole('listitem')
+    expect(legend.map((li) => li.textContent)).toEqual(['Running6 · 75%', 'Pending2 · 25%', 'Failed0 · 0%'])
   })
 })

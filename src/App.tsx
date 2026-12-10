@@ -5,6 +5,7 @@ import { ForgotPassword, LockScreen, MagicLink, SignIn, SignInIllustration, Sign
 import { Blank } from './app/pages/Blank'
 import { About, Careers, Terms } from './app/pages/site/Company'
 import { ServiceCatalog } from './app/pages/obs/Services'
+import { Kubernetes } from './app/pages/obs/Kubernetes'
 import { Billing, Invoice } from './app/pages/Billing'
 import { CalendarPage } from './app/pages/CalendarPage'
 import { Changelog } from './app/pages/Changelog'
@@ -106,6 +107,7 @@ export function AppRoutes() {
       <Route path="/about" element={<About />} />
       <Route path="/blank" element={<Blank />} />
       <Route path="/observability/services" element={<ServiceCatalog />} />
+      <Route path="/observability/kubernetes" element={<Kubernetes />} />
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/500" element={<ServerErrorPage />} />
       <Route path="/maintenance" element={<MaintenancePage />} />

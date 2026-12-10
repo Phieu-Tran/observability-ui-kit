@@ -26,6 +26,8 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Triage alerts, edit rules | `obs/Alerts.tsx` | PageHeader | AlertList / AlertItem, AlertRuleForm in a Modal |
 | Run an incident | `obs/Incidents.tsx` | CommentBox | IncidentTimeline, TimeSeriesChart, DescriptionList |
 | Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, StatusDot |
+| Kubernetes cluster | `obs/Kubernetes.tsx` (`/observability/kubernetes`) | PageHeader (cluster + namespace Selects), DataTable per tab, EntityDrawer (`?open=pod:name&tab=logs`) | CategoryBar (pod phases, node status), Meter, StatusDot, LogViewer, CodeBlock |
+| Many hosts across sites (VM, DB, network) | `obs/Hosts.tsx` (`/observability/hosts`) | PageHeader, EntityDrawer (`?host=id`) | HostNavigator (filters by site / kind), Honeycomb, CategoryBar, Meter top-N lists, Sparkline, Signal |
 | Service catalog (who owns what) | `obs/Services.tsx` (`/observability/services`) | PageHeader, StatsRow, DataTable | Tree (by team), ChartLegend with a share bar, StatusDot |
 
 ## Apps and collaboration

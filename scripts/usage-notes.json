@@ -60,5 +60,8 @@
   "span-detail": { "use": "Side panel for one span or step: timing, attributes, events.", "avoid": "Without a waterfall or list to pick from." },
   "service-health-list": { "use": "Services or components with status, uptime and latency, worst first.", "alternative": "Table when there are many columns." },
   "alert-list": { "use": "Alert triage with acknowledge/silence/resolve, and the alert rule form.", "avoid": "Generic notifications; use toast or a notification list." },
-  "incident-timeline": { "use": "Incident and postmortem timelines with MTTA / time to mitigate / MTTR.", "alternative": "timeline for generic activity." }
+  "incident-timeline": { "use": "Incident and postmortem timelines with MTTA / time to mitigate / MTTR.", "alternative": "timeline for generic activity." },
+  "category-bar": { "use": "Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).", "alternative": "donut-chart when the total itself is the headline; bar-chart to compare totals across items." },
+  "honeycomb": { "use": "The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.", "avoid": "Fewer than ~12 items or when the numbers matter: use a Table or service-health-list." },
+  "host-navigator": { "use": "Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.", "alternative": "tree for hierarchies without status; tree-select to pick hosts inside a form." }
 }

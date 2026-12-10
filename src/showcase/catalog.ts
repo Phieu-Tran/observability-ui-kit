@@ -78,6 +78,7 @@ const TEMPLATE_ROUTES: Record<string, string> = {
   'Content/Blank': '/blank',
   'Marketing/About': '/about',
   'Observability/Service catalog': '/observability/services',
+  'Observability/Kubernetes': '/observability/kubernetes',
   'Errors & states/404': '/404',
   'Errors & states/500': '/500',
   'Errors & states/Maintenance': '/maintenance',
@@ -128,7 +129,7 @@ export const templates: CatalogItem[] = withRoutes([
   ...planned('Apps', ['Inbox', 'Chat', 'Kanban', 'Task list', 'Calendar', 'Gallery', 'Job listing', 'Search results', 'Wizard', 'Onboarding']),
   ...planned('Content', ['FAQ', 'Changelog', 'Terms of service', 'Blank']),
   ...planned('Marketing', ['Landing', 'About', 'Pricing (marketing)']),
-  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
+  ...planned('Observability', ['System overview', 'Metrics explorer', 'Logs explorer', 'Traces', 'Trace detail', 'Service catalog', 'Kubernetes', 'Hosts', 'Alerts', 'Incident detail', 'Status page']),
 ])
 
 export const QUALITY_CRITERIA = [

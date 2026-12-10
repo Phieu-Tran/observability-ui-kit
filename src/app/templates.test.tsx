@@ -25,6 +25,7 @@ const PAGES: [string, string][] = [
   ['/about', 'We build the console we wanted at 3 a.m.'],
   ['/blank', 'Blank page'],
   ['/observability/services', 'Service catalog'],
+  ['/observability/kubernetes', 'Kubernetes'],
 ]
 
 describe('templates added in batch D', () => {
@@ -65,5 +66,21 @@ describe('templates added in batch D', () => {
     const tree = await screen.findByRole('tree', { name: 'Services by team' })
     await userEvent.click(within(tree).getByText('Payments'))
     expect(await screen.findByText('2 of 7 services')).toBeInTheDocument()
+  })
+
+  it('kubernetes: a pod in the URL opens the shared drawer on the right tab', async () => {
+    renderAt('/observability/kubernetes?open=pod:cart-cache-0&tab=yaml')
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'cart-cache-0' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('tab', { name: 'YAML', selected: true })).toBeInTheDocument()
+  })
+
+  it('hosts: a honeycomb cell opens the host in the drawer', async () => {
+    renderAt('/observability/hosts')
+    const fleet = await screen.findByRole('group', { name: 'Hosts' })
+    await userEvent.click(within(fleet).getByRole('button', { name: /^sgp-pg-02: Critical/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'sgp-pg-02' })).toBeInTheDocument()
+    expect(within(dialog).getByText('PostgreSQL is down')).toBeInTheDocument()
   })
 })

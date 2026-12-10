@@ -135,5 +135,9 @@
   "onboarding-checklist": {
     "use": "First-run setup steps on a dashboard, each with the button that does it.",
     "alternative": "Wizard when the steps must happen in one sitting; Tour to explain the screen."
+  },
+  "entity-drawer": {
+    "use": "Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.",
+    "avoid": "Editing forms with many fields (use a page or Modal) and anything people compare side by side (use a Splitter)."
   }
 }

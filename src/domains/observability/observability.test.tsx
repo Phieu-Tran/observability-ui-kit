@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { CompositeDoc } from '../../composites/types'
 import { AlertList, AlertRuleForm } from './alert-list/component'
+import { Honeycomb } from './honeycomb/component'
+import { HostNavigator } from './host-navigator/component'
 import { IncidentTimeline } from './incident-timeline/component'
 import { LatencyHeatmap } from './latency-heatmap/component'
 import { LogViewer } from './log-viewer/component'
@@ -163,5 +165,55 @@ describe('ServiceHealthList and AlertList', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Acknowledge' }))
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ id: 'a', state: 'acknowledged' }))
     expect(screen.getByText('cpu_used > 90 for 5m → critical · nobody notified')).toBeInTheDocument()
+  })
+})
+
+describe('Honeycomb', () => {
+  const items = [
+    { id: 'a', label: 'web-01', status: 'ok' as const },
+    { id: 'b', label: 'web-02', status: 'critical' as const, detail: 'CPU 97%' },
+    { id: 'c', label: 'web-03', status: 'warning' as const },
+  ]
+
+  it('puts the worst first, names each cell with its status and counts per status', () => {
+    render(<Honeycomb aria-label="Fleet" items={items} />)
+    const cells = within(screen.getByRole('group', { name: 'Fleet' })).getAllByRole('button')
+    expect(cells.map((c) => c.getAttribute('aria-label'))).toEqual(['web-02: Critical, CPU 97%', 'web-03: Warning', 'web-01: OK'])
+    expect(within(screen.getByRole('list', { name: 'Count by status' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Critical1', 'Warning1', 'OK1'])
+  })
+
+  it('moves with arrow keys (one tab stop) and selects on Enter', async () => {
+    const onSelect = vi.fn()
+    render(<Honeycomb aria-label="Fleet" items={items} onSelect={onSelect} />)
+    const cells = within(screen.getByRole('group', { name: 'Fleet' })).getAllByRole('button')
+    expect(cells.filter((c) => c.tabIndex === 0)).toHaveLength(1)
+    await userEvent.tab()
+    expect(cells[0]).toHaveFocus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(cells[1]).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(onSelect).toHaveBeenCalledWith('c')
+  })
+})
+
+describe('HostNavigator', () => {
+  const tree = [
+    { id: 'sgp', label: 'Singapore', children: [{ id: 'h1', label: 'h1', status: 'ok' as const }, { id: 'h2', label: 'h2', status: 'critical' as const }] },
+    { id: 'fra', label: 'Frankfurt', children: [{ id: 'h3', label: 'h3', status: 'ok' as const }] },
+  ]
+
+  it('rolls the worst status up to each group', () => {
+    render(<HostNavigator aria-label="Hosts" items={tree} />)
+    expect(screen.getByRole('treeitem', { name: 'Singapore, Critical, 1 of 2 with problems' })).toBeInTheDocument()
+    expect(screen.getByRole('treeitem', { name: 'Frankfurt, OK, 0 of 1 with problems' })).toBeInTheDocument()
+  })
+
+  it('hides healthy groups and hosts with problemsOnly, and reports the selection', async () => {
+    const onSelect = vi.fn()
+    render(<HostNavigator aria-label="Hosts" items={tree} problemsOnly onSelect={onSelect} />)
+    expect(screen.queryByRole('treeitem', { name: /Frankfurt/ })).toBeNull()
+    expect(screen.queryByRole('treeitem', { name: /^h1/ })).toBeNull()
+    await userEvent.click(screen.getByText('h2'))
+    expect(onSelect).toHaveBeenCalledWith('h2')
   })
 })

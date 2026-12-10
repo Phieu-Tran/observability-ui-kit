@@ -23,6 +23,7 @@
 - [CookieBanner / TrialEndedBanner](src/blocks/notice-banners/component.tsx): Cookie consent on public pages; trial ending (bar) and trial ended (full page).
 - [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
+- [EntityDrawer](src/blocks/entity-drawer/component.tsx): Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.
 - [FAQ](src/blocks/faq/component.tsx): Help and pricing pages: questions grouped by topic, with search when there are more than ~10.
 - [FilterBar](src/blocks/filter-bar/component.tsx): Above a table or list: status with counts, search, 1–3 dropdown filters.
 - [Footer](src/blocks/footer/component.tsx): Public pages: link columns, legal and copyright.
@@ -54,6 +55,7 @@
 - [BarChart](src/composites/bar-chart/component.tsx): Comparing categories, rankings (horizontal), parts per category (stacked).
 - [Carousel](src/composites/carousel/component.tsx): Highlights, testimonials, photos: a few items where only some fit.
 - [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
+- [CategoryBar](src/composites/category-bar/component.tsx): Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).
 - [ChartLegend](src/composites/chart-legend/component.tsx): Legends that toggle series; built into the chart components already.
 - [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator.
 - [CodeBlock](src/composites/code-block/component.tsx): Code or config with copy button and line numbers.
@@ -64,6 +66,8 @@
 - [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'.
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
 - [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
+- [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
+- [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
 - [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
 - [LatencyHeatmap](src/domains/observability/latency-heatmap/component.tsx): Distributions over time: latency buckets, request sizes.

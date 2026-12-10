@@ -1,4 +1,4 @@
-import { Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import { Cubes3, Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
 import type { SideNavSection } from '../../composites/side-nav/component'
 import { alerts } from '../data/telemetry'
 import { mails } from '../data/workspace'
@@ -26,6 +26,7 @@ export const appNav: SideNavSection[] = [
       { id: '/observability/alerts', label: 'Alerts', href: '/observability/alerts', icon: <Bell />, badge: firing },
       { id: '/observability/incidents', label: 'Incidents', href: '/observability/incidents', icon: <TriangleExclamation /> },
       { id: '/observability/services', label: 'Services', href: '/observability/services', icon: <Layers /> },
+      { id: '/observability/kubernetes', label: 'Kubernetes', href: '/observability/kubernetes', icon: <Cubes3 /> },
       { id: '/observability/hosts', label: 'Hosts', href: '/observability/hosts', icon: <Server /> },
       { id: '/status', label: 'Status page', href: '/status', icon: <ShieldExclamation /> },
     ],
