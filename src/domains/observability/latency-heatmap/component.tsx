@@ -30,8 +30,8 @@ export interface HeatmapSelection {
 
 const norm = (a: { c: number; b: number }, z: { c: number; b: number }): HeatmapSelection => ({ from: Math.min(a.c, z.c), to: Math.max(a.c, z.c), minBucket: Math.min(a.b, z.b), maxBucket: Math.max(a.b, z.b) })
 
-/** Sequential colour from one hue: the surface at zero, the full chart blue at the max (square-root scale). */
-const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mix(in oklch, var(--chart-1) ${Math.round(15 + 85 * Math.sqrt(n / max))}%, var(--surface))`)
+/** Sequential colour from one hue: the surface at zero, the full accent at the max (square-root scale, sRGB mix so it stays blue). */
+const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mix(in srgb, var(--accent) ${Math.round(12 + 88 * Math.sqrt(n / max))}%, var(--surface))`)
 
 /**
  * Request latency over time as a heatmap (Honeycomb / Grafana heatmap): columns are time, rows are latency
@@ -108,8 +108,8 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
               <span
                 className="pointer-events-none absolute rounded-md border-2"
                 style={{
-                  borderColor: 'var(--chart-2)',
-                  background: 'color-mix(in oklch, var(--chart-2) 14%, transparent)',
+                  borderColor: 'var(--foreground)',
+                  background: 'color-mix(in srgb, var(--foreground) 8%, transparent)',
                   left: `${(box.from / columns.length) * 100}%`,
                   width: `${((box.to - box.from + 1) / columns.length) * 100}%`,
                   top: (buckets.length - 1 - box.maxBucket) * (cellHeight + 1) - 2,

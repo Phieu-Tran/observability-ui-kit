@@ -24,8 +24,9 @@ export interface CompareSelectionProps {
   className?: string
 }
 
-const SEL = 'var(--chart-2)'
-const BASE = 'var(--chart-1)'
+// The selection is what you are looking at (accent); the baseline is context (grey). No status colours here.
+const SEL = 'var(--accent)'
+const BASE = 'color-mix(in srgb, var(--muted) 55%, transparent)'
 
 const share = (vals: CompareValue[], k: 'selected' | 'baseline') => {
   const t = vals.reduce((a, v) => a + v[k], 0) || 1

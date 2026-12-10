@@ -46,7 +46,7 @@ const card = tv({
     selected: { true: 'ring-2 ring-accent' },
   },
 })
-const BAR: Record<MapStatus, string> = { ok: 'bg-accent', warning: 'bg-warning', critical: 'bg-danger', unknown: 'bg-default' }
+const BAR: Record<MapStatus, string> = { ok: 'bg-accent/45', warning: 'bg-warning', critical: 'bg-danger', unknown: 'bg-default' }
 const WORD: Record<MapStatus, string> = { ok: 'OK', warning: 'Warning', critical: 'Critical', unknown: 'No data' }
 const EDGE: Record<MapStatus, string> = { ok: 'var(--muted)', warning: 'var(--warning)', critical: 'var(--danger)', unknown: 'var(--muted)' }
 const RANK: Record<MapStatus, number> = { critical: 0, warning: 1, unknown: 2, ok: 3 }
@@ -138,7 +138,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
                 d={`M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2 - 2},${y2}`}
                 fill="none"
                 stroke={EDGE[st]}
-                strokeOpacity={st === 'ok' ? 0.45 : 0.9}
+                strokeOpacity={st === 'ok' ? 0.3 : 0.9}
                 strokeWidth={st === 'ok' ? 1.25 : 2}
                 markerEnd={`url(#sm-arrow-${st === 'unknown' ? 'ok' : st})`}
               />

@@ -47,7 +47,8 @@ const bar = tv({
   base: 'absolute inset-y-1 rounded-[3px] transition-opacity',
   variants: {
     tone: {
-      accent: 'bg-accent',
+      // Normal state: a light accent tint, so the eye goes to warning / danger first.
+      accent: 'bg-accent/35',
       warning: 'bg-warning',
       danger: 'bg-danger',
       // Gone or not yet created: a hatch, not a colour.

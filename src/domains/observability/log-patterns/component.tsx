@@ -90,7 +90,7 @@ export function LogPatterns({ lines, onSelect, buckets = 12, max = 20, 'aria-lab
             </span>
             <span className="truncate text-xs text-muted">{p.services.join(', ')}</span>
           </span>
-          <Sparkline data={p.trend} type="bar" width={128} height={28} color={p.level === 'ERROR' ? 'var(--danger)' : p.level === 'WARN' ? 'var(--warning)' : 0} aria-label={`${p.count} lines, trend ${p.trend.join(', ')}`} className="hidden sm:block" />
+          <Sparkline data={p.trend} type="bar" width={128} height={28} color={p.level === 'ERROR' ? 'var(--danger)' : p.level === 'WARN' ? 'var(--warning)' : 'var(--muted)'} aria-label={`${p.count} lines, trend ${p.trend.join(', ')}`} className="hidden sm:block" />
           {onSelect && (
             <Button size="sm" variant="ghost" className="col-start-2 justify-self-start sm:col-start-auto" aria-label={`Show the ${p.count} lines of pattern ${p.template}`} onPress={() => onSelect(p)}>
               Show lines

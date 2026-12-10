@@ -18,6 +18,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
 
 ### Changed
+- Colour rules written down in the ui-kit skill: categorical (who), status (how it is), sequential (how much). The categorical palette order is now blue, orange, teal, purple, pink, green, amber, red (slots 4 and 7 swapped) so orange and amber are not neighbours; batch 2 pieces recoloured to match: calm accent for normal timeline bars and OK map nodes, grey baselines in CompareSelection, accent heatmap, grey INFO/DEBUG trends in LogPatterns.
 - The Logs line drawer is now an `EntityDrawer` (Details / Context / Raw).
 - Status colours on infrastructure pages (picked from four options): normal states use the HeroUI accent, problems danger / warning, maintenance and no data grey. The theme itself is unchanged.
 - Hosts page rebuilt for many hosts across sites; the per-node table moved to Kubernetes › Nodes. Service catalog uses `CategoryBar` for traffic by team.

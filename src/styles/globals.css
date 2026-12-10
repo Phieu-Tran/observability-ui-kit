@@ -37,6 +37,8 @@ h3 {
  * validator against HeroUI surfaces: light #ffffff and dark #1c1c20 — CVD ΔE ≥ 10.1,
  * normal-vision ΔE ≥ 20.5. Slots 2–5 sit under 3:1 on the light surface, so every chart
  * ships direct labels or a table view.
+ * Order (2026-12-10): blue, orange, teal, purple, pink, green, amber, red, so neighbouring slots differ in hue
+ * family (orange and amber are no longer slots 2 and 4). Red is last: it reads as danger.
  */
 :root,
 .light,
@@ -44,10 +46,10 @@ h3 {
   --chart-1: #257de0;
   --chart-2: #f47230;
   --chart-3: #00b894;
-  --chart-4: #f2a600;
+  --chart-4: #6a4ce2;
   --chart-5: #ee7fac;
   --chart-6: #008a17;
-  --chart-7: #6a4ce2;
+  --chart-7: #f2a600;
   --chart-8: #ec4647;
 }
 
@@ -56,10 +58,10 @@ h3 {
   --chart-1: #338ced;
   --chart-2: #e76624;
   --chart-3: #00a888;
-  --chart-4: #d28e05;
+  --chart-4: #9887ef;
   --chart-5: #e24d8b;
   --chart-6: #0aac23;
-  --chart-7: #9887ef;
+  --chart-7: #d28e05;
   --chart-8: #eb6263;
 }
 

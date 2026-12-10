@@ -38,6 +38,10 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - HeroUI v3 only: no Provider, compound parts (`Card.Header`), React Aria props (`onPress`, `isDisabled`, `isSelected`).
 - Colours from tokens only (`bg-surface`, `text-muted`, `border-separator`, `text-success`, `var(--chart-1..8)`); never hex in components. Do not change the default theme. Visual rules: `DESIGN.md`.
 - Charts: Recharts styled through `src/composites/_chart/recharts.tsx`; categorical colours are palette slots, fixed per entity.
+- Three colour jobs, never mixed (decide which one before you pick a colour):
+  1. **Categorical** (`var(--chart-1..8)`, `seriesColor(slot)`): tells *who* — service, team, host, region, channel. Many colours, each entity keeps its slot everywhere (`slot` prop), so checkout is the same colour on every chart. Order: blue, orange, teal, purple, pink, green, amber, red; neighbours differ in hue family. Never use status tokens for identity.
+  2. **Status** (option C): tells *how it is* — normal states in the accent (calm tint when it fills large areas, e.g. timeline bars), warning / danger only for problems, maintenance, done and no data grey. Never use chart slots for status.
+  3. **Sequential** (one hue, accent mixed with the surface): tells *how much* — heatmaps, density. Comparisons (selection vs baseline) use accent vs grey, not two status colours.
 - Status is never colour alone: a word or icon goes with it. On monitoring pages the normal state (Running, Ready, OK) uses the accent, problems use danger / warning, and done, maintenance or no data stay grey (`src/app/palette.ts`).
 - A row's details open in the EntityDrawer, with the open object and tab in the URL, rather than on a new page.
 - Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
