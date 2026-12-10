@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import type { SortDescriptor } from '@heroui/react'
 import { Avatar, Button, Chip, Dropdown, Label, toast } from '@heroui/react'
 import { EllipsisVertical, Envelope } from '@gravity-ui/icons'
 import { Result } from '../../composites/result/component'
@@ -124,6 +125,49 @@ function Users() {
   )
 }
 
+/** A fake API: sorts and pages on the "server" after a short delay, like a real request. */
+function fetchPeople(page: number, size: number, sort: SortDescriptor) {
+  const key = String(sort.column) as keyof DemoPerson
+  const all = [...PEOPLE].sort((a, b) => String(a[key]).localeCompare(String(b[key])) * (sort.direction === 'descending' ? -1 : 1))
+  return new Promise<{ rows: DemoPerson[]; total: number }>((done) => setTimeout(() => done({ rows: all.slice((page - 1) * size, page * size), total: all.length }), 450))
+}
+
+function ServerSide() {
+  const [page, setPage] = useState(1)
+  const [sort, setSort] = useState<SortDescriptor>({ column: 'name', direction: 'ascending' })
+  const [data, setData] = useState<{ rows: DemoPerson[]; total: number }>({ rows: [], total: 0 })
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    let live = true
+    setLoading(true)
+    fetchPeople(page, 5, sort).then((d) => {
+      if (!live) return
+      setData(d)
+      setLoading(false)
+    })
+    return () => {
+      live = false
+    }
+  }, [page, sort])
+  return (
+    <DataTable
+      aria-label="Users from the API"
+      columns={COLUMNS.slice(0, 4)}
+      rows={data.rows}
+      getRowId={(u) => u.id}
+      manual
+      totalRows={data.total}
+      loading={loading}
+      pageSize={5}
+      page={page}
+      onPageChange={setPage}
+      sortDescriptor={sort}
+      onSortChange={setSort}
+      minWidth={560}
+    />
+  )
+}
+
 export const doc: BlockDoc = {
   slug: 'data-table',
   name: 'DataTable',
@@ -141,6 +185,8 @@ export const doc: BlockDoc = {
         { name: 'defaultSort', type: 'SortDescriptor', description: '`{ column, direction }` on first render.' },
         { name: 'selectable / bulkActions', type: 'boolean / (ids, clear) => ReactNode', description: 'Checkbox column; the bulk toolbar shows while something is selected.' },
         { name: 'pageSize / page / onPageChange', type: 'number', default: '10', description: '0 shows all. Control `page` to send users back to page 1 when filters change.' },
+        { name: 'sortDescriptor / onSortChange', type: 'SortDescriptor / (sort) => void', description: 'Controlled sort, e.g. to send it to an API.' },
+        { name: 'manual / totalRows / loading', type: 'boolean / number / boolean', description: 'Server-side data: `rows` is the current page, sorted by the server; the table neither sorts nor slices, pages from `totalRows`, and dims with aria-busy while `loading`. A new sort goes back to page 1.' },
         { name: 'toolbar', type: 'ReactNode', description: 'Filters above the table, usually a FilterBar.' },
         { name: 'onRowAction', type: '(row) => void', description: 'Click or Enter on a row.' },
         { name: 'emptyState / summary', type: 'ReactNode / (info) => ReactNode', description: 'What shows with no rows; the line before pagination.' },
@@ -152,9 +198,11 @@ export const doc: BlockDoc = {
     'React Aria grid: arrow keys move between cells, Space toggles selection, Enter runs the row action.',
     'Each row checkbox is named after the row ("Select Mai Tran"); sortable headers announce their direction.',
     'Bulk actions are a named toolbar that states how many rows are selected.',
+    'While a server request runs the table is aria-busy and the summary line is a polite live region, so the new range is read out.',
   ],
   demos: [
     { title: 'Users with filters, selection and bulk actions', description: 'Sort by any column, select rows across pages, Enter opens a row.', Demo: Users },
+    { title: 'Server-side: sorting and pages from an API', description: 'The table only shows what the request returned; sort and page changes go back to it.', Demo: ServerSide },
     {
       title: 'Read-only, all rows',
       Demo: () => (

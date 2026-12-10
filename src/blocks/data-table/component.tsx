@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from 'react'
 import type { Selection, SortDescriptor } from '@heroui/react'
-import { Checkbox, Pagination, Table } from '@heroui/react'
+import { Checkbox, Pagination, Spinner, Table } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
 
 export interface DataTableColumn<T> {
@@ -27,6 +27,18 @@ export interface DataTableProps<T> extends DomProps {
   /** Names the row's checkbox ("Select Mai Tran"); default: the id. */
   getRowLabel?: (row: T) => string
   defaultSort?: SortDescriptor
+  /** Controlled sort, e.g. to send it to an API. */
+  sortDescriptor?: SortDescriptor
+  onSortChange?: (sort: SortDescriptor) => void
+  /**
+   * Server-side data: `rows` is the current page, already sorted and filtered by the server. The table does not sort or
+   * slice; it shows `totalRows` in the summary and pages, and asks for the next page through `onPageChange`.
+   */
+  manual?: boolean
+  /** All rows on the server (with `manual`); default rows.length. */
+  totalRows?: number
+  /** A request is running: the rows dim, the table is aria-busy, and an empty table shows a spinner. */
+  loading?: boolean
   /** Checkbox column with select-all; selection is kept across pages. */
   selectable?: boolean
   /** Shown above the table while rows are selected: buttons that act on the ids. */
@@ -80,6 +92,11 @@ export function DataTable<T>({
   getRowId,
   getRowLabel,
   defaultSort,
+  sortDescriptor,
+  onSortChange,
+  manual = false,
+  totalRows,
+  loading = false,
   selectable,
   bulkActions,
   pageSize = 10,
@@ -93,13 +110,21 @@ export function DataTable<T>({
   variant = 'secondary',
   ...rest
 }: DataTableProps<T>) {
-  const [sort, setSort] = useState<SortDescriptor | undefined>(defaultSort)
+  const [sortState, setSortState] = useState<SortDescriptor | undefined>(defaultSort)
   const [selected, setSelected] = useState<Selection>(new Set())
   const [pageState, setPageState] = useState(1)
   const page = pageProp ?? pageState
   const setPage = (p: number) => (onPageChange ? onPageChange(p) : setPageState(p))
+  const sort = sortDescriptor ?? sortState
+  const setSort = (d: SortDescriptor) => {
+    if (sortDescriptor === undefined) setSortState(d)
+    onSortChange?.(d)
+    // A new order starts from the first page; on the server the old page means nothing any more.
+    if (manual && current !== 1) setPage(1)
+  }
 
   const sorted = useMemo(() => {
+    if (manual) return rows
     const col = columns.find((c) => c.id === sort?.column)
     if (!col?.sortValue) return rows
     const v = col.sortValue
@@ -109,21 +134,23 @@ export function DataTable<T>({
       const cmp = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv))
       return sort?.direction === 'descending' ? -cmp : cmp
     })
-  }, [rows, columns, sort])
+  }, [rows, columns, sort, manual])
 
-  const pages = pageSize > 0 ? Math.max(1, Math.ceil(sorted.length / pageSize)) : 1
+  const total = manual ? (totalRows ?? rows.length) : sorted.length
+  const pages = pageSize > 0 ? Math.max(1, Math.ceil(total / pageSize)) : 1
   const current = Math.min(Math.max(1, page), pages)
-  const visible = pageSize > 0 ? sorted.slice((current - 1) * pageSize, current * pageSize) : sorted
+  const visible = manual || pageSize === 0 ? sorted : sorted.slice((current - 1) * pageSize, current * pageSize)
   const rowIds = new Set(rows.map(getRowId))
-  // Selection survives paging and filtering, but only ids still in `rows` count.
-  const selectedIds = selected === 'all' ? [...rowIds] : [...selected].map(String).filter((id) => rowIds.has(id))
+  // Selection survives paging and filtering, but only ids still in `rows` count (on the server, other pages are not
+  // loaded, so every selected id is kept).
+  const selectedIds = selected === 'all' ? [...rowIds] : [...selected].map(String).filter((id) => manual || rowIds.has(id))
   const clear = () => setSelected(new Set())
   const rowHeader = columns.find((c) => c.isRowHeader)?.id ?? columns[0]?.id
-  const from = sorted.length ? (current - 1) * (pageSize || sorted.length) + 1 : 0
-  const to = pageSize > 0 ? Math.min(current * pageSize, sorted.length) : sorted.length
+  const from = visible.length ? (current - 1) * (pageSize || total) + 1 : 0
+  const to = visible.length ? from + visible.length - 1 : 0
 
   return (
-    <div {...rest} className="flex w-full flex-col gap-4">
+    <div {...rest} className="flex w-full flex-col gap-4" aria-busy={loading || undefined}>
       {(toolbar || (bulkActions && selectedIds.length > 0)) && (
         <div className="flex flex-wrap items-center gap-2">
           {toolbar}
@@ -174,7 +201,18 @@ export function DataTable<T>({
                 }),
               ]}
             </Table.Header>
-            <Table.Body renderEmptyState={() => emptyState ?? <p className="py-6 text-center text-sm text-muted">Nothing to show.</p>}>
+            <Table.Body
+              className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}
+              renderEmptyState={() =>
+                loading ? (
+                  <div className="flex justify-center py-6">
+                    <Spinner size="sm" aria-label="Loading rows" />
+                  </div>
+                ) : (
+                  (emptyState ?? <p className="py-6 text-center text-sm text-muted">Nothing to show.</p>)
+                )
+              }
+            >
               {visible.map((r) => {
                 const id = getRowId(r)
                 return (
@@ -200,9 +238,11 @@ export function DataTable<T>({
           </Table.Content>
         </Table.ScrollContainer>
       </Table>
-      {pageSize > 0 && sorted.length > 0 && (
+      {pageSize > 0 && total > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm text-muted">{summary({ from, to, total: sorted.length })}</span>
+          <span className="text-sm text-muted" aria-live={manual ? 'polite' : undefined}>
+            {summary({ from, to, total })}
+          </span>
           {pages > 1 && (
             <Pagination size="sm">
               <Pagination.Content>

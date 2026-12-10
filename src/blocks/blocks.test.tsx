@@ -256,3 +256,41 @@ describe('DashboardBoard', () => {
     expect(row).toHaveAttribute('aria-expanded', 'false')
   })
 })
+
+describe('DataTable server-side', () => {
+  it('shows the server page as is, pages from totalRows and asks for the next page', async () => {
+    const user = userEvent.setup()
+    const onPageChange = vi.fn()
+    const onSortChange = vi.fn()
+    const rows = [{ id: 'z', name: 'Zed' }, { id: 'a', name: 'Ann' }]
+    render(
+      <DataTable
+        aria-label="Remote"
+        manual
+        totalRows={42}
+        pageSize={2}
+        page={1}
+        onPageChange={onPageChange}
+        sortDescriptor={{ column: 'name', direction: 'ascending' }}
+        onSortChange={onSortChange}
+        rows={rows}
+        getRowId={(r) => r.id}
+        columns={[{ id: 'name', header: 'Name', isRowHeader: true, sortValue: (r) => r.name, cell: (r) => r.name }]}
+      />,
+    )
+    const cells = screen.getAllByRole('rowheader').map((c) => c.textContent)
+    expect(cells).toEqual(['Zed', 'Ann'])
+    expect(screen.getByText('Showing 1–2 of 42')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(onPageChange).toHaveBeenCalledWith(2)
+    await user.click(screen.getByRole('columnheader', { name: /Name/ }))
+    expect(onSortChange).toHaveBeenCalledWith(expect.objectContaining({ column: 'name', direction: 'descending' }))
+  })
+
+  it('is busy and shows a spinner while the first page loads', () => {
+    render(<DataTable aria-label="Remote" manual loading rows={[]} getRowId={(r: { id: string }) => r.id} columns={[{ id: 'id', header: 'Id', isRowHeader: true, cell: (r) => r.id }]} />)
+    expect(screen.getByRole('grid', { name: 'Remote' }).closest('[aria-busy]')).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByLabelText('Loading rows')).toBeInTheDocument()
+  })
+})
+
