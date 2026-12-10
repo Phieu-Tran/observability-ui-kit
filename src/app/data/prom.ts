@@ -93,3 +93,95 @@ export const pick = (samples: PromSample[], match: Record<string, string>) => sa
 
 /** Seconds since the demo's "now", for exporter timestamps such as probe_ssl_earliest_cert_expiry. */
 export const nowSeconds = () => Math.floor(NOW.getTime() / 1000)
+
+/** One scrape target as /api/v1/targets reports it (Prometheus 3 "Target health"). */
+export interface ScrapeTarget {
+  job: string
+  instance: string
+  health: 'up' | 'down' | 'unknown'
+  /** Seconds since the last scrape. */
+  lastScrapeAgo: number
+  /** Seconds the last scrape took. */
+  lastScrapeDuration: number
+  lastError: string
+  scrapeInterval: string
+}
+
+/** Every active scrape target with its last scrape and last error. */
+export function useTargets(mock: () => ScrapeTarget[]): PromResult<ScrapeTarget[]> {
+  const [live, setLive] = useState<PromResult<ScrapeTarget[]> | null>(null)
+  useEffect(() => {
+    if (!BASE) return
+    let off = false
+    type Raw = { labels: Record<string, string>; health: ScrapeTarget['health']; lastScrape: string; lastScrapeDuration: number; lastError: string; scrapeInterval: string }
+    get<{ activeTargets: Raw[] }>('/api/v1/targets', { state: 'active' })
+      .then(
+        (d) =>
+          !off &&
+          setLive({
+            data: d.activeTargets.map((t) => ({ job: t.labels.job, instance: t.labels.instance, health: t.health, lastScrapeAgo: Math.max(0, (Date.now() - new Date(t.lastScrape).getTime()) / 1000), lastScrapeDuration: t.lastScrapeDuration, lastError: t.lastError, scrapeInterval: t.scrapeInterval })),
+            loading: false,
+            source: 'prometheus',
+          }),
+      )
+      .catch((e) => !off && setLive({ data: [], loading: false, error: String(e.message ?? e), source: 'prometheus' }))
+    return () => {
+      off = true
+    }
+  }, [])
+  if (!BASE) return { data: mock(), loading: false, source: 'mock' }
+  return live ?? { data: [], loading: true, source: 'prometheus' }
+}
+
+/** Several range queries at once (one series each), e.g. every signal of a host for metric correlations. */
+export function useRangeMany(qs: PromQuery[], range: TimeRange): PromResult<number[][]> {
+  const spec = RANGE_SPEC[range]
+  const key = qs.map((q) => q.promql).join('|')
+  const [live, setLive] = useState<PromResult<number[][]> | null>(null)
+  useEffect(() => {
+    if (!BASE) return
+    let off = false
+    const end = Math.floor(Date.now() / 1000)
+    const step = spec.stepMin * 60
+    Promise.all(
+      qs.map((q) =>
+        get<{ result: { values: [number, string][] }[] }>('/api/v1/query_range', { query: withRange(q.promql, range), start: String(end - step * (spec.points - 1)), end: String(end), step: String(step) }).then(
+          (d) => d.result[0]?.values.map((v) => Number(v[1])) ?? [],
+        ),
+      ),
+    )
+      .then((data) => !off && setLive({ data, loading: false, source: 'prometheus' }))
+      .catch((e) => !off && setLive({ data: [], loading: false, error: String(e.message ?? e), source: 'prometheus' }))
+    return () => {
+      off = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, range])
+  if (!BASE) return { data: qs.map((q) => q.mockRange?.(spec.points)[0]?.values ?? []), loading: false, source: 'mock' }
+  return live ?? { data: [], loading: true, source: 'prometheus' }
+}
+
+/** /api/v1/status/tsdb: what the head block holds and which metrics and labels cost the most. */
+export interface TsdbStatus {
+  headStats: { numSeries: number; numLabelPairs: number; chunkCount: number; minTime: number; maxTime: number }
+  seriesCountByMetricName: { name: string; value: number }[]
+  labelValueCountByLabelName: { name: string; value: number }[]
+  memoryInBytesByLabelName: { name: string; value: number }[]
+  seriesCountByLabelValuePair: { name: string; value: number }[]
+}
+
+export function useTsdbStatus(mock: () => TsdbStatus): PromResult<TsdbStatus | null> {
+  const [live, setLive] = useState<PromResult<TsdbStatus | null> | null>(null)
+  useEffect(() => {
+    if (!BASE) return
+    let off = false
+    get<TsdbStatus>('/api/v1/status/tsdb', { limit: '10' })
+      .then((d) => !off && setLive({ data: d, loading: false, source: 'prometheus' }))
+      .catch((e) => !off && setLive({ data: null, loading: false, error: String(e.message ?? e), source: 'prometheus' }))
+    return () => {
+      off = true
+    }
+  }, [])
+  if (!BASE) return { data: mock(), loading: false, source: 'mock' }
+  return live ?? { data: null, loading: true, source: 'prometheus' }
+}

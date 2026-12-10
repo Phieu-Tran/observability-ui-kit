@@ -9,6 +9,8 @@ export interface BarSeries {
   name: string
   data: number[]
   slot?: number
+  /** A status colour (`var(--danger)`) when the series is a state, not an identity; overrides `slot`. */
+  color?: string
 }
 
 export interface BarChartProps {
@@ -34,6 +36,7 @@ export function BarChart({ categories, series, title, description, orientation =
   const H = height ?? (horizontal ? Math.max(140, categories.length * (stacked ? 36 : 22 * series.length + 14) + 24) : 260)
   const rows = useMemo(() => categories.map((c, i) => Object.fromEntries([['label', c], ...series.map((s) => [s.id, s.data[i]])])), [categories, series])
   const slotOf = (s: BarSeries) => s.slot ?? series.indexOf(s)
+  const colorOf = (s: BarSeries) => s.color ?? seriesColor(slotOf(s))
   const R = 6
   const radius = (i: number): [number, number, number, number] => {
     const end = !stacked || i === series.length - 1
@@ -70,7 +73,7 @@ export function BarChart({ categories, series, title, description, orientation =
             )}
             <Tooltip cursor={barCursor} content={(p) => <TooltipCard active={p.active} payload={p.payload} label={p.label} formatValue={formatValue} indicator="dot" showTotal={stacked} />} />
             {series.map((s, i) => (
-              <Bar key={s.id} dataKey={s.id} name={s.name} fill={seriesColor(slotOf(s))} stackId={stacked ? 'a' : undefined} radius={radius(i)} maxBarSize={horizontal ? 22 : 40} stroke={stacked ? 'var(--surface)' : undefined} strokeWidth={stacked ? 2 : 0} {...motion}>
+              <Bar key={s.id} dataKey={s.id} name={s.name} fill={colorOf(s)} stackId={stacked ? 'a' : undefined} radius={radius(i)} maxBarSize={horizontal ? 22 : 40} stroke={stacked ? 'var(--surface)' : undefined} strokeWidth={stacked ? 2 : 0} {...motion}>
                 {showValues && series.length === 1 && (
                   <LabelList dataKey={s.id} position={horizontal ? 'right' : 'top'} offset={8} formatter={(v: unknown) => formatValue(Number(v))} style={{ fill: 'var(--foreground)', fontSize: 11, fontWeight: 500 }} />
                 )}
@@ -79,7 +82,7 @@ export function BarChart({ categories, series, title, description, orientation =
           </RBarChart>
         </ResponsiveContainer>
       </div>
-      {series.length > 1 && <ChartLegend shape="square" items={series.map((s) => ({ id: s.id, name: s.name, color: seriesColor(slotOf(s)) }))} />}
+      {series.length > 1 && <ChartLegend shape="square" items={series.map((s) => ({ id: s.id, name: s.name, color: colorOf(s) }))} />}
     </ChartFrame>
   )
 }

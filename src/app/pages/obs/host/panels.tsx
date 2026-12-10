@@ -1,18 +1,21 @@
 // Panels of the host page, one set per exporter. Each panel reads named queries (src/app/data/exporters.ts) for this
 // host's instance, and shows its PromQL. Layouts follow the common Grafana dashboards for each exporter
 // (Node Exporter Full, PostgreSQL Database, Redis, Kafka Exporter Overview, MongoDB, Windows Exporter).
-import type { ReactNode } from 'react'
-import { Card, Meter, Table } from '@heroui/react'
+import { useState, type ReactNode } from 'react'
+import type { Key } from '@heroui/react'
+import { Button, Card, Label, Link, ListBox, Meter, Select, Table } from '@heroui/react'
 import { CategoryBar } from '../../../../composites/category-bar/component'
 import { StatusDot } from '../../../../composites/status-dot/component'
 import { LogViewer, type LogEntry } from '../../../../domains/observability/log-viewer/component'
 import { QueryInspector } from '../../../../domains/observability/query-inspector/component'
 import { TimeSeriesChart } from '../../../../domains/observability/time-series-chart/component'
-import { ES, GRAYLOG, KAFKA, MONGO, NODE, PG, PROBES, REDIS, WIN, BLACKBOX } from '../../../data/exporters'
-import { useInstant, useRange, withRange, type PromQuery, type PromSample, type PromSeries } from '../../../data/prom'
-import { ago } from '../../../data/seed'
+import { ForecastChart, forecast } from '../../../../domains/observability/forecast-chart/component'
+import { MetricCorrelations } from '../../../../domains/observability/metric-correlations/component'
+import { ES, GRAYLOG, GRAYLOG_INDEXER, GRAYLOG_INPUTS, INDEX_SETS, KAFKA, MONGO, NODE, PG, PROBES, REDIS, WIN, BLACKBOX, SIGNALS, signalQuery, servicesOn, TECH, UP } from '../../../data/exporters'
+import { useInstant, useRange, useRangeMany, withRange, type PromQuery, type PromSample, type PromSeries } from '../../../data/prom'
+import { ago, NOW } from '../../../data/seed'
 import { axis, type TimeRange } from '../../../data/telemetry'
-import { meterColor } from '../../../palette'
+import { meterColor, PAL } from '../../../palette'
 
 // ---------------------------------------------------------------- formatting
 
@@ -76,13 +79,15 @@ export function Stat({ label, value, ratio, warn = 0.8, crit = 0.9, hint, query,
   )
 }
 
-function Chart({ title, query, range, series, unit, format, thresholds }: { title: string; query: PromQuery; range: TimeRange; series: { id: string; name: string; data: number[]; slot?: number }[]; unit?: string; format?: (v: number) => string; thresholds?: { value: number; label: string; level?: 'warning' | 'critical' }[] }) {
+function Chart({ title, query, range, series, unit, format, thresholds, description, onSelect, selection }: { title: string; query: PromQuery; range: TimeRange; series: { id: string; name: string; data: number[]; slot?: number }[]; unit?: string; format?: (v: number) => string; thresholds?: { value: number; label: string; level?: 'warning' | 'critical' }[]; description?: string; onSelect?: (a: number, b: number) => void; selection?: [number, number] | null }) {
   return (
     <Card>
       <Card.Content>
         <TimeSeriesChart
           title={title}
-          description={query.help}
+          description={description ?? query.help}
+          onSelect={onSelect}
+          selection={selection}
           labels={axis(range)}
           series={series}
           unit={unit}
@@ -154,6 +159,7 @@ function Usage({ label, ratio }: { label: string; ratio: number }) {
 // ---------------------------------------------------------------- System: node_exporter
 
 export function NodePanels({ instance, range }: { instance: string; range: TimeRange }) {
+  const host = instance.split(':')[0]
   const cpu = useRange(NODE.cpu, range)
   const mem = useInstant(NODE.mem)
   const load = useInstant(NODE.load)
@@ -162,9 +168,38 @@ export function NodePanels({ instance, range }: { instance: string; range: TimeR
   const fs = useInstant(NODE.fs)
   const failed = useInstant(NODE.failedUnits)
   const net = useRange(NODE.net, range)
+  const fsHist = useRange(NODE.fsHistory, '14d')
+  const memHist = useRange(NODE.memHistory, '14d')
+  const up = useInstant(UP)
+  const [sel, setSel] = useState<[number, number] | null>(null)
   const cpuSeries = rangeOf(cpu.data, 'instance', instance)[0]?.values ?? []
   const offset = one(clock.data, instance)
   const units = of(failed.data, instance)
+  const labels = axis(range)
+
+  // Metric correlations: every signal of the exporters on this host, scored against the selected window.
+  const techs = servicesOn(up.data, host).map((x) => x.tech)
+  const sigs = SIGNALS.filter((g) => techs.includes(g.tech))
+  const sigData = useRangeMany(
+    sigs.map((g) => signalQuery(g, host)),
+    range,
+  )
+
+  // Forecasts: daily points over 14 days (every other 12-hour step), carried forward 30 or 90 days.
+  const daily = (v: number[]) => v.filter((_, i) => (v.length - 1 - i) % 2 === 0)
+  const histFor = (subject: string) => daily(subject === 'memory' ? (rangeOf(memHist.data, 'instance', instance)[0]?.values ?? []) : (fsHist.data.find((x) => x.metric.instance === instance && x.metric.mountpoint === subject)?.values ?? []))
+  const mounts = of(fs.data, instance)
+  const fullIn = (subject: string) => {
+    const f = forecast(histFor(subject), 365, 1)
+    return f.reachesAt === undefined ? undefined : f.reachesAt + 1
+  }
+  const soonest = [...mounts.map((m) => m.metric.mountpoint), 'memory'].sort((a, b) => (fullIn(a) ?? 1e9) - (fullIn(b) ?? 1e9))[0]
+  const [subject, setSubject] = useState<string | null>(null)
+  const [horizon, setHorizon] = useState('90')
+  const subj = subject ?? soonest ?? '/'
+  const dayLabel = (d: number) => new Date(NOW.getTime() + d * 86_400_000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const hist = histFor(subj)
+
   return (
     <Stack>
       <Grid>
@@ -174,15 +209,56 @@ export function NodePanels({ instance, range }: { instance: string; range: TimeR
         <Stat label="Up for" value={days(one(uptime.data, instance))} hint={offset !== undefined ? `Clock offset ${(offset * 1000).toFixed(1)} ms${Math.abs(offset) > 0.1 ? ' · out of sync' : ''}` : undefined} query={NODE.uptime} />
       </Grid>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Chart title="CPU" query={NODE.cpu} range={range} series={[{ id: 'cpu', name: 'busy', data: cpuSeries.map((v) => v * 100) }]} unit="%" thresholds={[{ value: 85, label: '85%', level: 'warning' }]} />
+        <Chart
+          title="CPU"
+          query={NODE.cpu}
+          range={range}
+          description="Drag across a spike to see what else changed on this host"
+          series={[{ id: 'cpu', name: 'busy', data: cpuSeries.map((v) => v * 100) }]}
+          unit="%"
+          thresholds={[{ value: 85, label: '85%', level: 'warning' }]}
+          onSelect={(a, b) => setSel([a, b])}
+          selection={sel}
+        />
         <Chart title="Network received" query={NODE.net} range={range} series={[{ id: 'rx', name: 'rx', slot: 2, data: rangeOf(net.data, 'instance', instance)[0]?.values ?? [] }]} format={(v) => `${bytes(v)}/s`} />
       </div>
+      {sel && (
+        <Card>
+          <Card.Header className="flex flex-row items-start justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <Card.Title>
+                What changed between {labels[sel[0]]} and {labels[sel[1]]}
+              </Card.Title>
+              <Card.Description>Every metric of {techs.map((t) => TECH[t].exporter).join(', ')} on {host}, most changed first</Card.Description>
+            </div>
+            <Button size="sm" variant="ghost" onPress={() => setSel(null)}>
+              Clear
+            </Button>
+          </Card.Header>
+          <Card.Content>
+            <MetricCorrelations
+              from={sel[0]}
+              to={sel[1]}
+              windowLabel={`${labels[sel[0]]}–${labels[sel[1]]}`}
+              items={sigs.map((g, i) => ({ id: g.id, name: g.name, source: TECH[g.tech].exporter, data: sigData.data[i] ?? [], format: g.unit === 'bytes' ? bytes : undefined }))}
+            />
+          </Card.Content>
+        </Card>
+      )}
       <div className="grid gap-4 xl:grid-cols-2">
-        <Panel title="Filesystems" description="Used space per mount" query={NODE.fs}>
+        <Panel title="Filesystems" description="Used space per mount, and when it fills at the 14-day trend" query={NODE.fs}>
           <div className="flex flex-col gap-3">
-            {of(fs.data, instance).map((f) => (
-              <Usage key={f.metric.mountpoint} label={`${f.metric.mountpoint} (${f.metric.device})`} ratio={f.value} />
-            ))}
+            {mounts.map((f) => {
+              const d = fullIn(f.metric.mountpoint)
+              return (
+                <div key={f.metric.mountpoint} className="flex flex-col gap-1">
+                  <Usage label={`${f.metric.mountpoint} (${f.metric.device})`} ratio={f.value} />
+                  <span className={`text-xs ${d !== undefined && d < 14 ? 'font-medium text-danger' : d !== undefined && d < 45 ? 'text-warning' : 'text-muted'}`}>
+                    {d === undefined ? 'Not filling up' : d > 365 ? 'Full in more than a year' : `Full in about ${d} days`}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         </Panel>
         <Panel title="Failed systemd units" description="node_systemd_unit_state" query={NODE.failedUnits}>
@@ -200,6 +276,66 @@ export function NodePanels({ instance, range }: { instance: string; range: TimeR
           )}
         </Panel>
       </div>
+      <Card>
+        <Card.Content>
+          <ForecastChart
+            title={`Forecast: ${subj === 'memory' ? 'memory' : subj}`}
+            description="Last 14 days measured, then the trend with a range that widens with distance"
+            labels={hist.map((_, i) => dayLabel(i - hist.length + 1))}
+            values={hist.map((v) => v * 100)}
+            futureLabels={Array.from({ length: Number(horizon) }, (_, i) => dayLabel(i + 1))}
+            capacity={100}
+            capacityLabel="full"
+            formatValue={(v) => `${Math.round(v)}%`}
+            verdict={(at, i) => (at && i !== undefined ? `Full in about ${i + 1} days, around ${at}` : `Not full within ${horizon} days`)}
+            actions={
+              <span className="flex flex-wrap items-center gap-2">
+                <Select aria-label="What to forecast" value={subj} onChange={(k: Key | null) => k && setSubject(String(k))} className="w-40 sm:w-52">
+                  <Select.Trigger className="h-8 min-h-8 text-xs">
+                    <Select.Value className="min-w-0 truncate" />
+                    <Select.Indicator />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <ListBox>
+                      {[...mounts.map((m) => m.metric.mountpoint), 'memory'].map((m) => (
+                        <ListBox.Item key={m} id={m} textValue={m}>
+                          {m}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
+                    </ListBox>
+                  </Select.Popover>
+                </Select>
+                <Select aria-label="Forecast horizon" value={horizon} onChange={(k: Key | null) => k && setHorizon(String(k))} className="w-28">
+                  <Label className="sr-only">Horizon</Label>
+                  <Select.Trigger className="h-8 min-h-8 text-xs">
+                    <Select.Value />
+                    <Select.Indicator />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <ListBox>
+                      {[
+                        ['30', '30 days'],
+                        ['90', '90 days'],
+                      ].map(([id, l]) => (
+                        <ListBox.Item key={id} id={id} textValue={l}>
+                          {l}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
+                    </ListBox>
+                  </Select.Popover>
+                </Select>
+                <QueryInspector
+                  query={subj === 'memory' ? 'predict_linear(node_memory_MemAvailable_bytes{instance="' + instance + '"}[14d], ' + horizon + ' * 86400) < 0' : `predict_linear(node_filesystem_avail_bytes{instance="${instance}",mountpoint="${subj}"}[14d], ${horizon} * 86400) < 0`}
+                  help="The same forecast as an alert rule: below 0 means it runs out within the horizon. The chart fits the line in the browser to draw the range."
+                  label="Query for the forecast"
+                />
+              </span>
+            }
+          />
+        </Card.Content>
+      </Card>
     </Stack>
   )
 }
@@ -461,18 +597,47 @@ export function ElasticPanels({ range }: { range: TimeRange }) {
 // ---------------------------------------------------------------- Graylog (the Graylog server itself)
 
 export function GraylogPanels({ instance, range }: { instance: string; range: TimeRange }) {
+  const host = instance.split(':')[0]
   const inR = useRange(GRAYLOG.inputRate, range)
   const outR = useRange(GRAYLOG.outputRate, range)
   const journal = useInstant(GRAYLOG.journal)
   const unc = useRange(GRAYLOG.uncommitted, range)
+  const buffers = useInstant(GRAYLOG.buffers)
+  const heap = useInstant(GRAYLOG.heap)
   const j = one(journal.data, instance)
+  const inputs = GRAYLOG_INPUTS.filter((x) => x.node === host)
+  const failedInputs = GRAYLOG_INPUTS.filter((x) => x.state !== 'RUNNING')
+  const ix = GRAYLOG_INDEXER
   return (
     <Stack>
-      <Grid cols={3}>
+      <Grid>
         <Stat label="Journal" value={pct(j)} ratio={j} warn={0.5} crit={0.8} hint={(j ?? 0) > 0.5 ? 'Output is falling behind the inputs' : 'Keeping up'} query={GRAYLOG.journal} />
         <Stat label="In" value={`${num(rangeOf(inR.data, 'instance', instance)[0]?.values.at(-1))}/s`} query={GRAYLOG.inputRate} />
         <Stat label="Out" value={`${num(rangeOf(outR.data, 'instance', instance)[0]?.values.at(-1))}/s`} query={GRAYLOG.outputRate} />
+        <Stat label="JVM heap" value={pct(one(heap.data, instance))} ratio={one(heap.data, instance)} hint="Above 80% for long: raise the heap or cut extractors" query={GRAYLOG.heap} />
       </Grid>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Panel title="Buffers" description="Input → process → output. The first full one is the bottleneck." query={GRAYLOG.buffers}>
+          <div className="flex flex-col gap-3">
+            {(['input', 'process', 'output'] as const).map((t) => {
+              const v = of(buffers.data, instance).find((x) => x.metric.type === t)?.value ?? 0
+              return <Usage key={t} label={`${t} buffer`} ratio={v} />
+            })}
+            {(of(buffers.data, instance).find((x) => x.metric.type === 'output')?.value ?? 0) > 0.9 && <p className="text-xs text-danger">Output buffer full: {ix.cluster} is not taking writes fast enough, so the journal grows.</p>}
+          </div>
+        </Panel>
+        <Panel title="Search cluster" description={`What Graylog sees of ${ix.cluster}`}>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <StatusDot status={ix.status === 'yellow' ? 'warning' : ix.status === 'red' ? 'error' : PAL.okDot} label={`Cluster ${ix.status}`} size="sm" pulse={false} />
+              <span className="text-muted">· {ix.unassigned} unassigned shards ·</span>
+              <Link href={`/observability/hosts/${ix.host}?tab=elasticsearch`}>Open {ix.host}</Link>
+            </div>
+            <Usage label={`disk used (low watermark ${pct(ix.watermarkLow)})`} ratio={ix.diskUsed} />
+            <p className="text-xs text-muted">Above the low watermark the cluster stops placing new shards on that node.</p>
+          </div>
+        </Panel>
+      </div>
       <div className="grid gap-4 xl:grid-cols-2">
         <Chart
           title="Throughput"
@@ -486,6 +651,43 @@ export function GraylogPanels({ instance, range }: { instance: string; range: Ti
         />
         <Chart title="Uncommitted journal entries" query={GRAYLOG.uncommitted} range={range} series={[{ id: 'unc', name: 'entries', slot: 1, data: rangeOf(unc.data, 'instance', instance)[0]?.values ?? [] }]} format={num} />
       </div>
+      <Panel title="Inputs on this node" description={failedInputs.length ? `${failedInputs.length} input not running in the cluster` : 'All inputs running'} query={{ id: 'gl.inputs', promql: 'GET /api/system/inputstates', help: 'Graylog REST API, not Prometheus.' }}>
+        <SimpleTable
+          label="Inputs"
+          columns={['Input', 'Port', 'State', 'Messages']}
+          rows={inputs.map((x) => [
+            <span className="flex flex-col">
+              <span>{x.title}</span>
+              {x.detail && <span className="font-mono text-[11px] text-danger">{x.detail}</span>}
+            </span>,
+            <span className="font-mono text-[13px]">{x.port}</span>,
+            <StatusDot status={x.state === 'RUNNING' ? PAL.okDot : x.state === 'FAILED' ? 'error' : 'warning'} label={x.state.toLowerCase()} size="sm" pulse={false} />,
+            `${num(x.rate)}/s`,
+          ])}
+        />
+      </Panel>
+      <Panel title="Index sets" description="Where streams are stored, how indices rotate and how long they are kept" query={{ id: 'gl.indexsets', promql: 'GET /api/system/indices/index_sets?stats=true', help: 'Graylog REST API, not Prometheus.' }}>
+        <SimpleTable
+          label="Index sets"
+          columns={['Index set', 'Rotation', 'Retention', 'Shards × copies', 'Streams', 'Size']}
+          rows={INDEX_SETS.map((x) => [
+            <span className="flex flex-col">
+              <span>{x.title}</span>
+              <span className="font-mono text-[11px] text-muted">
+                {x.prefix}_* · {x.indices} indices
+              </span>
+            </span>,
+            x.rotation,
+            x.retention,
+            <span className={`whitespace-nowrap ${x.replicas === 0 ? 'text-warning' : ''}`}>
+              {x.shards} × {x.replicas + 1}
+              {x.replicas === 0 && ' · no replica'}
+            </span>,
+            <span className="text-sm text-muted">{x.streams.join(', ')}</span>,
+            <span className="whitespace-nowrap">{bytes(x.sizeBytes)}</span>,
+          ])}
+        />
+      </Panel>
     </Stack>
   )
 }

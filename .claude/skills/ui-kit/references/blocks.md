@@ -145,7 +145,7 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Services.tsx` (/observability/services), `src/app/pages/obs/host/ServiceView.tsx`
+- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Services.tsx` (/observability/services), `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
 
 ### EmptyBlock
 

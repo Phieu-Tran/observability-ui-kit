@@ -143,7 +143,7 @@ export function Hosts() {
       </PageHeader>
 
       {view === 'services' ? (
-        <ServiceView roles={ROLES} problemsOnly={problemsOnly} />
+        <ServiceView roles={ROLES} problemsOnly={problemsOnly} mode={params.get('show') === 'coverage' ? 'coverage' : 'list'} onModeChange={(m) => set({ show: m === 'coverage' ? 'coverage' : null })} />
       ) : (
       <div className="grid items-start gap-4 lg:grid-cols-[17rem_1fr]">
         <Card className="order-2 lg:order-1">

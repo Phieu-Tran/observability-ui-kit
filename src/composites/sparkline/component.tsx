@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react'
-import { Area, AreaChart, Bar, BarChart, Line, LineChart, ResponsiveContainer, YAxis } from 'recharts'
+import { Area, AreaChart, Bar, BarChart, Line, LineChart, ReferenceArea, ResponsiveContainer, YAxis } from 'recharts'
 import { seriesColor } from '../_chart/core'
 import { useChartMotion } from '../_chart/recharts'
 
@@ -17,10 +17,12 @@ export interface SparklineProps {
   'aria-label'?: string
   className?: string
   curve?: 'smooth' | 'linear'
+  /** Shade a window of points [from, to] (a selection, an incident). */
+  highlight?: [number, number]
 }
 
 /** Word-sized trend without axes (Tabler sparkline), on Recharts. */
-export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className, curve = 'smooth' }: SparklineProps) {
+export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className, curve = 'smooth', highlight }: SparklineProps) {
   const gid = useId().replace(/:/g, '')
   const motion = useChartMotion()
   const c = typeof color === 'number' ? seriesColor(color) : color
@@ -36,6 +38,7 @@ export function Sparkline({ data, type = 'line', color = 0, width = 120, height 
   const hi = Math.max(...data)
   const pad = hi === lo ? Math.abs(hi) * 0.1 || 1 : (hi - lo) * 0.12
   const fit = <YAxis hide domain={[lo - pad, hi + pad]} />
+  const shade = highlight && <ReferenceArea x1={highlight[0]} x2={highlight[1]} fill="var(--accent)" fillOpacity={0.14} ifOverflow="hidden" />
 
   return (
     <div role="img" aria-label={label} className={className} style={{ width, height }}>
@@ -47,6 +50,7 @@ export function Sparkline({ data, type = 'line', color = 0, width = 120, height 
         ) : type === 'area' ? (
           <AreaChart data={rows} margin={margin} accessibilityLayer={false}>
             {fit}
+            {shade}
             <defs>
               <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor={c} stopOpacity={0.35} />
@@ -58,6 +62,7 @@ export function Sparkline({ data, type = 'line', color = 0, width = 120, height 
         ) : (
           <LineChart data={rows} margin={margin} accessibilityLayer={false}>
             {fit}
+            {shade}
             <Line dataKey="v" type={lineType} stroke={c} strokeWidth={2} dot={lastDot} activeDot={false} {...motion} />
           </LineChart>
         )}

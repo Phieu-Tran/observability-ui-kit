@@ -11,6 +11,7 @@ import type { DateRange } from '../../../composites/date-range-filter/component'
 import { anomalyScores, METRIC_CATALOG } from '../../data/infra'
 import { axis, RANGE_SPEC, serviceMetric, services, type MetricKey, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
+import { Cardinality } from './metrics/Cardinality'
 
 type Threshold = { value: number; label: string; level?: 'warning' | 'critical' }
 interface Panel {
@@ -189,6 +190,8 @@ export function Metrics() {
           />
         </Card.Content>
       </Card>
+
+      <Cardinality />
 
       <Modal>
         <Modal.Backdrop isOpen={adding} onOpenChange={setAdding}>

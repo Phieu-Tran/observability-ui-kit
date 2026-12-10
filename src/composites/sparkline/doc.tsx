@@ -23,6 +23,7 @@ export const doc: CompositeDoc = {
         { name: 'color', type: 'number | string', default: '0', description: 'Palette slot 0–7 or a CSS color.' },
         { name: 'width / height', type: 'number | "100%" / number', default: '120 / 32', description: 'Size in px; width "100%" fills the parent.' },
         { name: 'showLast', type: 'boolean', default: 'false', description: 'Dot on the last value.' },
+        { name: 'highlight', type: '[from, to]', description: 'Shade a window of points (a selection, an incident).' },
         { name: 'aria-label', type: 'string', description: 'Summary; defaults to “Trend from first to last”.' },
       ],
     },

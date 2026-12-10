@@ -44,6 +44,7 @@ export const doc: CompositeDoc = {
         { name: 'mode', type: '"line" | "area" | "stacked"', default: '"line"', description: 'Marks.' },
         { name: 'thresholds', type: '{ value, label, level? }[]', description: 'Dashed limits, amber or red by level.' },
         { name: 'onZoom', type: '(from, to) => void', description: 'After a drag selection; the chart zooms itself too.' },
+        { name: 'onSelect / selection', type: '(from, to) => void / [from, to] | null', description: 'Drag selects a window instead of zooming (metric correlations); the window stays shaded. Indexes of points.' },
         { name: 'markers', type: '{ at, label, kind? }[]', description: 'Deploys, config changes, incidents: a neutral dashed line (red for incidents), also listed under the chart.' },
         { name: 'anomalies', type: 'number[] (0–1)', description: 'Anomaly score per point: a ribbon above the plot, windows named in text.' },
         { name: 'controls', type: 'ReactNode', description: 'Chart header controls, e.g. group by and aggregate Selects (Netdata).' },

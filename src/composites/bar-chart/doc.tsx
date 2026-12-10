@@ -15,7 +15,7 @@ export const doc: CompositeDoc = {
       component: 'BarChart',
       rows: [
         { name: 'categories', type: 'string[]', description: 'One group per category.' },
-        { name: 'series', type: '{ id, name, data, slot? }[]', description: 'One value per category.' },
+        { name: 'series', type: '{ id, name, data, slot?, color? }[]', description: 'One value per category. `color` (e.g. var(--danger)) when a series is a state, not an identity.' },
         { name: 'orientation', type: '"vertical" | "horizontal"', default: '"vertical"', description: 'Columns or bars.' },
         { name: 'stacked', type: 'boolean', default: 'false', description: 'Stack only when series sum to a whole.' },
         { name: 'showValues', type: 'boolean', default: 'false', description: 'Value at the bar end (single series).' },

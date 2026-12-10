@@ -28,6 +28,12 @@ export interface TimeSeriesChartProps {
   thresholds?: { value: number; label: string; level?: 'warning' | 'critical' }[]
   /** Called with the selected label range after a drag; the chart also zooms itself. */
   onZoom?: (from: string, to: string) => void
+  /**
+   * Drag selects a window instead of zooming (Netdata metric correlations, Honeycomb BubbleUp): the window stays
+   * shaded and is reported as point indexes. Pass `selection` to control the shading, null to clear it.
+   */
+  onSelect?: (from: number, to: number) => void
+  selection?: [number, number] | null
   formatValue?: (v: number) => string
   /** Changes on the time axis (Sentry releases, Coroot deploys): a vertical line, listed under the chart too. */
   markers?: ChartMarker[]
@@ -61,7 +67,7 @@ const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <Tr
  * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
  * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
  */
-export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [zoom, setZoom] = useState<[number, number] | null>(null)
@@ -82,8 +88,11 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
     if (drag && Math.abs(drag.b - drag.a) >= 2) {
       const a = Math.min(drag.a, drag.b)
       const b = Math.max(drag.a, drag.b)
-      setZoom([a, b])
-      onZoom?.(labels[a], labels[b])
+      if (onSelect) onSelect(a, b)
+      else {
+        setZoom([a, b])
+        onZoom?.(labels[a], labels[b])
+      }
     }
     setDrag(null)
   }
@@ -192,6 +201,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
               .map((e) => (
                 <ReferenceDot key={e.id} x={e.at} y={e.value} r={4} fill="var(--surface)" stroke="var(--accent)" strokeWidth={2} style={{ cursor: onExemplar ? 'pointer' : undefined }} onClick={() => onExemplar?.(e.id)} />
               ))}
+            {selection && !drag && <ReferenceArea x1={labels[selection[0]]} x2={labels[selection[1]]} fill="var(--accent)" fillOpacity={0.1} stroke="var(--accent)" strokeOpacity={0.5} strokeDasharray="4 3" />}
             {drag && drag.a !== drag.b && <ReferenceArea x1={labels[Math.min(drag.a, drag.b)]} x2={labels[Math.max(drag.a, drag.b)]} fill="var(--accent)" fillOpacity={0.12} stroke="var(--accent)" strokeOpacity={0.4} />}
           </ComposedChart>
         </ResponsiveContainer>

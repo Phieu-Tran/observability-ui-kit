@@ -16,6 +16,8 @@ const ROUTES = [
   '/observability/hosts/sgp-vm-03?tab=graylog', '/observability/hosts/sgp-pg-04?tab=mongodb', '/observability/hosts/sgp-vm-02?tab=elasticsearch', '/observability/hosts/sgp-sw-01',
   '/observability/hosts?view=services', '/observability/endpoints', '/observability/endpoints?tab=certificates', '/observability/endpoints?tab=domains',
   '/observability/endpoints?target=https%3A%2F%2Fbilling.acme.io%2Fhealth', '/observability/logs?stream=61b2a0f3c1e4',
+  '/observability/alerts?tab=silences', '/observability/alerts?tab=history', '/observability/alerts?watchdog=missing', '/observability/hosts?view=services&show=coverage',
+  '/observability/hosts/sgp-pg-03?tab=system', '/observability/hosts/sgp-vm-04?tab=graylog',
 ]
 
 for (const url of ROUTES) {

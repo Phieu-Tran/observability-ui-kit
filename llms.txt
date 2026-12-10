@@ -50,6 +50,7 @@
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
 
 ## Components
+- [AlertGroup](src/domains/observability/alert-group/component.tsx): Alerts from Alertmanager (or any labelled alerts) that share labels: triage several at once, ack with a short silence, keep silenced and inhibited ones visible.
 - [AlertList / AlertRuleForm](src/domains/observability/alert-list/component.tsx): Alert triage with acknowledge/silence/resolve, and the alert rule form.
 - [AppShell](src/composites/app-shell/component.tsx): The frame of a signed-in app: sidebar, header, content, collapsible on desktop and a drawer on phones.
 - [Banner](src/composites/banner/component.tsx): Page-wide notices: incidents, trial ending, maintenance.
@@ -69,6 +70,7 @@
 - [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'.
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
 - [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
+- [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend.
 - [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
 - [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
@@ -81,6 +83,7 @@
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
 - [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with thresholds (healthy/warning/critical), trend and sparkline.
+- [MetricCorrelations](src/domains/observability/metric-correlations/component.tsx): After someone selects a spike: rank every other metric of the same host or service by how much it changed in that window.
 - [MetricPicker](src/domains/observability/metric-picker/component.tsx): Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.
 - [MockupBrowser / Affix](src/composites/mockup-affix/component.tsx): MockupBrowser frames screenshots on marketing pages; Affix makes toolbars stick while scrolling.
 - [PasswordStrength](src/composites/password-strength/component.tsx): Sign-up and change-password forms.

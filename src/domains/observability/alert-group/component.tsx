@@ -1,0 +1,172 @@
+import { useState, type ReactNode } from 'react'
+import { Button, Card, Chip, Link, Tooltip } from '@heroui/react'
+import { BellSlash, Check } from '@gravity-ui/icons'
+import { StatusDot } from '../../../composites/status-dot/component'
+
+export type AlertGroupSeverity = 'critical' | 'warning' | 'info'
+
+export interface AlertGroupAlert {
+  id: string
+  labels: Record<string, string>
+  summary?: string
+  startsAt: Date | string
+  /** Silenced (acknowledged) and inhibited alerts stay listed, dimmed, with the reason. */
+  state?: 'active' | 'silenced' | 'inhibited'
+  /** "Mai Tran: print spooler disabled on purpose · ends in 42 m". */
+  reason?: ReactNode
+  /** Where the alert's object lives (host page, endpoint). */
+  href?: string
+}
+
+export interface AlertGroupProps {
+  /** Usually the alertname, or the value of the label the page groups by. */
+  title: ReactNode
+  severity?: AlertGroupSeverity
+  alerts: AlertGroupAlert[]
+  /** Labels left out of the per-alert and footer pills (title label, env…). */
+  hideLabels?: string[]
+  /** Fires per hour over the last 24 h, oldest first (karma's history strip). */
+  history?: number[]
+  /** One click: silence the group for a short time. */
+  onAck?: () => void
+  /** Open a silence editor for the group. */
+  onSilence?: () => void
+  /** How many alerts show before "Show all". */
+  maxShown?: number
+  now?: number
+  className?: string
+}
+
+const SEV_DOT = { critical: 'error', warning: 'warning', info: 'info' } as const
+
+/** "47 m", "2 h 12 m", "3 d". */
+export function since(start: Date | string, now = Date.now()) {
+  const m = Math.max(0, Math.round((now - new Date(start).getTime()) / 60_000))
+  if (m < 60) return `${m} m`
+  if (m < 24 * 60) return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} m` : ''}`
+  return `${Math.floor(m / (24 * 60))} d`
+}
+
+/** Labels whose value is the same on every alert. */
+export function commonLabels(alerts: { labels: Record<string, string> }[]) {
+  if (!alerts.length) return {}
+  return Object.fromEntries(Object.entries(alerts[0].labels).filter(([k, v]) => alerts.every((a) => a.labels[k] === v)))
+}
+
+function Pill({ name, value, muted }: { name: string; value: string; muted?: boolean }) {
+  return (
+    <Chip size="sm" variant="soft" className={`max-w-full font-mono text-[11px] ${muted ? 'opacity-80' : ''}`}>
+      <span className="truncate">
+        <span className="text-muted">{name}=</span>
+        {value}
+      </span>
+    </Chip>
+  )
+}
+
+/** 24 cells, one per hour, darker when the alert fired more (one hue: it is a count, not a status). */
+export function HourStrip({ counts, label }: { counts: number[]; label: string }) {
+  const max = Math.max(1, ...counts)
+  const total = counts.reduce((a, b) => a + b, 0)
+  return (
+    <span className="flex items-center gap-2" role="img" aria-label={`${label}: fired ${total} times in 24 hours`}>
+      <span className="flex h-3 gap-px" aria-hidden>
+        {counts.map((c, i) => (
+          <span key={i} className="w-1.5 rounded-[2px]" style={{ background: c ? `color-mix(in srgb, var(--accent) ${Math.round(25 + (c / max) * 75)}%, var(--surface))` : 'var(--default)' }} />
+        ))}
+      </span>
+      <span className="text-[11px] text-muted tabular-nums">{total}× 24 h</span>
+    </span>
+  )
+}
+
+/**
+ * Alerts that share labels, as one card (karma): the shared labels sit in the footer, each alert shows only what
+ * differs; one click acknowledges the whole group with a short silence. Silenced and inhibited alerts stay visible.
+ */
+export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [], history, onAck, onSilence, maxShown = 5, now = Date.now(), className }: AlertGroupProps) {
+  const [all, setAll] = useState(false)
+  // One alert has nothing to compare with: its labels stay on the row, no footer.
+  const shared = alerts.length > 1 ? commonLabels(alerts) : {}
+  const hidden = new Set([...hideLabels, ...Object.keys(shared)])
+  const active = alerts.filter((a) => (a.state ?? 'active') === 'active').length
+  const shown = all ? alerts : alerts.slice(0, maxShown)
+  const name = typeof title === 'string' ? title : 'Alert group'
+  return (
+    <Card className={className}>
+      <Card.Header className="flex flex-col gap-1.5">
+        {/* The name keeps its width; on a narrow card the buttons move to the next line instead of eating it. */}
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusDot status={active ? SEV_DOT[severity] : 'offline'} label={null} size="sm" pulse={false} />
+          <Card.Title className="max-w-[calc(100%-5rem)] truncate font-mono text-sm">{title}</Card.Title>
+          <Chip size="sm" variant="soft" aria-label={`${alerts.length} alerts, ${active} active`}>
+            {active < alerts.length ? `${active} of ${alerts.length}` : alerts.length}
+          </Chip>
+        {(onAck || onSilence) && active > 0 && (
+          <div className="ms-auto flex shrink-0 items-center gap-1">
+            {onAck && (
+              <Tooltip delay={300}>
+                <Button size="sm" variant="secondary" onPress={onAck} aria-label={`Acknowledge ${name} for 1 hour`}>
+                  <Check />
+                  Ack
+                </Button>
+                <Tooltip.Content>Silences these alerts for 1 hour, in your name</Tooltip.Content>
+              </Tooltip>
+            )}
+            {onSilence && (
+              <Button size="sm" variant="ghost" onPress={onSilence} aria-label={`Silence ${name}`}>
+                <BellSlash />
+                Silence
+              </Button>
+            )}
+          </div>
+        )}
+        </div>
+        {history && <HourStrip counts={history} label={name} />}
+      </Card.Header>
+      <Card.Content className="flex flex-col gap-0">
+        <ul className="flex flex-col divide-y divide-separator" aria-label={`${name} alerts`}>
+          {shown.map((a) => {
+            const st = a.state ?? 'active'
+            const own = Object.entries(a.labels).filter(([k]) => !hidden.has(k))
+            return (
+              <li key={a.id} className={`flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 ${st === 'active' ? '' : 'opacity-70'}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-wrap items-center gap-1">
+                    {own.map(([k, v]) => (
+                      <Pill key={k} name={k} value={v} />
+                    ))}
+                  </div>
+                  <span className="shrink-0 text-xs text-muted tabular-nums" title={new Date(a.startsAt).toLocaleString()}>
+                    {since(a.startsAt, now)}
+                  </span>
+                </div>
+                {a.summary && <p className="text-sm">{a.href ? <Link href={a.href}>{a.summary}</Link> : a.summary}</p>}
+                {st !== 'active' && (
+                  <p className="flex items-center gap-1.5 text-xs text-muted">
+                    <StatusDot status="offline" label={st === 'silenced' ? 'Silenced' : 'Inhibited'} size="sm" pulse={false} />
+                    {a.reason && <span className="min-w-0">{a.reason}</span>}
+                  </p>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        {alerts.length > maxShown && (
+          <Button size="sm" variant="ghost" className="mt-2 self-start" onPress={() => setAll((v) => !v)}>
+            {all ? 'Show fewer' : `Show all ${alerts.length}`}
+          </Button>
+        )}
+      </Card.Content>
+      {Object.keys(shared).filter((k) => !hideLabels.includes(k)).length > 0 && (
+        <Card.Footer className="flex flex-wrap gap-1 border-t border-separator pt-3">
+          {Object.entries(shared)
+            .filter(([k]) => !hideLabels.includes(k))
+            .map(([k, v]) => (
+              <Pill key={k} name={k} value={v} muted />
+            ))}
+        </Card.Footer>
+      )}
+    </Card>
+  )
+}

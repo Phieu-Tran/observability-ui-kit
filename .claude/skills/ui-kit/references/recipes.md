@@ -25,7 +25,12 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Find and read traces | `obs/Traces.tsx` | PageHeader | QueryBar, TraceWaterfall, SpanDetail |
 | Errors grouped by cause | `obs/Issues.tsx` (`/observability/issues`, `/observability/issues/:id`) | PageHeader, DataTable | SeverityBadge / SeverityFilter, TimeSeriesChart with a release marker, CategoryBar per tag, CodeBlock, Timeline (breadcrumbs) |
 | A saved dashboard, wall screen | `dashboards/Builder.tsx` (`/dashboards/production`) | DashboardBoard (tabs, rows, outline, hide empty, TV mode) | any chart in the panels |
-| Triage alerts, edit rules | `obs/Alerts.tsx` | PageHeader | AlertList / AlertItem, AlertRuleForm in a Modal |
+| Triage alerts (Alertmanager), silences, state history, rules | `obs/Alerts.tsx` (`?tab=silences`, `?tab=history`), `obs/alerts/*` | PageHeader, DataTable (silences, transitions) | AlertGroup (group by / split by a label, Ack = 1 h silence, silenced + inhibited kept visible), Alert for a lost Watchdog, BarChart with status `color`, AlertRuleForm in a Modal |
+| Which host runs which exporter, which scrape fails | `obs/host/CoverageMatrix.tsx` (`/observability/hosts?view=services&show=coverage`) | DataTable | StatusDot per cell, last error as a title |
+| When will a disk or memory fill up | `obs/host/panels.tsx` NodePanels (`/observability/hosts/:id?tab=system`) | — | ForecastChart (+ `forecast()` for "full in N days" lists) |
+| What else changed during a spike | NodePanels: CPU chart in select mode | — | TimeSeriesChart `onSelect` / `selection` + MetricCorrelations |
+| Log pipeline health (Graylog) | GraylogPanels (`?tab=graylog`) | — | Meter per buffer, tables of inputs and index sets |
+| Prometheus cardinality | `obs/metrics/Cardinality.tsx` on Metrics | — | ranked Meter lists, Sparkline of head series |
 | Run an incident | `obs/Incidents.tsx` | CommentBox | IncidentTimeline, TimeSeriesChart with deploy `markers` and trace `exemplars`, DescriptionList |
 | Why are these requests slow? | `obs/ObsOverview.tsx` (heatmap card) | — | LatencyHeatmap `onSelectionChange` + CompareSelection (BubbleUp) |
 | Public status page | `obs/StatusPage.tsx` (`/status`) | — | UptimeBar, ChartLegend, TimeSeriesChart (response time), StatusDot |

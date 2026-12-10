@@ -2,7 +2,10 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { CompositeDoc } from '../../composites/types'
+import { AlertGroup, commonLabels, since } from './alert-group/component'
 import { AlertList, AlertRuleForm } from './alert-list/component'
+import { forecast, ForecastChart } from './forecast-chart/component'
+import { MetricCorrelations, rankChanges } from './metric-correlations/component'
 import { BreakdownGrid } from './breakdown-grid/component'
 import { CompareSelection } from './compare-selection/component'
 import { MetricPicker } from './metric-picker/component'
@@ -394,5 +397,83 @@ describe('QueryInspector', () => {
     expect(within(dialog).getByText('rate(node_cpu_seconds_total[5m])')).toBeInTheDocument()
     expect(within(dialog).getByText('mock')).toBeInTheDocument()
     expect(within(dialog).getByText('CPU busy')).toBeInTheDocument()
+  })
+})
+
+describe('AlertGroup', () => {
+  const now = new Date('2026-12-09T14:30:00Z').getTime()
+  const at = (m: number) => new Date(now - m * 60_000).toISOString()
+  const alerts = [
+    { id: 'a', labels: { alertname: 'ProbeFailed', team: 'web', instance: 'a.io' }, summary: 'A down', startsAt: at(12) },
+    { id: 'b', labels: { alertname: 'ProbeFailed', team: 'web', instance: 'b.io' }, summary: 'B down', startsAt: at(130), state: 'inhibited' as const, reason: 'by NodeDown' },
+  ]
+
+  it('shows shared labels once, what differs per alert, and the reason a muted alert is quiet', async () => {
+    const onAck = vi.fn()
+    render(<AlertGroup title="ProbeFailed" alerts={alerts} hideLabels={['alertname']} onAck={onAck} now={now} history={Array(24).fill(1)} />)
+    expect(screen.getByText('1 of 2')).toBeInTheDocument()
+    expect(screen.getAllByText('team=', { exact: false })).toHaveLength(1)
+    expect(screen.getByText('Inhibited')).toBeInTheDocument()
+    expect(screen.getByText('by NodeDown')).toBeInTheDocument()
+    expect(screen.getByText('2 h 10 m')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'ProbeFailed: fired 24 times in 24 hours' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Acknowledge ProbeFailed for 1 hour' }))
+    expect(onAck).toHaveBeenCalled()
+  })
+
+  it('helpers: common labels and ages', () => {
+    expect(commonLabels(alerts)).toEqual({ alertname: 'ProbeFailed', team: 'web' })
+    expect(since(at(47), now)).toBe('47 m')
+    expect(since(at(3 * 24 * 60), now)).toBe('3 d')
+  })
+})
+
+describe('ForecastChart', () => {
+  it('fits a line and finds when it reaches capacity', () => {
+    const f = forecast([10, 20, 30, 40], 10, 100)
+    expect(f.slope).toBeCloseTo(10)
+    expect(f.center[0]).toBeCloseTo(50)
+    expect(f.reachesAt).toBe(5)
+    expect(forecast([50, 50, 50], 30, 100).reachesAt).toBeUndefined()
+  })
+
+  it('says the verdict in words', () => {
+    render(<ForecastChart title="Disk" labels={['d1', 'd2', 'd3', 'd4']} values={[10, 20, 30, 40]} futureLabels={Array.from({ length: 10 }, (_, i) => `f${i + 1}`)} capacity={100} capacityLabel="full" />)
+    expect(screen.getByText('Reaches full around f6')).toBeInTheDocument()
+  })
+})
+
+describe('MetricCorrelations', () => {
+  const flat = Array.from({ length: 30 }, (_, i) => 10 + (i % 3))
+  const spiky = flat.map((v, i) => (i >= 20 && i <= 24 ? v * 5 : v))
+
+  it('ranks the metric that moved in the window first', () => {
+    const r = rankChanges(
+      [
+        { id: 'flat', name: 'flat', data: flat },
+        { id: 'spiky', name: 'spiky', data: spiky },
+      ],
+      20,
+      24,
+    )
+    expect(r[0].id).toBe('spiky')
+    expect(r[0].score).toBeGreaterThan(0.9)
+    expect(r[1].score).toBeLessThan(0.35)
+  })
+
+  it('lists only changed metrics and counts the rest', () => {
+    render(
+      <MetricCorrelations
+        from={20}
+        to={24}
+        items={[
+          { id: 'flat', name: 'flat_metric', data: flat },
+          { id: 'spiky', name: 'spiky_metric', data: spiky },
+        ]}
+      />,
+    )
+    expect(screen.getByText('spiky_metric')).toBeInTheDocument()
+    expect(screen.queryByText('flat_metric')).not.toBeInTheDocument()
+    expect(screen.getByText('1 more metric did not change much.')).toBeInTheDocument()
   })
 })

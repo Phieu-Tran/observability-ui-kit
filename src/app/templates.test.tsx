@@ -149,6 +149,55 @@ describe('templates added in batch D', () => {
     expect(await screen.findByText(/Graylog stream "Production · errors"/)).toBeInTheDocument()
   })
 
+  it('alerts: groups by alertname, Ack silences the group, silenced alerts stay listed', async () => {
+    renderAt('/observability/alerts')
+    const group = (await screen.findByRole('list', { name: 'ProbeFailed alerts' })).closest('.card') as HTMLElement
+    expect(within(group).getByText('Inhibited')).toBeInTheDocument()
+    await userEvent.click(within(group).getByRole('button', { name: 'Acknowledge ProbeFailed for 1 hour' }))
+    expect(await within(group).findAllByText('Silenced')).toHaveLength(3)
+    expect(screen.getByText(/Alert pipeline OK/)).toBeInTheDocument()
+  })
+
+  it('alerts: silences and state history tabs', async () => {
+    const { unmount } = renderAt('/observability/alerts?tab=silences')
+    const silences = await screen.findByRole('grid', { name: 'Silences' })
+    expect(within(silences).getByText(/print spooler disabled on purpose/)).toBeInTheDocument()
+    unmount()
+    renderAt('/observability/alerts?tab=history')
+    const changes = await screen.findByRole('grid', { name: 'State changes' })
+    await userEvent.click(within(changes).getAllByRole('button', { name: 'Show only alertname=PostgresqlDown' })[0])
+    expect(within(screen.getByRole('grid', { name: 'State changes' })).getAllByRole('row')).toHaveLength(3)
+  })
+
+  it('alerts: a lost Watchdog turns into a warning', async () => {
+    renderAt('/observability/alerts?watchdog=missing')
+    expect(await screen.findByText('No Watchdog alert for 12 minutes')).toBeInTheDocument()
+  })
+
+  it('hosts by service: coverage shows hosts without an OS exporter first', async () => {
+    renderAt('/observability/hosts?view=services')
+    await userEvent.click(await screen.findByRole('radio', { name: 'Coverage' }))
+    const grid = await screen.findByRole('grid', { name: 'Exporters per host' })
+    expect(within(grid).getAllByText('missing')).toHaveLength(2)
+    expect(screen.getByText(/2 hosts have no OS exporter/)).toBeInTheDocument()
+  })
+
+  it('host page: filesystems say when they fill up, Graylog shows a failed input', async () => {
+    const { unmount } = renderAt('/observability/hosts/sgp-pg-03?tab=system')
+    expect(await screen.findAllByText(/Full in about \d+ days/)).not.toHaveLength(0)
+    expect(screen.getByText(/Drag across a spike/)).toBeInTheDocument()
+    unmount()
+    renderAt('/observability/hosts/sgp-vm-04?tab=graylog')
+    expect(await screen.findByText('bind: address already in use (port 5555)')).toBeInTheDocument()
+    expect(screen.getByRole('grid', { name: 'Index sets' })).toBeInTheDocument()
+  })
+
+  it('metrics: cardinality names the labels that multiply series', async () => {
+    renderAt('/observability/metrics')
+    expect(await screen.findByText('Series and cardinality')).toBeInTheDocument()
+    expect(screen.getByRole('note')).toHaveTextContent('uri has 38.2K values')
+  })
+
   it('dashboard: renders tabs and rows', async () => {
     renderAt('/dashboards/production')
     expect(await screen.findByRole('heading', { level: 1, name: 'Production overview' })).toBeInTheDocument()

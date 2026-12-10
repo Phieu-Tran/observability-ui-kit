@@ -135,9 +135,10 @@ export function AppShell({ crumbs, children }: { crumbs: Crumb[]; children: Reac
           <Button isIconOnly size="sm" variant="ghost" aria-label="Open navigation" className="lg:hidden" onPress={() => setNavOpen(true)}>
             <Bars />
           </Button>
-          <Breadcrumbs className="min-w-0 flex-1">
+          <Breadcrumbs className="min-w-0 flex-1 overflow-hidden">
             {crumbs.map((c, i) => (
-              <Breadcrumbs.Item key={c.label + i} href={c.to}>
+              // Long component names truncate on phones instead of pushing the page sideways.
+              <Breadcrumbs.Item key={c.label + i} href={c.to} className={i === crumbs.length - 1 ? 'min-w-0 truncate' : 'shrink-0'}>
                 {c.label}
               </Breadcrumbs.Item>
             ))}

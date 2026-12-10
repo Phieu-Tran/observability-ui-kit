@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link } from '@heroui/react'
+import { Link, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { DataTable, type DataTableColumn } from '../../../../blocks/data-table/component'
 import { FilterBar } from '../../../../blocks/filter-bar/component'
 import { StatusDot } from '../../../../composites/status-dot/component'
 import { QueryInspector } from '../../../../domains/observability/query-inspector/component'
-import { ES, GRAYLOG, KAFKA, MONGO, NODE, PG, REDIS, TECH, TECH_ORDER, techOf, UP, WIN, type Tech } from '../../../data/exporters'
-import { useInstant, type PromSample } from '../../../data/prom'
+import { ES, GRAYLOG, KAFKA, MONGO, NODE, PG, REDIS, scrapeMock, TECH, TECH_ORDER, techOf, UP, WIN, type Tech } from '../../../data/exporters'
+import { useInstant, useTargets, type PromSample } from '../../../data/prom'
+import { CoverageMatrix } from './CoverageMatrix'
 import { PAL } from '../../../palette'
 import { num, pct } from './panels'
 
@@ -21,10 +22,12 @@ interface Row {
 const SERVICE_TECHS: Tech[] = TECH_ORDER.filter((t) => t !== 'node' && t !== 'windows')
 
 /** Every instance of every service across hosts in one table, filtered by kind: "all PostgreSQL", "all Redis"… */
-export function ServiceView({ roles, problemsOnly = false }: { roles: Record<string, string | undefined>; problemsOnly?: boolean }) {
+export function ServiceView({ roles, problemsOnly = false, mode = 'list', onModeChange }: { roles: Record<string, string | undefined>; problemsOnly?: boolean; mode?: 'list' | 'coverage'; onModeChange?: (m: 'list' | 'coverage') => void }) {
   const [kind, setKind] = useState<string>('services')
   const [q, setQ] = useState('')
   const up = useInstant(UP)
+  const targets = useTargets(scrapeMock)
+  const scrape = (r: Row) => targets.data.find((t) => t.instance === r.instance && techOf(t.job) === r.tech)
   const pgConn = useInstant(PG.connections)
   const redisMem = useInstant(REDIS.memory)
   const mongoConn = useInstant(MONGO.connections)
@@ -92,7 +95,29 @@ export function ServiceView({ roles, problemsOnly = false }: { roles: Record<str
       ),
     },
     { id: 'role', header: 'Role', sortValue: (r) => r.role ?? '', cell: (r) => <span className="text-muted">{r.role ?? '–'}</span> },
-    { id: 'up', header: 'Scrape', sortValue: (r) => Number(r.up), cell: (r) => <StatusDot status={r.up ? PAL.okDot : 'error'} label={r.up ? 'up' : 'down'} size="sm" pulse={false} /> },
+    {
+      id: 'up',
+      header: 'Last scrape',
+      sortValue: (r) => Number(r.up),
+      cell: (r) => {
+        const t = scrape(r)
+        return (
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <StatusDot status={r.up ? PAL.okDot : 'error'} label={r.up ? 'up' : 'down'} size="sm" pulse={false} />
+            {t &&
+              (t.lastError ? (
+                <span className="max-w-64 truncate font-mono text-[11px] text-danger" title={t.lastError}>
+                  {t.lastError}
+                </span>
+              ) : (
+                <span className="text-xs text-muted tabular-nums">
+                  {Math.round(t.lastScrapeAgo)} s ago · {t.lastScrapeDuration < 1 ? `${Math.round(t.lastScrapeDuration * 1000)} ms` : `${t.lastScrapeDuration.toFixed(1)} s`}
+                </span>
+              ))}
+          </span>
+        )
+      },
+    },
     {
       id: 'headline',
       header: 'Now',
@@ -114,9 +139,25 @@ export function ServiceView({ roles, problemsOnly = false }: { roles: Record<str
           // Services first; the OS exporters (one per host) come last so they don't swamp the list.
           options: [{ id: 'services', label: 'All services', count: count('services') }, ...[...SERVICE_TECHS, 'node' as const, 'windows' as const].map((t) => ({ id: t, label: TECH[t].label, count: count(t) })).filter((o) => o.count > 0)],
         }}
-        end={<QueryInspector query="up" help="One row per scrape target; the job label says which exporter." source={up.source} label="Query for the service list" />}
+        end={
+          <span className="flex items-center gap-2">
+            {/* Coverage: which host runs which exporter, and where one is missing (Prometheus 3 target health). */}
+            <ToggleButtonGroup aria-label="Show" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[mode]} onSelectionChange={(k) => onModeChange?.([...k][0] as 'list' | 'coverage')}>
+              <ToggleButton id="list">List</ToggleButton>
+              <ToggleButton id="coverage">
+                <ToggleButtonGroup.Separator />
+                Coverage
+              </ToggleButton>
+            </ToggleButtonGroup>
+            <QueryInspector query="up" help="One row per scrape target; the job label says which exporter. Last scrape and errors come from /api/v1/targets." source={up.source} label="Query for the service list" />
+          </span>
+        }
       />
-      <DataTable aria-label="Services across hosts" columns={columns} rows={shown} getRowId={(r) => r.id} getRowLabel={(r) => r.instance} defaultSort={{ column: 'tech', direction: 'ascending' }} minWidth={720} pageSize={15} />
+      {mode === 'coverage' ? (
+        <CoverageMatrix up={up.data} targets={targets.data} search={q} problemsOnly={problemsOnly} />
+      ) : (
+        <DataTable aria-label="Services across hosts" columns={columns} rows={shown} getRowId={(r) => r.id} getRowLabel={(r) => r.instance} defaultSort={{ column: 'tech', direction: 'ascending' }} minWidth={820} pageSize={15} />
+      )}
     </div>
   )
 }

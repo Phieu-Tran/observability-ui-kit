@@ -4,7 +4,7 @@
 // kafka_exporter (danielqsj), elasticsearch_exporter, Graylog's built-in exporter (:9833, gl_* core mapping),
 // blackbox_exporter and domain_exporter (caarlos0).
 import { infraHosts } from './infra'
-import { nowSeconds, type PromQuery, type PromSample, type PromSeries } from './prom'
+import { nowSeconds, type PromQuery, type PromSample, type PromSeries, type ScrapeTarget, type TsdbStatus } from './prom'
 import { rng, walk } from './seed'
 
 export type Tech = 'node' | 'windows' | 'postgres' | 'redis' | 'mongodb' | 'kafka' | 'elasticsearch' | 'graylog'
@@ -46,8 +46,12 @@ const SERVICES: Record<string, { job: Tech; up?: 0; role?: string }[]> = {
   'fra-redis-03': [{ job: 'redis', role: 'slave · cart' }],
 }
 
+/** Hosts where nobody installed node_exporter yet: the coverage matrix shows them as gaps. */
+export const NO_OS_EXPORTER = new Set(['fra-nfs-02', 'fra-vm-06'])
+
 export const TARGETS: Target[] = infraHosts.flatMap((h) => {
   if (h.kind === 'Network') return []
+  if (NO_OS_EXPORTER.has(h.id)) return (SERVICES[h.id] ?? []).map((x) => ({ host: h.id, job: x.job, instance: `${h.id}:${TECH[x.job].port}`, up: x.up ?? 1, role: x.role })) as Target[]
   const os: Target = { host: h.id, job: h.os.startsWith('Windows') ? 'windows' : 'node', instance: `${h.id}:${h.os.startsWith('Windows') ? 9182 : 9100}`, up: h.status === 'unknown' ? 0 : 1 }
   return [os, ...(SERVICES[h.id] ?? []).map((x) => ({ host: h.id, job: x.job, instance: `${h.id}:${TECH[x.job].port}`, up: x.up ?? 1, role: x.role }))] as Target[]
 })
@@ -84,6 +88,73 @@ const JOB_WORDS: [Tech, RegExp][] = [
 /** Which exporter a `job` label is; undefined for jobs these pages don't draw (blackbox, kube-state…). */
 export const techOf = (job: string | undefined): Tech | undefined => (job ? JOB_WORDS.find(([, re]) => re.test(job))?.[0] : undefined)
 
+/** Last scrape of every target, with the error Prometheus saw when it failed. */
+export const scrapeMock = (): ScrapeTarget[] =>
+  TARGETS.map((t, i) => {
+    const down = !t.up
+    const error = !down
+      ? ''
+      : t.job === 'node' || t.job === 'windows'
+        ? `Get "http://${t.instance}/metrics": context deadline exceeded`
+        : `Get "http://${t.instance}/metrics": dial tcp ${t.instance}: connect: connection refused`
+    return { job: t.job, instance: t.instance, health: down ? 'down' : 'up', lastScrapeAgo: 1 + ((i * 7) % 14), lastScrapeDuration: down ? 10 : t.job === 'postgres' || t.job === 'mongodb' ? 0.18 + (i % 5) * 0.04 : 0.012 + (i % 9) * 0.004, lastError: error, scrapeInterval: '15s' }
+  })
+
+// ------------------------------------------------------------------------------------------------------------------
+// Signals for metric correlations: a few telling series per exporter. `$host` is replaced by the host name.
+
+/** The demo host with a spike (CPU, Postgres locks…) in the last hour, for metric correlations. */
+export const SPIKE_HOST = 'sgp-pg-03'
+/** 0 outside the spike window, 1 inside it, ramps at the edges (points ~63–76 % of the range). */
+export function bump(i: number, n: number) {
+  const a = Math.round(n * 0.63)
+  const b = Math.round(n * 0.76)
+  if (i < a - 1 || i > b + 1) return 0
+  if (i === a - 1 || i === b + 1) return 0.35
+  return 1
+}
+
+export interface Signal {
+  id: string
+  name: string
+  tech: Tech
+  promql: string
+  base: number
+  spread: number
+  /** How much it moves in the spike, as a share of base (negative: drops). */
+  spike: number
+  unit?: 'bytes' | 'pct' | 'num'
+}
+
+export const SIGNALS: Signal[] = [
+  { id: 'load', name: 'node_load1', tech: 'node', promql: 'node_load1{instance=~"$host:.*"}', base: 2.1, spread: 0.3, spike: 1.9 },
+  { id: 'ctx', name: 'context switches /s', tech: 'node', promql: 'rate(node_context_switches_total{instance=~"$host:.*"}[5m])', base: 18000, spread: 1500, spike: 1.1 },
+  { id: 'diskw', name: 'disk written /s', tech: 'node', promql: 'sum(rate(node_disk_written_bytes_total{instance=~"$host:.*"}[5m]))', base: 42e6, spread: 5e6, spike: 2.6, unit: 'bytes' },
+  { id: 'memfree', name: 'memory available', tech: 'node', promql: 'node_memory_MemAvailable_bytes{instance=~"$host:.*"}', base: 9.4e9, spread: 0.12e9, spike: -0.22, unit: 'bytes' },
+  { id: 'rx', name: 'network received /s', tech: 'node', promql: 'sum(rate(node_network_receive_bytes_total{instance=~"$host:.*",device!~"lo"}[5m]))', base: 6e6, spread: 0.8e6, spike: 0.35, unit: 'bytes' },
+  { id: 'retrans', name: 'TCP retransmits /s', tech: 'node', promql: 'rate(node_netstat_Tcp_RetransSegs{instance=~"$host:.*"}[5m])', base: 3, spread: 1, spike: 0 },
+  { id: 'fd', name: 'open file descriptors', tech: 'node', promql: 'node_filefd_allocated{instance=~"$host:.*"}', base: 5400, spread: 120, spike: 0 },
+  { id: 'majflt', name: 'major page faults /s', tech: 'node', promql: 'rate(node_vmstat_pgmajfault{instance=~"$host:.*"}[5m])', base: 0.4, spread: 0.2, spike: 0 },
+  { id: 'pgconn', name: 'pg_stat_activity_count', tech: 'postgres', promql: 'sum(pg_stat_activity_count{instance=~"$host:.*"})', base: 82, spread: 4, spike: 0.9 },
+  { id: 'pglocks', name: 'pg_locks_count', tech: 'postgres', promql: 'sum(pg_locks_count{instance=~"$host:.*"})', base: 40, spread: 5, spike: 5.5 },
+  { id: 'pgtps', name: 'transactions /s', tech: 'postgres', promql: 'sum(rate(pg_stat_database_xact_commit{instance=~"$host:.*"}[5m]))', base: 620, spread: 40, spike: 0.55 },
+  { id: 'pgfetch', name: 'rows fetched /s', tech: 'postgres', promql: 'sum(rate(pg_stat_database_tup_fetched{instance=~"$host:.*"}[5m]))', base: 52000, spread: 4000, spike: 1.8 },
+  { id: 'pgdead', name: 'deadlocks /s', tech: 'postgres', promql: 'sum(rate(pg_stat_database_deadlocks{instance=~"$host:.*"}[5m]))', base: 0.01, spread: 0.01, spike: 0 },
+  { id: 'rcmd', name: 'redis commands /s', tech: 'redis', promql: 'rate(redis_commands_processed_total{instance=~"$host:.*"}[5m])', base: 9100, spread: 500, spike: 0.05 },
+  { id: 'rclients', name: 'redis_connected_clients', tech: 'redis', promql: 'redis_connected_clients{instance=~"$host:.*"}', base: 210, spread: 8, spike: 0.12 },
+  { id: 'rmem', name: 'redis_memory_used_bytes', tech: 'redis', promql: 'redis_memory_used_bytes{instance=~"$host:.*"}', base: 3.7e9, spread: 0.02e9, spike: 0, unit: 'bytes' },
+]
+
+/** The signal as a range query for one host; its mock spikes on SPIKE_HOST only. */
+export const signalQuery = (sig: Signal, hostId: string): PromQuery => ({
+  id: `sig.${sig.id}.${hostId}`,
+  promql: sig.promql.replaceAll('$host', hostId),
+  mockRange: (n: number) => {
+    const noise = walk(seedOf(hostId + sig.id), n, 0, 1)
+    return [{ metric: { instance: hostId }, values: noise.map((v, i) => Math.max(0, sig.base + v * sig.spread + (hostId === SPIKE_HOST ? sig.base * sig.spike * bump(i, n) : 0))) }]
+  },
+})
+
 /** Services discovered on a host from `up`. */
 export const servicesOn = (samples: PromSample[], hostId: string) => {
   const mine = samples.filter((x) => host(x.metric.instance) === hostId)
@@ -98,11 +169,22 @@ export const servicesOn = (samples: PromSample[], hostId: string) => {
 
 const H = new Map(infraHosts.map((h) => [h.id, h]))
 
+const fsMock = (): PromSample[] =>
+  targetsOf('node').flatMap((t) => {
+    const h = H.get(t.host)
+    const mounts = t.host.includes('-pg-') ? ['/', '/var/lib/postgresql'] : t.host.includes('redis') ? ['/', '/var/lib/redis'] : t.host.includes('nfs') ? ['/', '/mnt/tank'] : t.host.includes('k8s') ? ['/', '/var/lib/kubelet'] : ['/']
+    return mounts.map((m, i) => s({ instance: t.instance, mountpoint: m, device: i ? '/dev/nvme1n1' : '/dev/nvme0n1p2', fstype: 'ext4' }, ((h?.disk ?? 40) - i * 9 + (i ? 22 : 0)) / 100))
+  })
+
 export const NODE = {
   cpu: {
     id: 'node.cpu',
     promql: '1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))',
-    mockRange: (n: number) => targetsOf('node').map((t) => ({ metric: { instance: t.instance }, values: (H.get(t.host)?.cpuTrend ?? walk(seedOf(t.host), n, 30, 8, 0, 100)).slice(-n).map((v) => v / 100) })),
+    mockRange: (n: number) =>
+      targetsOf('node').map((t) => ({
+        metric: { instance: t.instance },
+        values: (H.get(t.host)?.cpuTrend ?? walk(seedOf(t.host), n, 30, 8, 0, 100)).slice(-n).map((v, i) => Math.min(1, v / 100 + (t.host === SPIKE_HOST ? 0.42 * bump(i, n) : 0))),
+      })),
   },
   mem: { id: 'node.mem', promql: '1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes', mockInstant: () => targetsOf('node').map((t) => s({ instance: t.instance }, (H.get(t.host)?.mem ?? 40) / 100)) },
   load: { id: 'node.load', promql: 'node_load1 / on (instance) count by (instance) (node_cpu_seconds_total{mode="idle"})', help: 'Load per CPU core; above 1 means work is queuing.', mockInstant: () => targetsOf('node').map((t) => s({ instance: t.instance }, (H.get(t.host)?.cpu ?? 30) / 85)) },
@@ -110,11 +192,33 @@ export const NODE = {
     id: 'node.fs',
     promql: '1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"}',
     help: 'Used share of every real filesystem.',
-    mockInstant: () =>
-      targetsOf('node').flatMap((t) => {
-        const h = H.get(t.host)
-        const mounts = t.host.includes('-pg-') ? ['/', '/var/lib/postgresql'] : t.host.includes('redis') ? ['/', '/var/lib/redis'] : t.host.includes('nfs') ? ['/', '/mnt/tank'] : t.host.includes('k8s') ? ['/', '/var/lib/kubelet'] : ['/']
-        return mounts.map((m, i) => s({ instance: t.instance, mountpoint: m, device: i ? '/dev/nvme1n1' : '/dev/nvme0n1p2', fstype: 'ext4' }, ((h?.disk ?? 40) - i * 9 + (i ? 22 : 0)) / 100))
+    mockInstant: () => fsMock(),
+  },
+  fsHistory: {
+    id: 'node.fsHistory',
+    promql: '1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"}',
+    help: 'Used share per filesystem over the history window; the forecast fits a line through it.',
+    mockRange: (n: number) =>
+      fsMock().map((f) => {
+        const host = f.metric.instance.split(':')[0]
+        const data = f.metric.mountpoint !== '/'
+        // Data mounts on databases grow by a few tenths of a percent a day; system disks barely move.
+        const perStep = (data ? 0.0042 + (seedOf(host) % 5) * 0.0011 : 0.0006 + (seedOf(host) % 3) * 0.0003) * (host.includes('-pg-') ? 1 : 0.6)
+        const noise = walk(seedOf(host + f.metric.mountpoint), n, 0, 2.4).map((v) => v / 100)
+        // A cleanup (old WAL, rotated logs) a week ago gives the history a step down, as real disks have.
+        const cleanup = (i: number) => (data && i >= Math.round(n * 0.45) ? -0.03 : 0)
+        return { metric: f.metric, values: Array.from({ length: n }, (_, i) => Math.max(0, f.value - perStep * (n - 1 - i) + noise[i] * 0.5 + cleanup(i) - cleanup(n - 1))) }
+      }),
+  },
+  memHistory: {
+    id: 'node.memHistory',
+    promql: '1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes',
+    help: 'Used memory over the history window.',
+    mockRange: (n: number) =>
+      targetsOf('node').map((t) => {
+        const end = (H.get(t.host)?.mem ?? 40) / 100
+        const noise = walk(seedOf(t.host) + 3, n, 0, 2).map((v) => v / 100)
+        return { metric: { instance: t.instance }, values: Array.from({ length: n }, (_, i) => Math.min(1, Math.max(0, end - 0.0009 * (n - 1 - i) + noise[i]))) }
       }),
   },
   failedUnits: {
@@ -317,8 +421,61 @@ export const GRAYLOG = {
   inputRate: { id: 'gl.input', promql: 'sum by (instance) (gl_input_throughput)', help: 'Messages per second received by the inputs of each node.', mockRange: (n: number) => targetsOf('graylog').map((t, i) => series({ instance: t.instance }, 1101 + i, n, [5_200, 3_200][i] ?? 1000, 600, 0)) },
   outputRate: { id: 'gl.output', promql: 'sum by (instance) (gl_output_throughput)', help: 'Messages per second written to the search backend.', mockRange: (n: number) => targetsOf('graylog').map((t, i) => series({ instance: t.instance }, 1111 + i, n, [5_100, 2_600][i] ?? 900, 600, 0)) },
   journal: { id: 'gl.journal', promql: 'gl_journal_size / gl_journal_size_limit', help: 'Journal utilisation. A growing journal means output cannot keep up.', mockInstant: () => targetsOf('graylog').map((t, i) => s({ instance: t.instance }, [0.08, 0.63][i] ?? 0.1)) },
+  buffers: {
+    id: 'gl.buffers',
+    promql: 'gl_buffer_usage / gl_buffer_size',
+    help: 'How full the input, process and output ring buffers are. A full process buffer means slow extractors or pipelines; a full output buffer means the search backend is slow.',
+    mockInstant: () => targetsOf('graylog').flatMap((t, i) => (['input', 'process', 'output'] as const).map((type, j) => s({ instance: t.instance, type }, i ? [0.04, 0.31, 0.97][j] : [0.01, 0.06, 0.12][j]))),
+  },
+  heap: { id: 'gl.heap', promql: 'gl_jvm_memory_heap_used / gl_jvm_memory_heap_max', help: 'JVM heap of the Graylog server (check the metric names against /api/metrics/prometheus on your version).', mockInstant: () => targetsOf('graylog').map((t, i) => s({ instance: t.instance }, [0.46, 0.83][i] ?? 0.5)) },
   uncommitted: { id: 'gl.uncommitted', promql: 'gl_journal_entries_uncommitted', mockRange: (n: number) => targetsOf('graylog').map((t, i) => (i ? climbing({ instance: t.instance }, 1103, n, 20_000, 1_400_000) : series({ instance: t.instance }, 1104, n, 4_000, 1_000, 0))) },
 } satisfies Record<string, PromQuery>
+
+// Graylog REST API (not Prometheus): inputs, index sets, the search cluster. Shown as the API request in the inspector.
+
+export interface GraylogInput {
+  id: string
+  title: string
+  type: string
+  port: number
+  /** Which node runs it. */
+  node: string
+  state: 'RUNNING' | 'FAILED' | 'STARTING' | 'STOPPED'
+  rate: number
+  detail?: string
+}
+
+export const GRAYLOG_INPUTS: GraylogInput[] = [
+  { id: 'in1', title: 'Syslog UDP', type: 'Syslog UDP', port: 514, node: 'sgp-vm-03', state: 'RUNNING', rate: 2_140 },
+  { id: 'in2', title: 'Beats (filebeat, winlogbeat)', type: 'Beats', port: 5044, node: 'sgp-vm-03', state: 'RUNNING', rate: 1_980 },
+  { id: 'in3', title: 'GELF TCP (apps)', type: 'GELF TCP', port: 12201, node: 'sgp-vm-03', state: 'RUNNING', rate: 560 },
+  { id: 'in4', title: 'Syslog UDP', type: 'Syslog UDP', port: 514, node: 'sgp-vm-04', state: 'RUNNING', rate: 1_310 },
+  { id: 'in5', title: 'Beats (filebeat, winlogbeat)', type: 'Beats', port: 5044, node: 'sgp-vm-04', state: 'RUNNING', rate: 1_720 },
+  { id: 'in6', title: 'CEF UDP (FortiGate)', type: 'CEF UDP', port: 5555, node: 'sgp-vm-04', state: 'FAILED', rate: 0, detail: 'bind: address already in use (port 5555)' },
+]
+
+export interface IndexSet {
+  id: string
+  title: string
+  prefix: string
+  rotation: string
+  retention: string
+  indices: number
+  sizeBytes: number
+  shards: number
+  replicas: number
+  streams: string[]
+}
+
+export const INDEX_SETS: IndexSet[] = [
+  { id: 'is1', title: 'Default index set', prefix: 'graylog', rotation: 'Daily (P1D)', retention: 'Delete, keep 30', indices: 30, sizeBytes: 412e9, shards: 4, replicas: 1, streams: ['All messages', 'Nginx access'] },
+  { id: 'is2', title: 'Security events', prefix: 'security', rotation: 'Size, 20 GB', retention: 'Delete, keep 90', indices: 61, sizeBytes: 1.18e12, shards: 2, replicas: 1, streams: ['Windows Security · failed logons (4625)', 'CrowdSec decisions'] },
+  { id: 'is3', title: 'Errors', prefix: 'errors', rotation: 'Daily (P1D)', retention: 'Delete, keep 14', indices: 14, sizeBytes: 21e9, shards: 1, replicas: 1, streams: ['Production · errors'] },
+  { id: 'is4', title: 'Kubernetes', prefix: 'k8s', rotation: 'Daily (P1D)', retention: 'Close, keep 7 open', indices: 7, sizeBytes: 96e9, shards: 2, replicas: 0, streams: ['Kubernetes events'] },
+]
+
+/** What Graylog reports about its search cluster (/api/system/indexer/cluster/health). */
+export const GRAYLOG_INDEXER = { cluster: 'es-logs', host: 'sgp-vm-02', status: 'yellow' as const, unassigned: 4, diskUsed: 0.78, watermarkLow: 0.85 }
 
 export const GRAYLOG_STREAMS = [
   { id: '000000000000000000000001', title: 'All messages', rate: 8_400 },
@@ -404,3 +561,54 @@ export const BLACKBOX = {
   domainExpiry: { id: 'domain.expiry', promql: 'domain_expiry_days', help: 'domain_exporter: days until the registration expires.', mockInstant: () => DOMAINS.map((d) => s({ domain: d.domain }, d.days)) },
   domainProbe: { id: 'domain.probe', promql: 'domain_probe_success', help: '0 when the WHOIS lookup failed.', mockInstant: () => DOMAINS.map((d) => s({ domain: d.domain }, d.ok)) },
 } satisfies Record<string, PromQuery>
+
+// ------------------------------------------------------------------------------------------------------------------
+// Prometheus itself: TSDB head and cardinality (Status › TSDB status).
+
+export const tsdbMock = (): TsdbStatus => ({
+  headStats: { numSeries: 1_842_310, numLabelPairs: 91_420, chunkCount: 3_910_550, minTime: nowSeconds() * 1000 - 2 * 3_600_000, maxTime: nowSeconds() * 1000 },
+  seriesCountByMetricName: [
+    { name: 'http_server_requests_seconds_bucket', value: 412_800 },
+    { name: 'nginx_ingress_controller_request_duration_seconds_bucket', value: 186_400 },
+    { name: 'kube_pod_container_status_waiting_reason', value: 96_200 },
+    { name: 'node_systemd_unit_state', value: 74_100 },
+    { name: 'container_memory_working_set_bytes', value: 61_900 },
+    { name: 'pg_stat_statements_calls', value: 48_300 },
+    { name: 'windows_service_state', value: 31_700 },
+    { name: 'node_cpu_seconds_total', value: 24_800 },
+    { name: 'kafka_consumergroup_lag', value: 12_100 },
+    { name: 'probe_http_duration_seconds', value: 9_600 },
+  ],
+  labelValueCountByLabelName: [
+    { name: 'uri', value: 38_210 },
+    { name: 'queryid', value: 16_540 },
+    { name: 'pod', value: 4_920 },
+    { name: 'container_id', value: 4_870 },
+    { name: 'name', value: 3_310 },
+    { name: 'path', value: 1_840 },
+    { name: 'instance', value: 412 },
+    { name: 'le', value: 31 },
+  ],
+  memoryInBytesByLabelName: [
+    { name: 'uri', value: 61e6 },
+    { name: 'queryid', value: 22e6 },
+    { name: 'container_id', value: 18e6 },
+    { name: 'pod', value: 12e6 },
+    { name: 'name', value: 6e6 },
+    { name: 'instance', value: 2.1e6 },
+  ],
+  seriesCountByLabelValuePair: [
+    { name: 'job=kubernetes-pods', value: 702_400 },
+    { name: 'job=node', value: 318_900 },
+    { name: 'namespace=checkout', value: 201_300 },
+    { name: 'job=postgres', value: 96_800 },
+    { name: 'job=windows', value: 58_200 },
+  ],
+})
+
+export const HEAD_SERIES: PromQuery = {
+  id: 'prom.headSeries',
+  promql: 'prometheus_tsdb_head_series',
+  help: 'Series in the head block. A steady climb means a label keeps getting new values.',
+  mockRange: (n: number) => [climbing({ job: 'prometheus' }, 77, n, 1_520_000, 1_842_310)],
+}

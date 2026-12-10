@@ -66,8 +66,8 @@ export function ChartFrame({
   return (
     <figure className="flex w-full flex-col gap-3">
       {(
-        <div className="flex items-start justify-between gap-3">
-          <figcaption className="flex flex-col">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <figcaption className="flex min-w-0 flex-col">
             {title && <span className="text-sm font-semibold text-foreground">{title}</span>}
             {description && <span className="text-xs text-muted">{description}</span>}
           </figcaption>
