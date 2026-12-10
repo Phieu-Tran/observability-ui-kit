@@ -1,4 +1,7 @@
 import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 // The usage guide (.claude/skills/ui-kit) is generated from the code. It must be current, and every
@@ -6,5 +9,22 @@ import { describe, expect, it } from 'vitest'
 describe('usage guide', () => {
   it('is up to date with the components (npm run usage:build)', () => {
     expect(() => execFileSync(process.execPath, ['scripts/build-usage.mjs', '--check'], { stdio: 'pipe' })).not.toThrow()
+  })
+})
+
+// kit:add copies a block with every kit folder it needs; a dry run shows the plan without writing.
+describe('kit:add', () => {
+  it('resolves a block to all the kit folders it imports', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'kit-add-'))
+    try {
+      writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 't', dependencies: { react: '*', '@heroui/react': '*' } }))
+      const out = execFileSync(process.execPath, ['scripts/kit-add.mjs', 'stats-row', '--to', dir, '--dry-run'], { encoding: 'utf8' })
+      for (const folder of ['blocks/stats-row', 'composites/shape', 'composites/sparkline', 'composites/trending', 'composites/_chart']) expect(out).toContain(folder)
+      expect(out).toContain('npm i')
+      expect(out).toContain('recharts@')
+      expect(out).not.toContain('doc.tsx')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 })

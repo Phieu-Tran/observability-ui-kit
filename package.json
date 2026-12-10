@@ -13,7 +13,8 @@
     "docs:sync": "node scripts/extract-heroui-docs.mjs",
     "e2e": "playwright test",
     "usage:build": "node scripts/build-usage.mjs",
-    "usage:check": "node scripts/build-usage.mjs --check"
+    "usage:check": "node scripts/build-usage.mjs --check",
+    "kit:add": "node scripts/kit-add.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

@@ -5,6 +5,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 ## Unreleased
 
 ### Added
+- `npm run kit:add -- <slug...> --to <project>`: copies blocks and components into another project with every kit folder they need, writes `kit.css` (chart palette) and `KIT.md` (source commit), and prints the packages to install. Checked on a fresh Vite project (strict TypeScript, renders without errors).
 - Layer 3 blocks (`src/blocks`), first 14: SidebarLayout, Navbar, Footer, PageHeader, CommandPalette, UserMenu / NotificationMenu, StatsRow, ChartCard, DataTable, FilterBar, ActivityFeed, TaskList, KanbanBoard, EmptyBlock. Each has a page under `/kit/blocks`, tests, and a generated entry in `references/blocks.md`. The app now uses them: AppLayout and SiteLayout are blocks filled with app data, the dashboards, Users, Profile and Tasks (new List view) are assembled from them.
 - Blocks, forms and commerce: SettingsSection, FormLayout, Wizard, AuthLayout, CommentBox, PricingTable, PlanUsage, Invoice, CartSummary / PaymentMethod. Settings, Checkout, Onboarding, the auth pages, Billing, Invoice, Pricing, Incidents and Chat use them.
 - Blocks, content, marketing and notices: ProfileHeader, UserCard / UserGrid, Gallery, FAQ, Changelog, ChatThread (+ ConversationList), MailList, SearchResults, Hero / LogoCloud / FeatureGrid / Testimonials / CallToAction, CookieBanner / TrialBanner, OnboardingChecklist. All 34 planned blocks are built.

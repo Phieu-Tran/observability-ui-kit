@@ -6,6 +6,8 @@ composed from the kit. **`/kit`** is the component reference.
 
 ## Using, adopting and updating the kit
 
+To build another project with it: `npm run kit:add -- sidebar-layout data-table --to ../my-app` copies those pieces and everything they need into `../my-app/src/ui/` and tells you what to install (`npm run kit:add -- --list` shows all pieces).
+
 The guide lives outside the app, as a Claude skill and plain Markdown, readable by people and AI tools alike:
 
 - [`.claude/skills/ui-kit/SKILL.md`](.claude/skills/ui-kit/SKILL.md): layers and how to choose

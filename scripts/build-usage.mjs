@@ -117,6 +117,15 @@ const entry = (r, kind) =>
     '',
   ].filter((l) => l !== null)
 
+/** Short contents list: GitHub-style anchors for each group, names inline. Long reference files need one. */
+const anchor = (t) => t.toLowerCase().replace(/[^a-z0-9 -]/g, '').trim().replace(/\s+/g, '-')
+const contents = (rows, groups) => [
+  '## Contents',
+  '',
+  ...groups.filter((g) => rows.some((r) => r.group === g)).map((g) => `- [${g}](#${anchor(g)}): ${rows.filter((r) => r.group === g).map((r) => r.name).sort().join(', ')}`),
+  '',
+]
+
 const section = (rows, groups, kind) =>
   groups.flatMap((g) => {
     const list = rows.filter((r) => r.group === g).sort((a, b) => a.name.localeCompare(b.name))
@@ -131,6 +140,7 @@ const componentsMd = [
   '',
   `${compRows.length} layer-2 components. For each: what it is for, when to use it, when not (and what to use instead), what it needs, which blocks build on it, and where the demo app uses it (copy from there).`,
   '',
+  ...contents(compRows, ['Layout', 'Data display', 'Charts', 'Inputs & feedback', 'Observability']),
   '## Technology map',
   '',
   'Which components a package upgrade or replacement touches (every component also uses `@heroui/react` and React). Blocks reach these packages only through components. See references/upgrade.md.',
@@ -146,8 +156,9 @@ const blocksMd = [
   header,
   '# Block reference',
   '',
-  `${blockRows.length} layer-3 blocks: page sections composed from HeroUI and kit components. A block takes its data through props and reports actions through callbacks; it never fetches, routes or reads app state, so it can be copied into another project as is. Start a new page from the closest page in references/recipes.md, then assemble it from these.`,
+  `${blockRows.length} layer-3 blocks: page sections composed from HeroUI and kit components. A block takes its data through props and reports actions through callbacks; it never fetches, routes or reads app state, so it can be copied into another project as is. Start a new page from the closest page in references/recipes.md, then assemble it from these. To use blocks in another project, run \`npm run kit:add -- <slug...> --to <project>\` in the kit (see references/adopt.md).`,
   '',
+  ...contents(blockRows, ['Page frame', 'Data', 'Forms', 'Commerce', 'Content', 'Marketing', 'Notices']),
   ...section(blockRows, ['Page frame', 'Data', 'Forms', 'Commerce', 'Content', 'Marketing', 'Notices'], 'block'),
 ].join('\n')
 

@@ -3,6 +3,14 @@
 
 61 layer-2 components. For each: what it is for, when to use it, when not (and what to use instead), what it needs, which blocks build on it, and where the demo app uses it (copy from there).
 
+## Contents
+
+- [Layout](#layout): AppShell, FloatButton / BackTop, Masonry, MockupBrowser / Affix, ScrollSpy, SideNav, Splitter, Stack / Grid, ThemeSwitcher
+- [Data display](#data-display): Carousel, ChatMessage, DescriptionList, EventCalendar, FileIcon, Image + Lightbox, List, Result, Ribbon, Shape, Signal, Statistic, StatusDot, Steps, Timeline, Trending
+- [Charts](#charts): BarChart, ChartLegend, DonutChart, LineChart / AreaChart, RadialGauge, Sparkline, UptimeBar
+- [Inputs & feedback](#inputs-feedback): Banner, Cascader, CodeBlock, DateRangeFilter, Dropzone / Upload, Mentions, PasswordStrength, PhoneInput, Popconfirm, Rating, SortableList, SwitchIcon, TextShimmer, TimePicker, Tour, Transfer, Tree, TreeSelect
+- [Observability](#observability): AlertList / AlertRuleForm, IncidentTimeline, LatencyHeatmap, LogViewer, MetricCard, QueryBar, ServiceHealthList, SpanDetail, TimeRangePicker, TimeSeriesChart, TraceWaterfall
+
 ## Technology map
 
 Which components a package upgrade or replacement touches (every component also uses `@heroui/react` and React). Blocks reach these packages only through components. See references/upgrade.md.

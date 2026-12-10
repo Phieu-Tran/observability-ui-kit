@@ -1,44 +1,46 @@
 # Bringing the kit into another project
 
-The kit is **copy-in source**, like shadcn/ui: there is no npm package. You own the copied files and change them freely. That keeps you off version lock-in, at the cost of pulling fixes by hand (see "Staying up to date").
+The kit is **copy-in source**, like shadcn/ui: there is no npm package. You own the copied files and change them freely. That keeps you off version lock-in, at the cost of pulling fixes on purpose (see "Staying up to date").
 
 ## 1. Check the fit first
 
 The target project needs React 19, Tailwind CSS v4 and HeroUI v3 (`@heroui/react` + `@heroui/styles`). If it is on HeroUI v2, Tailwind v3 or another design system, take the ideas, not the files.
 
-## 2. Install what the pieces need
+## 2. Pick the pieces
 
-Always: `npm i @heroui/react @heroui/styles @gravity-ui/icons tailwind-variants`
-Only if you take them:
-- charts (LineChart, BarChart, DonutChart, Sparkline, RadialGauge, TimeSeriesChart): `recharts`
-- dates and times (DateRangeFilter, TimePicker, EventCalendar): `@internationalized/date`
+Decide from the job, not the widget: references/recipes.md (feature → page → blocks), then blocks.md and components.md for "use when / don't use when". Start with the frame (SidebarLayout + CommandPalette + header menus + PageHeader for an app, Navbar + Footer for a site), then the sections.
 
-Each entry in `components.md` lists its **Needs**: npm packages and other kit folders.
+## 3. Copy them with kit:add
 
-## 3. CSS once
+Run this **in the kit repo** (it resolves every kit folder the pieces need, transitively):
 
-In the app's global CSS, after `@import "tailwindcss"; @import "@heroui/styles";`, copy from `src/styles/globals.css`:
-- the `--chart-1..8` palette (light and dark blocks): required by every chart and by Shape / FileIcon slots;
-- the `text-shimmer` and `chart-*` keyframes with their reduced-motion block, if you use TextShimmer;
-- the font setup is optional (the kit looks fine with any sans font).
+```bash
+npm run kit:add -- --list                                   # everything that can be added
+npm run kit:add -- sidebar-layout command-palette header-menus page-header data-table --to ../my-app
+npm run kit:add -- stats-row --to ../my-app --dry-run       # show the plan only
+```
 
-## 4. Copy the folders
+It copies into `<project>/src/ui/` (change with `--base`), keeping the kit layout: `src/ui/blocks/…`, `src/ui/composites/…`, `src/ui/domains/…`. Demos (`doc.tsx`) and tests stay in the kit. Existing files are kept unless you pass `--force`. It also writes:
+- `src/ui/kit.css`: the `--chart-1..8` palette (light and dark) and the kit animations;
+- `src/ui/KIT.md`: which folders came from which kit commit, for later updates.
 
-Copy `src/composites/<slug>/component.tsx` (the `doc.tsx` is optional, it is the showcase page) plus every kit folder listed under **Needs**, keeping the same relative layout:
-- `src/composites/_chart/` for any chart,
-- `src/composites/_field/` for Cascader and TreeSelect,
-- `src/composites/tree/` for TreeSelect, `chart-legend/` for line and bar charts, and so on.
+Then follow what it prints:
+1. `npm i …` for the packages the copied files import (only the missing ones are listed).
+2. In the global CSS, after `@import "tailwindcss";` and `@import "@heroui/styles";`, add `@import "./ui/kit.css";` (path relative to that CSS file).
+3. Import from `src/ui/<folder>/component` (or through your `@/` alias).
 
-Domain packs (`src/domains/observability/*`) and blocks (`src/blocks/*`) import from `src/composites`, so keep the trees side by side, e.g. `ui/composites/…`, `ui/domains/…`, `ui/blocks/…`. Blocks name the components they need under **Needs** in blocks.md; a block never imports app code, so it works as soon as those folders are there.
+Checked on a fresh Vite + React project: the copied files compile with `strict` TypeScript and render with no console errors.
 
-Fastest route for a new app: copy `src/blocks/sidebar-layout` (+ app-shell, side-nav), `command-palette`, `header-menus` and `page-header`, then fill them the way `src/app/layout/AppLayout.tsx` does.
+## 4. Use it
 
-## 5. Use it
+Copy the usage from the demo page listed under **Used in the app**: it shows real props, state and empty states. For an app frame, `src/app/layout/AppLayout.tsx` shows how SidebarLayout, CommandPalette and the header menus are filled with an app's nav, search index and account actions. Check light and dark, the keyboard path, and a phone width.
 
-Import from where you placed it. Then copy the usage from the demo page listed under **Used in the app**: it shows real props, state and empty states. Check light and dark, the keyboard path, and a phone width.
+## By hand (no Node in the kit checkout)
+
+Copy `src/<folder>/component.tsx` (and any other non-demo `.ts`/`.tsx` in the folder) plus every kit folder listed under **Needs**, keeping the same relative layout (`blocks/`, `composites/`, `domains/` side by side; `composites/_chart` for charts, `_field` for Cascader and TreeSelect). Copy the palette and keyframes from `src/styles/globals.css` (from "Categorical chart palette" to the end).
 
 ## Staying up to date
 
-- Note in the target repo which kit commit you copied from (e.g. a comment in the folder's README).
-- To update, diff that kit folder between your commit and the new one (`git diff <old>..<new> -- src/composites/<slug>`) and apply what you want.
-- Bug fixes are listed in the kit's git log; read the messages of commits touching the folders you copied.
+- `src/ui/KIT.md` in the target records the kit commit the files came from.
+- To update, diff the kit folders between that commit and a newer one (`git diff <old>..<new> -- src/blocks/data-table` in the kit), and apply what you want; or re-run `kit:add … --force` for folders you never changed.
+- `CHANGELOG.md` in the kit lists changes per version; "Breaking" lines mean props changed.

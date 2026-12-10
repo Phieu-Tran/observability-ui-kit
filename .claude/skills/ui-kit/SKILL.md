@@ -24,6 +24,10 @@ A general-purpose UI kit built **only** from HeroUI v3 with its default theme. O
 4. Build a page top-down: a frame block (SidebarLayout or Navbar + Footer), then section blocks (PageHeader, StatsRow, ChartCard, DataTable…), then components and primitives inside them. Prefer, in this order: an existing block → a HeroUI primitive → a kit component → composing two → something new (see [references/extend.md](references/extend.md)). Do not build new when a prop on an existing piece would do.
 5. Copy the working usage from the page listed under **Used in the app**, not from memory.
 
+### Building another project with the kit
+
+The kit is copy-in source. From the kit repo, `npm run kit:add -- <slug...> --to <project>` copies the blocks and components you name plus every kit folder they need into `<project>/src/ui/`, writes `kit.css` (chart palette) and `KIT.md` (source commit), and prints the `npm i` line. Details and the manual route: [references/adopt.md](references/adopt.md).
+
 ### Should I use the kit at all?
 
 Yes when: the product is React 19 + Tailwind v4, you accept HeroUI's default look, and you want accessible, tested pieces.
@@ -43,11 +47,11 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.
 - [references/components.md](references/components.md): every kit component, generated from the code: use / don't use / instead / deps / which blocks use it / where used. Regenerate both with `npm run usage:build`.
 - [references/recipes.md](references/recipes.md): features and pages → which pieces to use.
-- [references/adopt.md](references/adopt.md): bringing kit pieces into another project (copy vs import, dependencies, CSS).
+- [references/adopt.md](references/adopt.md): bringing kit pieces into another project with `kit:add` (dependencies, CSS, staying up to date).
 - [references/extend.md](references/extend.md): adding or changing a component, keeping docs and tests in sync, when NOT to add one.
 - [references/upgrade.md](references/upgrade.md): upgrading HeroUI and other packages, improving a component, replacing a technology (charts, icons). The Technology map in components.md shows what each package touches.
 - `CHANGELOG.md` (repo root): what changed in the kit, per version.
 
 ## Commands
 
-`npm run dev` (app at `/`, component library at `/kit`) · `npm test` · `npm run e2e` · `npm run build` · `npm run usage:build` / `usage:check`
+`npm run dev` (app at `/`, component library at `/kit`) · `npm test` · `npm run e2e` · `npm run build` · `npm run usage:build` / `usage:check` · `npm run kit:add -- --list`
