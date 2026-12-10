@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, ScrollShadow, SearchField, Separator, TextArea, TextField, Tooltip, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, TextArea, TextField, Tooltip, toast } from '@heroui/react'
 import { Archive, ArrowShapeTurnUpLeft, Envelope, PencilToSquare, Star, StarFill, TrashBin } from '@gravity-ui/icons'
 import { Result } from '../../composites/result/component'
 import { Splitter } from '../../composites/splitter/component'
 import { SwitchIcon } from '../../composites/switch-icon/component'
+import { MailList } from '../../blocks/mail-list/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { relative } from '../data/seed'
 import { mails as seed, type Mail } from '../data/workspace'
@@ -132,54 +133,16 @@ export function Inbox() {
             aria-label="Resize message list"
             className={wide ? 'h-[560px]' : 'h-[900px]'}
           >
-            <div className="flex h-full min-w-0 flex-col">
-              <div className="p-3">
-                <SearchField aria-label="Search mail" value={q} onChange={setQ}>
-                  <SearchField.Group>
-                    <SearchField.SearchIcon />
-                    <SearchField.Input placeholder="Search mail" />
-                    <SearchField.ClearButton />
-                  </SearchField.Group>
-                </SearchField>
-              </div>
-              <Separator />
-              <ScrollShadow className="min-h-0 flex-1 overflow-y-auto">
-                {shown.length === 0 ? (
-                  <p className="p-6 text-center text-sm text-muted">No messages</p>
-                ) : (
-                  <ListBox
-                    aria-label="Messages"
-                    selectionMode="single"
-                    disallowEmptySelection
-                    selectedKeys={openId ? [openId] : []}
-                    onSelectionChange={(k) => {
-                      const id = [...(k as Set<string>)][0]
-                      if (!id) return
-                      setOpenId(id)
-                      patch(id, { unread: false })
-                    }}
-                    className="p-2"
-                  >
-                    {shown.map((m) => (
-                      <ListBox.Item key={m.id} id={m.id} textValue={`${m.from}: ${m.subject}`} className="items-start gap-3 rounded-xl px-3 py-3 data-[selected=true]:bg-accent-soft">
-                          <Avatar size="sm">
-                            <Avatar.Fallback>{m.initials}</Avatar.Fallback>
-                          </Avatar>
-                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <span className="flex items-center justify-between gap-2">
-                              <span className={`truncate text-sm ${m.unread ? 'font-semibold' : ''}`}>{m.from}</span>
-                              <span className="shrink-0 text-xs text-muted">{relative(m.time)}</span>
-                            </span>
-                            <span className={`truncate text-sm ${m.unread ? 'font-medium' : ''}`}>{m.subject}</span>
-                            <span className="truncate text-xs text-muted">{m.preview}</span>
-                          </span>
-                          {m.unread && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" aria-label="Unread" />}
-                      </ListBox.Item>
-                    ))}
-                  </ListBox>
-                )}
-              </ScrollShadow>
-            </div>
+            <MailList
+              items={shown.map((m) => ({ id: m.id, from: m.from, initials: m.initials, subject: m.subject, preview: m.preview, time: relative(m.time), unread: m.unread }))}
+              selectedId={openId}
+              onSelect={(id) => {
+                setOpenId(id)
+                patch(id, { unread: false })
+              }}
+              search={{ value: q, onChange: setQ, placeholder: 'Search mail' }}
+              emptyText="No messages"
+            />
             <article className="flex h-full min-w-0 flex-col" aria-label="Message">
               {open ? (
                 <>

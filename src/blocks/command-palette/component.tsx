@@ -28,6 +28,8 @@ export interface CommandPaletteProps {
   /** Extra attributes for the trigger, e.g. a `data-tour` hook. */
   triggerAttributes?: Record<`data-${string}`, string>
   emptyText?: (query: string) => ReactNode
+  /** Adds "See all results for …" at the end while there is a query, e.g. to open a search page. */
+  onSeeAll?: (query: string) => void
 }
 
 // Fold accents and punctuation so "mai tran", "Mai Trần" and "mai-tran" all match.
@@ -50,6 +52,7 @@ export function CommandPalette({
   limit = 30,
   triggerAttributes,
   emptyText = (q) => <>Nothing matches “{q}”.</>,
+  onSeeAll,
 }: CommandPaletteProps) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
@@ -107,6 +110,12 @@ export function CommandPalette({
                 aria-label="Results"
                 className="max-h-96 overflow-auto"
                 onAction={(k) => {
+                  if (k === '__all' && onSeeAll) {
+                    const query = q
+                    close()
+                    onSeeAll(query)
+                    return
+                  }
                   const hit = items.find((i) => i.id === k)
                   if (!hit) return
                   close()
@@ -114,14 +123,23 @@ export function CommandPalette({
                 }}
                 renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText(q)}</p>}
               >
-                {results.map((i) => (
-                  <ListBox.Item key={i.id} id={i.id} textValue={i.label}>
-                    <div className="flex w-full items-center justify-between gap-3">
-                      <span>{i.label}</span>
-                      {i.hint && <span className="text-xs text-muted">{i.hint}</span>}
-                    </div>
-                  </ListBox.Item>
-                ))}
+                {[
+                  ...results.map((i) => (
+                    <ListBox.Item key={i.id} id={i.id} textValue={i.label}>
+                      <div className="flex w-full items-center justify-between gap-3">
+                        <span>{i.label}</span>
+                        {i.hint && <span className="text-xs text-muted">{i.hint}</span>}
+                      </div>
+                    </ListBox.Item>
+                  )),
+                  ...(onSeeAll && q.trim()
+                    ? [
+                        <ListBox.Item key="__all" id="__all" textValue={`See all results for ${q}`}>
+                          <span className="text-accent">See all results for “{q.trim()}”</span>
+                        </ListBox.Item>,
+                      ]
+                    : []),
+                ]}
               </ListBox>
             </Modal.Body>
           </Modal.Dialog>

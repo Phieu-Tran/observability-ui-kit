@@ -4,8 +4,7 @@ import { EllipsisVertical, LayoutCells, LayoutList, Picture } from '@gravity-ui/
 import { PHOTOS } from '../../composites/_demo/art'
 import { Dropzone, formatBytes, type UploadItem } from '../../composites/dropzone/component'
 import { FileIcon } from '../../composites/file-icon/component'
-import { Image, Lightbox } from '../../composites/image/component'
-import { Masonry } from '../../composites/masonry/component'
+import { Gallery } from '../../blocks/gallery/component'
 import { Statistic } from '../../composites/statistic/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { relative } from '../data/seed'
@@ -40,7 +39,6 @@ function RowMenu({ f, onDelete }: { f: FileItem; onDelete: () => void }) {
 export function Files() {
   const [list, setList] = useState(seed)
   const [view, setView] = useState('list')
-  const [preview, setPreview] = useState<number | null>(null)
   const [uploads, setUploads] = useState<UploadItem[]>([])
   const used = list.reduce((a, f) => a + (f.size ?? 0), 0)
   return (
@@ -109,18 +107,7 @@ export function Files() {
                 </Table.ScrollContainer>
               </Table>
             ) : view === 'gallery' ? (
-              <div className="flex flex-col gap-3">
-                <p className="text-sm text-muted">Design / Field trip · {PHOTOS.length} images. Select one to preview; ← / → to browse.</p>
-                <Masonry
-                  aria-label="Images"
-                  items={PHOTOS}
-                  getKey={(ph) => ph.id}
-                  columns={{ base: 2, md: 3, xl: 4 }}
-                  gap={12}
-                  render={(ph, i) => <Image src={ph.src} alt={ph.alt} ratio={`${ph.width} / ${ph.height}`} zoomOnHover onPress={() => setPreview(i)} caption={ph.alt} />}
-                />
-                <Lightbox items={PHOTOS.map((ph) => ({ src: ph.src, alt: ph.alt, caption: ph.alt, download: true }))} index={preview} onIndexChange={setPreview} />
-              </div>
+              <Gallery aria-label="Images" items={PHOTOS.map((ph) => ({ ...ph, caption: ph.alt }))} download header={`Design / Field trip · ${PHOTOS.length} images. Select one to preview; ← / → to browse.`} />
             ) : (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Files">
                 {list.map((f) => {

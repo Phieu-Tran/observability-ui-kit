@@ -91,5 +91,49 @@
   "cart-summary": {
     "use": "Checkout and cart pages: order summary with promo code, and choosing a saved payment method.",
     "avoid": "Collecting card numbers; send people to the payment provider's own form."
+  },
+  "profile-header": {
+    "use": "The top of a person's or a team's page: name as the h1, meta line, actions.",
+    "avoid": "Small person rows in lists; use UserCard or List."
+  },
+  "user-grid": {
+    "use": "Team pages and member directories where faces and presence matter.",
+    "alternative": "DataTable when people are managed (roles, status, bulk actions)."
+  },
+  "gallery": {
+    "use": "Albums, screenshots, product photos: several pictures to browse full screen.",
+    "alternative": "Image for one picture; Carousel for a few highlights."
+  },
+  "faq": {
+    "use": "Help and pricing pages: questions grouped by topic, with search when there are more than ~10.",
+    "avoid": "Long documentation; write docs pages with headings."
+  },
+  "changelog": {
+    "use": "Product release notes, newest first, linkable per version.",
+    "alternative": "ActivityFeed for who-did-what events; Timeline for milestones."
+  },
+  "chat-thread": {
+    "use": "Direct messages and channels: conversation list, thread, composer.",
+    "alternative": "CommentBox with ActivityFeed for comments on a record."
+  },
+  "mail-list": {
+    "use": "Message lists beside a reading pane: inbox, support tickets, notifications page.",
+    "alternative": "DataTable when the items have many columns to sort."
+  },
+  "search-results": {
+    "use": "A full search page with results of several kinds and filters by kind.",
+    "alternative": "CommandPalette for jumping somewhere quickly."
+  },
+  "marketing-sections": {
+    "use": "Landing pages, stacked in order: hero, logos, features, testimonials, call to action.",
+    "avoid": "Inside the signed-in app; use PageHeader and cards."
+  },
+  "notice-banners": {
+    "use": "Cookie consent on public pages; trial ending (bar) and trial ended (full page).",
+    "alternative": "Banner for other page-wide notices; Alert inside a card."
+  },
+  "onboarding-checklist": {
+    "use": "First-run setup steps on a dashboard, each with the button that does it.",
+    "alternative": "Wizard when the steps must happen in one sitting; Tour to explain the screen."
   }
 }

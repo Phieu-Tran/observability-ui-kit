@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, FieldError, Form, Input, Label, ListBox, Modal, Select, TextField, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
 import { LayoutColumns, ListUl, Plus } from '@gravity-ui/icons'
 import { KanbanBoard } from '../../blocks/kanban-board/component'
@@ -45,7 +46,9 @@ function CardBody({ t }: { t: Task }) {
 /** Tasks as a Kanban board (drag cards or use their menu) or as a grouped list; add tasks from a modal or the list's quick-add. */
 export function Tasks() {
   const [list, setList] = useState<Task[]>(seed)
-  const [view, setView] = useState<'board' | 'list'>('board')
+  const [params, setParams] = useSearchParams()
+  const view: 'board' | 'list' = params.get('view') === 'list' ? 'list' : 'board'
+  const setView = (v: 'board' | 'list') => setParams(v === 'list' ? { view: 'list' } : {}, { replace: true })
   const [adding, setAdding] = useState<TaskStatus | null>(null)
   const [priority, setPriority] = useState<string>('medium')
   const move = (id: string, to: TaskStatus) => setList((l) => l.map((t) => (t.id === id ? { ...t, status: to } : t)))

@@ -45,7 +45,7 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
     await page.waitForTimeout(500)
     const failed = await page.getByTestId('example-error').count()
     if (failed) errors.push(`${failed} example(s) failed to render`)
-    await page.screenshot({ path: `e2e/.screenshots/${key.replace(/[:/]/g, '_')}-${scheme}.png`, fullPage: false })
+    await page.screenshot({ path: `e2e/.screenshots/${key.replace(/[:/?]/g, '_')}-${scheme}.png`, fullPage: false })
     result[scheme] = { ok: errors.length === 0, errors, upstream: [...new Set(upstream)], network: network.length }
 
     if (scheme === 'light') {
@@ -58,6 +58,7 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
       result.axe = { violations: other.length, ids: other.map((v) => `${v.id} (${v.nodes.length})`), themeContrastNodes: contrast?.nodes.length ?? 0, details: other.flatMap((v) => v.nodes.slice(0, 3).map((n) => `${v.id}: ${n.target.join(' ')}`)) }
     }
   }
-  writeFileSync(`${OUT}/${key.replace(':', '__').replace(/\//g, '~')}.json`, JSON.stringify(result))
+  // '?' is not allowed in Windows file names; collect-quality turns %3F back into '?'.
+  writeFileSync(`${OUT}/${key.replace(':', '__').replace(/\//g, '~').replace(/\?/g, '%3F')}.json`, JSON.stringify(result))
   return result as { light: { errors: string[] }; dark: { errors: string[] }; axe: { violations: number; ids: string[] } }
 }

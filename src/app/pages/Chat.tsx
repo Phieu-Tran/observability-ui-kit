@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
-import { Avatar, Badge, Card, ListBox, ScrollShadow } from '@heroui/react'
-import { PaperPlane } from '@gravity-ui/icons'
-import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
+import { useState } from 'react'
+import { Avatar, Card } from '@heroui/react'
+import type { Reaction } from '../../composites/chat-message/component'
+import { ChatThread, ConversationList } from '../../blocks/chat-thread/component'
 import { renderMentions, type MentionOption } from '../../composites/mentions/component'
-import { CommentBox } from '../../blocks/comment-box/component'
-import { StatusDot } from '../../composites/status-dot/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { NOW, relative } from '../data/seed'
 import { chats as seed } from '../data/workspace'
@@ -37,11 +35,8 @@ export function Chat() {
         : rs.map((x) => (x.emoji === emoji ? { ...x, mine: !x.mine, count: x.count + (x.mine ? -1 : 1) } : x)).filter((x) => x.count > 0)
       return { ...all, [key]: next }
     })
-  const end = useRef<HTMLDivElement>(null)
   const t = threads.find((x) => x.id === active)!
-  useEffect(() => {
-    end.current?.scrollIntoView({ block: 'end' })
-  }, [active, t.messages.length])
+  const lastMine = [...t.messages].reverse().find((x) => x.mine)
 
   const send = () => {
     const text = draft.trim()
@@ -55,93 +50,35 @@ export function Chat() {
       <PageHeader pretitle="Workspace" title="Chat" />
       <Card className="overflow-hidden p-0">
         <div className="grid h-[600px] md:grid-cols-[18rem_1fr]">
-          <ListBox
-            aria-label="Conversations"
-            selectionMode="single"
-            disallowEmptySelection
-            selectedKeys={[active]}
-            onSelectionChange={(k) => {
-              const id = [...(k as Set<string>)][0]
-              if (id) setActive(id)
-            }}
-            className="hidden flex-col overflow-y-auto border-e border-separator p-2 md:flex"
-          >
-            {threads.map((c) => {
+          <ConversationList
+            className="hidden border-e border-separator md:flex"
+            activeId={active}
+            onSelect={setActive}
+            items={threads.map((c) => {
               const last = c.messages[c.messages.length - 1]
-              return (
-                <ListBox.Item key={c.id} id={c.id} textValue={c.name} className="gap-3 rounded-xl px-3 py-3 data-[selected=true]:bg-accent-soft">
-                    <Badge.Anchor>
-                      <Avatar size="sm">
-                        <Avatar.Fallback>{c.initials}</Avatar.Fallback>
-                      </Avatar>
-                      {c.online && <Badge color="success" placement="bottom-right" size="sm" />}
-                    </Badge.Anchor>
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="flex justify-between gap-2 text-sm font-medium">
-                        {c.name}
-                        <span className="text-xs font-normal text-muted">{relative(last.time)}</span>
-                      </span>
-                      <span className="truncate text-xs text-muted">{last.text}</span>
-                    </span>
-                </ListBox.Item>
-              )
+              return { id: c.id, name: c.name, initials: c.initials, online: c.online, preview: last.text, time: relative(last.time) }
             })}
-          </ListBox>
-          <section className="flex min-h-0 flex-col" aria-label={`Conversation with ${t.name}`}>
-            <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
-              <Avatar size="sm">
-                <Avatar.Fallback>{t.initials}</Avatar.Fallback>
-              </Avatar>
-              <div className="flex flex-col">
-                <span className="text-sm font-medium">{t.name}</span>
-                <StatusDot status={t.online ? 'online' : 'offline'} size="sm" />
-              </div>
-            </header>
-            <ScrollShadow className="flex-1 overflow-y-auto p-4">
-              <ol className="flex flex-col gap-3" aria-live="polite" aria-label={`Messages with ${t.name}`}>
-                <ChatDivider>Today</ChatDivider>
-                {t.messages.map((m, i) => {
-                  const prev = t.messages[i - 1]
-                  const lastMine = [...t.messages].reverse().find((x) => x.mine)
-                  const key = `${t.id}:${m.id}`
-                  return (
-                    <ChatMessage
-                      key={m.id}
-                      author={m.mine ? me : { name: t.name, initials: t.initials }}
-                      mine={m.mine}
-                      time={m.time}
-                      grouped={Boolean(prev && prev.mine === m.mine)}
-                      status={m.mine ? (m === lastMine ? (t.online ? 'delivered' : 'sent') : 'read') : undefined}
-                      reactions={reactions[key] ?? []}
-                      onReact={(e) => react(key, e)}
-                    >
-                      {renderMentions(m.text, PEOPLE, m.mine ? { className: 'font-semibold underline decoration-1 underline-offset-2' } : {})}
-                    </ChatMessage>
-                  )
-                })}
-                {t.online && !t.messages[t.messages.length - 1]?.mine && (
-                  <li>
-                    <ChatTyping name={t.name.split(' ')[0]} />
-                  </li>
-                )}
-              </ol>
-              <div ref={end} />
-            </ScrollShadow>
-            <CommentBox
-              className="border-t border-separator p-3"
-              aria-label="Message"
-              mentionOptions={PEOPLE}
-              value={draft}
-              onChange={setDraft}
-              rows={1}
-              placement="top"
-              placeholder={`Message ${t.name}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
-              submitOnEnter
-              submitLabel="Send"
-              submitIcon={<PaperPlane />}
-              onSubmit={send}
-            />
-          </section>
+          />
+          <ChatThread
+            title={t.name}
+            initials={t.initials}
+            online={t.online}
+            me={me}
+            messages={t.messages.map((m) => ({
+              id: m.id,
+              mine: m.mine,
+              time: m.time,
+              status: m.mine ? (m === lastMine ? (t.online ? 'delivered' : 'sent') : 'read') : undefined,
+              body: renderMentions(m.text, PEOPLE, m.mine ? { className: 'font-semibold underline decoration-1 underline-offset-2' } : {}),
+            }))}
+            reactions={Object.fromEntries(t.messages.map((m) => [m.id, reactions[`${t.id}:${m.id}`] ?? []]))}
+            onReact={(id, e) => react(`${t.id}:${id}`, e)}
+            typing={t.online && !t.messages[t.messages.length - 1]?.mine ? t.name.split(' ')[0] : undefined}
+            mentionOptions={PEOPLE}
+            draft={draft}
+            onDraftChange={setDraft}
+            onSend={send}
+          />
         </div>
       </Card>
     </AppLayout>

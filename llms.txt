@@ -15,24 +15,35 @@
 - [ActivityFeed](src/blocks/activity-feed/component.tsx): Who did what and when: audit log, profile activity, project history.
 - [AuthLayout](src/blocks/auth-layout/component.tsx): Sign in, sign up, password reset and two-step verification pages.
 - [CartSummary / PaymentMethod](src/blocks/cart-summary/component.tsx): Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
+- [Changelog](src/blocks/changelog/component.tsx): Product release notes, newest first, linkable per version.
 - [ChartCard](src/blocks/chart-card/component.tsx): Any chart on a dashboard: title, period, metric switch, the chart and a takeaway.
+- [ChatThread](src/blocks/chat-thread/component.tsx): Direct messages and channels: conversation list, thread, composer.
 - [CommandPalette](src/blocks/command-palette/component.tsx): Global search in an app header when there are more than ~15 destinations or many records to jump to.
 - [CommentBox](src/blocks/comment-box/component.tsx): Comments, incident updates and chat messages, with @mentions.
+- [CookieBanner / TrialEndedBanner](src/blocks/notice-banners/component.tsx): Cookie consent on public pages; trial ending (bar) and trial ended (full page).
 - [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
+- [FAQ](src/blocks/faq/component.tsx): Help and pricing pages: questions grouped by topic, with search when there are more than ~10.
 - [FilterBar](src/blocks/filter-bar/component.tsx): Above a table or list: status with counts, search, 1–3 dropdown filters.
 - [Footer](src/blocks/footer/component.tsx): Public pages: link columns, legal and copyright.
 - [FormLayout](src/blocks/form-layout/component.tsx): Create or edit one record on its own page or panel: sections of fields, form-level error, Cancel / Save.
+- [Gallery](src/blocks/gallery/component.tsx): Albums, screenshots, product photos: several pictures to browse full screen.
+- [Hero / FeatureGrid / Testimonials / CTA](src/blocks/marketing-sections/component.tsx): Landing pages, stacked in order: hero, logos, features, testimonials, call to action.
 - [Invoice](src/blocks/invoice/component.tsx): Viewing and printing one invoice or receipt.
 - [KanbanBoard](src/blocks/kanban-board/component.tsx): Work that moves through stages: tasks, deals, hiring pipelines.
+- [MailList](src/blocks/mail-list/component.tsx): Message lists beside a reading pane: inbox, support tickets, notifications page.
 - [Navbar](src/blocks/navbar/component.tsx): Public pages (marketing, docs, status): brand, 3–6 links, sign in and the main call to action.
+- [OnboardingChecklist](src/blocks/onboarding-checklist/component.tsx): First-run setup steps on a dashboard, each with the button that does it.
 - [PageHeader](src/blocks/page-header/component.tsx): The top of every page: h1, one-line description, the page's main actions; tabs or filters under it.
 - [PlanUsage](src/blocks/plan-usage/component.tsx): The top of a billing page: current plan, next invoice, usage against limits.
 - [PricingTable](src/blocks/pricing-table/component.tsx): Marketing pricing pages and the in-app plan picker.
+- [ProfileHeader](src/blocks/profile-header/component.tsx): The top of a person's or a team's page: name as the h1, meta line, actions.
+- [SearchResults](src/blocks/search-results/component.tsx): A full search page with results of several kinds and filters by kind.
 - [SettingsSection](src/blocks/settings-section/component.tsx): Settings pages: each group of related settings with what it affects, its fields and Save.
 - [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
 - [StatsRow](src/blocks/stats-row/component.tsx): 3–5 headline numbers at the top of a dashboard, with change against a period.
 - [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board.
+- [UserCard / UserGrid](src/blocks/user-grid/component.tsx): Team pages and member directories where faces and presence matter.
 - [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
 

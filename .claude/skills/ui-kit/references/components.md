@@ -28,7 +28,7 @@ Application frame with sidebar, header, content and footer. The sidebar folds to
 - **Built from:** Drawer, ScrollShadow, Button, tailwind-variants
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 15 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
 
 ### FloatButton / BackTop
 
@@ -54,6 +54,7 @@ Items of different heights packed into columns, each going to the shortest one. 
 - **Replaces:** AntD Masonry, Pinterest-style grids
 - **Built from:** ResizeObserver, any content (Card, Image)
 - **Needs:** only HeroUI
+- **Used by blocks:** Gallery
 - **Used in the app:** `src/app/pages/Files.tsx` (/files)
 
 ### MockupBrowser / Affix
@@ -80,6 +81,7 @@ MockupBrowser frames a screenshot or live preview in a browser window. Affix sti
 - **Replaces:** AntD Anchor, Tabler docs "On this page", Bootstrap scrollspy
 - **Built from:** semantic tokens, native anchors
 - **Needs:** only HeroUI
+- **Used by blocks:** Changelog, FAQ
 - **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### SideNav
@@ -94,7 +96,7 @@ Multi-level sidebar menu with sections, icons, badges, an active item and a fold
 - **Built from:** Link, Disclosure, Button, Chip, Tooltip
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 15 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
 
 ### Splitter
 
@@ -133,7 +135,7 @@ Switch between HeroUI’s light and dark default theme or follow the OS. The cho
 - **Replaces:** AntD ConfigProvider (theme algorithm), Tabler color modes
 - **Built from:** useTheme, ToggleButtonGroup, Dropdown, Button, Tooltip
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor), `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 19 more pages
+- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor), `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 20 more pages
 
 ## Data display
 
@@ -148,6 +150,7 @@ Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) wit
 - **Replaces:** AntD Carousel, Tabler carousel
 - **Built from:** Button, CSS scroll-snap, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`
+- **Used by blocks:** Hero / FeatureGrid / Testimonials / CTA
 - **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### ChatMessage
@@ -161,6 +164,7 @@ A chat message with avatar, bubble, time and delivery ticks; emoji reactions as 
 - **Replaces:** Tabler chat, Slack-style reactions, messenger delivery ticks
 - **Built from:** Avatar, ToggleButton, Popover, Button, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`
+- **Used by blocks:** ChatThread
 - **Used in the app:** `src/app/pages/Chat.tsx` (/chat)
 
 ### DescriptionList
@@ -214,6 +218,7 @@ An image with a HeroUI Skeleton while loading, a fallback on error, fixed ratios
 - **Replaces:** AntD Image, AntD Image.PreviewGroup, Tabler gallery / lightbox
 - **Built from:** Skeleton, Modal (full), Button, CloseButton, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`
+- **Used by blocks:** Gallery
 - **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Files.tsx` (/files)
 
 ### List
@@ -240,7 +245,8 @@ Full-width outcome block for success, failure, info, warning, and 403/404/500 pa
 - **Replaces:** AntD Result, Tabler error-404, Tabler error-500, Tabler error-maintenance
 - **Built from:** Button, Alert, semantic soft colors, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, *), `src/app/pages/Inbox.tsx` (/inbox), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding)
+- **Used by blocks:** CookieBanner / TrialEndedBanner
+- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/Inbox.tsx` (/inbox), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Ribbon
 
@@ -254,7 +260,7 @@ A ribbon that wraps over the edge of a card, with a fold underneath: "Most popul
 - **Built from:** semantic tokens, any card (Card)
 - **Needs:** only HeroUI
 - **Used by blocks:** PricingTable
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Shape
 
@@ -267,7 +273,7 @@ A tinted container for an icon, initials or a number: circle, rounded, square or
 - **Replaces:** Tabler avatar shapes, Tabler icon tiles, AntD Avatar shape
 - **Built from:** tailwind-variants, chart palette and semantic tokens
 - **Needs:** `tailwind-variants`
-- **Used by blocks:** EmptyBlock, StatsRow
+- **Used by blocks:** EmptyBlock, Hero / FeatureGrid / Testimonials / CTA, StatsRow
 - **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 1 more pages
 
 ### Signal
@@ -307,7 +313,7 @@ A colored dot with a label for live states: presence, job state, health. Running
 - **Replaces:** Tabler status, Tabler status dot, AntD Badge (status)
 - **Built from:** semantic tokens, tailwind-variants
 - **Needs:** `tailwind-variants`
-- **Used by blocks:** Invoice
+- **Used by blocks:** ChatThread, Invoice, UserCard / UserGrid
 - **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 6 more pages
 
 ### Steps
@@ -458,7 +464,8 @@ A one-line announcement across the page or a section: product news, cookie conse
 - **Replaces:** Tabler banner, Tabler cookie banner, Tabler trial ended, AntD Alert banner
 - **Built from:** CloseButton, Button, Link, semantic soft colors
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/obs/StatusPage.tsx` (/status)
+- **Used by blocks:** CookieBanner / TrialEndedBanner
+- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/obs/StatusPage.tsx` (/status), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
 
 ### Cascader
 
@@ -523,7 +530,7 @@ A text area that suggests people after "@" and inserts their name. It reports wh
 - **Replaces:** AntD Mentions, Tabler chat composer
 - **Built from:** TextField, TextArea, Label, Description, Avatar, overlay tokens
 - **Needs:** only HeroUI
-- **Used by blocks:** CommentBox
+- **Used by blocks:** ChatThread, CommentBox
 - **Used in the app:** `src/app/pages/Chat.tsx` (/chat), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id)
 
 ### PasswordStrength
@@ -708,7 +715,7 @@ An incident from detection to resolution: typed events with icons, who did what,
 - **Replaces:** PagerDuty incident timeline, incident.io timeline, postmortem timelines
 - **Built from:** Avatar, @gravity-ui/icons, semantic tokens
 - **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 15 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Files.tsx` (/files), and 16 more pages
 
 ### LatencyHeatmap
 

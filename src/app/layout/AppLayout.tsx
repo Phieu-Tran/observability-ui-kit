@@ -63,7 +63,7 @@ export function AppLayout({ crumbs, children }: { crumbs?: Crumb[]; children: Re
       sections={appNav}
       activeId={active?.id}
       breadcrumbs={crumbs?.map((c) => ({ label: c.label, href: c.to }))}
-      search={<CommandPalette title="Search Acme Console" placeholder="Logs, Mai Tran, checkout…" items={search.items} onSelect={(i) => navigate(search.to.get(i.id) ?? '/')} triggerAttributes={{ 'data-tour': 'search' }} />}
+      search={<CommandPalette title="Search Acme Console" placeholder="Logs, Mai Tran, checkout…" items={search.items} onSelect={(i) => navigate(search.to.get(i.id) ?? '/')} onSeeAll={(q) => navigate(`/search?q=${encodeURIComponent(q)}`)} triggerAttributes={{ 'data-tour': 'search' }} />}
       actions={
         <>
           <ThemeSwitcher variant="toggle" />

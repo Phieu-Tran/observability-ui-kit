@@ -23,7 +23,8 @@ import { Metrics } from './app/pages/obs/Metrics'
 import { ObsOverview } from './app/pages/obs/ObsOverview'
 import { StatusPage } from './app/pages/obs/StatusPage'
 import { TraceDetail, TraceList } from './app/pages/obs/Traces'
-import { MaintenancePage, NotFoundPage, ServerErrorPage } from './app/pages/ErrorPages'
+import { MaintenancePage, NotFoundPage, ServerErrorPage, TrialEndedPage } from './app/pages/ErrorPages'
+import { Search } from './app/pages/Search'
 import { Profile } from './app/pages/Profile'
 import { Settings } from './app/pages/Settings'
 import { Users } from './app/pages/Users'
@@ -95,6 +96,8 @@ export function AppRoutes() {
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/500" element={<ServerErrorPage />} />
       <Route path="/maintenance" element={<MaintenancePage />} />
+      <Route path="/trial-ended" element={<TrialEndedPage />} />
+      <Route path="/search" element={<Search />} />
 
       {/* Component library reference. */}
       <Route path="/kit" element={<Overview />} />

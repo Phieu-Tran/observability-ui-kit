@@ -1,8 +1,9 @@
-import { Accordion, Card, Chip } from '@heroui/react'
+import { Card } from '@heroui/react'
+import { Changelog as ChangelogBlock } from '../../blocks/changelog/component'
+import { Faq } from '../../blocks/faq/component'
 import { artwork } from '../../composites/_demo/art'
 import { Carousel } from '../../composites/carousel/component'
 import { Image } from '../../composites/image/component'
-import { ScrollSpy } from '../../composites/scroll-spy/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { AppLayout } from '../layout/AppLayout'
 
@@ -16,7 +17,6 @@ const RELEASES: { v: string; date: string; tag: Tag; summary: string; notes: str
   { v: '2.12.0', date: 'Oct 30, 2026', tag: 'feature', summary: 'Hosts and on-call.', notes: ['Hosts page with CPU, memory and disk per node', 'On-call rotation card on the dashboard', 'Invite teammates with a role and team'] },
   { v: '2.11.0', date: 'Oct 12, 2026', tag: 'feature', summary: 'The first public release of Acme Console.', notes: ['Dashboard, metrics, logs and traces', 'Alerts with email and Slack', 'Public status page'] },
 ]
-const TAG_COLOR: Record<Tag, 'default' | 'success' | 'warning' | 'accent'> = { upcoming: 'default', latest: 'success', fix: 'warning', feature: 'accent' }
 
 const HIGHLIGHTS = [
   { title: 'Time ranges everywhere', text: '15 minutes to 14 days, custom ranges and auto refresh on every page.', art: 1 },
@@ -32,7 +32,6 @@ const FAQ = [
   ['Which theme does the console use?', 'HeroUI v3’s default theme in light and dark, with an 8-color chart palette validated for color-vision deficiency.'],
 ]
 
-const slug = (v: string) => `v${v.replace(/\./g, '-')}`
 
 /** Product changelog: highlight carousel, one section per release, FAQ, and an "On this page" rail that follows the reader. */
 export function Changelog() {
@@ -51,60 +50,26 @@ export function Changelog() {
           </Card>
         ))}
       </Carousel>
-      <div className="grid gap-6 xl:grid-cols-[1fr_14rem]">
-        <div className="flex flex-col gap-4">
-          {RELEASES.map((r) => (
-            <section key={r.v} id={slug(r.v)} aria-labelledby={`${slug(r.v)}-h`} className="scroll-mt-24 outline-none">
+      <ChangelogBlock
+        rail
+        releases={RELEASES.map((r) => ({ version: r.v, date: r.date, kind: r.tag, summary: r.summary, notes: r.notes }))}
+        extra={[
+          {
+            id: 'faq',
+            label: 'FAQ',
+            content: (
               <Card>
-                <Card.Header className="flex-row flex-wrap items-center gap-2">
-                  <h2 id={`${slug(r.v)}-h`} className="text-lg font-semibold">
-                    v{r.v}
-                  </h2>
-                  <Chip size="sm" variant="soft" color={TAG_COLOR[r.tag]}>
-                    {r.tag}
-                  </Chip>
-                  <span className="ms-auto text-sm text-muted">{r.date}</span>
+                <Card.Header>
+                  <h2 className="text-lg font-semibold">FAQ</h2>
                 </Card.Header>
-                <Card.Content className="flex flex-col gap-2">
-                  <p className="text-sm">{r.summary}</p>
-                  <ul className="ms-4 list-disc text-sm text-muted">
-                    {r.notes.map((n) => (
-                      <li key={n}>{n}</li>
-                    ))}
-                  </ul>
+                <Card.Content>
+                  <Faq variant="default" sections={[{ id: 'changelog-faq', title: '', items: FAQ.map(([question, answer]) => ({ question, answer })) }]} />
                 </Card.Content>
               </Card>
-            </section>
-          ))}
-          <section id="faq" aria-labelledby="faq-h" className="scroll-mt-24 outline-none">
-            <Card>
-              <Card.Header>
-                <h2 id="faq-h" className="text-lg font-semibold">
-                  FAQ
-                </h2>
-              </Card.Header>
-              <Card.Content>
-                <Accordion>
-                  {FAQ.map(([q, a], i) => (
-                    <Accordion.Item key={i} id={`q${i}`}>
-                      <Accordion.Heading>
-                        <Accordion.Trigger>
-                          {q}
-                          <Accordion.Indicator />
-                        </Accordion.Trigger>
-                      </Accordion.Heading>
-                      <Accordion.Panel>
-                        <Accordion.Body className="text-sm text-muted">{a}</Accordion.Body>
-                      </Accordion.Panel>
-                    </Accordion.Item>
-                  ))}
-                </Accordion>
-              </Card.Content>
-            </Card>
-          </section>
-        </div>
-        <ScrollSpy items={[...RELEASES.map((r) => ({ id: slug(r.v), label: `v${r.v}` })), { id: 'faq', label: 'FAQ' }]} offset={88} className="top-20 hidden self-start xl:sticky xl:block" />
-      </div>
+            ),
+          },
+        ]}
+      />
     </AppLayout>
   )
 }

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { CalendarDate } from '@internationalized/date'
-import { Avatar, AvatarGroup, Button, Card, Checkbox, Label, Link, ProgressBar, Table } from '@heroui/react'
+import { Avatar, AvatarGroup, Button, Card, Link, Table } from '@heroui/react'
 import { ArrowDownToLine, Persons, Plus, ShoppingCart, Wallet } from '@gravity-ui/icons'
 import { Banner } from '../../composites/banner/component'
 import { BarChart } from '../../composites/bar-chart/component'
@@ -13,6 +13,7 @@ import { LineChart } from '../../composites/line-chart/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { ChartCard } from '../../blocks/chart-card/component'
 import { PageHeader } from '../../blocks/page-header/component'
+import { OnboardingChecklist } from '../../blocks/onboarding-checklist/component'
 import { StatsRow } from '../../blocks/stats-row/component'
 import { APP_TODAY } from '../blocks/TimeRangePicker'
 import { me, users } from '../data/people'
@@ -59,59 +60,35 @@ const TOUR: TourStep[] = [
 ]
 
 const STEPS = [
-  { id: 'invite', label: 'Invite your team', done: true },
-  { id: 'connect', label: 'Connect a data source', done: true },
-  { id: 'alert', label: 'Create your first alert rule', done: false },
-  { id: 'status', label: 'Publish a status page', done: false },
+  { id: 'invite', label: 'Invite your team', done: true, to: '/users' },
+  { id: 'connect', label: 'Connect a data source', done: true, to: '/observability' },
+  { id: 'alert', label: 'Create your first alert rule', description: 'Get paged when something breaks', done: false, to: '/observability/alerts', action: 'Create' },
+  { id: 'status', label: 'Publish a status page', description: 'Tell customers before they ask', done: false, to: '/status', action: 'Open' },
 ]
 
 function Onboarding({ onTour }: { onTour: () => void }) {
+  const navigate = useNavigate()
   const [done, setDone] = useState(new Set(STEPS.filter((s) => s.done).map((s) => s.id)))
+  const [hidden, setHidden] = useState(false)
+  if (hidden) return null
   return (
-    <Card>
-      <Card.Header className="flex-row items-start justify-between gap-2">
-        <div>
-          <Card.Title>Get started</Card.Title>
-          <Card.Description>
-            {done.size} of {STEPS.length} steps complete
-          </Card.Description>
-        </div>
+    <OnboardingChecklist
+      steps={STEPS.map((s) => ({ id: s.id, label: s.label, description: s.description, done: done.has(s.id), action: s.action ? { label: s.action, onPress: () => navigate(s.to) } : undefined }))}
+      onToggle={(id, v) =>
+        setDone((d) => {
+          const n = new Set(d)
+          if (v) n.add(id)
+          else n.delete(id)
+          return n
+        })
+      }
+      headerAction={
         <Button size="sm" variant="secondary" onPress={onTour}>
           Take the tour
         </Button>
-      </Card.Header>
-      <Card.Content className="flex flex-col gap-4">
-        <ProgressBar aria-label="Onboarding progress" size="sm" value={done.size} maxValue={STEPS.length} color={done.size === STEPS.length ? 'success' : 'accent'}>
-          <ProgressBar.Track>
-            <ProgressBar.Fill />
-          </ProgressBar.Track>
-        </ProgressBar>
-        <ul className="flex flex-col gap-2.5">
-          {STEPS.map((s) => (
-            <li key={s.id}>
-              <Checkbox
-                isSelected={done.has(s.id)}
-                onChange={(v) =>
-                  setDone((d) => {
-                    const n = new Set(d)
-                    if (v) n.add(s.id)
-                    else n.delete(s.id)
-                    return n
-                  })
-                }
-              >
-                <Checkbox.Content>
-                  <Checkbox.Control>
-                    <Checkbox.Indicator />
-                  </Checkbox.Control>
-                  <Label className={done.has(s.id) ? 'text-muted line-through' : undefined}>{s.label}</Label>
-                </Checkbox.Content>
-              </Checkbox>
-            </li>
-          ))}
-        </ul>
-      </Card.Content>
-    </Card>
+      }
+      onDismiss={() => setHidden(true)}
+    />
   )
 }
 

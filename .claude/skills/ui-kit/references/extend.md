@@ -1,4 +1,4 @@
-# Adding or changing a kit component
+# Adding or changing a kit component or block
 
 This file is the checklist for updating the kit. The guide stays true only if every change goes through it.
 
@@ -15,15 +15,15 @@ Do **not** add: wrappers that only rename HeroUI props, one-off page sections (k
 
 - Generic → `src/composites/<slug>/`
 - Belongs to one domain (observability, commerce…) → `src/domains/<domain>/<slug>/`
-- A page section reused by 2+ pages → `src/blocks/` (layer 3)
+- A page section reused by 2+ pages → `src/blocks/<slug>/` (layer 3). A block takes data through props and reports actions through callbacks; it never fetches, routes (`useNavigate`) or imports from `src/app`. Prefer extending a block with a prop over a near-duplicate block.
 - A whole page → `src/app/pages/` + a route in `src/App.tsx` + `e2e/app.spec.ts`
 
 ## The checklist (one change = all of it)
 
 1. `component.tsx`: HeroUI primitives first, tokens only, `tailwind-variants` for variants, RTL-safe (`start`/`end`, mirrored arrows), reduced motion respected, a real accessible name and keyboard path.
 2. `doc.tsx`: description, `covers`, `builtFrom`, props table, `a11y` notes, **at least two demos**.
-3. A note in `scripts/usage-notes.json`: `use`, and `avoid` or `alternative`. Be concrete; this is what readers decide on.
-4. Unit test in `src/composites/*.test.tsx` (or the domain's test file): the behaviour, not the markup.
+3. A note in `scripts/usage-notes.json` (components) or `scripts/block-notes.json` (blocks): `use`, and `avoid` or `alternative`. Be concrete; this is what readers decide on.
+4. Unit test in `src/composites/*.test.tsx`, the domain's test file, or `src/blocks/*.test.tsx`: the behaviour, not the markup. Blocks also get `e2e` automatically (`/kit/blocks/<slug>`, light + dark + axe).
 5. Use it in the demo app where it belongs.
 6. Run, in order: `npm run usage:build` → `npm test` → `npm run e2e` → `npm run build`. `npm test` fails if the usage reference is stale or a component has no note.
 7. Commit with a message that says what changed and which pages use it.

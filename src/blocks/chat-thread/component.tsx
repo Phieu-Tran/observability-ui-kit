@@ -1,0 +1,159 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { Avatar, Badge, ListBox, ScrollShadow } from '@heroui/react'
+import { PaperPlane } from '@gravity-ui/icons'
+import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
+import type { MentionOption } from '../../composites/mentions/component'
+import { StatusDot } from '../../composites/status-dot/component'
+import { CommentBox } from '../comment-box/component'
+
+export interface Conversation {
+  id: string
+  name: string
+  initials: string
+  online?: boolean
+  /** Last message, already shortened. */
+  preview?: string
+  /** Formatted time of the last message. */
+  time?: string
+  unread?: number
+}
+
+export interface ConversationListProps {
+  items: Conversation[]
+  activeId: string
+  onSelect: (id: string) => void
+  'aria-label'?: string
+  className?: string
+}
+
+/** The list of conversations beside a thread: avatar with presence, name, last message, time and unread count. */
+export function ConversationList({ items, activeId, onSelect, 'aria-label': ariaLabel = 'Conversations', className }: ConversationListProps) {
+  return (
+    <ListBox
+      aria-label={ariaLabel}
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={[activeId]}
+      onSelectionChange={(k) => {
+        const id = [...(k as Set<string>)][0]
+        if (id) onSelect(String(id))
+      }}
+      className={['flex flex-col overflow-y-auto p-2', className].filter(Boolean).join(' ')}
+    >
+      {items.map((c) => (
+        <ListBox.Item key={c.id} id={c.id} textValue={c.name} aria-label={[c.name, c.online ? 'online' : null, c.unread ? `${c.unread} unread` : null, c.preview].filter(Boolean).join(', ')} className="gap-3 rounded-xl px-3 py-3 data-[selected=true]:bg-accent-soft">
+          <Badge.Anchor>
+            <Avatar size="sm">
+              <Avatar.Fallback>{c.initials}</Avatar.Fallback>
+            </Avatar>
+            {c.online && <Badge color="success" placement="bottom-right" size="sm" />}
+          </Badge.Anchor>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="flex justify-between gap-2 text-sm font-medium">
+              {c.name}
+              {c.time && <span className="text-xs font-normal text-muted">{c.time}</span>}
+            </span>
+            {c.preview && <span className="truncate text-xs text-muted">{c.preview}</span>}
+          </span>
+          {Boolean(c.unread) && (
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-[10px] font-semibold text-accent-foreground tabular-nums" aria-hidden>
+              {c.unread}
+            </span>
+          )}
+        </ListBox.Item>
+      ))}
+    </ListBox>
+  )
+}
+
+export interface ThreadMessage {
+  id: string
+  mine?: boolean
+  /** The other person by default; set it in group chats. */
+  author?: { name: string; initials: string }
+  body: ReactNode
+  time: Date
+  status?: 'sending' | 'sent' | 'delivered' | 'read'
+}
+
+export interface ChatThreadProps {
+  /** The other person or the channel. */
+  title: string
+  initials: string
+  online?: boolean
+  /** Header actions: call, details. */
+  actions?: ReactNode
+  me: { name: string; initials: string }
+  messages: ThreadMessage[]
+  reactions?: Record<string, Reaction[]>
+  onReact?: (messageId: string, emoji: string) => void
+  /** Name of the person typing now. */
+  typing?: string
+  /** Divider shown above the messages. */
+  dayLabel?: string
+  /** Group chats show names above other people's bubbles. */
+  showNames?: boolean
+  draft: string
+  onDraftChange: (text: string) => void
+  onSend: (text: string, mentioned: string[]) => void
+  mentionOptions?: MentionOption[]
+  placeholder?: string
+  className?: string
+}
+
+/** One conversation: header with presence, messages grouped by author with reactions and delivery state, typing indicator, and a composer that sends on Enter (Tabler chat, Slack-style thread). */
+export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel = 'Today', showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className }: ChatThreadProps) {
+  const end = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: 'end' })
+  }, [title, messages.length])
+  return (
+    <section className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={`Conversation with ${title}`}>
+      <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
+        <Avatar size="sm" aria-hidden>
+          <Avatar.Fallback>{initials}</Avatar.Fallback>
+        </Avatar>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span className="text-sm font-medium">{title}</span>
+          {online !== undefined && <StatusDot status={online ? 'online' : 'offline'} size="sm" />}
+        </div>
+        {actions}
+      </header>
+      <ScrollShadow className="flex-1 overflow-y-auto p-4">
+        <ol className="flex flex-col gap-3" aria-live="polite" aria-label={`Messages with ${title}`}>
+          {dayLabel && <ChatDivider>{dayLabel}</ChatDivider>}
+          {messages.map((m, i) => {
+            const prev = messages[i - 1]
+            const author = m.mine ? me : (m.author ?? { name: title, initials })
+            const sameAuthor = prev && prev.mine === m.mine && (m.mine || (prev.author?.name ?? title) === author.name)
+            return (
+              <ChatMessage key={m.id} author={author} mine={m.mine} time={m.time} grouped={Boolean(sameAuthor)} showName={showNames} status={m.status} reactions={reactions[m.id] ?? []} onReact={onReact ? (e) => onReact(m.id, e) : undefined}>
+                {m.body}
+              </ChatMessage>
+            )
+          })}
+          {typing && (
+            <li>
+              <ChatTyping name={typing} />
+            </li>
+          )}
+        </ol>
+        <div ref={end} />
+      </ScrollShadow>
+      <CommentBox
+        className="border-t border-separator p-3"
+        aria-label={`Message ${title}`}
+        mentionOptions={mentionOptions}
+        value={draft}
+        onChange={onDraftChange}
+        rows={1}
+        placement="top"
+        placeholder={placeholder ?? `Message ${title}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
+        submitOnEnter
+        submitLabel="Send"
+        submitIcon={<PaperPlane />}
+        onSubmit={onSend}
+      />
+    </section>
+  )
+}

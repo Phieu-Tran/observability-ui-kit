@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button, Link } from '@heroui/react'
 import { Footer } from '../../blocks/footer/component'
+import { CookieBanner } from '../../blocks/notice-banners/component'
 import { Navbar } from '../../blocks/navbar/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
 
@@ -22,6 +23,12 @@ const FOOTER = [
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  // The visitor's choice; essential-only is the default until they pick.
+  const [consent, setConsent] = useState(() => localStorage.getItem('acme-cookies'))
+  const choose = (v: 'all' | 'essential') => {
+    localStorage.setItem('acme-cookies', v)
+    setConsent(v)
+  }
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Navbar
@@ -53,6 +60,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer brand="Acme" blurb="Observability your whole team can read. Built with HeroUI v3." columns={FOOTER} bottom="© 2026 Acme Inc." />
+      <CookieBanner isOpen={!consent} policyHref="/faq" onAcceptAll={() => choose('all')} onRejectNonEssential={() => choose('essential')} />
     </div>
   )
 }

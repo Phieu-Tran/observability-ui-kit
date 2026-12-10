@@ -1,7 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { Avatar, Button, Card, Chip, Tabs, toast } from '@heroui/react'
+import { Button, Card, Chip, Tabs, toast } from '@heroui/react'
 import { CircleExclamation, Comment, Envelope, Gear, MapPin, PersonPlus, Rocket } from '@gravity-ui/icons'
 import { ActivityFeed } from '../../blocks/activity-feed/component'
+import { ProfileHeader } from '../../blocks/profile-header/component'
+import { UserGrid } from '../../blocks/user-grid/component'
 import { StatsRow } from '../../blocks/stats-row/component'
 import { DescriptionList } from '../../composites/description-list/component'
 import { List } from '../../composites/list/component'
@@ -25,27 +27,19 @@ export function Profile() {
   const mine = tasks.filter((t) => t.assignee === user.name)
   return (
     <AppLayout crumbs={isMe ? [{ label: 'Profile' }] : [{ label: 'Users', to: '/users' }, { label: user.name }]}>
-      <Card className="overflow-hidden p-0">
-        <div className="h-32 bg-gradient-to-r from-accent/70 via-accent/40 to-success/40" aria-hidden />
-        <Card.Content className="-mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-end gap-4">
-            <Avatar className="size-20 text-xl ring-4 ring-surface">
-              <Avatar.Fallback>{user.initials}</Avatar.Fallback>
-            </Avatar>
-            <div className="flex flex-col gap-1 pb-1">
-              <h1 className="text-2xl font-semibold">{user.name}</h1>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
-                <span>{user.title}</span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="size-3.5" />
-                  {user.location}
-                </span>
-                <StatusDot status={user.online ? 'online' : 'offline'} size="sm" />
-              </div>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            {isMe ? (
+      <ProfileHeader
+        name={user.name}
+        initials={user.initials}
+        meta={[
+          user.title,
+          <>
+            <MapPin />
+            {user.location}
+          </>,
+          <StatusDot key="presence" status={user.online ? 'online' : 'offline'} size="sm" />,
+        ]}
+        actions={
+            isMe ? (
               <Button variant="secondary" onPress={() => navigate('/settings')}>
                 Edit profile
               </Button>
@@ -60,10 +54,9 @@ export function Profile() {
                   Follow
                 </Button>
               </>
-            )}
-          </div>
-        </Card.Content>
-      </Card>
+            )
+        }
+      />
 
       <StatsRow
         className="mt-4"
@@ -125,21 +118,14 @@ export function Profile() {
               />
             </Tabs.Panel>
             <Tabs.Panel id="team" className="pt-6">
-              <List
+              <p className="mb-3 text-sm text-muted">
+                {user.team} · {team?.members.length ?? 0} people
+              </p>
+              <UserGrid
                 aria-label={`${user.team} team`}
-                bordered
-                header={`${user.team} · ${team?.members.length ?? 0} people`}
-                items={(team?.members ?? []).slice(0, 8).map((m) => ({
-                  id: m.id,
-                  title: m.name,
-                  description: m.title,
-                  avatar: (
-                    <Avatar size="sm">
-                      <Avatar.Fallback>{m.initials}</Avatar.Fallback>
-                    </Avatar>
-                  ),
-                  extra: <StatusDot status={m.online ? 'online' : 'offline'} size="sm" />,
-                }))}
+                compact
+                columns={3}
+                users={(team?.members ?? []).slice(0, 9).map((m) => ({ id: m.id, name: m.name, initials: m.initials, title: m.title, presence: m.online ? 'online' : 'offline', href: `/users/${m.id}` }))}
               />
             </Tabs.Panel>
             <Tabs.Panel id="tasks" className="pt-6">

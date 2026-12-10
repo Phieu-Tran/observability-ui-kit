@@ -29,7 +29,9 @@ Copy `src/composites/<slug>/component.tsx` (the `doc.tsx` is optional, it is the
 - `src/composites/_field/` for Cascader and TreeSelect,
 - `src/composites/tree/` for TreeSelect, `chart-legend/` for line and bar charts, and so on.
 
-Domain packs (`src/domains/observability/*`) import from `src/composites`, so keep both trees, e.g. `ui/composites/…` and `ui/domains/…`.
+Domain packs (`src/domains/observability/*`) and blocks (`src/blocks/*`) import from `src/composites`, so keep the trees side by side, e.g. `ui/composites/…`, `ui/domains/…`, `ui/blocks/…`. Blocks name the components they need under **Needs** in blocks.md; a block never imports app code, so it works as soon as those folders are there.
+
+Fastest route for a new app: copy `src/blocks/sidebar-layout` (+ app-shell, side-nav), `command-palette`, `header-menus` and `page-header`, then fill them the way `src/app/layout/AppLayout.tsx` does.
 
 ## 5. Use it
 

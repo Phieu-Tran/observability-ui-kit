@@ -70,6 +70,7 @@ export const appNav: SideNavSection[] = [
           { id: '/404', label: '404', href: '/404' },
           { id: '/500', label: '500', href: '/500' },
           { id: '/maintenance', label: 'Maintenance', href: '/maintenance' },
+          { id: '/trial-ended', label: 'Trial ended', href: '/trial-ended' },
         ],
       },
       {
