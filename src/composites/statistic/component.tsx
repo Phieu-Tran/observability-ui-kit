@@ -5,6 +5,7 @@ import { Skeleton } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import { Trending } from '../trending/component'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 const stat = tv({
   slots: {
@@ -68,11 +69,12 @@ export interface StatisticProps extends DomProps {
 
 /** Labelled number with prefix/suffix, formatting, count-up and trend (AntD Statistic). */
 export function Statistic({ label, value, prefix, suffix, precision, format, locale, trend, invertTrend, caption, countUp, loading, size, className, ...rest }: StatisticProps) {
+  const pageLocale = useKitI18n().locale
   const s = stat({ size })
   const numeric = typeof value === 'number'
   const animated = useCountUp(numeric ? value : 0, Boolean(countUp && numeric))
   const shown = numeric
-    ? new Intl.NumberFormat(locale, { minimumFractionDigits: precision, maximumFractionDigits: precision ?? 2, ...format }).format(countUp ? animated : value)
+    ? new Intl.NumberFormat(locale ?? pageLocale, { minimumFractionDigits: precision, maximumFractionDigits: precision ?? 2, ...format }).format(countUp ? animated : value)
     : value
   return (
     <div {...rest} className={s.root({ className })}>

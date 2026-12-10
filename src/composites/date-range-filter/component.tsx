@@ -5,6 +5,7 @@ import { CalendarDate, endOfMonth, startOfMonth, startOfWeek, type DateValue } f
 import { Button, I18nProvider, ListBox, Popover, RangeCalendar, Separator } from '@heroui/react'
 import { Calendar as CalendarIcon, Xmark } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n, type KitMessageKey } from '../_i18n/i18n'
 
 export interface DateRange {
   start: CalendarDate
@@ -38,7 +39,7 @@ export interface DateRangeFilterProps extends DomProps {
   /** "Today" for presets; defaults to the real date. */
   today: CalendarDate
   presets?: RangePreset[]
-  /** BCP 47 locale for month/day names, e.g. "vi-VN". */
+  /** BCP 47 locale for month and day names, e.g. "vi-VN"; defaults to the page's (KitI18nProvider, else the browser's). */
   locale?: string
   /** Show two months side by side (wide screens). */
   months?: 1 | 2
@@ -60,20 +61,25 @@ export function DateRangeFilter({
   onChange,
   today,
   presets = DEFAULT_PRESETS,
-  locale = 'en-GB',
+  locale: localeProp,
   months = 2,
-  placeholder = 'Select dates',
+  placeholder,
   maxDays,
   minValue,
   maxValue,
-  'aria-label': ariaLabel = 'Date range',
+  'aria-label': ariaLabelProp,
   size = 'sm',
   ...rest
 }: DateRangeFilterProps) {
+  const { t, locale: pageLocale } = useKitI18n()
+  const locale = localeProp ?? pageLocale
+  const ariaLabel = ariaLabelProp ?? t('range.label')
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<DateRange | null>(value)
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }), [locale])
   const show = (r: DateRange) => (r.start.compare(r.end) === 0 ? fmt.format(r.start.toDate('UTC')) : `${fmt.format(r.start.toDate('UTC'))} – ${fmt.format(r.end.toDate('UTC'))}`)
+  // The built-in presets speak the page's language; your own keep the label you gave them.
+  const presetLabel = (p: RangePreset) => (DEFAULT_PRESETS.includes(p) ? t(`range.preset.${p.id}` as KitMessageKey) : p.label)
   const activePreset = presets.find((p) => same(p.range(today), draft))
   const days = draft ? draft.end.compare(draft.start) + 1 : 0
   const tooLong = maxDays !== undefined && days > maxDays
@@ -101,16 +107,16 @@ export function DateRangeFilter({
           if (o) setDraft(value)
         }}
       >
-        <Button size={size} variant="secondary" aria-label={`${ariaLabel}: ${value ? show(value) : 'not set'}`} className="justify-start tabular-nums">
+        <Button size={size} variant="secondary" aria-label={`${ariaLabel}: ${value ? show(value) : t('range.notSet')}`} className="justify-start tabular-nums">
           <CalendarIcon />
-          <span className={value ? '' : 'text-muted'}>{value ? show(value) : placeholder}</span>
+          <span className={value ? '' : 'text-muted'}>{value ? show(value) : (placeholder ?? t('range.placeholder'))}</span>
         </Button>
         <Popover.Content placement="bottom end" className="w-max max-w-[calc(100vw-2rem)]">
           <Popover.Dialog aria-label={ariaLabel} className="w-max max-w-[calc(100vw-2rem)] p-0">
             <div className="flex flex-col sm:flex-row">
               <div className="border-b border-separator p-2 sm:w-40 sm:border-e sm:border-b-0">
                 <ListBox
-                  aria-label="Presets"
+                  aria-label={t('range.presets')}
                   selectionMode="single"
                   selectedKeys={activePreset ? [activePreset.id] : []}
                   onSelectionChange={(k) => {
@@ -120,8 +126,8 @@ export function DateRangeFilter({
                   className="flex flex-row flex-wrap gap-1 sm:flex-col"
                 >
                   {presets.map((p) => (
-                    <ListBox.Item key={p.id} id={p.id} textValue={p.label} className="text-sm data-[selected=true]:bg-accent-soft data-[selected=true]:font-medium data-[selected=true]:text-accent-soft-foreground">
-                      {p.label}
+                    <ListBox.Item key={p.id} id={p.id} textValue={presetLabel(p)} className="text-sm data-[selected=true]:bg-accent-soft data-[selected=true]:font-medium data-[selected=true]:text-accent-soft-foreground">
+                      {presetLabel(p)}
                     </ListBox.Item>
                   ))}
                 </ListBox>
@@ -130,7 +136,7 @@ export function DateRangeFilter({
                 <div className="grid grid-cols-2 gap-2" aria-live="polite">
                   {(['start', 'end'] as const).map((k) => (
                     <div key={k} className="rounded-xl border border-separator px-3 py-1.5">
-                      <div className="text-[11px] tracking-wide text-muted uppercase">{k === 'start' ? 'From' : 'To'}</div>
+                      <div className="text-[11px] tracking-wide text-muted uppercase">{k === 'start' ? t('range.from') : t('range.to')}</div>
                       <div className="text-sm font-medium tabular-nums">{draft ? fmt.format(draft[k].toDate('UTC')) : '—'}</div>
                     </div>
                   ))}
@@ -150,17 +156,17 @@ export function DateRangeFilter({
                     {months === 2 && <div className="hidden md:block">{cal(1, false, true)}</div>}
                   </div>
                 </RangeCalendar>
-                {tooLong && <p className="text-xs text-danger">Pick at most {maxDays} days ({days} selected).</p>}
+                {tooLong && <p className="text-xs text-danger">{t('range.tooLong', { max: maxDays!, days })}</p>}
                 <Separator />
                 <div className="flex items-center gap-2">
                   <Button size="sm" variant="ghost" onPress={() => setDraft({ start: today, end: today })}>
-                    Today
+                    {t('range.today')}
                   </Button>
                   <Button size="sm" variant="ghost" onPress={() => setDraft(null)}>
                     <Xmark />
-                    Clear
+                    {t('range.clear')}
                   </Button>
-                  <span className="ms-auto text-xs text-muted tabular-nums">{draft ? `${days} day${days === 1 ? '' : 's'}` : ''}</span>
+                  <span className="ms-auto text-xs text-muted tabular-nums">{draft ? (days === 1 ? t('range.oneDay') : t('range.days', { count: days })) : ''}</span>
                   <Button
                     size="sm"
                     isDisabled={tooLong}
@@ -169,7 +175,7 @@ export function DateRangeFilter({
                       setOpen(false)
                     }}
                   >
-                    Apply
+                    {t('range.apply')}
                   </Button>
                 </div>
               </div>

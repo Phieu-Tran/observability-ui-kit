@@ -18,6 +18,7 @@ export function PrimitivePage() {
   const p = findPrimitive(slug)
   const [width, setWidth] = useState<string>('full')
   const [dir, setDir] = useState<'ltr' | 'rtl'>('ltr')
+  const [locale, setLocale] = useState('en-US')
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
@@ -51,7 +52,7 @@ export function PrimitivePage() {
         </header>
 
         {/* 2. Preview frame controls */}
-        <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} note={`${p.examples.length} examples · theme switch in the header`} />
+        <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} locale={locale} setLocale={setLocale} note={`${p.examples.length} examples · theme switch in the header`} />
 
         <Tabs defaultSelectedKey="examples">
           <Tabs.ListContainer>
@@ -78,7 +79,7 @@ export function PrimitivePage() {
           {/* 3. Examples */}
           <Tabs.Panel id="examples" className="flex flex-col gap-6 pt-6">
             {p.examples.map((ex) => (
-              <ExampleCard key={ex.id} example={ex} width={wv} dir={dir} />
+              <ExampleCard key={ex.id} example={ex} width={wv} dir={dir} locale={locale} />
             ))}
           </Tabs.Panel>
 

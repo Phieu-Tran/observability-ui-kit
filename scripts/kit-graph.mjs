@@ -15,6 +15,7 @@ export const LIBS = {
   'composites/_chart': 'chart-core',
   'composites/_field': 'picker-field',
   'composites/_dom': 'dom-props',
+  'composites/_i18n': 'i18n',
 }
 
 /** Every addable unit, keyed by its folder under src/ (e.g. "blocks/data-table"). */

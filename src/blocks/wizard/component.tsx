@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Button, Card } from '@heroui/react'
 import { Steps } from '../../composites/steps/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface WizardStep {
   title: string
@@ -36,7 +37,8 @@ export interface WizardProps extends DomProps {
 const asStep = (s: string | WizardStep): WizardStep => (typeof s === 'string' ? { title: s } : s)
 
 /** A multi-step flow: progress steps, the current step in a card, Back / Continue (Tabler wizard, Tailwind Plus step forms). */
-export function Wizard({ 'aria-label': ariaLabel, steps, current, children, onBack, onNext, backLabel = 'Back', nextLabel, isNextDisabled, nextFormId, extra, heading, className, ...rest }: WizardProps) {
+export function Wizard({ 'aria-label': ariaLabel, steps, current, children, onBack, onNext, backLabel, nextLabel, isNextDisabled, nextFormId, extra, heading, className, ...rest }: WizardProps) {
+  const { t } = useKitI18n()
   const items = steps.map(asStep)
   const last = current >= items.length - 1
   return (
@@ -50,13 +52,13 @@ export function Wizard({ 'aria-label': ariaLabel, steps, current, children, onBa
         <Card.Content className="flex flex-col gap-5">{children}</Card.Content>
         <Card.Footer className="justify-between gap-2">
           <Button variant="secondary" isDisabled={!onBack} onPress={onBack}>
-            {backLabel}
+            {backLabel ?? t('step.back')}
           </Button>
           <span className="flex flex-wrap gap-2">
             {extra}
             {/* A fresh button per step: otherwise the press that leaves one step can land on the next step's submit button. */}
             <Button key={current} type={nextFormId ? 'submit' : 'button'} form={nextFormId} isDisabled={isNextDisabled} onPress={nextFormId ? undefined : onNext}>
-              {nextLabel ?? (last ? 'Finish' : 'Continue')}
+              {nextLabel ?? (last ? t('step.finish') : t('step.continue'))}
             </Button>
           </span>
         </Card.Footer>

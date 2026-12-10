@@ -48,7 +48,7 @@ Floating round actions with tooltip and badge, grouped in a corner, plus a back-
 - **Don't use when:** Desktop toolbars; a normal Button in the header is easier to find.
 - **Replaces:** AntD FloatButton, AntD FloatButton.Group, AntD BackTop
 - **Built from:** Button, Tooltip, Badge
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/site/Company.tsx`
 
 ### Masonry
@@ -157,7 +157,7 @@ Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) wit
 - **Don't use when:** Important content users must see; carousels are skipped.
 - **Replaces:** AntD Carousel, Tabler carousel
 - **Built from:** Button, CSS scroll-snap, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** Hero / FeatureGrid / Testimonials / CTA
 - **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Marketing.tsx`
 
@@ -171,7 +171,7 @@ A chat message with avatar, bubble, time and delivery ticks; emoji reactions as 
 - **Don't use when:** Email-style long messages; use a reading pane.
 - **Replaces:** Tabler chat, Slack-style reactions, messenger delivery ticks
 - **Built from:** Avatar, ToggleButton, Popover, Button, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** ChatThread
 - **Used in the app:** `src/app/pages/Chat.tsx`
 
@@ -199,7 +199,7 @@ A month grid with events: six weeks as a real table, today marked, a highlighted
 - **Instead / related:** HeroUI Calendar / RangeCalendar to pick dates.
 - **Replaces:** AntD Calendar (month view), FullCalendar dayGridMonth, Tabler calendar
 - **Built from:** Button, Popover, @internationalized/date
-- **Needs:** `@internationalized/date`, kit `_dom/dom`
+- **Needs:** `@internationalized/date`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/CalendarPage.tsx`
 
 ### FileIcon
@@ -225,7 +225,7 @@ An image with a HeroUI Skeleton while loading, a fallback on error, fixed ratios
 - **Don't use when:** Decorative backgrounds; use CSS.
 - **Replaces:** AntD Image, AntD Image.PreviewGroup, Tabler gallery / lightbox
 - **Built from:** Skeleton, Modal (full), Button, CloseButton, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** Gallery
 - **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/Files.tsx`
 
@@ -307,7 +307,7 @@ A labelled figure with locale-aware formatting, prefix/suffix, count-up animatio
 - **Instead / related:** metric-card when the number has thresholds and a sparkline.
 - **Replaces:** AntD Statistic, AntD Statistic.Countdown (formatting), Tabler countup, Tabler card stats
 - **Built from:** Skeleton, Trending, Intl.NumberFormat
-- **Needs:** `tailwind-variants`, kit `trending`, kit `_dom/dom`
+- **Needs:** `tailwind-variants`, kit `trending`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/Files.tsx`, `src/app/pages/obs/Traces.tsx`, `src/app/pages/site/Company.tsx`
 
 ### StatusDot
@@ -390,7 +390,7 @@ Parts of one total as a single stacked bar with a legend: pod phases, traffic by
 - **Instead / related:** donut-chart when the total itself is the headline; bar-chart to compare totals across items.
 - **Replaces:** Tremor CategoryBar, Tabler progress (stacked), Grafana bar gauge (stacked)
 - **Built from:** ChartLegend, chart palette tokens
-- **Needs:** `tailwind-variants`, kit `_chart/core`, kit `chart-legend`, kit `_dom/dom`
+- **Needs:** `tailwind-variants`, kit `_chart/core`, kit `chart-legend`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, and 5 more pages
 
 ### ChartLegend
@@ -524,7 +524,7 @@ A button that opens date presets and a two-month range calendar, shows the chose
 - **Instead / related:** time-range-picker for observability ranges (15m–14d) with refresh.
 - **Replaces:** AntD RangePicker (presets, two panels), Tabler date range picker, reporting "from / to" filters
 - **Built from:** RangeCalendar, Popover, ListBox, Button, I18nProvider
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `_dom/dom`
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/CalendarPage.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, and 3 more pages
 
 ### Dropzone / Upload
@@ -537,7 +537,7 @@ Drag-and-drop or browse, with type and size validation, a file list with progres
 - **Don't use when:** Single avatar uploads where a Button is enough.
 - **Replaces:** AntD Upload, AntD Upload.Dragger, Tabler dropzone
 - **Built from:** Button, ProgressBar, CloseButton, Label, toast
-- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/Files.tsx`
 
 ### Mentions
@@ -668,7 +668,7 @@ A guided product tour: the page dims, a spotlight follows each target, and a ste
 - **Don't use when:** More than ~6 steps or information users need later; write docs.
 - **Replaces:** AntD Tour, onboarding walkthroughs
 - **Built from:** Button, CloseButton, overlay tokens (--backdrop), portal
-- **Needs:** only HeroUI
+- **Needs:** kit `_i18n/i18n`
 - **Used in the app:** `src/app/pages/Dashboard.tsx`
 
 ### Transfer
@@ -723,7 +723,7 @@ Alerts that share labels as one card: the shared labels sit in the footer, each 
 - **Instead / related:** alert-list for a flat list of alerts with their own firing / acknowledged / resolved state.
 - **Replaces:** karma (Alertmanager dashboard), Alertmanager UI groups, Grafana alert groups
 - **Built from:** Card, Chip, Button, Tooltip, StatusDot
-- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/obs/Alerts.tsx`
 
 ### AlertList / AlertRuleForm
@@ -749,7 +749,7 @@ One metric split by every value of a label as small multiples, highest first: se
 - **Don't use when:** More than ~24 values; filter first or use a table sorted by the metric.
 - **Replaces:** Grafana Metrics Drilldown (breakdown), Netdata NIDL dimensions, Honeycomb group by
 - **Built from:** Sparkline, Button
-- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/obs/Metrics.tsx`
 
 ### CompareSelection
@@ -814,7 +814,7 @@ An incident from detection to resolution: typed events with icons, who did what,
 - **Instead / related:** timeline for generic activity.
 - **Replaces:** PagerDuty incident timeline, incident.io timeline, postmortem timelines
 - **Built from:** Avatar, @gravity-ui/icons, semantic tokens
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### LatencyHeatmap
@@ -827,7 +827,7 @@ Request latency over time as a heatmap: columns are time, rows are latency bucke
 - **Don't use when:** A single percentile; use time-series-chart.
 - **Replaces:** Honeycomb heatmap, Grafana heatmap panel, Datadog distribution
 - **Built from:** ChartFrame (table view), single-hue sequential scale from --chart-1
-- **Needs:** kit `composites/_chart/core`, kit `composites/_dom/dom`
+- **Needs:** kit `composites/_chart/core`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### LogPatterns
@@ -853,7 +853,7 @@ A terminal-style log stream: monospace lines with level, service and highlighted
 - **Instead / related:** Table when users need sorting and columns.
 - **Replaces:** Grafana Loki logs panel, Datadog live tail, Kibana Discover, virtualized log lists (only the lines in view are drawn)
 - **Built from:** Switch, Button, StatusDot, role="log"
-- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/host/panels.tsx`
 
 ### MetricCard
@@ -866,7 +866,7 @@ A KPI card for one metric: value with unit, change vs last period, a status from
 - **Instead / related:** statistic for plain business numbers.
 - **Replaces:** Datadog query value widget, Grafana stat panel, Tabler card with chart
 - **Built from:** Card, Link, Sparkline, Trending, StatusDot
-- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`, kit `composites/trending`, kit `composites/_dom/dom`
+- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`, kit `composites/trending`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/obs/ObsOverview.tsx`
 
 ### MetricCorrelations
@@ -879,7 +879,7 @@ A KPI card for one metric: value with unit, change vs last period, a status from
 - **Instead / related:** compare-selection for attributes of events (BubbleUp); breakdown-grid to compare one metric across services.
 - **Replaces:** Netdata metric correlations, Honeycomb BubbleUp (for metrics), Datadog Watchdog root cause
 - **Built from:** Sparkline (highlight), Meter, Chip
-- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/obs/host/panels.tsx`
 
 ### MetricPicker
@@ -892,7 +892,7 @@ Find a metric by name or description and see what it is before you query it: typ
 - **Instead / related:** query-bar when people type filters on known fields.
 - **Replaces:** Prometheus 3 metrics explorer, Grafana metric browser, Datadog metric summary
 - **Built from:** SearchField, ListBox, Chip
-- **Needs:** kit `composites/_dom/dom`
+- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### QueryBar
@@ -996,7 +996,7 @@ The time picker of every observability page: quick ranges 15m–14d (segmented o
 - **Instead / related:** date-range-filter for business reports by day.
 - **Replaces:** Grafana time picker + refresh, Datadog time selector
 - **Built from:** ToggleButtonGroup, Select, Dropdown, DateRangeFilter
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/date-range-filter`, kit `composites/_dom/dom`
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/date-range-filter`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/CalendarPage.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, and 3 more pages
 
 ### TimeSeriesChart

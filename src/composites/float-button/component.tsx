@@ -5,6 +5,7 @@ import { Badge, Button, Tooltip } from '@heroui/react'
 import { ArrowUp } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 const position = tv({
   base: 'z-40 flex gap-3',
@@ -78,7 +79,8 @@ export interface BackTopProps extends DomProps {
 }
 
 /** Scroll-to-top button that appears after scrolling (AntD FloatButton.BackTop). */
-export function BackTop({ threshold = 300, target, label = 'Back to top', ...rest }: BackTopProps) {
+export function BackTop({ threshold = 300, target, label, ...rest }: BackTopProps) {
+  const { t } = useKitI18n()
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     const el = target?.() ?? null
@@ -92,7 +94,7 @@ export function BackTop({ threshold = 300, target, label = 'Back to top', ...res
   return (
     <FloatButton {...rest}
       icon={<ArrowUp />}
-      label={label}
+      label={label ?? t('nav.backToTop')}
       variant="secondary"
       onPress={() => (target?.() ?? window).scrollTo({ top: 0, behavior: 'smooth' })}
     />

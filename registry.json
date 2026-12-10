@@ -28,7 +28,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -95,6 +96,34 @@
       ]
     },
     {
+      "name": "i18n",
+      "type": "registry:lib",
+      "title": "I18n",
+      "description": "Shared code for kit components (composites/_i18n).",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
+      ],
+      "files": [
+        {
+          "path": "src/composites/_i18n/i18n.tsx",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_i18n/i18n.tsx"
+        },
+        {
+          "path": "src/composites/_i18n/messages.ts",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_i18n/messages.ts"
+        }
+      ],
+      "categories": [
+        "lib"
+      ]
+    },
+    {
       "name": "activity-feed",
       "type": "registry:block",
       "title": "Activity Feed",
@@ -153,7 +182,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -255,7 +285,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -330,7 +361,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -528,7 +560,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -554,6 +587,7 @@
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/description-list",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
@@ -579,7 +613,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -654,7 +689,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -753,7 +789,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -779,6 +816,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/ribbon"
       ],
       "files": [
@@ -903,6 +941,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/shape",
         "Phieu-Tran/observability-ui-kit/sparkline",
         "Phieu-Tran/observability-ui-kit/trending"
@@ -979,6 +1018,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/steps"
       ],
       "files": [
@@ -1083,7 +1123,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1136,7 +1177,8 @@
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/chart-core",
         "Phieu-Tran/observability-ui-kit/chart-legend",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1185,7 +1227,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1236,7 +1279,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1313,7 +1357,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1338,7 +1383,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1389,7 +1435,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1414,7 +1461,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -1939,6 +1987,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/trending"
       ],
       "files": [
@@ -2137,7 +2186,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/observability-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -2289,6 +2339,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
@@ -2341,6 +2392,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/sparkline"
       ],
       "files": [
@@ -2467,7 +2519,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -2492,7 +2545,8 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/chart-core",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -2544,6 +2598,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
@@ -2569,6 +2624,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/sparkline",
         "Phieu-Tran/observability-ui-kit/status-dot",
         "Phieu-Tran/observability-ui-kit/trending"
@@ -2597,6 +2653,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/sparkline"
       ],
       "files": [
@@ -2621,7 +2678,8 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {
@@ -2828,7 +2886,8 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/date-range-filter",
-        "Phieu-Tran/observability-ui-kit/dom-props"
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
         {

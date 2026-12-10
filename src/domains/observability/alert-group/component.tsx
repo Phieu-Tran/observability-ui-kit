@@ -5,6 +5,7 @@ import { Button, Card, Chip, Link, Tooltip } from '@heroui/react'
 import { BellSlash, Check } from '@gravity-ui/icons'
 import { StatusDot } from '../../../composites/status-dot/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export type AlertGroupSeverity = 'critical' | 'warning' | 'info'
 
@@ -88,6 +89,7 @@ export function HourStrip({ counts, label }: { counts: number[]; label: string }
  * differs; one click acknowledges the whole group with a short silence. Silenced and inhibited alerts stay visible.
  */
 export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [], history, onAck, onSilence, maxShown = 5, now: nowProp, className, ...rest }: AlertGroupProps) {
+  const { locale } = useKitI18n()
   const [all, setAll] = useState(false)
   // Read the clock once per mount, not on every render.
   const [mountedAt] = useState(() => Date.now())
@@ -143,7 +145,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
                       <Pill key={k} name={k} value={v} />
                     ))}
                   </div>
-                  <span className="shrink-0 text-xs text-muted tabular-nums" title={new Date(a.startsAt).toLocaleString()}>
+                  <span className="shrink-0 text-xs text-muted tabular-nums" title={new Date(a.startsAt).toLocaleString(locale)}>
                     {since(a.startsAt, now)}
                   </span>
                 </div>

@@ -81,3 +81,13 @@ test.describe('drag on touch screens', () => {
     await expect(list.getByRole('button', { name: new RegExp(`^Reorder ${firstName}, position 3`) })).toBeVisible()
   })
 })
+
+test('kit preview switches language: words, numbers and dates follow', async ({ page }) => {
+  await page.goto('/kit/blocks/data-table')
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByText(/^Showing 1–\d+ of \d+$/).first()).toBeVisible()
+  await page.getByRole('radio', { name: 'Tiếng Việt' }).or(page.getByRole('button', { name: 'Tiếng Việt' })).first().click()
+  await expect(page.getByText(/^Hiển thị 1–\d+ trên \d+$/).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Trang sau' }).first()).toBeVisible()
+  await expect(page.getByText(/^Showing 1–/)).toHaveCount(0)
+})

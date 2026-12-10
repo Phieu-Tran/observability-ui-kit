@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Button, Description, FieldError, Form, Input, Label, Radio, RadioGroup, Separator, TextField } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface CartLine {
   id: string
@@ -30,7 +31,9 @@ export interface CartSummaryProps extends DomProps {
 }
 
 /** The order summary of a cart or checkout: lines, discounts, tax, total, and a promo code field (Tailwind Plus order summaries). */
-export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', onApplyPromo, note, heading = 'Order summary', currency = 'USD', locale = 'en-US', className, ...rest }: CartSummaryProps) {
+export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', onApplyPromo, note, heading = 'Order summary', currency = 'USD', locale: localeProp, className, ...rest }: CartSummaryProps) {
+  const pageLocale = useKitI18n().locale
+  const locale = localeProp ?? pageLocale
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | undefined>()
   const money = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(v)

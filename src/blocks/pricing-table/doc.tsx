@@ -60,7 +60,7 @@ export const doc: BlockDoc = {
         { name: 'yearlyDiscount', type: 'number', default: '0.2', description: 'Used when a plan has no `yearly` price; shown as "save 20%".' },
         { name: 'currentPlanId / onChoose / ctaLabel', type: 'string / (id) => void / (plan, isCurrent) => string', description: 'In-app plan picker vs marketing checkout.' },
         { name: 'compare', type: '{ feature; values: (boolean | string)[] }[]', description: 'Comparison table; ticks and dashes are read as "Included" / "Not included".' },
-        { name: 'unit / currency / locale', type: 'string', default: '"/ seat / month" / "USD" / "en-US"', description: 'Price formatting.' },
+        { name: 'unit / currency / locale', type: 'string', default: '"/ seat / month" / "USD" / page locale', description: 'Price formatting (locale from KitI18nProvider, else the browser).' },
         { name: 'heading / popularLabel', type: 'ReactNode / string', default: 'popularLabel: "Most popular"', description: 'Section heading beside the switch; ribbon text.' },
       ],
     },

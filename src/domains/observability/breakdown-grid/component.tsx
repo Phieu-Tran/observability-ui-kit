@@ -4,6 +4,7 @@ import { Button } from '@heroui/react'
 import { Funnel } from '@gravity-ui/icons'
 import { Sparkline } from '../../../composites/sparkline/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface BreakdownItem {
   /** The label value: a service, region, status code. */
@@ -32,7 +33,9 @@ const pick = (d: number[], s: BreakdownGridProps['summary']) => (s === 'max' ? M
  * One metric split by every value of a label, as small multiples sorted highest first (Grafana Metrics Drilldown,
  * "queryless"): see which service or region moves without writing a query, then filter to it.
  */
-export function BreakdownGrid({ label, items, formatValue = (v) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(v), summary = 'latest', onFilter, className, ...rest }: BreakdownGridProps) {
+export function BreakdownGrid({ label, items, formatValue: formatProp, summary = 'latest', onFilter, className, ...rest }: BreakdownGridProps) {
+  const { number } = useKitI18n()
+  const formatValue = formatProp ?? ((v: number) => number(v, { maximumFractionDigits: 1 }))
   const sorted = [...items].sort((a, b) => pick(b.data, summary) - pick(a.data, summary))
   return (
     <ul {...rest} className={['grid gap-3 sm:grid-cols-2 xl:grid-cols-4', className].filter(Boolean).join(' ')} aria-label={`Broken down by ${label}`}>

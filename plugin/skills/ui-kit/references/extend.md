@@ -24,7 +24,7 @@ For a new page, a new section or a batch of features, build it in the demo app f
 
 ## The checklist (one change = all of it)
 
-1. `component.tsx`: starts with `'use client'`; its props interface extends `DomProps` (`../_dom/dom`) and the root element gets `{...rest}` (merge `style`, and use `mergeRefs` if the component has its own ref); HeroUI primitives first, tokens only, `tailwind-variants` for variants, RTL-safe (`start`/`end`, mirrored arrows), reduced motion respected, a real accessible name and keyboard path.
+1. `component.tsx`: starts with `'use client'`; its props interface extends `DomProps` (`../_dom/dom`) and the root element gets `{...rest}` (merge `style`, and use `mergeRefs` if the component has its own ref); HeroUI primitives first, tokens only, `tailwind-variants` for variants, RTL-safe (`start`/`end`, mirrored arrows), reduced motion respected, a real accessible name and keyboard path. Words the component itself shows or speaks (labels, empty text, aria-labels) are keys in `src/composites/_i18n/messages.ts` (English and Vietnamese) read with `useKitI18n().t`; numbers and dates use its `number` / `time` / `date`, never a fixed locale. Props that take text keep a default from the dictionary.
 2. `doc.tsx`: description, `covers`, `builtFrom`, props table, `a11y` notes, **at least two demos**.
 3. A note in `scripts/usage-notes.json` (components) or `scripts/block-notes.json` (blocks): `use`, and `avoid` or `alternative`. Be concrete; this is what readers decide on.
 4. Unit test in `src/composites/*.test.tsx`, the domain's test file, or `src/blocks/*.test.tsx`: the behaviour, not the markup. Blocks also get `e2e` automatically (`/kit/blocks/<slug>`, light + dark + axe).

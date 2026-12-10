@@ -7,6 +7,7 @@ import { Shape } from '../../composites/shape/component'
 import { Sparkline } from '../../composites/sparkline/component'
 import { Trending } from '../../composites/trending/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface StatItem {
   id: string
@@ -118,6 +119,8 @@ function StatCard({ s, locale }: { s: StatItem; locale?: string }) {
 
 /** A row of KPI cards: label, value, trend against a period, optional icon tile, sparkline and one highlighted card (Tailwind Plus stats, Tabler cards). */
 export function StatsRow({ items, columns = 4, leading, trailing, locale, 'aria-label': ariaLabel = 'Key figures', className, ...rest }: StatsRowProps) {
+  const pageLocale = useKitI18n().locale
+  locale ??= pageLocale
   return (
     <section {...rest} aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>
       {leading}

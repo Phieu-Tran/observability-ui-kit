@@ -4,6 +4,7 @@ import type { ComponentType, ReactNode } from 'react'
 import { Avatar } from '@heroui/react'
 import { ArrowUturnCcwLeft, Bell, CircleCheck, CircleExclamation, Comment, Hand, Rocket } from '@gravity-ui/icons'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export type IncidentEventKind = 'detected' | 'alert' | 'acknowledged' | 'comment' | 'deploy' | 'rollback' | 'mitigated' | 'resolved'
 
@@ -35,7 +36,6 @@ const KIND: Record<IncidentEventKind, { icon: ComponentType<{ className?: string
   resolved: { icon: CircleCheck, tone: 'var(--success)', label: 'Resolved' },
 }
 
-const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 export function duration(ms: number) {
   const m = Math.round(ms / 60000)
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`
@@ -46,6 +46,7 @@ export function duration(ms: number) {
  * icons, who did what and when, the gap since the previous event, and MTTA / MTTM / MTTR on top.
  */
 export function IncidentTimeline({ events, showSummary = true, 'aria-label': ariaLabel = 'Incident timeline', ...rest }: IncidentTimelineProps) {
+  const { time: fmt } = useKitI18n()
   const list = [...events].sort((a, b) => a.time.getTime() - b.time.getTime())
   const start = list.find((e) => e.kind === 'detected')?.time ?? list[0]?.time
   const at = (k: IncidentEventKind) => list.find((e) => e.kind === k)?.time

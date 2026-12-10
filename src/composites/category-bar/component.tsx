@@ -4,6 +4,7 @@ import { tv } from 'tailwind-variants'
 import { seriesColor } from '../_chart/core'
 import { ChartLegend } from '../chart-legend/component'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export type CategoryTone = 'success' | 'warning' | 'danger' | 'accent' | 'neutral'
 
@@ -52,7 +53,9 @@ export const segmentColor = (s: CategorySegment, i: number) => (s.tone ? TONE[s.
  * Parts of one total as a single stacked bar with a legend (Tremor CategoryBar, Tabler progress stacked):
  * pod phases, traffic by team, disk by type. Reads as one sentence for screen readers.
  */
-export function CategoryBar({ segments, 'aria-label': ariaLabel, show = 'percent', formatValue = (v) => new Intl.NumberFormat('en-US').format(v), legend = 'horizontal', size, className, ...rest }: CategoryBarProps) {
+export function CategoryBar({ segments, 'aria-label': ariaLabel, show = 'percent', formatValue: formatProp, legend = 'horizontal', size, className, ...rest }: CategoryBarProps) {
+  const { number } = useKitI18n()
+  const formatValue = formatProp ?? ((v: number) => number(v))
   const total = segments.reduce((a, s) => a + Math.max(0, s.value), 0)
   const pct = (v: number) => (total ? Math.round((v / total) * 100) : 0)
   const after = (s: CategorySegment) =>

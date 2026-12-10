@@ -4,6 +4,7 @@ import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { Button, CloseButton, ProgressBar, Label } from '@heroui/react'
 import { CircleCheckFill, CircleExclamationFill, CloudArrowUpIn, File as FileIcon } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface UploadItem {
   id: string
@@ -47,8 +48,10 @@ function matches(file: File, accept?: string) {
 }
 
 /** Drag-and-drop or click-to-browse file upload with validation and a progress list (AntD Upload.Dragger, Tabler dropzone). */
-export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label = 'Upload files', hint, onFiles, onReject, items = [], onRemove, className, ...rest }: DropzoneProps) {
+export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label: labelProp, hint, onFiles, onReject, items = [], onRemove, className, ...rest }: DropzoneProps) {
   const input = useRef<HTMLInputElement>(null)
+  const { t } = useKitI18n()
+  const label = labelProp ?? t('upload.label')
   const [over, setOver] = useState(false)
   const hintId = useId()
 
@@ -58,8 +61,8 @@ export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label =
     const ok: File[] = []
     const bad: { file: File; reason: string }[] = []
     for (const f of files) {
-      if (!matches(f, accept)) bad.push({ file: f, reason: 'File type not allowed' })
-      else if (maxSize && f.size > maxSize) bad.push({ file: f, reason: `Larger than ${formatBytes(maxSize)}` })
+      if (!matches(f, accept)) bad.push({ file: f, reason: t('upload.typeNotAllowed') })
+      else if (maxSize && f.size > maxSize) bad.push({ file: f, reason: t('upload.tooLarge', { size: formatBytes(maxSize) }) })
       else ok.push(f)
     }
     if (ok.length) onFiles?.(ok)
@@ -89,13 +92,13 @@ export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label =
       >
         <CloudArrowUpIn className="size-8 text-muted" aria-hidden />
         <p className="text-sm">
-          <span className="font-medium">Drag files here</span> <span className="text-muted">or</span>
+          <span className="font-medium">{t('upload.drop')}</span> <span className="text-muted">{t('upload.or')}</span>
         </p>
         <Button size="sm" variant="secondary" isDisabled={isDisabled} onPress={() => input.current?.click()} aria-describedby={hintId}>
-          Browse files
+          {t('upload.browse')}
         </Button>
         <p id={hintId} className="text-xs text-muted">
-          {hint ?? [accept && `Accepted: ${accept}`, maxSize && `Max ${formatBytes(maxSize)} each`].filter(Boolean).join(' · ')}
+          {hint ?? [accept && t('upload.accepted', { types: accept }), maxSize && t('upload.maxEach', { size: formatBytes(maxSize) })].filter(Boolean).join(' · ')}
         </p>
         <input
           ref={input}
@@ -113,7 +116,7 @@ export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label =
         />
       </div>
       {items.length > 0 && (
-        <ul className="flex flex-col gap-2" aria-label="Files">
+        <ul className="flex flex-col gap-2" aria-label={t('upload.files')}>
           {items.map((it) => (
             <li key={it.id} className="flex items-center gap-3 rounded-xl border border-separator px-3 py-2">
               <FileIcon className="size-5 shrink-0 text-muted" aria-hidden />
@@ -123,17 +126,17 @@ export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label =
                   <span className="shrink-0 text-xs text-muted tabular-nums">{formatBytes(it.size)}</span>
                 </div>
                 {it.status === 'uploading' && (
-                  <ProgressBar aria-label={`Uploading ${it.name}`} size="sm" value={it.progress ?? 0}>
+                  <ProgressBar aria-label={t('upload.uploading', { name: it.name })} size="sm" value={it.progress ?? 0}>
                     <ProgressBar.Track>
                       <ProgressBar.Fill />
                     </ProgressBar.Track>
                   </ProgressBar>
                 )}
-                {it.status === 'error' && <span className="text-xs text-danger">{it.error ?? 'Upload failed'}</span>}
+                {it.status === 'error' && <span className="text-xs text-danger">{it.error ?? t('upload.failed')}</span>}
               </div>
-              {it.status === 'done' && <CircleCheckFill className="size-4 shrink-0 text-success" aria-label="Uploaded" />}
-              {it.status === 'error' && <CircleExclamationFill className="size-4 shrink-0 text-danger" aria-label="Failed" />}
-              {onRemove && <CloseButton aria-label={`Remove ${it.name}`} onPress={() => onRemove(it.id)} />}
+              {it.status === 'done' && <CircleCheckFill className="size-4 shrink-0 text-success" aria-label={t('upload.done')} />}
+              {it.status === 'error' && <CircleExclamationFill className="size-4 shrink-0 text-danger" aria-label={t('upload.error')} />}
+              {onRemove && <CloseButton aria-label={t('upload.remove', { name: it.name })} onPress={() => onRemove(it.id)} />}
             </li>
           ))}
         </ul>

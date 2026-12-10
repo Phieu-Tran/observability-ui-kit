@@ -25,7 +25,7 @@ Global search for an app header: a trigger with the Ctrl/⌘+K hint opens a dial
 - **Don't use when:** Filtering one list on a page; use SearchField or FilterBar.
 - **Replaces:** shadcn Command / command menu, Tabler search, Tailwind Plus command palettes
 - **Built from:** Modal, SearchField, ListBox, Kbd, Button
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### Footer
@@ -51,7 +51,7 @@ Top bar for public pages: brand, primary links with the current page marked, and
 - **Instead / related:** SidebarLayout for signed-in apps with many destinations.
 - **Replaces:** Tailwind Plus navbars, Tabler navbar, AntD Layout.Header
 - **Built from:** Link, Button
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### PageHeader
@@ -90,7 +90,7 @@ The two menus at the end of an app header: the account menu (avatar, name, role;
 - **Don't use when:** Notifications that need actions per item (approve, reply); build an inbox page.
 - **Replaces:** Tabler user and notification dropdowns, Tailwind Plus profile dropdowns
 - **Built from:** Dropdown, Avatar, Badge, Button
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ## Data
@@ -144,7 +144,7 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Instead / related:** List or ActivityFeed for a few rows without columns; LogViewer for streaming lines.
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
-- **Needs:** kit `composites/_dom/dom`
+- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
 
 ### EmptyBlock
@@ -196,7 +196,7 @@ Columns of cards that you drag to another column or to a new place in the same o
 - **Don't use when:** More than ~7 columns or hundreds of cards; use DataTable with a stage filter.
 - **Replaces:** Tabler kanban, Trello-style board, AntD drag and drop board recipe
 - **Built from:** Card, Dropdown, Button, pointer events (mouse, touch, pen)
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Tasks.tsx`
 
 ### StatsRow
@@ -209,7 +209,7 @@ A row of KPI cards: label, value, change against the previous period, an optiona
 - **Instead / related:** MetricCard (observability) when values have healthy/warning/critical thresholds.
 - **Replaces:** Tailwind Plus stats, Tabler stat cards, AntD Statistic in Card
 - **Built from:** Card, Shape, Sparkline, Trending
-- **Needs:** `@gravity-ui/icons`, kit `composites/shape`, kit `composites/sparkline`, kit `composites/trending`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/shape`, kit `composites/sparkline`, kit `composites/trending`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### TaskList
@@ -289,7 +289,7 @@ A multi-step flow: progress steps, the current step in a card titled after it, a
 - **Don't use when:** Steps people want to do in any order; use tabs or one long FormLayout.
 - **Replaces:** Tabler wizard, Tailwind Plus step forms, AntD Steps + Form
 - **Built from:** Steps, Card, Button
-- **Needs:** kit `composites/steps`, kit `composites/_dom/dom`
+- **Needs:** kit `composites/steps`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/site/Flows.tsx`
 
 ## Commerce
@@ -304,7 +304,7 @@ The two halves of a checkout: an order summary with lines, discounts, tax, total
 - **Don't use when:** Collecting card numbers; send people to the payment provider's own form.
 - **Replaces:** Tailwind Plus checkout and order summaries, Tabler cart, Stripe-style saved payment methods
 - **Built from:** RadioGroup, TextField, Form, Button, Separator
-- **Needs:** kit `composites/_dom/dom`
+- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/site/Flows.tsx`
 
 ### Invoice
@@ -317,7 +317,7 @@ A printable invoice: seller and buyer, invoice number, dates and status, line it
 - **Instead / related:** DataTable for the list of invoices.
 - **Replaces:** Tabler invoice, Tailwind Plus invoice, AntD invoice recipe
 - **Built from:** Card, Table, DescriptionList, StatusDot, Separator
-- **Needs:** kit `composites/description-list`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Needs:** kit `composites/description-list`, kit `composites/status-dot`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`
 
 ### PlanUsage
@@ -330,7 +330,7 @@ The current plan with its price, status and next invoice, and a meter for each l
 - **Instead / related:** StatsRow for usage numbers without limits.
 - **Replaces:** Tailwind Plus billing / usage, Tabler plan card, Stripe-style usage meters
 - **Built from:** Card, Meter, Chip, Button
-- **Needs:** kit `composites/_dom/dom`
+- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`
 
 ### PricingTable
@@ -343,7 +343,7 @@ Plans side by side: price for the chosen billing period, what each includes, the
 - **Don't use when:** Usage-based prices that need a calculator; build a quote form.
 - **Replaces:** Tailwind Plus pricing sections, Tabler pricing cards and table, HeroUI Pro pricing
 - **Built from:** Card, Switch, Ribbon, Table, Button, Chip
-- **Needs:** `@gravity-ui/icons`, kit `composites/ribbon`, kit `composites/_dom/dom`
+- **Needs:** `@gravity-ui/icons`, kit `composites/ribbon`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/ErrorPages.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ## Content

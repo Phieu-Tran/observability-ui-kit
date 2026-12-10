@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Avatar, Button, Popover, ToggleButton } from '@heroui/react'
 import { Check, CheckDouble, Clock, FaceSmile } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface Reaction {
   emoji: string
@@ -30,7 +31,6 @@ export interface ChatMessageProps extends DomProps {
   quickReactions?: string[]
 }
 
-const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 const STATUS = {
   sending: { icon: Clock, text: 'Sending' },
   sent: { icon: Check, text: 'Sent' },
@@ -43,6 +43,7 @@ const STATUS = {
  * as toggle buttons, and a reaction picker. Consecutive messages from one author can be grouped.
  */
 export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'], ...rest }: ChatMessageProps) {
+  const { time: fmt } = useKitI18n()
   const S = status ? STATUS[status] : null
   return (
     <li {...rest} className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>

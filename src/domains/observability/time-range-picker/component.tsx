@@ -5,6 +5,7 @@ import { CalendarDate, today as todayIn, getLocalTimeZone } from '@international
 import { ArrowsRotateRight } from '@gravity-ui/icons'
 import { DateRangeFilter, type DateRange } from '../../../composites/date-range-filter/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n, type KitMessageKey } from '../../../composites/_i18n/i18n'
 
 /** The quick ranges observability tools agree on. */
 export const QUICK_RANGES = ['15m', '30m', '1h', '6h', '24h', '7d', '14d'] as const
@@ -47,7 +48,7 @@ export function TimeRangePicker<R extends string = QuickRange>({
   value,
   onChange,
   ranges = QUICK_RANGES as unknown as readonly R[],
-  titles = RANGE_TITLE as unknown as Record<R, string>,
+  titles,
   refresh,
   onRefreshChange,
   custom,
@@ -56,6 +57,9 @@ export function TimeRangePicker<R extends string = QuickRange>({
   maxDays = 90,
   ...rest
 }: TimeRangePickerProps<R>) {
+  const { t } = useKitI18n()
+  // Your titles win; the built-in ranges speak the page's language.
+  const title = (r: R) => titles?.[r] ?? ((QUICK_RANGES as readonly string[]).includes(r) ? t(`time.quick.${r}` as KitMessageKey) : r)
   const quick = custom ? [] : [value]
   const pickQuick = (r: R) => {
     onCustomChange?.(null)
@@ -64,7 +68,7 @@ export function TimeRangePicker<R extends string = QuickRange>({
   return (
     <div {...rest} className="flex flex-wrap items-center gap-2">
       <ToggleButtonGroup
-        aria-label="Time range"
+        aria-label={t('time.label')}
         size="sm"
         selectionMode="single"
         disallowEmptySelection
@@ -76,13 +80,13 @@ export function TimeRangePicker<R extends string = QuickRange>({
         className="hidden lg:inline-flex"
       >
         {ranges.map((r, i) => (
-          <ToggleButton key={r} id={r} aria-label={titles[r] ?? r}>
+          <ToggleButton key={r} id={r} aria-label={title(r)}>
             {i > 0 && <ToggleButtonGroup.Separator />}
             {r}
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
-      <Select aria-label="Time range" className="w-40 lg:hidden" value={custom ? null : value} placeholder="Custom range" onChange={(k) => k && pickQuick(k as R)}>
+      <Select aria-label={t('time.label')} className="w-40 lg:hidden" value={custom ? null : value} placeholder={t('time.customRange')} onChange={(k) => k && pickQuick(k as R)}>
         <Select.Trigger>
           <Select.Value />
           <Select.Indicator />
@@ -90,8 +94,8 @@ export function TimeRangePicker<R extends string = QuickRange>({
         <Select.Popover>
           <ListBox>
             {ranges.map((r) => (
-              <ListBox.Item key={r} id={r} textValue={titles[r] ?? r}>
-                {titles[r] ?? r}
+              <ListBox.Item key={r} id={r} textValue={title(r)}>
+                {title(r)}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
             ))}
@@ -99,19 +103,19 @@ export function TimeRangePicker<R extends string = QuickRange>({
         </Select.Popover>
       </Select>
       {onCustomChange && (
-        <DateRangeFilter aria-label="Custom range" placeholder="Custom" value={custom ?? null} onChange={onCustomChange} today={today ?? todayIn(getLocalTimeZone())} maxDays={maxDays} />
+        <DateRangeFilter aria-label={t('time.customRange')} placeholder={t('time.custom')} value={custom ?? null} onChange={onCustomChange} today={today ?? todayIn(getLocalTimeZone())} maxDays={maxDays} />
       )}
       {onRefreshChange && (
         <Dropdown>
-          <Button size="sm" variant="secondary" aria-label={`Auto refresh: ${refresh}`}>
+          <Button size="sm" variant="secondary" aria-label={t('time.refreshValue', { value: refresh === 'off' || !refresh ? t('time.off') : refresh })}>
             <ArrowsRotateRight />
-            {refresh === 'off' ? 'Off' : refresh}
+            {refresh === 'off' ? t('time.off') : refresh}
           </Button>
           <Dropdown.Popover>
-            <Dropdown.Menu aria-label="Auto refresh" selectionMode="single" selectedKeys={[refresh ?? 'off']} onSelectionChange={(k) => onRefreshChange([...(k as Set<string>)][0] as Refresh)}>
+            <Dropdown.Menu aria-label={t('time.refresh')} selectionMode="single" selectedKeys={[refresh ?? 'off']} onSelectionChange={(k) => onRefreshChange([...(k as Set<string>)][0] as Refresh)}>
               {REFRESH.map((r) => (
                 <Dropdown.Item key={r} id={r} textValue={r}>
-                  <Label>{r === 'off' ? 'Auto refresh off' : `Every ${r}`}</Label>
+                  <Label>{r === 'off' ? t('time.refreshOff') : t('time.every', { interval: r })}</Label>
                 </Dropdown.Item>
               ))}
             </Dropdown.Menu>

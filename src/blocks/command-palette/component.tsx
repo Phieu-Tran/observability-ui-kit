@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Autocomplete, Button, Kbd, ListBox, Modal, SearchField } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface CommandItem {
   id: string
@@ -51,17 +52,19 @@ export const norm = (s: string) =>
 export function CommandPalette({
   items,
   onSelect,
-  title = 'Search',
-  placeholder = 'Type to search…',
-  triggerLabel = 'Search…',
+  title: titleProp,
+  placeholder,
+  triggerLabel,
   shortcut = 'k',
   initialCount = 12,
   limit = 30,
   triggerAttributes,
-  emptyText = (q) => <>Nothing matches “{q}”.</>,
+  emptyText,
   onSeeAll,
   ...rest
 }: CommandPaletteProps) {
+  const { t } = useKitI18n()
+  const title = titleProp ?? t('search.title')
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
 
@@ -92,7 +95,7 @@ export function CommandPalette({
     <Modal>
       <Button {...rest} variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts={shortcut ? `Control+${shortcut.toUpperCase()}` : undefined} {...triggerAttributes}>
         <Magnifier />
-        <span className="flex-1 text-start">{triggerLabel}</span>
+        <span className="flex-1 text-start">{triggerLabel ?? t('search.trigger')}</span>
         {shortcut && (
           <Kbd className="hidden sm:inline-flex">
             <Kbd.Abbr keyValue="ctrl" />
@@ -112,12 +115,12 @@ export function CommandPalette({
                 <SearchField aria-label={title} autoFocus>
                   <SearchField.Group>
                     <SearchField.SearchIcon />
-                    <SearchField.Input placeholder={placeholder} />
+                    <SearchField.Input placeholder={placeholder ?? t('search.placeholder')} />
                     <SearchField.ClearButton />
                   </SearchField.Group>
                 </SearchField>
                 <ListBox
-                  aria-label="Results"
+                  aria-label={t('search.results')}
                   className="max-h-96 overflow-auto"
                   onAction={(k) => {
                     if (k === '__all' && onSeeAll) {
@@ -131,7 +134,7 @@ export function CommandPalette({
                     close()
                     onSelect(hit)
                   }}
-                  renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText(q)}</p>}
+                  renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText ? emptyText(q) : t('search.noMatch', { query: q })}</p>}
                 >
                   {[
                     ...results.map((i) => (
@@ -144,8 +147,8 @@ export function CommandPalette({
                     )),
                     ...(onSeeAll && q.trim()
                       ? [
-                          <ListBox.Item key="__all" id="__all" textValue={`See all results for ${q}`}>
-                            <span className="text-accent">See all results for “{q.trim()}”</span>
+                          <ListBox.Item key="__all" id="__all" textValue={t('search.seeAll', { query: q })}>
+                            <span className="text-accent">{t('search.seeAll', { query: `“${q.trim()}”` })}</span>
                           </ListBox.Item>,
                         ]
                       : []),

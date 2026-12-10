@@ -20,7 +20,7 @@ export const doc: BlockDoc = {
         { name: 'from / to', type: '{ name; lines? }', description: 'Seller and buyer with address lines.' },
         { name: 'lines', type: '{ description; quantity; unitPrice }[]', description: 'Amounts and the subtotal are computed.' },
         { name: 'taxRate / taxLabel', type: 'number / string', default: '0 / "Tax"', description: '0.1 for 10%; the tax row hides at 0.' },
-        { name: 'currency / locale / note', type: 'string / string / ReactNode', default: '"USD" / "en-US"', description: 'Money formatting; closing line.' },
+        { name: 'currency / locale / note', type: 'string / string / ReactNode', default: '"USD" / page locale', description: 'Money formatting (locale from KitI18nProvider, else the browser); closing line.' },
       ],
     },
   ],

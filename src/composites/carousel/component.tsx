@@ -4,6 +4,7 @@ import { Children, useCallback, useEffect, useRef, useState, type ReactNode } fr
 import { Button } from '@heroui/react'
 import { ChevronLeft, ChevronRight, Pause, Play } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface CarouselProps extends DomProps {
   children: ReactNode
@@ -30,6 +31,7 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
   const slides = Children.toArray(children)
   const n = slides.length
   const track = useRef<HTMLDivElement>(null)
+  const { t } = useKitI18n()
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(Boolean(autoplay))
   const [hovered, setHovered] = useState(false)
@@ -109,7 +111,7 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
               key={i}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${n}`}
+              aria-label={t('carousel.position', { n: i + 1, total: n })}
               aria-hidden={i < index || i >= index + perView ? true : undefined}
               inert={i < index || i >= index + perView ? true : undefined}
               className="shrink-0 snap-start"
@@ -123,12 +125,12 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
         {showArrows && overlay && n > perView && (
           <>
             {(loop || index > 0) && (
-              <Button isIconOnly size="sm" variant="secondary" aria-label="Previous slide" onPress={() => goTo(index - 1)} className="absolute start-2 top-1/2 -translate-y-1/2 shadow-overlay">
+              <Button isIconOnly size="sm" variant="secondary" aria-label={t('carousel.previous')} onPress={() => goTo(index - 1)} className="absolute start-2 top-1/2 -translate-y-1/2 shadow-overlay">
                 <ChevronLeft className="rtl:-scale-x-100" />
               </Button>
             )}
             {(loop || index < last) && (
-              <Button isIconOnly size="sm" variant="secondary" aria-label="Next slide" onPress={() => goTo(index + 1)} className="absolute end-2 top-1/2 -translate-y-1/2 shadow-overlay">
+              <Button isIconOnly size="sm" variant="secondary" aria-label={t('carousel.next')} onPress={() => goTo(index + 1)} className="absolute end-2 top-1/2 -translate-y-1/2 shadow-overlay">
                 <ChevronRight className="rtl:-scale-x-100" />
               </Button>
             )}
@@ -138,12 +140,12 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
       {(showDots || autoplay || (showArrows && !overlay)) && n > perView && (
         <div className="flex items-center justify-center gap-2">
           {showArrows && !overlay && (
-            <Button isIconOnly size="sm" variant="secondary" aria-label="Previous slide" onPress={() => goTo(index - 1)} isDisabled={!loop && index === 0} className="me-auto">
+            <Button isIconOnly size="sm" variant="secondary" aria-label={t('carousel.previous')} onPress={() => goTo(index - 1)} isDisabled={!loop && index === 0} className="me-auto">
               <ChevronLeft className="rtl:-scale-x-100" />
             </Button>
           )}
           {autoplay && (
-            <Button isIconOnly size="sm" variant="ghost" aria-label={playing ? 'Pause slides' : 'Play slides'} onPress={() => setPlaying((p) => !p)} className="size-7 min-w-7">
+            <Button isIconOnly size="sm" variant="ghost" aria-label={playing ? t('carousel.pause') : t('carousel.play')} onPress={() => setPlaying((p) => !p)} className="size-7 min-w-7">
               {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
             </Button>
           )}
@@ -152,7 +154,7 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
               <button
                 key={i}
                 type="button"
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={t('carousel.goTo', { n: i + 1 })}
                 aria-current={i === index || undefined}
                 onClick={() => goTo(i)}
                 className="group flex h-6 items-center outline-none"
@@ -161,7 +163,7 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
               </button>
             ))}
           {showArrows && !overlay && (
-            <Button isIconOnly size="sm" variant="secondary" aria-label="Next slide" onPress={() => goTo(index + 1)} isDisabled={!loop && index >= last} className="ms-auto">
+            <Button isIconOnly size="sm" variant="secondary" aria-label={t('carousel.next')} onPress={() => goTo(index + 1)} isDisabled={!loop && index >= last} className="ms-auto">
               <ChevronRight className="rtl:-scale-x-100" />
             </Button>
           )}

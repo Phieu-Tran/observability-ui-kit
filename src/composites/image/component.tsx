@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Modal, Skeleton } from '@heroui/react'
 import { ArrowDownToLine, ChevronLeft, ChevronRight, Picture } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface ImageProps extends DomProps {
   src: string
@@ -31,6 +32,7 @@ const RADIUS = { none: 'rounded-none', md: 'rounded-md', xl: 'rounded-xl', '2xl'
  * hover zoom, caption, and a press action (AntD Image). Pair it with Lightbox for previews.
  */
 export function Image({ src, alt, ratio, fit = 'cover', radius = 'xl', caption, fallback, zoomOnHover, onPress, pressLabel, loading = 'lazy', className, ...rest }: ImageProps) {
+  const { t } = useKitI18n()
   // State is keyed by src, so a new src starts loading again and a cached image that finished
   // before React attached its handlers (data URLs, memory cache) still counts as loaded.
   const [done, setDone] = useState<{ src: string; ok: boolean } | null>(null)
@@ -44,7 +46,7 @@ export function Image({ src, alt, ratio, fit = 'cover', radius = 'xl', caption, 
           {fallback ?? (
             <>
               <Picture className="size-6" aria-hidden />
-              <span>Image unavailable</span>
+              <span>{t('image.unavailable')}</span>
             </>
           )}
         </span>
@@ -98,6 +100,7 @@ export interface LightboxProps extends DomProps {
 
 /** Full-screen preview in a HeroUI Modal: ← / → to browse, thumbnails, counter, caption, download. */
 export function Lightbox({ items, index, onIndexChange, showThumbnails = true, ...rest }: LightboxProps) {
+  const { t: say } = useKitI18n()
   const open = index !== null && items.length > 0
   const i = Math.min(Math.max(index ?? 0, 0), Math.max(items.length - 1, 0))
   const item = items[i]
@@ -123,7 +126,7 @@ export function Lightbox({ items, index, onIndexChange, showThumbnails = true, .
     <Modal>
       <Modal.Backdrop isOpen={open} onOpenChange={(o) => !o && onIndexChange(null)}>
         <Modal.Container size="full">
-          <Modal.Dialog {...rest} aria-label={item ? `${item.alt}, ${i + 1} of ${items.length}` : 'Image preview'} className="flex h-full max-h-none flex-col p-0">
+          <Modal.Dialog {...rest} aria-label={item ? say('image.position', { alt: item.alt, n: i + 1, total: items.length }) : say('image.preview')} className="flex h-full max-h-none flex-col p-0">
             <Modal.CloseTrigger className="z-10" />
             {item && (
               <>
@@ -142,10 +145,10 @@ export function Lightbox({ items, index, onIndexChange, showThumbnails = true, .
                   <img key={item.src} src={item.src} alt={item.alt} className="max-h-full max-w-full rounded-xl object-contain" />
                   {items.length > 1 && (
                     <>
-                      <Button isIconOnly variant="secondary" aria-label="Previous image" onPress={() => go(-1)} className="absolute start-3 top-1/2 -translate-y-1/2">
+                      <Button isIconOnly variant="secondary" aria-label={say('image.previous')} onPress={() => go(-1)} className="absolute start-3 top-1/2 -translate-y-1/2">
                         <ChevronLeft className="rtl:-scale-x-100" />
                       </Button>
-                      <Button isIconOnly variant="secondary" aria-label="Next image" onPress={() => go(1)} className="absolute end-3 top-1/2 -translate-y-1/2">
+                      <Button isIconOnly variant="secondary" aria-label={say('image.next')} onPress={() => go(1)} className="absolute end-3 top-1/2 -translate-y-1/2">
                         <ChevronRight className="rtl:-scale-x-100" />
                       </Button>
                     </>
@@ -153,12 +156,12 @@ export function Lightbox({ items, index, onIndexChange, showThumbnails = true, .
                 </div>
                 {item.caption && <p className="shrink-0 px-4 pt-3 text-center text-sm text-muted">{item.caption}</p>}
                 {showThumbnails && items.length > 1 && (
-                  <div className="flex shrink-0 justify-center gap-2 overflow-x-auto px-4 py-3" role="group" aria-label="Thumbnails">
+                  <div className="flex shrink-0 justify-center gap-2 overflow-x-auto px-4 py-3" role="group" aria-label={say('image.thumbnails')}>
                     {items.map((t, n) => (
                       <button
                         key={t.src}
                         type="button"
-                        aria-label={`Show ${t.alt}`}
+                        aria-label={say('image.show', { alt: t.alt })}
                         aria-current={n === i || undefined}
                         onClick={() => onIndexChange(n)}
                         className={`size-14 shrink-0 overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-focus ${n === i ? 'ring-2 ring-accent' : 'opacity-60 hover:opacity-100'}`}

@@ -45,6 +45,7 @@ export function CompositePage({ kind = 'composite' }: { kind?: DocKind }) {
   const c = layer.find(slug)
   const [width, setWidth] = useState('full')
   const [dir, setDir] = useState<'ltr' | 'rtl'>('ltr')
+  const [locale, setLocale] = useState('en-US')
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
@@ -87,7 +88,7 @@ export function CompositePage({ kind = 'composite' }: { kind?: DocKind }) {
           <p className="font-mono text-xs text-muted">import {'{ … }'} from '{layer.importPath(c.slug)}'</p>
         </header>
 
-        <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} note={`${c.demos.length} demos · theme switch in the header`} />
+        <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} locale={locale} setLocale={setLocale} note={`${c.demos.length} demos · theme switch in the header`} />
 
         <Tabs defaultSelectedKey="examples">
           <Tabs.ListContainer>
@@ -117,7 +118,7 @@ export function CompositePage({ kind = 'composite' }: { kind?: DocKind }) {
 
           <Tabs.Panel id="examples" className="flex flex-col gap-6 pt-6" data-demo-count={c.demos.length}>
             {c.demos.map((d, i) => (
-              <DemoFrame key={d.title} id={`demo-${i + 1}`} title={d.title} description={d.description} width={widthValue(width)} dir={dir}>
+              <DemoFrame key={d.title} id={`demo-${i + 1}`} title={d.title} description={d.description} width={widthValue(width)} dir={dir} locale={locale}>
                 <d.Demo />
               </DemoFrame>
             ))}

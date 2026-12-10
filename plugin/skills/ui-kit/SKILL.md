@@ -61,6 +61,7 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - A row's details open in the EntityDrawer, with the open object and tab in the URL, rather than on a new page.
 - Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
 - Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root (`DomProps` from `src/composites/_dom/dom.ts`): use them instead of wrapping in an extra `<div>`. Files start with `'use client'` so they work in Next.js App Router.
+- The kit's words and number/date formats go through `useKitI18n()` (`src/composites/_i18n`): English by default, Vietnamese inside `<KitI18nProvider locale="vi-VN">`, any wording via its `messages`. Never hard-code `'en-US'` or a user-facing word in a kit component; page text in `src/app` is the app's own.
 - Every component and block: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
 
 ## Monitoring screens (observability pack)

@@ -6,6 +6,8 @@ The kit is **copy-in source**, like shadcn/ui: there is no npm package. You own 
 
 The target project needs React 19, Tailwind CSS v4 and HeroUI v3 (`@heroui/react` + `@heroui/styles`). Next.js App Router works: every kit file starts with `'use client'` (set `"rsc": true` in `components.json` so the shadcn CLI keeps it). If it is on HeroUI v2, Tailwind v3 or another design system, take the ideas, not the files.
 
+Language: the kit speaks English unless the app is wrapped in `<KitI18nProvider locale="vi-VN">` (the `i18n` registry item, installed with any component). For another language pass `messages` with the keys of `src/composites/_i18n/messages.ts`; missing keys fall back to English.
+
 ## 2. Pick the pieces
 
 Decide from the job, not the widget: references/recipes.md (feature → page → blocks), then blocks.md and components.md for "use when / don't use when". Start with the frame (SidebarLayout + CommandPalette + header menus + PageHeader for an app, Navbar + Footer for a site), then the sections.

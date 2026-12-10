@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Chip, ListBox, SearchField } from '@heroui/react'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface MetricInfo {
   name: string
@@ -26,13 +27,14 @@ export interface MetricPickerProps extends DomProps {
   className?: string
 }
 
-const fmt = new Intl.NumberFormat('en-US', { notation: 'compact' })
 
 /**
  * Pick a metric by name, with what it is before you query it (Prometheus 3 metrics explorer): type, unit, help text,
  * how many series it has and which labels drive that, so an expensive query is visible before it runs.
  */
 export function MetricPicker({ metrics, value, onChange, highCardinality = 10_000, maxHeight = 360, 'aria-label': ariaLabel = 'Metrics', className, ...rest }: MetricPickerProps) {
+  const { locale } = useKitI18n()
+  const fmt = useMemo(() => new Intl.NumberFormat(locale, { notation: 'compact' }), [locale])
   const [q, setQ] = useState('')
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)

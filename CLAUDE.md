@@ -20,6 +20,7 @@ Observability is one domain pack, not the purpose of the kit.
 
 ## Conventions
 - HeroUI v3: no Provider, compound parts (`Card.Header`), React Aria props (`onPress`, `isDisabled`).
+- Kit words and number/date formats go through `useKitI18n()` (`src/composites/_i18n`; add new words to `messages.ts` in English and Vietnamese); no fixed `'en-US'` in kit code.
 - Icons: `@gravity-ui/icons`. Charts: Recharts (what HeroUI Pro charts use) styled with HeroUI tokens via `src/composites/_chart/recharts.tsx`; colors from `--chart-1..8`.
 - Every new component: showcase page, unit test, passes `npm run e2e` (light + dark, axe).
 - Do not change the default theme. Do not push or create remotes without the owner's approval.

@@ -5,6 +5,7 @@ import { Button, Switch } from '@heroui/react'
 import { ArrowDownToLine, ChevronRight } from '@gravity-ui/icons'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export type LogLevel = 'ERROR' | 'WARN' | 'INFO' | 'DEBUG'
 
@@ -52,7 +53,6 @@ function indexAt(offsets: number[], y: number) {
 }
 
 const LEVEL: Record<LogLevel, StatusKind> = { ERROR: 'error', WARN: 'warning', INFO: 'info', DEBUG: 'offline' }
-const fmt = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.' + String(d.getMilliseconds()).padStart(3, '0')
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 function mark(text: string, q?: string): ReactNode {
@@ -73,7 +73,9 @@ function mark(text: string, q?: string): ReactNode {
  * highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode that sticks to
  * the newest line with a "Jump to latest" button when you scroll away.
  */
-export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel = 'Log lines', toolbar, virtualize = 300, ...rest }: LogViewerProps) {
+export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel, toolbar, virtualize = 300, ...rest }: LogViewerProps) {
+  const { t, time } = useKitI18n()
+  const fmt = (d: Date) => time(d, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '.' + String(d.getMilliseconds()).padStart(3, '0')
   const [wrap, setWrap] = useState(false)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [away, setAway] = useState(false)
@@ -153,7 +155,7 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
             <Switch.Control>
               <Switch.Thumb />
             </Switch.Control>
-            Wrap lines
+            {t('log.wrap')}
           </Switch.Content>
         </Switch>
       </div>
@@ -161,7 +163,7 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
         <div
           ref={box}
           role="log"
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? t('log.lines')}
           aria-live={follow ? 'polite' : 'off'}
           tabIndex={0}
           onScroll={(e) => {
@@ -214,12 +216,12 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
             )
           })}
           {after > 0 && <div style={{ height: after }} aria-hidden />}
-          {lines.length === 0 && <p className="px-3 py-6 text-center text-muted">No lines.</p>}
+          {lines.length === 0 && <p className="px-3 py-6 text-center text-muted">{t('log.empty')}</p>}
         </div>
         {follow && away && (
           <Button size="sm" className="absolute end-3 bottom-3 shadow-overlay" onPress={() => box.current && (box.current.scrollTop = box.current.scrollHeight)}>
             <ArrowDownToLine />
-            Jump to latest
+            {t('log.jumpToLatest')}
           </Button>
         )}
       </div>

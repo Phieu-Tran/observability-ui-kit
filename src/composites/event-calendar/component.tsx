@@ -4,6 +4,7 @@ import { useMemo, type ReactNode } from 'react'
 import { CalendarDate, getLocalTimeZone } from '@internationalized/date'
 import { Button, Popover } from '@heroui/react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface CalendarEvent {
   id: string
@@ -68,7 +69,9 @@ export function EventPill({ e }: { e: CalendarEvent }) {
  * A month grid with events (FullCalendar / AntD Calendar month view): six weeks as a real table, today marked,
  * a highlighted range, event pills with details, and "+N more" when a day is busy.
  */
-export function EventCalendar({ month, events, today, selected, onDayPress, renderEvent, maxPerDay = 3, weekStartsOn = 'mon', locale = 'en-US', className, ...rest }: EventCalendarProps) {
+export function EventCalendar({ month, events, today, selected, onDayPress, renderEvent, maxPerDay = 3, weekStartsOn = 'mon', locale: localeProp, className, ...rest }: EventCalendarProps) {
+  const pageLocale = useKitI18n().locale
+  const locale = localeProp ?? pageLocale
   const tz = getLocalTimeZone()
   const weeks = useMemo(() => {
     const first = new CalendarDate(month.year, month.month, 1)

@@ -60,6 +60,11 @@ wired yet.
 Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element, and starts with
 `'use client'` for Next.js App Router (the shadcn CLI removes it in projects with `rsc: false`).
 
+The kit's own words (pagination, "Showing 1–10 of 42", Back / Next, date presets…) come in English and Vietnamese.
+Wrap the app in `<KitI18nProvider locale="vi-VN">` (`src/composites/_i18n`) to switch them, or pass `messages` for
+your own wording or another language. Dates and numbers follow the locale (the browser's when there is no provider).
+The kit pages have an EN / VI switch in the preview bar.
+
 ```bash
 npm install
 npm run dev        # app: http://localhost:5173   kit: http://localhost:5173/kit

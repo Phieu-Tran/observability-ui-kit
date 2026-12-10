@@ -4,6 +4,7 @@ import { useLayoutEffect, useState, type ReactNode } from 'react'
 import { Button, Table } from '@heroui/react'
 import { ChartLine, LayoutList } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 /** Series color by fixed slot (never by rank). Slots beyond 8 should fold into "Other". */
 export const seriesColor = (slot: number) => `var(--chart-${(slot % 8) + 1})`
@@ -66,6 +67,7 @@ export function ChartFrame({
   children: ReactNode
   actions?: ReactNode
 }) {
+  const { t } = useKitI18n()
   const [asTable, setAsTable] = useState(false)
   return (
     <figure {...rest} className="flex w-full flex-col gap-3">
@@ -81,7 +83,7 @@ export function ChartFrame({
               size="sm"
               variant="ghost"
               isIconOnly
-              aria-label={asTable ? 'Show chart' : 'Show data table'}
+              aria-label={asTable ? t('chart.showChart') : t('chart.showTable')}
               aria-pressed={asTable}
               onPress={() => setAsTable((v) => !v)}
             >
@@ -93,7 +95,7 @@ export function ChartFrame({
       {asTable ? (
         <Table variant="secondary">
           <Table.ScrollContainer className="max-h-80">
-            <Table.Content aria-label={typeof title === 'string' ? `${title} data` : 'Chart data'}>
+            <Table.Content aria-label={typeof title === 'string' ? t('chart.dataOf', { title }) : t('chart.data')}>
               <Table.Header>
                 {table.columns.map((c, i) => (
                   <Table.Column key={c} isRowHeader={i === 0}>

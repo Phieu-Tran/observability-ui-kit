@@ -5,6 +5,7 @@ import { Card, Separator, Table } from '@heroui/react'
 import { DescriptionList } from '../../composites/description-list/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface InvoiceLine {
   description: string
@@ -41,7 +42,9 @@ export interface InvoiceProps extends DomProps {
 const STATUS = { paid: 'success', due: 'pending', overdue: 'error', refunded: 'offline', draft: 'offline' } as const
 
 /** A printable invoice: seller and buyer, dates and status, line items, subtotal, tax and total (Tabler invoice, Tailwind Plus invoice). */
-export function Invoice({ number, status, issued, due, from, to, lines, taxRate = 0, taxLabel = 'Tax', currency = 'USD', locale = 'en-US', note, className, ...rest }: InvoiceProps) {
+export function Invoice({ number, status, issued, due, from, to, lines, taxRate = 0, taxLabel = 'Tax', currency = 'USD', locale: localeProp, note, className, ...rest }: InvoiceProps) {
+  const pageLocale = useKitI18n().locale
+  const locale = localeProp ?? pageLocale
   const money = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(v)
   const subtotal = lines.reduce((a, l) => a + l.quantity * l.unitPrice, 0)
   const tax = Math.round(subtotal * taxRate * 100) / 100

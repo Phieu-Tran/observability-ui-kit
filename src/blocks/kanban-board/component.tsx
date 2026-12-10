@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { Button, Card, Dropdown, Label } from '@heroui/react'
 import { EllipsisVertical, Grip, Plus } from '@gravity-ui/icons'
 import { mergeRefs, type DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface KanbanColumn {
   id: string
@@ -63,6 +64,7 @@ interface Drag {
  * on phones too), reordered inside a column, or moved from the keyboard with the card menu (Trello-style board).
  */
 export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, renderCard, onMove, onAdd, columnWidth = '16rem', className, ...rest }: KanbanBoardProps<T>) {
+  const { t } = useKitI18n()
   const [drag, setDrag] = useState<Drag | null>(null)
   const board = useRef<HTMLDivElement>(null)
 
@@ -94,7 +96,9 @@ export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, ren
   const dragId = drag?.id
   const dragPointer = drag?.pointerId
   const latest = useRef(drag)
-  latest.current = drag
+  useLayoutEffect(() => {
+    latest.current = drag
+  })
   useEffect(() => {
     if (dragId === undefined) return
     const move = (e: globalThis.PointerEvent) => {
@@ -146,11 +150,11 @@ export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, ren
                 <span className={full ? 'text-warning' : 'text-muted'}>
                   {cards.length}
                   {c.limit !== undefined && ` / ${c.limit}`}
-                  {full && <span className="sr-only"> (over the limit)</span>}
+                  {full && <span className="sr-only"> {t('kanban.overLimit')}</span>}
                 </span>
               </h2>
               {onAdd && (
-                <Button isIconOnly size="sm" variant="ghost" aria-label={`Add to ${c.title}`} onPress={() => onAdd(c.id)}>
+                <Button isIconOnly size="sm" variant="ghost" aria-label={t('kanban.add', { column: c.title })} onPress={() => onAdd(c.id)}>
                   <Plus />
                 </Button>
               )}
@@ -191,12 +195,12 @@ export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, ren
                           <span className="text-sm font-medium">{title}</span>
                         </span>
                         <Dropdown>
-                          <Button isIconOnly size="sm" variant="ghost" aria-label={`Move ${title}`} className="-me-1 -mt-1 shrink-0">
+                          <Button isIconOnly size="sm" variant="ghost" aria-label={t('kanban.moveCard', { title })} className="-me-1 -mt-1 shrink-0">
                             <EllipsisVertical />
                           </Button>
                           <Dropdown.Popover>
                             <Dropdown.Menu
-                              aria-label="Move"
+                              aria-label={t('kanban.moveMenu')}
                               onAction={(k) => {
                                 const key = String(k)
                                 if (key === '__up') onMove(id, c.id, pos - 1)
@@ -206,15 +210,15 @@ export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, ren
                               disabledKeys={[c.id, ...(pos === 0 ? ['__up'] : []), ...(pos === cards.length - 1 ? ['__down'] : [])]}
                             >
                               {[
-                                <Dropdown.Item key="__up" id="__up" textValue="Move up">
-                                  <Label>Move up</Label>
+                                <Dropdown.Item key="__up" id="__up" textValue={t('kanban.moveUp')}>
+                                  <Label>{t('kanban.moveUp')}</Label>
                                 </Dropdown.Item>,
-                                <Dropdown.Item key="__down" id="__down" textValue="Move down">
-                                  <Label>Move down</Label>
+                                <Dropdown.Item key="__down" id="__down" textValue={t('kanban.moveDown')}>
+                                  <Label>{t('kanban.moveDown')}</Label>
                                 </Dropdown.Item>,
                                 ...columns.map((to) => (
                                   <Dropdown.Item key={to.id} id={to.id} textValue={to.title}>
-                                    <Label>Move to {to.title}</Label>
+                                    <Label>{t('kanban.moveTo', { column: to.title })}</Label>
                                   </Dropdown.Item>
                                 )),
                               ]}

@@ -43,7 +43,7 @@ export const doc: CompositeDoc = {
         { name: 'today / selected', type: 'CalendarDate / { start, end }', description: 'Mark today; highlight a range.' },
         { name: 'onDayPress', type: '(day) => void', description: 'Makes day numbers buttons.' },
         { name: 'renderEvent', type: '(e) => ReactNode', description: 'Custom event chip.' },
-        { name: 'maxPerDay / weekStartsOn / locale', type: 'number / "mon" | "sun" / string', default: '3 / "mon" / "en-US"', description: 'Density and locale.' },
+        { name: 'maxPerDay / weekStartsOn / locale', type: 'number / "mon" | "sun" / string', default: '3 / "mon" / page locale', description: 'Density and locale (default: KitI18nProvider, else the browser).' },
       ],
     },
   ],

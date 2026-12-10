@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import type { Selection, SortDescriptor } from '@heroui/react'
 import { Checkbox, Pagination, Spinner, Table } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface DataTableColumn<T> {
   id: string
@@ -105,11 +106,12 @@ export function DataTable<T>({
   toolbar,
   onRowAction,
   emptyState,
-  summary = ({ from, to, total }) => `Showing ${from}–${to} of ${total}`,
+  summary,
   minWidth = 640,
   variant = 'secondary',
   ...rest
 }: DataTableProps<T>) {
+  const { t, number } = useKitI18n()
   const [sortState, setSortState] = useState<SortDescriptor | undefined>(defaultSort)
   const [selected, setSelected] = useState<Selection>(new Set())
   const [pageState, setPageState] = useState(1)
@@ -155,8 +157,8 @@ export function DataTable<T>({
         <div className="flex flex-wrap items-center gap-2">
           {toolbar}
           {bulkActions && selectedIds.length > 0 && (
-            <div className="ms-auto flex flex-wrap items-center gap-2" role="toolbar" aria-label="Bulk actions">
-              <span className="text-sm text-muted">{selectedIds.length} selected</span>
+            <div className="ms-auto flex flex-wrap items-center gap-2" role="toolbar" aria-label={t('table.bulkActions')}>
+              <span className="text-sm text-muted">{t('table.selected', { count: number(selectedIds.length) })}</span>
               {bulkActions(selectedIds, clear)}
             </div>
           )}
@@ -182,7 +184,7 @@ export function DataTable<T>({
                 ...(selectable
                   ? [
                       <Table.Column key="__select" id="__select" className="pe-0">
-                        <SelectionBox label="Select all rows" />
+                        <SelectionBox label={t('table.selectAll')} />
                       </Table.Column>,
                     ]
                   : []),
@@ -206,10 +208,10 @@ export function DataTable<T>({
               renderEmptyState={() =>
                 loading ? (
                   <div className="flex justify-center py-6">
-                    <Spinner size="sm" aria-label="Loading rows" />
+                    <Spinner size="sm" aria-label={t('table.loadingRows')} />
                   </div>
                 ) : (
-                  (emptyState ?? <p className="py-6 text-center text-sm text-muted">Nothing to show.</p>)
+                  (emptyState ?? <p className="py-6 text-center text-sm text-muted">{t('common.nothingToShow')}</p>)
                 )
               }
             >
@@ -221,7 +223,7 @@ export function DataTable<T>({
                       ...(selectable
                         ? [
                             <Table.Cell key="__select" className="pe-0">
-                              <SelectionBox label={`Select ${getRowLabel ? getRowLabel(r) : id}`} />
+                              <SelectionBox label={t('table.selectRow', { name: getRowLabel ? getRowLabel(r) : id })} />
                             </Table.Cell>,
                           ]
                         : []),
@@ -241,13 +243,13 @@ export function DataTable<T>({
       {pageSize > 0 && total > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm text-muted" aria-live={manual ? 'polite' : undefined}>
-            {summary({ from, to, total })}
+            {summary ? summary({ from, to, total }) : t('table.summary', { from: number(from), to: number(to), total: number(total) })}
           </span>
           {pages > 1 && (
             <Pagination size="sm">
               <Pagination.Content>
                 <Pagination.Item>
-                  <Pagination.Previous aria-label="Previous page" isDisabled={current === 1} onPress={() => setPage(current - 1)}>
+                  <Pagination.Previous aria-label={t('pagination.previous')} isDisabled={current === 1} onPress={() => setPage(current - 1)}>
                     <Pagination.PreviousIcon />
                   </Pagination.Previous>
                 </Pagination.Item>
@@ -258,14 +260,14 @@ export function DataTable<T>({
                     </Pagination.Item>
                   ) : (
                     <Pagination.Item key={p}>
-                      <Pagination.Link isActive={p === current} onPress={() => setPage(p)} aria-label={`Page ${p}`}>
+                      <Pagination.Link isActive={p === current} onPress={() => setPage(p)} aria-label={t('pagination.page', { page: p })}>
                         {p}
                       </Pagination.Link>
                     </Pagination.Item>
                   ),
                 )}
                 <Pagination.Item>
-                  <Pagination.Next aria-label="Next page" isDisabled={current === pages} onPress={() => setPage(current + 1)}>
+                  <Pagination.Next aria-label={t('pagination.next')} isDisabled={current === pages} onPress={() => setPage(current + 1)}>
                     <Pagination.NextIcon />
                   </Pagination.Next>
                 </Pagination.Item>

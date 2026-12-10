@@ -5,6 +5,7 @@ import { Button, Card, Chip, Switch, Table } from '@heroui/react'
 import { Check, CircleCheck } from '@gravity-ui/icons'
 import { Ribbon } from '../../composites/ribbon/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface PricingPlan {
   id: string
@@ -64,7 +65,7 @@ export function PricingTable({
   ctaLabel = (p, current) => (current ? 'Current plan' : p.monthly === 0 ? 'Start free' : `Choose ${p.name}`),
   unit = '/ seat / month',
   currency = 'USD',
-  locale = 'en-US',
+  locale: localeProp,
   compare,
   compareTitle = 'Compare plans',
   heading,
@@ -72,6 +73,8 @@ export function PricingTable({
   className,
   ...rest
 }: PricingTableProps) {
+  const pageLocale = useKitI18n().locale
+  const locale = localeProp ?? pageLocale
   const fmt = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v)
   const cols = plans.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : plans.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
   return (

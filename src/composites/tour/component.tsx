@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Button, CloseButton } from '@heroui/react'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface TourStep {
   /** CSS selector or a function returning the element to highlight; none centres the card. */
@@ -37,6 +38,7 @@ function resolve(t: TourStep['target']) {
  * Esc skips, and focus returns to where it was.
  */
 export function Tour({ steps, isOpen, onOpenChange, onFinish, padding = 8 }: TourProps) {
+  const { t } = useKitI18n()
   const [i, setI] = useState(0)
   const [rect, setRect] = useState<Rect | null>(null)
   const card = useRef<HTMLDivElement>(null)
@@ -153,13 +155,13 @@ export function Tour({ steps, isOpen, onOpenChange, onFinish, padding = 8 }: Tou
         <div className="flex items-start gap-2">
           <div className="flex flex-1 flex-col gap-1">
             <span className="text-xs font-medium text-muted tabular-nums">
-              Step {i + 1} of {steps.length}
+              {t('step.counter', { step: i + 1, total: steps.length })}
             </span>
             <h2 id={`${id}-title`} className="font-semibold">
               {step.title}
             </h2>
           </div>
-          <CloseButton aria-label="Skip tour" onPress={close} />
+          <CloseButton aria-label={t('tour.skip')} onPress={close} />
         </div>
         {step.description && (
           <p id={`${id}-desc`} className="text-sm text-muted">
@@ -175,11 +177,11 @@ export function Tour({ steps, isOpen, onOpenChange, onFinish, padding = 8 }: Tou
           <span className="ms-auto flex gap-2">
             {i > 0 && (
               <Button size="sm" variant="secondary" onPress={() => setI(i - 1)}>
-                Back
+                {t('step.back')}
               </Button>
             )}
             <Button size="sm" onPress={next}>
-              {i < steps.length - 1 ? 'Next' : 'Done'}
+              {i < steps.length - 1 ? t('step.next') : t('step.done')}
             </Button>
           </span>
         </div>

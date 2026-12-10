@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Button, Card, Chip, Label, Meter } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface UsageMeter {
   id: string
@@ -35,6 +36,7 @@ const STATUS_TONE = { active: 'success', trial: 'accent', 'past due': 'danger', 
 
 /** The current plan with its next invoice, and usage against each limit, warning near the limit (Tailwind Plus billing, Stripe-style usage). */
 export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, onManage, upgradeLabel = 'Upgrade', className, ...rest }: PlanUsageProps) {
+  const { number } = useKitI18n()
   const near = usage.filter((u) => u.value / u.max >= warnAt)
   return (
     <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
@@ -77,7 +79,7 @@ export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, o
               const warn = u.value / u.max >= warnAt
               const unit = u.unit ? ` ${u.unit}` : ''
               return (
-                <Meter key={u.id} value={u.value} maxValue={u.max} color={u.value >= u.max ? 'danger' : warn ? 'warning' : 'accent'} valueLabel={`${u.value.toLocaleString()}${unit} of ${u.max.toLocaleString()}${unit}`}>
+                <Meter key={u.id} value={u.value} maxValue={u.max} color={u.value >= u.max ? 'danger' : warn ? 'warning' : 'accent'} valueLabel={`${number(u.value)}${unit} of ${number(u.max)}${unit}`}>
                   <Label>{u.label}</Label>
                   <Meter.Output />
                   <Meter.Track>

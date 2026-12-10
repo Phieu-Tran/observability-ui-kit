@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useKitI18n } from '../_i18n/i18n'
 
 /**
  * Shared Recharts styling, following how HeroUI Pro themes its Recharts charts:
@@ -82,6 +83,7 @@ export function TooltipCard({
   /** Add a Total row: only for series that are parts of one whole (stacked). */
   showTotal?: boolean
 }) {
+  const { t } = useKitI18n()
   if (!active || !payload?.length) return null
   const rows = payload.filter((p) => p.value !== undefined && p.value !== null)
   const total = showTotal && rows.length > 1 ? rows.reduce((a, p) => a + Number(p.value), 0) : null
@@ -103,7 +105,7 @@ export function TooltipCard({
       </ul>
       {total !== null && (
         <div className="mt-2 flex items-center justify-between border-t border-separator pt-2">
-          <span className="text-muted">Total</span>
+          <span className="text-muted">{t('chart.total')}</span>
           <span className="font-semibold tabular-nums">{formatValue(total)}</span>
         </div>
       )}

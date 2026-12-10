@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { Button, Link } from '@heroui/react'
 import { Bars, Xmark } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface NavbarLink {
   label: string
@@ -31,6 +32,7 @@ const linkClass = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm no-underline 
 
 /** Top bar for public pages: brand, links, actions; the links fold into a menu on phones (Tailwind Plus navbar). */
 export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo, sticky = true, 'aria-label': ariaLabel = 'Main', className, ...rest }: NavbarProps) {
+  const { t } = useKitI18n()
   const [open, setOpen] = useState(false)
   const menuId = useId()
   return (
@@ -58,7 +60,7 @@ export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo
         <div className="ms-auto flex items-center gap-2">
           {actions}
           {links.length > 0 && (
-            <Button isIconOnly size="sm" variant="ghost" className="md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls={menuId} onPress={() => setOpen((o) => !o)}>
+            <Button isIconOnly size="sm" variant="ghost" className="md:hidden" aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={open} aria-controls={menuId} onPress={() => setOpen((o) => !o)}>
               {open ? <Xmark /> : <Bars />}
             </Button>
           )}

@@ -9,7 +9,29 @@ export const WIDTHS = [
 
 export const widthValue = (id: string) => WIDTHS.find((w) => w.id === id)?.value ?? '100%'
 
-export function PreviewBar({ width, setWidth, dir, setDir, note }: { width: string; setWidth: (w: string) => void; dir: 'ltr' | 'rtl'; setDir: (d: 'ltr' | 'rtl') => void; note: string }) {
+/** Languages the preview can switch to: the kit ships English and Vietnamese words (src/composites/_i18n). */
+export const LOCALES = [
+  { id: 'en-US', label: 'EN', name: 'English' },
+  { id: 'vi-VN', label: 'VI', name: 'Tiếng Việt' },
+] as const
+
+export function PreviewBar({
+  width,
+  setWidth,
+  dir,
+  setDir,
+  locale,
+  setLocale,
+  note,
+}: {
+  width: string
+  setWidth: (w: string) => void
+  dir: 'ltr' | 'rtl'
+  setDir: (d: 'ltr' | 'rtl') => void
+  locale: string
+  setLocale: (l: string) => void
+  note: string
+}) {
   return (
     <Surface variant="secondary" className="flex flex-wrap items-center gap-4 rounded-2xl p-4">
       <span className="text-sm font-medium">Preview</span>
@@ -27,6 +49,14 @@ export function PreviewBar({ width, setWidth, dir, setDir, note }: { width: stri
           <ToggleButtonGroup.Separator />
           RTL
         </ToggleButton>
+      </ToggleButtonGroup>
+      <ToggleButtonGroup aria-label="Language" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[locale]} onSelectionChange={(k) => setLocale(String([...k][0] ?? 'en-US'))}>
+        {LOCALES.map((l, i) => (
+          <ToggleButton key={l.id} id={l.id} aria-label={l.name}>
+            {i > 0 && <ToggleButtonGroup.Separator />}
+            {l.label}
+          </ToggleButton>
+        ))}
       </ToggleButtonGroup>
       <span className="text-sm text-muted">{note}</span>
     </Surface>

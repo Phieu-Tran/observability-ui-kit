@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { ChartFrame } from '../../../composites/_chart/core'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface LatencyHeatmapProps extends DomProps {
   /** Time labels, one per column (oldest first). */
@@ -41,7 +42,9 @@ const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mi
  * buckets (slow at the top), colour is how many requests landed there. Hover a cell for the count;
  * the table view lists every number.
  */
-export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount = (n) => n.toLocaleString('en-US'), selection, onSelectionChange, ...rest }: LatencyHeatmapProps) {
+export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount: formatProp, selection, onSelectionChange, ...rest }: LatencyHeatmapProps) {
+  const { number } = useKitI18n()
+  const formatCount = formatProp ?? ((n: number) => number(n))
   const [hover, setHover] = useState<{ c: number; b: number } | null>(null)
   const [anchor, setAnchor] = useState<{ c: number; b: number } | null>(null)
   const [draft, setDraft] = useState<HeatmapSelection | null>(null)

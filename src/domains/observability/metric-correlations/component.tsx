@@ -5,6 +5,7 @@ import { Chip, Meter } from '@heroui/react'
 import { ArrowDown, ArrowUp } from '@gravity-ui/icons'
 import { Sparkline } from '../../../composites/sparkline/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface CorrelationInput {
   id: string
@@ -71,6 +72,7 @@ export interface MetricCorrelationsProps extends DomProps {
  * before it, with the window drawn on a sparkline. Colour is one hue (a score, not a status).
  */
 export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, threshold = 0.35, windowLabel, ...rest }: MetricCorrelationsProps) {
+  const { number } = useKitI18n()
   const ranked = rankChanges(items, from, to, baseline)
   const top = ranked.filter((r) => r.score >= threshold).slice(0, limit)
   const unchanged = ranked.length - top.length
@@ -81,7 +83,7 @@ export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, t
       </p>
       <ol className="flex flex-col divide-y divide-separator">
         {top.map((r, i) => {
-          const fmt = r.format ?? ((v: number) => new Intl.NumberFormat('en-US', { maximumFractionDigits: v < 10 ? 2 : 0, notation: v >= 10000 ? 'compact' : 'standard' }).format(v))
+          const fmt = r.format ?? ((v: number) => number(v, { maximumFractionDigits: v < 10 ? 2 : 0, notation: v >= 10000 ? 'compact' : 'standard' }))
           const up = r.during >= r.before
           return (
             <li key={r.id} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 sm:grid-cols-[1.5rem_minmax(0,1fr)_7rem_12rem_6rem]">

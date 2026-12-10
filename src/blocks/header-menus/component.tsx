@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Avatar, Badge, Button, Description, Dropdown, Header, Label, Separator } from '@heroui/react'
 import { Bell } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface UserMenuItem {
   id: string
@@ -25,6 +26,7 @@ export interface UserMenuProps extends DomProps {
 
 /** Account menu for an app header: avatar with name and role, then profile, settings and sign out. */
 export function UserMenu({ name, detail, initials, avatarSrc, items, onAction, ...rest }: UserMenuProps) {
+  const { t } = useKitI18n()
   const regular = items.filter((i) => !i.danger)
   const danger = items.filter((i) => i.danger)
   return (
@@ -43,7 +45,7 @@ export function UserMenu({ name, detail, initials, avatarSrc, items, onAction, .
         </span>
       </Button>
       <Dropdown.Popover placement="bottom end">
-        <Dropdown.Menu aria-label="Account" onAction={(k) => onAction(String(k))}>
+        <Dropdown.Menu aria-label={t('nav.account')} onAction={(k) => onAction(String(k))}>
           {regular.map((i) => (
             <Dropdown.Item key={i.id} id={i.id} textValue={i.label}>
               {i.icon && <span className="size-4 text-muted [&>svg]:size-4">{i.icon}</span>}
@@ -81,12 +83,15 @@ export interface NotificationMenuProps extends DomProps {
 }
 
 /** Bell with an unread count and a menu of recent notifications (Tabler notifications dropdown). */
-export function NotificationMenu({ items, onOpen, onMarkAllRead, title = 'Notifications', emptyText = 'You are all caught up.', ...rest }: NotificationMenuProps) {
+export function NotificationMenu({ items, onOpen, onMarkAllRead, title: titleProp, emptyText: emptyProp, ...rest }: NotificationMenuProps) {
+  const { t } = useKitI18n()
+  const title = titleProp ?? t('nav.notifications')
+  const emptyText = emptyProp ?? t('nav.caughtUp')
   const unread = items.filter((n) => n.unread).length
   return (
     <Dropdown>
       <Badge.Anchor>
-        <Button {...rest} isIconOnly size="sm" variant="ghost" aria-label={unread ? `${title}, ${unread} unread` : title}>
+        <Button {...rest} isIconOnly size="sm" variant="ghost" aria-label={unread ? t('nav.unreadCount', { title, count: unread }) : title}>
           <Bell />
         </Button>
         {unread > 0 && (
@@ -118,7 +123,7 @@ export function NotificationMenu({ items, onOpen, onMarkAllRead, title = 'Notifi
                   <div className="flex min-w-0 flex-col">
                     <Label className={n.unread ? 'font-semibold' : undefined}>
                       {n.title}
-                      {n.unread && <span className="sr-only"> (unread)</span>}
+                      {n.unread && <span className="sr-only"> {t('nav.unread')}</span>}
                     </Label>
                     {n.body && <Description className="truncate">{n.body}</Description>}
                     {n.time && <span className="text-xs text-muted">{n.time}</span>}
@@ -129,8 +134,8 @@ export function NotificationMenu({ items, onOpen, onMarkAllRead, title = 'Notifi
           </Dropdown.Section>
           {onMarkAllRead && unread > 0 ? <Separator /> : null}
           {onMarkAllRead && unread > 0 ? (
-            <Dropdown.Item id="__read-all" textValue="Mark all as read">
-              <Label>Mark all as read</Label>
+            <Dropdown.Item id="__read-all" textValue={t('nav.markAllRead')}>
+              <Label>{t('nav.markAllRead')}</Label>
             </Dropdown.Item>
           ) : null}
         </Dropdown.Menu>

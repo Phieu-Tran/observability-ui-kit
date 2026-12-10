@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Grip } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
 
@@ -35,7 +35,9 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
   const handles = useRef(new Map<string, HTMLButtonElement>())
   const rows = useRef(new Map<string, HTMLLIElement>())
   const latest = useRef({ items, onReorder })
-  latest.current = { items, onReorder }
+  useLayoutEffect(() => {
+    latest.current = { items, onReorder }
+  })
   const id = useId()
   const n = items.length
 
