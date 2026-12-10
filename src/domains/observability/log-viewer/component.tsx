@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Switch } from '@heroui/react'
 import { ArrowDownToLine, ChevronRight } from '@gravity-ui/icons'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
@@ -28,6 +28,27 @@ export interface LogViewerProps extends DomProps {
   maxHeight?: number
   'aria-label'?: string
   toolbar?: ReactNode
+  /**
+   * Draw only the lines in view (plus a margin) once there are more than this many, so a live tail of tens of
+   * thousands of lines stays smooth. `false` always draws every line.
+   */
+  virtualize?: number | false
+}
+
+/** Height of a collapsed, unwrapped line (py-1 + text-xs leading): the first guess before a line is measured. */
+const ROW = 24
+const OVERSCAN = 400
+
+/** Index of the last offset not past `y` (offsets ascending). */
+function indexAt(offsets: number[], y: number) {
+  let lo = 0
+  let hi = offsets.length - 1
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1
+    if (offsets[mid] <= y) lo = mid
+    else hi = mid - 1
+  }
+  return lo
 }
 
 const LEVEL: Record<LogLevel, StatusKind> = { ERROR: 'error', WARN: 'warning', INFO: 'info', DEBUG: 'offline' }
@@ -52,15 +73,59 @@ function mark(text: string, q?: string): ReactNode {
  * highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode that sticks to
  * the newest line with a "Jump to latest" button when you scroll away.
  */
-export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel = 'Log lines', toolbar, ...rest }: LogViewerProps) {
+export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel = 'Log lines', toolbar, virtualize = 300, ...rest }: LogViewerProps) {
   const [wrap, setWrap] = useState(false)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [away, setAway] = useState(false)
   const box = useRef<HTMLDivElement>(null)
+  // Windowing: measured heights per line id (expanded or wrapped lines are taller), the scroll position and the
+  // viewport height decide which lines are drawn; spacers above and below keep the scrollbar true to the whole log.
+  const heights = useRef(new Map<string, number>())
+  const [scrollTop, setScrollTop] = useState(0)
+  const [viewport, setViewport] = useState(maxHeight)
+  const [, remeasured] = useState(0)
+  const windowed = virtualize !== false && lines.length > virtualize
+
+  const offsets: number[] = []
+  let total = 0
+  if (windowed) {
+    for (const l of lines) {
+      offsets.push(total)
+      total += heights.current.get(l.id) ?? ROW
+    }
+  }
+  const first = windowed ? indexAt(offsets, Math.max(0, scrollTop - OVERSCAN)) : 0
+  const last = windowed ? indexAt(offsets, scrollTop + viewport + OVERSCAN) : lines.length - 1
+  const shown = windowed ? lines.slice(first, last + 1) : lines
+  const before = windowed ? offsets[first] ?? 0 : 0
+  const after = windowed ? total - (offsets[last] ?? 0) - (heights.current.get(lines[last]?.id) ?? ROW) : 0
+
+  useEffect(() => {
+    const el = box.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setViewport(el.clientHeight || maxHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [maxHeight])
+
+  // Measure the drawn lines; draw again only when a height really changed.
+  useLayoutEffect(() => {
+    if (!windowed || !box.current) return
+    let changed = false
+    box.current.querySelectorAll<HTMLElement>('[data-line]').forEach((el) => {
+      const id = el.dataset.line!
+      const h = el.offsetHeight
+      if (h && Math.abs((heights.current.get(id) ?? ROW) - h) > 0.5) {
+        heights.current.set(id, h)
+        changed = true
+      }
+    })
+    if (changed) remeasured((n) => n + 1)
+  })
 
   useEffect(() => {
     if (follow && !away && box.current) box.current.scrollTop = box.current.scrollHeight
-  }, [lines, follow, away])
+  }, [lines, follow, away, total])
 
   const toggle = (id: string) =>
     setOpen((o) => {
@@ -74,7 +139,16 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
     <div {...rest} className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
         {toolbar}
-        <Switch isSelected={wrap} onChange={setWrap} size="sm" className="ms-auto">
+        <Switch
+          isSelected={wrap}
+          onChange={(v) => {
+            // Wrapping changes every height: measure again from scratch.
+            heights.current.clear()
+            setWrap(v)
+          }}
+          size="sm"
+          className="ms-auto"
+        >
           <Switch.Content>
             <Switch.Control>
               <Switch.Thumb />
@@ -93,14 +167,16 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
           onScroll={(e) => {
             const el = e.currentTarget
             setAway(el.scrollHeight - el.scrollTop - el.clientHeight > 40)
+            if (windowed) setScrollTop(el.scrollTop)
           }}
           className="overflow-auto rounded-2xl border border-separator bg-surface-secondary/60 py-1 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-focus"
           style={{ maxHeight }}
         >
-          {lines.map((l) => {
+          {before > 0 && <div style={{ height: before }} aria-hidden />}
+          {shown.map((l) => {
             const expanded = open.has(l.id)
             return (
-              <div key={l.id} className={`border-s-2 ${l.level === 'ERROR' ? 'border-danger bg-danger/5' : l.level === 'WARN' ? 'border-warning' : 'border-transparent'}`}>
+              <div key={l.id} data-line={l.id} className={`border-s-2 ${l.level === 'ERROR' ? 'border-danger bg-danger/5' : l.level === 'WARN' ? 'border-warning' : 'border-transparent'}`}>
                 <button
                   type="button"
                   aria-expanded={expanded}
@@ -137,6 +213,7 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
               </div>
             )
           })}
+          {after > 0 && <div style={{ height: after }} aria-hidden />}
           {lines.length === 0 && <p className="px-3 py-6 text-center text-muted">No lines.</p>}
         </div>
         {follow && away && (

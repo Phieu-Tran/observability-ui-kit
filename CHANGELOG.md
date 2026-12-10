@@ -7,6 +7,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>#v0.1.1` pins it.
 
 ### Added
+- LogViewer virtualizes long logs (`virtualize`, default above 300 lines): only the lines in view are drawn, heights of expanded and wrapped lines are measured, follow mode still sticks to the newest line. A 20 000-line live demo keeps about 40 lines in the page.
 - DataTable server-side mode: `manual` (rows are the server's page, not sorted or sliced), `totalRows`, controlled `sortDescriptor` / `onSortChange` (a new sort goes back to page 1), and `loading` (aria-busy, dimmed rows, a spinner while the first page loads).
 - Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element (`DomProps`, `src/composites/_dom/dom.ts`, with `mergeRefs` where a component has its own ref), and every kit file starts with `'use client'` for Next.js App Router.
 - CI (`.github/workflows/ci.yml`): lint, unit tests (including the generated-file checks), build, then the full e2e suite. E2E now runs axe in dark mode too, and `e2e/interactions.spec.ts` checks tooltips on hover and the command palette from the keyboard.

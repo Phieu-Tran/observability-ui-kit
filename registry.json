@@ -2535,7 +2535,7 @@
       "name": "log-viewer",
       "type": "registry:component",
       "title": "Log Viewer",
-      "description": "A terminal-style log stream: monospace lines with level, service and highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode with \"Jump to latest\" when you scroll away.",
+      "description": "A terminal-style log stream: monospace lines with level, service and highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode with \"Jump to latest\" when you scroll away. Long logs are virtualized: only the lines in view are drawn.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",

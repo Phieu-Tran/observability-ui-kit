@@ -847,11 +847,11 @@ Log lines folded into patterns: numbers, ids, IPs and durations become <*>, then
 
 `src/domains/observability/log-viewer/component.tsx` · import from `@/domains/observability/log-viewer/component`
 
-A terminal-style log stream: monospace lines with level, service and highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode with "Jump to latest" when you scroll away.
+A terminal-style log stream: monospace lines with level, service and highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode with "Jump to latest" when you scroll away. Long logs are virtualized: only the lines in view are drawn.
 
 - **Use when:** Streaming or searched log lines with expand, highlight and follow mode.
 - **Instead / related:** Table when users need sorting and columns.
-- **Replaces:** Grafana Loki logs panel, Datadog live tail, Kibana Discover
+- **Replaces:** Grafana Loki logs panel, Datadog live tail, Kibana Discover, virtualized log lists (only the lines in view are drawn)
 - **Built from:** Switch, Button, StatusDot, role="log"
 - **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`
 - **Used in the app:** `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/host/panels.tsx`

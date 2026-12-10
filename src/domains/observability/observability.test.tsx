@@ -490,3 +490,28 @@ describe('MetricCorrelations', () => {
     expect(screen.getByText('1 more metric did not change much.')).toBeInTheDocument()
   })
 })
+
+describe('LogViewer virtualization', () => {
+  const many = Array.from({ length: 5000 }, (_, i) => ({ id: String(i), time: new Date(2026, 11, 9, 14, 0, i), level: 'INFO' as const, service: 'api', message: `line ${i}` }))
+
+  it('draws only the lines in view, and the window moves with the scroll', () => {
+    const { container } = render(<LogViewer lines={many} maxHeight={240} />)
+    const drawn = () => [...container.querySelectorAll('[data-line]')].map((e) => Number((e as HTMLElement).dataset.line))
+    expect(drawn().length).toBeGreaterThan(5)
+    expect(drawn().length).toBeLessThan(100)
+    expect(drawn()[0]).toBe(0)
+    const log = screen.getByRole('log')
+    log.scrollTop = 24 * 3000
+    fireEvent.scroll(log)
+    expect(drawn()).toContain(3000)
+    expect(drawn()).not.toContain(0)
+  })
+
+  it('draws every line below the threshold or when turned off', () => {
+    const { container, rerender } = render(<LogViewer lines={many.slice(0, 50)} />)
+    expect(container.querySelectorAll('[data-line]')).toHaveLength(50)
+    rerender(<LogViewer lines={many.slice(0, 400)} virtualize={false} />)
+    expect(container.querySelectorAll('[data-line]')).toHaveLength(400)
+  })
+})
+
