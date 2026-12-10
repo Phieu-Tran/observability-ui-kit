@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Grip } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
 
@@ -23,8 +23,9 @@ const move = <T,>(list: T[], from: number, to: number) => {
 }
 
 /**
- * Reorder items by dragging the handle, or from the keyboard (dnd-kit / AntD drag sorting): focus a handle,
- * Space to pick up, ↑/↓ to move, Space to drop, Esc to cancel. Every step is announced.
+ * Reorder items by dragging the handle with a mouse, a finger or a pen (pointer events, so it works on phones), or
+ * from the keyboard (dnd-kit / AntD drag sorting): focus a handle, Space to pick up, ↑/↓ to move, Space to drop,
+ * Esc to cancel. Every step is announced.
  */
 export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'aria-label': ariaLabel, className, ...rest }: SortableListProps<T>) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -32,6 +33,9 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
   const [message, setMessage] = useState('')
   const snapshot = useRef<T[] | null>(null)
   const handles = useRef(new Map<string, HTMLButtonElement>())
+  const rows = useRef(new Map<string, HTMLLIElement>())
+  const latest = useRef({ items, onReorder })
+  latest.current = { items, onReorder }
   const id = useId()
   const n = items.length
 
@@ -71,16 +75,36 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
     }
   }
 
-  const onDragOver = (e: DragEvent, overIndex: number) => {
+  // Pointer drag: the row moves as soon as the pointer passes the middle of another row (so rows don't flicker);
+  // listening on window keeps the drag alive when the pointer leaves the handle.
+  useEffect(() => {
     if (!dragging) return
-    e.preventDefault()
-    const from = items.findIndex((x) => getKey(x) === dragging)
-    if (from === -1 || from === overIndex) return
-    // Swap only once the pointer passes the middle of the row, so rows don't flicker.
-    const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
-    const past = from < overIndex ? e.clientY > r.top + r.height / 2 : e.clientY < r.top + r.height / 2
-    if (past) onReorder(move(items, from, overIndex))
-  }
+    const onMove = (e: PointerEvent) => {
+      const { items: list, onReorder: reorder } = latest.current
+      const from = list.findIndex((x) => getKey(x) === dragging)
+      if (from === -1) return
+      const to = list.filter((x) => getKey(x) !== dragging).filter((x) => {
+        const r = rows.current.get(getKey(x))?.getBoundingClientRect()
+        return r && r.top + r.height / 2 < e.clientY
+      }).length
+      if (to !== from) reorder(move(list, from, to))
+    }
+    const onUp = () => {
+      const { items: list } = latest.current
+      const at = list.findIndex((x) => getKey(x) === dragging)
+      const item = list[at]
+      if (item) setMessage(`${getLabel(item)} dropped at position ${at + 1} of ${list.length}.`)
+      setDragging(null)
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
+    }
+  }, [dragging, getKey, getLabel])
 
   return (
     <>
@@ -94,18 +118,11 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
           return (
             <li
               key={key}
-              draggable={dragging === key}
-              onDragStart={(e) => {
-                e.dataTransfer.effectAllowed = 'move'
-                e.dataTransfer.setData('text/plain', key)
+              ref={(el) => {
+                if (el) rows.current.set(key, el)
+                else rows.current.delete(key)
               }}
-              onDragOver={(e) => onDragOver(e, index)}
-              onDrop={(e) => {
-                e.preventDefault()
-                setMessage(`${getLabel(item)} dropped.`)
-              }}
-              onDragEnd={() => setDragging(null)}
-              className={`flex items-center gap-2 rounded-2xl border bg-surface px-2 py-2 transition-[box-shadow,border-color] motion-reduce:transition-none ${isPicked ? 'z-10 border-accent shadow-overlay' : 'border-separator'}`}
+              className={`flex items-center gap-2 rounded-2xl border bg-surface px-2 py-2 transition-[box-shadow,border-color] motion-reduce:transition-none ${isPicked ? 'z-10 border-accent shadow-overlay' : 'border-separator'} ${dragging ? 'select-none' : ''}`}
             >
               <button
                 ref={(el) => {
@@ -117,8 +134,11 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
                 aria-describedby={`${id}-help`}
                 aria-pressed={picked === key}
                 onKeyDown={(e) => onKeyDown(e, item, index)}
-                onPointerDown={() => setDragging(key)}
-                onPointerUp={() => setDragging((d) => (d === key ? null : d))}
+                onPointerDown={(e) => {
+                  if (e.button !== 0) return
+                  e.preventDefault()
+                  setDragging(key)
+                }}
                 onBlur={() => {
                   if (picked === key) {
                     setPicked(null)

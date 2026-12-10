@@ -610,12 +610,12 @@ Star rating as a keyboard-accessible radio group, with hover preview, clear-on-r
 
 `src/composites/sortable-list/component.tsx` · import from `@/composites/sortable-list/component`
 
-Reorder a list by dragging the handle, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.
+Reorder a list by dragging the handle with a mouse, a finger or a pen, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.
 
 - **Use when:** Let users order items: escalation order, priorities, menu order.
 - **Don't use when:** Sorting data by a column; use Table sort.
 - **Replaces:** AntD drag sorting, dnd-kit sortable, Tabler sortable list
-- **Built from:** native drag and drop, live region, @gravity-ui/icons
+- **Built from:** pointer events (mouse, touch, pen), live region, @gravity-ui/icons
 - **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
 - **Used in the app:** `src/app/pages/Settings.tsx`
 

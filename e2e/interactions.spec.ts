@@ -36,3 +36,48 @@ test('command palette: type, arrow keys and Enter from the search field', async 
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/observability\/hosts$/)
 })
+
+/** A finger drag through Chrome's touch input (pointerType "touch"), in small steps like a real swipe. */
+async function touchDrag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from.x, y: from.y }] })
+  for (let i = 1; i <= 12; i++) {
+    const p = { x: from.x + ((to.x - from.x) * i) / 12, y: from.y + ((to.y - from.y) * i) / 12 }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [p] })
+    await page.waitForTimeout(16)
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+}
+
+const centre = async (page: Page, selector: string) => {
+  const b = await page.locator(selector).first().boundingBox()
+  if (!b) throw new Error(`no box for ${selector}`)
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+}
+
+test.describe('drag on touch screens', () => {
+  test.use({ hasTouch: true })
+
+  test('kanban: a card moves to another column by its grip', async ({ page }) => {
+    await page.goto('/tasks')
+    await page.waitForLoadState('networkidle')
+    const todo = page.locator('[data-kanban-column="todo"] [data-kanban-card]').first()
+    const id = await todo.getAttribute('data-kanban-card')
+    const grip = await centre(page, `[data-kanban-card="${id}"] .touch-none`)
+    const target = await centre(page, '[data-kanban-column="doing"]')
+    await touchDrag(page, grip, target)
+    await expect(page.locator(`[data-kanban-card="${id}"]`).locator('xpath=ancestor::*[@data-kanban-column][1]')).not.toHaveAttribute('data-kanban-column', 'todo')
+  })
+
+  test('sortable list: a row moves down by its handle', async ({ page }) => {
+    await page.goto('/kit/composites/sortable-list')
+    await page.waitForLoadState('networkidle')
+    const list = page.getByRole('list').filter({ has: page.getByRole('button', { name: /^Reorder / }) }).first()
+    const handles = list.getByRole('button', { name: /^Reorder / })
+    const firstName = (await handles.first().getAttribute('aria-label'))!.replace(/^Reorder (.*), position.*$/, '$1')
+    const a = await handles.nth(0).boundingBox()
+    const c = await handles.nth(2).boundingBox()
+    await touchDrag(page, { x: a!.x + a!.width / 2, y: a!.y + a!.height / 2 }, { x: c!.x + c!.width / 2, y: c!.y + c!.height / 2 + 8 })
+    await expect(list.getByRole('button', { name: new RegExp(`^Reorder ${firstName}, position 3`) })).toBeVisible()
+  })
+})

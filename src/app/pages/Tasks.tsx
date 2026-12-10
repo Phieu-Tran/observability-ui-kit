@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, FieldError, Form, Input, Label, ListBox, Modal, Select, TextField, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
 import { LayoutColumns, ListUl, Plus } from '@gravity-ui/icons'
-import { KanbanBoard } from '../../blocks/kanban-board/component'
+import { KanbanBoard, moveCard } from '../../blocks/kanban-board/component'
 import { TaskList } from '../../blocks/task-list/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { fmtDate, NOW } from '../data/seed'
@@ -51,13 +51,13 @@ export function Tasks() {
   const setView = (v: 'board' | 'list') => setParams(v === 'list' ? { view: 'list' } : {}, { replace: true })
   const [adding, setAdding] = useState<TaskStatus | null>(null)
   const [priority, setPriority] = useState<string>('medium')
-  const move = (id: string, to: TaskStatus) => setList((l) => l.map((t) => (t.id === id ? { ...t, status: to } : t)))
+  const move = (id: string, to: TaskStatus, index?: number) => setList((l) => moveCard(l, (t) => t.id, (t) => t.status, (t, c) => ({ ...t, status: c as TaskStatus }), id, to, index))
   return (
     <AppLayout crumbs={[{ label: 'Workspace' }, { label: 'Tasks' }]}>
       <PageHeader
         pretitle="Workspace"
         title="Tasks"
-        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards between columns' : ''}`}
+        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards to move or reorder them' : ''}`}
         actions={
           <>
             <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView([...k][0] as 'board' | 'list')}>
@@ -86,7 +86,7 @@ export function Tasks() {
           getColumn={(t) => t.status}
           getTitle={(t) => t.title}
           renderCard={(t) => <CardBody t={t} />}
-          onMove={(id, to) => move(id, to as TaskStatus)}
+          onMove={(id, to, index) => move(id, to as TaskStatus, index)}
           onAdd={(col) => setAdding(col as TaskStatus)}
         />
       ) : (

@@ -41,9 +41,9 @@ export const doc: CompositeDoc = {
   slug: 'sortable-list',
   name: 'SortableList',
   group: 'Inputs & feedback',
-  description: 'Reorder a list by dragging the handle, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.',
+  description: 'Reorder a list by dragging the handle with a mouse, a finger or a pen, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.',
   covers: ['AntD drag sorting', 'dnd-kit sortable', 'Tabler sortable list'],
-  builtFrom: ['native drag and drop', 'live region', '@gravity-ui/icons'],
+  builtFrom: ['pointer events (mouse, touch, pen)', 'live region', '@gravity-ui/icons'],
   props: [
     {
       component: 'SortableList',

@@ -7,6 +7,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>#v0.1.1` pins it.
 
 ### Added
+- Drag on touch screens: KanbanBoard and SortableList drag with pointer events (mouse, finger, pen) instead of HTML5 drag and drop, which phones barely support. KanbanBoard also reorders inside a column (an insertion line shows where the card lands; `onMove` gets an `index`, `moveCard()` applies it) and its menu adds Move up / Move down for the keyboard. Touch drags start from a grip, so swiping still scrolls.
 - LogViewer virtualizes long logs (`virtualize`, default above 300 lines): only the lines in view are drawn, heights of expanded and wrapped lines are measured, follow mode still sticks to the newest line. A 20 000-line live demo keeps about 40 lines in the page.
 - DataTable server-side mode: `manual` (rows are the server's page, not sorted or sliced), `totalRows`, controlled `sortDescriptor` / `onSortChange` (a new sort goes back to page 1), and `loading` (aria-busy, dimmed rows, a spinner while the first page loads).
 - Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element (`DomProps`, `src/composites/_dom/dom.ts`, with `mergeRefs` where a component has its own ref), and every kit file starts with `'use client'` for Next.js App Router.

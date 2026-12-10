@@ -11,7 +11,7 @@ import { DashboardBoard } from './dashboard-board/component'
 import { EntityDrawer } from './entity-drawer/component'
 import { FilterBar } from './filter-bar/component'
 import { NotificationMenu, UserMenu } from './header-menus/component'
-import { KanbanBoard } from './kanban-board/component'
+import { KanbanBoard, moveCard } from './kanban-board/component'
 import { Navbar } from './navbar/component'
 import { PageHeader } from './page-header/component'
 import { StatsRow } from './stats-row/component'
@@ -189,6 +189,45 @@ describe('data blocks', () => {
     await user.click(screen.getByRole('button', { name: 'Move Fix cache' }))
     await user.click(screen.getByRole('menuitem', { name: 'Move to Done' }))
     expect(within(screen.getByRole('region', { name: 'Done' })).getByText('Fix cache')).toBeInTheDocument()
+  })
+
+  it('KanbanBoard reorders inside a column from the menu (Move up / Move down)', async () => {
+    const user = userEvent.setup()
+    type C = { id: string; title: string; col: string }
+    function Harness() {
+      const [cards, setCards] = useState<C[]>([
+        { id: 'a', title: 'First', col: 'todo' },
+        { id: 'b', title: 'Second', col: 'todo' },
+        { id: 'c', title: 'Third', col: 'todo' },
+      ])
+      return (
+        <KanbanBoard
+          columns={[{ id: 'todo', title: 'To do' }]}
+          items={cards}
+          getId={(c) => c.id}
+          getColumn={(c) => c.col}
+          getTitle={(c) => c.title}
+          onMove={(id, col, index) => setCards((l) => moveCard(l, (c) => c.id, (c) => c.col, (c, to) => ({ ...c, col: to }), id, col, index))}
+        />
+      )
+    }
+    render(<Harness />)
+    await user.click(screen.getByRole('button', { name: 'Move Third' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Move up' }))
+    const order = () => [...document.querySelectorAll('[data-kanban-card]')].map((e) => (e as HTMLElement).dataset.kanbanCard)
+    expect(order()).toEqual(['a', 'c', 'b'])
+  })
+
+  it('moveCard puts a card at an index among the target column', () => {
+    const list = [
+      { id: 'a', col: 'x' },
+      { id: 'b', col: 'y' },
+      { id: 'c', col: 'y' },
+    ]
+    const mv = (id: string, col: string, index?: number) => moveCard(list, (c) => c.id, (c) => c.col, (c, to) => ({ ...c, col: to }), id, col, index).map((c) => `${c.id}${c.col}`)
+    expect(mv('a', 'y', 1)).toEqual(['by', 'ay', 'cy'])
+    expect(mv('a', 'y')).toEqual(['by', 'cy', 'ay'])
+    expect(mv('c', 'y', 0)).toEqual(['ax', 'cy', 'by'])
   })
 
   it('EmptyBlock gives the empty section a heading and a next step', () => {

@@ -63,9 +63,9 @@ export const doc: BlockDoc = {
   slug: 'kanban-board',
   name: 'KanbanBoard',
   group: 'Data',
-  description: 'Columns of cards that move by drag and drop, or with the card\'s "Move to" menu on keyboard and touch. Optional work-in-progress limits and an add button per column.',
+  description: 'Columns of cards that you drag to another column or to a new place in the same one (mouse on the whole card, finger or pen on its grip), or move with the card\'s menu from the keyboard: Move up, Move down, Move to. A line shows where the card will land. Optional work-in-progress limits and an add button per column.',
   covers: ['Tabler kanban', 'Trello-style board', 'AntD drag and drop board recipe'],
-  builtFrom: ['Card', 'Dropdown', 'Button', 'native drag and drop'],
+  builtFrom: ['Card', 'Dropdown', 'Button', 'pointer events (mouse, touch, pen)'],
   props: [
     {
       component: 'KanbanBoard<T>',
@@ -73,14 +73,15 @@ export const doc: BlockDoc = {
         { name: 'columns', type: '{ id; title; limit? }[]', description: 'In order. Above `limit` the count turns to a warning.' },
         { name: 'items / getId / getColumn / getTitle', type: 'T[] / (item) => string', description: 'Your records and how to read them.' },
         { name: 'renderCard', type: '(item) => ReactNode', description: 'Card body under the title.' },
-        { name: 'onMove', type: '(id, column) => void', description: 'From a drop or the menu; the parent updates the item.' },
+        { name: 'onMove', type: '(id, column, index?) => void', description: 'From a drop or the menu. `index` is the place among the column\'s other cards (missing for "Move to": last). `moveCard(items, getId, getColumn, setColumn, id, column, index)` applies it.' },
         { name: 'onAdd', type: '(column) => void', description: 'Adds a + button to each column header.' },
         { name: 'columnWidth', type: 'string', default: '"16rem"', description: 'Minimum column width; the board scrolls sideways below it.' },
       ],
     },
   ],
   a11y: [
-    'Drag and drop is mouse only, so every card has a named "Move …" menu listing the other columns.',
+    'Dragging needs a pointer, so every card has a named "Move …" menu: Move up, Move down, and Move to each other column. Escape cancels a drag.',
+    'On touch screens only the grip starts a drag, so swiping over cards still scrolls the page.',
     'Columns are named sections with a heading and a count; "over the limit" is said in words.',
   ],
   demos: [

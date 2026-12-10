@@ -571,7 +571,7 @@
       "name": "kanban-board",
       "type": "registry:block",
       "title": "Kanban Board",
-      "description": "Columns of cards that move by drag and drop, or with the card's \"Move to\" menu on keyboard and touch. Optional work-in-progress limits and an add button per column.",
+      "description": "Columns of cards that you drag to another column or to a new place in the same one (mouse on the whole card, finger or pen on its grip), or move with the card's menu from the keyboard: Move up, Move down, Move to. A line shows where the card will land. Optional work-in-progress limits and an add button per column.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
@@ -1831,7 +1831,7 @@
       "name": "sortable-list",
       "type": "registry:component",
       "title": "Sortable List",
-      "description": "Reorder a list by dragging the handle, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.",
+      "description": "Reorder a list by dragging the handle with a mouse, a finger or a pen, or from the keyboard: Space picks up, ↑/↓ moves, Space drops, Esc cancels and restores. Each step is announced.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",

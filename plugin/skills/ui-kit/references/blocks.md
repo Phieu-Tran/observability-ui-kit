@@ -190,12 +190,12 @@ The row of controls above a list or table: a status switch with counts, search, 
 
 `src/blocks/kanban-board/component.tsx` · import from `@/blocks/kanban-board/component`
 
-Columns of cards that move by drag and drop, or with the card's "Move to" menu on keyboard and touch. Optional work-in-progress limits and an add button per column.
+Columns of cards that you drag to another column or to a new place in the same one (mouse on the whole card, finger or pen on its grip), or move with the card's menu from the keyboard: Move up, Move down, Move to. A line shows where the card will land. Optional work-in-progress limits and an add button per column.
 
 - **Use when:** Work that moves through stages: tasks, deals, hiring pipelines.
 - **Don't use when:** More than ~7 columns or hundreds of cards; use DataTable with a stage filter.
 - **Replaces:** Tabler kanban, Trello-style board, AntD drag and drop board recipe
-- **Built from:** Card, Dropdown, Button, native drag and drop
+- **Built from:** Card, Dropdown, Button, pointer events (mouse, touch, pen)
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
 - **Used in the app:** `src/app/pages/Tasks.tsx`
 
