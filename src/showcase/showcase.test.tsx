@@ -50,7 +50,7 @@ describe('primitive registry', () => {
 describe('showcase pages', () => {
   it('overview lists all 73 components and the 4 layers', async () => {
     renderAt('/kit')
-    expect(await screen.findByRole('heading', { level: 1, name: 'HeroUI UI Kit' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Observability UI Kit' })).toBeInTheDocument()
     const table = screen.getByRole('grid', { name: 'HeroUI components' })
     // header row + one row per component
     expect(within(table).getAllByRole('row')).toHaveLength(74)

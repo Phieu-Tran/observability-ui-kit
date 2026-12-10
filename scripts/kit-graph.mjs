@@ -4,7 +4,7 @@ import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /** Where the kit lives on GitHub: registry items and the plugin point here. */
-export const REPO = 'Phieu-Tran/heroui-ui-kit'
+export const REPO = 'Phieu-Tran/observability-ui-kit'
 
 export const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const SRC = join(KIT, 'src')

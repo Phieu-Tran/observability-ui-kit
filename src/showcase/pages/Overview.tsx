@@ -15,7 +15,7 @@ export function Overview() {
     <AppShell crumbs={[{ label: 'Overview' }]}>
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">HeroUI UI Kit</h1>
+          <h1 className="text-3xl font-semibold">Observability UI Kit</h1>
           <p className="max-w-3xl text-muted">
             A general-purpose UI kit built only from HeroUI v3 with its default theme. Every HeroUI component has its own page with all
             official examples, props and accessibility notes. Composites, blocks and templates are added layer by layer.

@@ -1,10 +1,10 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
-  "name": "heroui-ui-kit",
+  "name": "observability-ui-kit",
   "version": "1.0.0",
   "description": "HeroUI v3 UI kit: a skill that says which component, block or page to use (and when not to), and a command that installs kit pieces into the current project with the shadcn CLI from GitHub.",
   "author": { "name": "Phieu-Tran", "url": "https://github.com/Phieu-Tran" },
-  "homepage": "https://github.com/Phieu-Tran/heroui-ui-kit",
-  "repository": "https://github.com/Phieu-Tran/heroui-ui-kit",
+  "homepage": "https://github.com/Phieu-Tran/observability-ui-kit",
+  "repository": "https://github.com/Phieu-Tran/observability-ui-kit",
   "keywords": ["heroui", "ui-kit", "react", "tailwind", "shadcn-registry", "observability", "dashboard"]
 }

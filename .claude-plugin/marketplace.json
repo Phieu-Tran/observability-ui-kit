@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "heroui-ui-kit",
+  "name": "observability-ui-kit",
   "owner": { "name": "Phieu-Tran", "url": "https://github.com/Phieu-Tran" },
   "description": "HeroUI v3 UI kit for Claude Code: the ui-kit skill and a command to install kit pieces with the shadcn CLI.",
   "plugins": [
     {
-      "name": "heroui-ui-kit",
+      "name": "observability-ui-kit",
       "source": "./plugin",
-      "description": "Which HeroUI kit component, block or page to use and when not to, and /heroui-ui-kit:kit-add to install them into a project.",
+      "description": "Which HeroUI kit component, block or page to use and when not to, and /observability-ui-kit:kit-add to install them into a project.",
       "version": "1.0.0",
       "category": "development"
     }

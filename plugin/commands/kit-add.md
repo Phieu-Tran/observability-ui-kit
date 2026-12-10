@@ -1,5 +1,5 @@
 ---
-description: Install HeroUI UI kit blocks or components into this project (shadcn CLI, straight from GitHub)
+description: Install Observability UI Kit blocks or components into this project (shadcn CLI, straight from GitHub)
 argument-hint: <name> [name...]   e.g. data-table stats-row time-series-chart
 allowed-tools: Bash(npx shadcn@latest add:*), Bash(npx shadcn@latest view:*), Bash(npm i:*), Read, Edit, Write, Glob
 ---
@@ -24,7 +24,7 @@ screen should do, pick the pieces with the ui-kit skill, and say which you picke
      "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" }
    }
    ```
-3. Run, with every name prefixed: `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/<name> ... -y`. Dependencies (other kit
+3. Run, with every name prefixed: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<name> ... -y`. Dependencies (other kit
    pieces, npm packages, the chart tokens) come along; files land in `src/ui/` with the kit's folder layout. A private repo
    needs `gh auth login` (or `GH_TOKEN`) first.
 4. Make sure the global CSS imports the kit tokens after HeroUI: `@import "./ui/kit.css";` (path relative to that CSS file).

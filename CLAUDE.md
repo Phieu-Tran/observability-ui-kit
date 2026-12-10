@@ -1,4 +1,4 @@
-# HeroUI UI Kit — rules for coding agents
+# Observability UI Kit — rules for coding agents
 
 A general-purpose UI kit built **only** from HeroUI v3 (`@heroui/react` + `@heroui/styles`, default theme).
 Observability is one domain pack, not the purpose of the kit.
@@ -23,6 +23,7 @@ Observability is one domain pack, not the purpose of the kit.
 - Icons: `@gravity-ui/icons`. Charts: Recharts (what HeroUI Pro charts use) styled with HeroUI tokens via `src/composites/_chart/recharts.tsx`; colors from `--chart-1..8`.
 - Every new component: showcase page, unit test, passes `npm run e2e` (light + dark, axe).
 - Do not change the default theme. Do not push or create remotes without the owner's approval.
+- Commits are the owner's: no `Co-Authored-By` or other AI attribution lines in commit messages or PRs (owner's rule, 2026-12-10).
 
 ## Commands
 `npm run dev` · `npm test` · `npm run e2e` · `npm run build` · `npm run docs:sync`

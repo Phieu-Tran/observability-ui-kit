@@ -73,7 +73,7 @@ const items = [
 
 const registry = {
   $schema: 'https://ui.shadcn.com/schema/registry.json',
-  name: 'heroui-ui-kit',
+  name: 'observability-ui-kit',
   homepage: `https://github.com/${REPO}`,
   items,
 }

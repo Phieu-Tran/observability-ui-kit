@@ -4,17 +4,17 @@ description: "How to use, adopt and extend this repo's HeroUI v3 UI kit (Acme Co
 ---
 
 > **Installed as a plugin.** You are probably not inside the kit repo. The kit's source, demo app and the paths named
-> below (`src/app/pages/...`, `src/composites/...`) live in [Phieu-Tran/heroui-ui-kit](https://github.com/Phieu-Tran/heroui-ui-kit); read an example there with
-> `gh api repos/Phieu-Tran/heroui-ui-kit/contents/<path> -H "Accept: application/vnd.github.raw"` before copying it.
+> below (`src/app/pages/...`, `src/composites/...`) live in [Phieu-Tran/observability-ui-kit](https://github.com/Phieu-Tran/observability-ui-kit); read an example there with
+> `gh api repos/Phieu-Tran/observability-ui-kit/contents/<path> -H "Accept: application/vnd.github.raw"` before copying it.
 >
 > **Add pieces to this project** with the shadcn CLI, straight from GitHub (no build, no server):
-> `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/<name>`, e.g. `Phieu-Tran/heroui-ui-kit/data-table`. Dependencies (other kit pieces, npm packages, the
+> `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<name>`, e.g. `Phieu-Tran/observability-ui-kit/data-table`. Dependencies (other kit pieces, npm packages, the
 > chart tokens) come along. Files land in `src/ui/` keeping the kit's folders, so their relative imports work. The project
 > needs React 19, Tailwind v4, `@heroui/react` + `@heroui/styles` and a `components.json`; then import `src/ui/kit.css` after
-> `@heroui/styles` in the global CSS. The `/heroui-ui-kit:kit-add` command does all of this. Item names = the slugs in
+> `@heroui/styles` in the global CSS. The `/observability-ui-kit:kit-add` command does all of this. Item names = the slugs in
 > references/components.md and blocks.md.
 
-# HeroUI UI Kit: use, adopt, extend
+# Observability UI Kit: use, adopt, extend
 
 A general-purpose UI kit built **only** from HeroUI v3 with its default theme. Observability is one domain pack, not the point of the kit. The Acme Console demo app (`src/app`) uses every piece inside a real feature, so every component has a working example to copy.
 
@@ -38,7 +38,7 @@ A general-purpose UI kit built **only** from HeroUI v3 with its default theme. O
 ### Building another project with the kit
 
 The kit is copy-in source, in `src/ui/` of the project that uses it. Two ways in:
-- **shadcn CLI from GitHub** (any project): `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/<slug>`; needs a hand-made `components.json` (never `shadcn init`) and `@import "./ui/kit.css";` after `@heroui/styles`. The `heroui-ui-kit` Claude Code plugin's `/heroui-ui-kit:kit-add <slugs>` does it all.
+- **shadcn CLI from GitHub** (any project): `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>`; needs a hand-made `components.json` (never `shadcn init`) and `@import "./ui/kit.css";` after `@heroui/styles`. The `observability-ui-kit` Claude Code plugin's `/observability-ui-kit:kit-add <slugs>` does it all.
 - **kit:add from a kit checkout**: `npm run kit:add -- <slug...> --to <project>` copies the pieces plus every kit folder they need, writes `kit.css` and `KIT.md` (source commit), and prints the `npm i` line.
 
 Details: [references/adopt.md](references/adopt.md).

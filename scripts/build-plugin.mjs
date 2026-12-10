@@ -5,8 +5,8 @@
 //   npm run plugin:build      write plugin/skills/ui-kit
 //   npm run plugin:check      fail if it is stale (run by npm test)
 //
-// Install (any machine, any project):  /plugin marketplace add Phieu-Tran/heroui-ui-kit
-//                                      /plugin install heroui-ui-kit@heroui-ui-kit
+// Install (any machine, any project):  /plugin marketplace add Phieu-Tran/observability-ui-kit
+//                                      /plugin install observability-ui-kit@observability-ui-kit
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { KIT, REPO } from './kit-graph.mjs'
@@ -22,7 +22,7 @@ const NOTE = `> **Installed as a plugin.** You are probably not inside the kit r
 > \`npx shadcn@latest add ${REPO}/<name>\`, e.g. \`${REPO}/data-table\`. Dependencies (other kit pieces, npm packages, the
 > chart tokens) come along. Files land in \`src/ui/\` keeping the kit's folders, so their relative imports work. The project
 > needs React 19, Tailwind v4, \`@heroui/react\` + \`@heroui/styles\` and a \`components.json\`; then import \`src/ui/kit.css\` after
-> \`@heroui/styles\` in the global CSS. The \`/heroui-ui-kit:kit-add\` command does all of this. Item names = the slugs in
+> \`@heroui/styles\` in the global CSS. The \`/observability-ui-kit:kit-add\` command does all of this. Item names = the slugs in
 > references/components.md and blocks.md.
 `
 

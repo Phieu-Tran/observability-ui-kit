@@ -99,7 +99,7 @@ export function AppShell({ crumbs, children }: { crumbs: Crumb[]; children: Reac
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-72 flex-col border-e border-separator bg-surface lg:flex">
         <div className="flex items-center justify-between gap-2 px-4 pt-4">
           <Link href="/kit" className="font-semibold text-foreground no-underline">
-            HeroUI UI Kit
+            Observability UI Kit
           </Link>
           <Chip size="sm" variant="soft" color="accent">
             v{HEROUI_VERSION}
@@ -120,7 +120,7 @@ export function AppShell({ crumbs, children }: { crumbs: Crumb[]; children: Reac
             <Drawer.Dialog className="w-80">
               <Drawer.CloseTrigger />
               <Drawer.Header>
-                <Drawer.Heading>HeroUI UI Kit</Drawer.Heading>
+                <Drawer.Heading>Observability UI Kit</Drawer.Heading>
               </Drawer.Header>
               <Drawer.Body onClick={(e) => (e.target as HTMLElement).closest('a') && setNavOpen(false)}>
                 <SidebarNav />

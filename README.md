@@ -1,4 +1,4 @@
-# HeroUI UI Kit — Acme Console demo
+# Observability UI Kit — Acme Console demo
 
 A UI kit built only from [HeroUI v3](https://heroui.com) (default theme), presented the way Tabler presents itself:
 as a complete product. **`/` is "Acme Console"**, a working admin + observability app where every page is a feature
@@ -8,12 +8,12 @@ composed from the kit. **`/kit`** is the component reference.
 
 To build another project with it (React 19 + Tailwind v4 + HeroUI v3):
 
-- **With Claude Code**, install the plugin once; it brings the `ui-kit` skill (which piece to use, and when not to) and a `/heroui-ui-kit:kit-add` command:
+- **With Claude Code**, install the plugin once; it brings the `ui-kit` skill (which piece to use, and when not to) and a `/observability-ui-kit:kit-add` command:
   ```
-  /plugin install heroui-ui-kit --marketplace Phieu-Tran/heroui-ui-kit
+  /plugin install observability-ui-kit --marketplace Phieu-Tran/observability-ui-kit
   ```
-  (older Claude Code: `/plugin marketplace add Phieu-Tran/heroui-ui-kit`, then `/plugin install heroui-ui-kit@heroui-ui-kit`)
-- **With the shadcn CLI**, straight from GitHub, no build or server: `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/data-table`. Each block and component is an item in [`registry.json`](registry.json); other kit pieces, npm packages and the chart tokens come along, into `src/ui/` with the kit's folder layout. Needs a `components.json` (see [adopt.md](.claude/skills/ui-kit/references/adopt.md); do not run `shadcn init`, its theme clashes with HeroUI's), then `@import "./ui/kit.css";` after `@heroui/styles`.
+  (older Claude Code: `/plugin marketplace add Phieu-Tran/observability-ui-kit`, then `/plugin install observability-ui-kit@observability-ui-kit`)
+- **With the shadcn CLI**, straight from GitHub, no build or server: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/data-table`. Each block and component is an item in [`registry.json`](registry.json); other kit pieces, npm packages and the chart tokens come along, into `src/ui/` with the kit's folder layout. Needs a `components.json` (see [adopt.md](.claude/skills/ui-kit/references/adopt.md); do not run `shadcn init`, its theme clashes with HeroUI's), then `@import "./ui/kit.css";` after `@heroui/styles`.
 - **From a kit checkout**: `npm run kit:add -- sidebar-layout data-table --to ../my-app` copies the same pieces and tells you what to install (`npm run kit:add -- --list` shows all pieces).
 
 The guide lives outside the app, as a Claude skill and plain Markdown, readable by people and AI tools alike:

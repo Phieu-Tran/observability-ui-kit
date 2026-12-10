@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "heroui-ui-kit",
-  "homepage": "https://github.com/Phieu-Tran/heroui-ui-kit",
+  "name": "observability-ui-kit",
+  "homepage": "https://github.com/Phieu-Tran/observability-ui-kit",
   "items": [
     {
       "name": "kit-tokens",
@@ -27,7 +27,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -56,7 +56,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -79,7 +79,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -102,7 +102,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -125,7 +125,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -148,8 +148,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/scroll-spy"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/scroll-spy"
       ],
       "files": [
         {
@@ -172,7 +172,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -196,11 +196,11 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chat-message",
-        "Phieu-Tran/heroui-ui-kit/comment-box",
-        "Phieu-Tran/heroui-ui-kit/mentions",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chat-message",
+        "Phieu-Tran/observability-ui-kit/comment-box",
+        "Phieu-Tran/observability-ui-kit/mentions",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -224,7 +224,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -247,8 +247,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/mentions"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/mentions"
       ],
       "files": [
         {
@@ -272,8 +272,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/tree"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/tree"
       ],
       "files": [
         {
@@ -296,7 +296,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -319,8 +319,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/shape"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/shape"
       ],
       "files": [
         {
@@ -343,7 +343,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -366,8 +366,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/scroll-spy"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/scroll-spy"
       ],
       "files": [
         {
@@ -391,7 +391,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -414,7 +414,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -437,7 +437,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -460,9 +460,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/image",
-        "Phieu-Tran/heroui-ui-kit/masonry"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/image",
+        "Phieu-Tran/observability-ui-kit/masonry"
       ],
       "files": [
         {
@@ -486,7 +486,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -509,9 +509,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/description-list",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/description-list",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -535,7 +535,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -558,7 +558,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -581,9 +581,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/carousel",
-        "Phieu-Tran/heroui-ui-kit/shape"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/carousel",
+        "Phieu-Tran/observability-ui-kit/shape"
       ],
       "files": [
         {
@@ -607,7 +607,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -630,9 +630,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/banner",
-        "Phieu-Tran/heroui-ui-kit/result"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/banner",
+        "Phieu-Tran/observability-ui-kit/result"
       ],
       "files": [
         {
@@ -656,7 +656,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -679,7 +679,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -702,7 +702,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -726,8 +726,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/ribbon"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/ribbon"
       ],
       "files": [
         {
@@ -750,7 +750,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -773,7 +773,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -796,7 +796,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -819,9 +819,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/app-shell",
-        "Phieu-Tran/heroui-ui-kit/side-nav"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/app-shell",
+        "Phieu-Tran/observability-ui-kit/side-nav"
       ],
       "files": [
         {
@@ -845,10 +845,10 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/shape",
-        "Phieu-Tran/heroui-ui-kit/sparkline",
-        "Phieu-Tran/heroui-ui-kit/trending"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/shape",
+        "Phieu-Tran/observability-ui-kit/sparkline",
+        "Phieu-Tran/observability-ui-kit/trending"
       ],
       "files": [
         {
@@ -871,7 +871,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -894,8 +894,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -918,8 +918,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/steps"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/steps"
       ],
       "files": [
         {
@@ -944,7 +944,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -969,7 +969,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -993,9 +993,9 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core",
-        "Phieu-Tran/heroui-ui-kit/chart-legend"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend"
       ],
       "files": [
         {
@@ -1019,7 +1019,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1043,8 +1043,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/picker-field"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/picker-field"
       ],
       "files": [
         {
@@ -1068,9 +1068,9 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core",
-        "Phieu-Tran/heroui-ui-kit/chart-legend"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend"
       ],
       "files": [
         {
@@ -1093,7 +1093,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1117,7 +1117,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1141,7 +1141,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1166,7 +1166,7 @@
         "@internationalized/date@^3.12.4"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1190,7 +1190,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1214,9 +1214,9 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core",
-        "Phieu-Tran/heroui-ui-kit/chart-legend"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend"
       ],
       "files": [
         {
@@ -1240,7 +1240,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1264,7 +1264,7 @@
         "@internationalized/date@^3.12.4"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1288,7 +1288,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1313,7 +1313,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1337,7 +1337,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1361,9 +1361,9 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core",
-        "Phieu-Tran/heroui-ui-kit/chart-legend"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend"
       ],
       "files": [
         {
@@ -1387,7 +1387,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1410,7 +1410,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1433,7 +1433,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1457,7 +1457,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1481,7 +1481,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1504,7 +1504,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1528,7 +1528,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1552,8 +1552,8 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core"
       ],
       "files": [
         {
@@ -1578,7 +1578,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1603,7 +1603,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1626,7 +1626,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1649,7 +1649,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1673,7 +1673,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1698,7 +1698,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1721,7 +1721,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1745,7 +1745,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1769,8 +1769,8 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core"
       ],
       "files": [
         {
@@ -1793,7 +1793,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1817,7 +1817,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1841,8 +1841,8 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/trending"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/trending"
       ],
       "files": [
         {
@@ -1866,7 +1866,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1891,7 +1891,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1914,7 +1914,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1937,7 +1937,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1961,7 +1961,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -1986,7 +1986,7 @@
         "@internationalized/date@^3.12.4"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2010,7 +2010,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2033,7 +2033,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2057,7 +2057,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2081,7 +2081,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2104,9 +2104,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/picker-field",
-        "Phieu-Tran/heroui-ui-kit/tree"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/picker-field",
+        "Phieu-Tran/observability-ui-kit/tree"
       ],
       "files": [
         {
@@ -2131,7 +2131,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2154,7 +2154,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2178,8 +2178,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -2203,8 +2203,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/popconfirm"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/popconfirm"
       ],
       "files": [
         {
@@ -2228,8 +2228,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/sparkline"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/sparkline"
       ],
       "files": [
         {
@@ -2252,7 +2252,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2276,8 +2276,8 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core"
       ],
       "files": [
         {
@@ -2301,7 +2301,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2324,9 +2324,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/honeycomb",
-        "Phieu-Tran/heroui-ui-kit/tree"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/honeycomb",
+        "Phieu-Tran/observability-ui-kit/tree"
       ],
       "files": [
         {
@@ -2350,7 +2350,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2373,8 +2373,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core"
       ],
       "files": [
         {
@@ -2397,9 +2397,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/log-viewer",
-        "Phieu-Tran/heroui-ui-kit/sparkline"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/log-viewer",
+        "Phieu-Tran/observability-ui-kit/sparkline"
       ],
       "files": [
         {
@@ -2423,8 +2423,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -2447,10 +2447,10 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/sparkline",
-        "Phieu-Tran/heroui-ui-kit/status-dot",
-        "Phieu-Tran/heroui-ui-kit/trending"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/sparkline",
+        "Phieu-Tran/observability-ui-kit/status-dot",
+        "Phieu-Tran/observability-ui-kit/trending"
       ],
       "files": [
         {
@@ -2474,8 +2474,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/sparkline"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/sparkline"
       ],
       "files": [
         {
@@ -2498,7 +2498,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2522,7 +2522,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2546,8 +2546,8 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/code-block"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/code-block"
       ],
       "files": [
         {
@@ -2571,7 +2571,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2594,9 +2594,9 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/sparkline",
-        "Phieu-Tran/heroui-ui-kit/status-dot"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/sparkline",
+        "Phieu-Tran/observability-ui-kit/status-dot"
       ],
       "files": [
         {
@@ -2620,7 +2620,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2645,7 +2645,7 @@
         "tailwind-variants@^4.1.0"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {
@@ -2668,10 +2668,10 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/description-list",
-        "Phieu-Tran/heroui-ui-kit/status-dot",
-        "Phieu-Tran/heroui-ui-kit/trace-waterfall"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/description-list",
+        "Phieu-Tran/observability-ui-kit/status-dot",
+        "Phieu-Tran/observability-ui-kit/trace-waterfall"
       ],
       "files": [
         {
@@ -2696,8 +2696,8 @@
         "@internationalized/date@^3.12.4"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/date-range-filter"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/date-range-filter"
       ],
       "files": [
         {
@@ -2722,9 +2722,9 @@
         "recharts@^3.11.3"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens",
-        "Phieu-Tran/heroui-ui-kit/chart-core",
-        "Phieu-Tran/heroui-ui-kit/chart-legend"
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend"
       ],
       "files": [
         {
@@ -2748,7 +2748,7 @@
         "@heroui/styles@^3.2.9"
       ],
       "registryDependencies": [
-        "Phieu-Tran/heroui-ui-kit/kit-tokens"
+        "Phieu-Tran/observability-ui-kit/kit-tokens"
       ],
       "files": [
         {

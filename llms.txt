@@ -1,4 +1,4 @@
-# HeroUI UI Kit
+# Observability UI Kit
 
 > A general-purpose UI kit built only from HeroUI v3 (default theme), in four layers: HeroUI primitives, kit components (composites and domain packs), blocks (page sections), templates (pages). A demo app (Acme Console) shows every piece inside a real feature.
 

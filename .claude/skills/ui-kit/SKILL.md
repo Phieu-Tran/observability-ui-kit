@@ -3,7 +3,7 @@ name: ui-kit
 description: "How to use, adopt and extend this repo's HeroUI v3 UI kit (Acme Console demo). Use when building a screen or feature with the kit, choosing which component/block/page to use (and which not to), copying kit pieces into another project, or adding/updating a kit component. Keywords: ui kit, composite, domain pack, observability components, monitoring, exporters, hosts, alerts, which component, should I use, adopt kit, add component, update kit."
 ---
 
-# HeroUI UI Kit: use, adopt, extend
+# Observability UI Kit: use, adopt, extend
 
 A general-purpose UI kit built **only** from HeroUI v3 with its default theme. Observability is one domain pack, not the point of the kit. The Acme Console demo app (`src/app`) uses every piece inside a real feature, so every component has a working example to copy.
 
@@ -27,7 +27,7 @@ A general-purpose UI kit built **only** from HeroUI v3 with its default theme. O
 ### Building another project with the kit
 
 The kit is copy-in source, in `src/ui/` of the project that uses it. Two ways in:
-- **shadcn CLI from GitHub** (any project): `npx shadcn@latest add Phieu-Tran/heroui-ui-kit/<slug>`; needs a hand-made `components.json` (never `shadcn init`) and `@import "./ui/kit.css";` after `@heroui/styles`. The `heroui-ui-kit` Claude Code plugin's `/heroui-ui-kit:kit-add <slugs>` does it all.
+- **shadcn CLI from GitHub** (any project): `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>`; needs a hand-made `components.json` (never `shadcn init`) and `@import "./ui/kit.css";` after `@heroui/styles`. The `observability-ui-kit` Claude Code plugin's `/observability-ui-kit:kit-add <slugs>` does it all.
 - **kit:add from a kit checkout**: `npm run kit:add -- <slug...> --to <project>` copies the pieces plus every kit folder they need, writes `kit.css` and `KIT.md` (source commit), and prints the `npm i` line.
 
 Details: [references/adopt.md](references/adopt.md).

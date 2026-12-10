@@ -102,7 +102,7 @@ const previous = existsSync(manifestPath) ? readFileSync(manifestPath, 'utf8').m
 const all = [...new Set([...previous.map((l) => l.slice(3, -1)), ...folders])].sort()
 const manifest = `# Kit files in this project
 
-Copied from the HeroUI UI Kit (\`${KIT}\`), commit \`${commit}\`, on ${new Date().toISOString().slice(0, 10)}.
+Copied from the Observability UI Kit (\`${KIT}\`), commit \`${commit}\`, on ${new Date().toISOString().slice(0, 10)}.
 These are your files now: change them freely. To take kit fixes later, diff the kit folders between \`${commit}\` and a newer commit
 (\`git diff ${commit}..HEAD -- src/<folder>\` in the kit) and apply what you want. Its CHANGELOG.md says what changed.
 
