@@ -73,7 +73,7 @@ export function TagGroupWithListData() {
           {(user) => (
             <Tag key={user.id} id={user.id} textValue={user.name}>
               <Avatar className="size-4" size="sm">
-                <Avatar.Image src={user.avatar} />
+                <Avatar.Image alt="" src={user.avatar} />
                 <Avatar.Fallback>{user.fallback}</Avatar.Fallback>
               </Avatar>
               {user.name}
@@ -97,7 +97,7 @@ export function TagGroupWithListData() {
                   className="flex items-center gap-2 rounded-lg bg-surface-tertiary px-2 py-1"
                 >
                   <Avatar className="size-4" size="sm">
-                    <Avatar.Image src={user.avatar} />
+                    <Avatar.Image alt="" src={user.avatar} />
                     <Avatar.Fallback>{user.fallback}</Avatar.Fallback>
                   </Avatar>
                   <span className="text-sm">{user.name}</span>

@@ -32,7 +32,7 @@ export function WithValidation() {
       <Form className="flex flex-col gap-2" onSubmit={onSubmit}>
         <Label>Verify account</Label>
         <Description>Hint: The code is 123456</Description>
-        <InputOTP
+        <InputOTP aria-label="Verification code"
           aria-describedby={isInvalid ? "code-error" : undefined}
           isInvalid={isInvalid}
           maxLength={6}

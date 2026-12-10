@@ -5,7 +5,7 @@ export function WithPattern() {
     <div className="flex w-[280px] flex-col gap-2">
       <Label>Enter code (letters only)</Label>
       <Description>Only alphabetic characters are allowed</Description>
-      <InputOTP maxLength={6} pattern={REGEXP_ONLY_CHARS}>
+      <InputOTP aria-label="Verification code" maxLength={6} pattern={REGEXP_ONLY_CHARS}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

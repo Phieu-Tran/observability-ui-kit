@@ -24,7 +24,7 @@ export default function VisibilityChange() {
           <p className="text-sm font-semibold">Vertical Shadow State: {verticalState}</p>
         </div>
         <div className="w-full">
-          <ScrollShadow
+          <ScrollShadow tabIndex={0}
             className="max-h-[240px] p-4"
             orientation="vertical"
             onVisibilityChange={(visibility) => setVerticalState(visibility)}
@@ -47,7 +47,7 @@ export default function VisibilityChange() {
           <p className="text-sm font-semibold">Horizontal Shadow State: {horizontalState}</p>
         </div>
         <div className="w-full">
-          <ScrollShadow
+          <ScrollShadow tabIndex={0}
             className="p-4"
             orientation="horizontal"
             onVisibilityChange={(visibility) => setHorizontalState(visibility)}

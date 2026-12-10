@@ -12,7 +12,7 @@ const entries = [
 export function CustomStyles() {
   return (
     <div className="w-full sm:max-w-sm">
-      <ScrollShadow
+      <ScrollShadow tabIndex={0}
         hideScrollBar
         className="max-h-48 rounded-xl border border-border/80 bg-linear-to-b from-neutral-50/90 to-white p-4 ring-1 ring-black/5 dark:from-neutral-900/80 dark:to-neutral-900 dark:ring-white/10"
         size={48}

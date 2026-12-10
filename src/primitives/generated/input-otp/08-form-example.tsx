@@ -35,7 +35,7 @@ export function FormExample() {
       <div className="flex flex-col gap-2">
         <Label>Two-factor authentication</Label>
         <Description>Enter the 6-digit code from your authenticator app</Description>
-        <InputOTP
+        <InputOTP aria-label="Verification code"
           isInvalid={!!error}
           maxLength={6}
           value={value}

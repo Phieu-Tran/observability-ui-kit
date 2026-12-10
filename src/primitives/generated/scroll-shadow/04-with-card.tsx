@@ -8,7 +8,7 @@ export default function WithCard() {
         <Card.Description>Please review before proceeding</Card.Description>
       </Card.Header>
       <Card.Content className="p-0">
-        <ScrollShadow className="h-[300px] px-4" size={80}>
+        <ScrollShadow tabIndex={0} className="h-[300px] px-4" size={80}>
           <div className="space-y-4">
             {Array.from({length: 10}).map((_, idx) => (
               <p key={`scroll-shadow-lorem-content-${idx}`}>

@@ -77,19 +77,27 @@ export function Invoice({ number, status, issued, due, from, to, lines, taxRate 
         </div>
         <Table variant="secondary">
           <Table.ScrollContainer>
-            <Table.Content aria-label="Invoice lines" className="min-w-[480px]">
+            <Table.Content aria-label="Invoice lines">
               <Table.Header>
                 <Table.Column isRowHeader>Item</Table.Column>
-                <Table.Column className="text-end">Qty</Table.Column>
-                <Table.Column className="text-end">Unit</Table.Column>
+                {/* Phones show "qty × unit" under the item instead of two more columns, so the amount stays in view. */}
+                <Table.Column className="hidden text-end sm:table-cell">Qty</Table.Column>
+                <Table.Column className="hidden text-end sm:table-cell">Unit</Table.Column>
                 <Table.Column className="text-end">Amount</Table.Column>
               </Table.Header>
               <Table.Body>
                 {lines.map((l) => (
                   <Table.Row key={l.description} id={l.description}>
-                    <Table.Cell>{l.description}</Table.Cell>
-                    <Table.Cell className="text-end tabular-nums">{l.quantity}</Table.Cell>
-                    <Table.Cell className="text-end tabular-nums">{money(l.unitPrice)}</Table.Cell>
+                    <Table.Cell>
+                      <span className="flex flex-col">
+                        {l.description}
+                        <span className="text-xs text-muted tabular-nums sm:hidden">
+                          {l.quantity} × {money(l.unitPrice)}
+                        </span>
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell className="hidden text-end tabular-nums sm:table-cell">{l.quantity}</Table.Cell>
+                    <Table.Cell className="hidden text-end tabular-nums sm:table-cell">{money(l.unitPrice)}</Table.Cell>
                     <Table.Cell className="text-end tabular-nums">{money(l.quantity * l.unitPrice)}</Table.Cell>
                   </Table.Row>
                 ))}

@@ -119,7 +119,8 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
         </div>
         {actions}
       </header>
-      <ScrollShadow className="flex-1 overflow-y-auto p-4">
+      {/* Focusable so keyboard users can scroll the history (axe scrollable-region-focusable). */}
+      <ScrollShadow className="flex-1 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset" tabIndex={0} role="region" aria-label={`Conversation with ${title}`}>
         <ol className="flex flex-col gap-3" aria-live="polite" aria-label={`Messages with ${title}`}>
           {dayLabel && <ChatDivider>{dayLabel}</ChatDivider>}
           {messages.map((m, i) => {
@@ -148,7 +149,8 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
         onChange={onDraftChange}
         rows={1}
         placement="top"
-        placeholder={placeholder ?? `Message ${title}…  (@ to mention, Enter to send, Shift+Enter for a new line)`}
+        placeholder={placeholder ?? `Message ${title}…`}
+        hint="@ to mention · Enter to send · Shift+Enter for a new line"
         submitOnEnter
         submitLabel="Send"
         submitIcon={<PaperPlane />}

@@ -11,7 +11,7 @@ export function BadgePlacements() {
         <div key={placement} className="flex flex-col items-center gap-2">
           <Badge.Anchor>
             <Avatar>
-              <Avatar.Image src={AVATAR_URL} />
+              <Avatar.Image alt="" src={AVATAR_URL} />
               <Avatar.Fallback>JD</Avatar.Fallback>
             </Avatar>
             <Badge color="accent" placement={placement} size="sm" />

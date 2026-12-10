@@ -3,7 +3,7 @@ import {ScrollShadow} from "@heroui/react";
 export default function CustomSize() {
   return (
     <div className="w-full p-0 sm:max-w-sm">
-      <ScrollShadow className="max-h-[240px] p-4" size={80}>
+      <ScrollShadow tabIndex={0} className="max-h-[240px] p-4" size={80}>
         <div className="space-y-4">
           {Array.from({length: 10}).map((_, idx) => (
             <p key={`scroll-shadow-lorem-content-${idx}`}>

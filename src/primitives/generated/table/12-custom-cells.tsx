@@ -159,7 +159,7 @@ export function CustomCells() {
                 <Table.Cell>
                   <div className="flex items-center gap-3">
                     <Avatar size="sm">
-                      <Avatar.Image src={user.image_url} />
+                      <Avatar.Image alt="" src={user.image_url} />
                       <Avatar.Fallback>
                         {user.name
                           .split(" ")

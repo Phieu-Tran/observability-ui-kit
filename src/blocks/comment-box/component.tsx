@@ -11,7 +11,10 @@ export interface CommentBoxProps {
   /** Called with the trimmed text and the ids mentioned; the box clears itself when uncontrolled. */
   onSubmit: (text: string, mentioned: string[]) => void
   'aria-label': string
+  /** Keep it short: it must fit a phone-width box. Put keyboard help in `hint`. */
   placeholder?: string
+  /** Small help under the box from sm up, e.g. "@ to mention · Ctrl+Enter posts". */
+  hint?: ReactNode
   submitLabel?: string
   /** Icon-only submit (chat); the label becomes its accessible name. */
   submitIcon?: ReactNode
@@ -36,6 +39,7 @@ export function CommentBox({
   onSubmit,
   'aria-label': ariaLabel,
   placeholder,
+  hint,
   submitLabel = 'Comment',
   submitIcon,
   submitOnEnter,
@@ -58,7 +62,7 @@ export function CommentBox({
   }
   return (
     <Form
-      className={['flex w-full items-end gap-2', className].filter(Boolean).join(' ')}
+      className={['flex w-full items-start gap-2', className].filter(Boolean).join(' ')}
       onSubmit={(e) => {
         e.preventDefault()
         send()
@@ -71,6 +75,7 @@ export function CommentBox({
           </Avatar>
         </span>
       )}
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
       <Mentions
         aria-label={ariaLabel}
         options={mentionOptions}
@@ -81,7 +86,7 @@ export function CommentBox({
         placement={placement}
         placeholder={placeholder}
         isDisabled={isDisabled}
-        className="min-w-0 flex-1"
+        className="min-w-0"
         onKeyDown={(e) => {
           const enter = e.key === 'Enter'
           if (enter && (submitOnEnter ? !e.shiftKey : e.ctrlKey || e.metaKey)) {
@@ -90,6 +95,8 @@ export function CommentBox({
           }
         }}
       />
+      {hint && <span className="hidden text-xs text-muted sm:block">{hint}</span>}
+      </div>
       {tools}
       <Button type="submit" isIconOnly={Boolean(submitIcon)} aria-label={submitIcon ? submitLabel : undefined} isDisabled={isDisabled || !text.trim()}>
         {submitIcon ?? submitLabel}

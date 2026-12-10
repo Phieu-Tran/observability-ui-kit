@@ -7,7 +7,7 @@ export function CustomStyles() {
   return (
     <div className="flex w-72 flex-col gap-2">
       <Label>Verify account</Label>
-      <InputOTP maxLength={6}>
+      <InputOTP aria-label="Verification code" maxLength={6}>
         <InputOTP.Group>
           <InputOTP.Slot className={slotClass} index={0} />
           <InputOTP.Slot className={slotClass} index={1} />

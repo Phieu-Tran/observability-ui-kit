@@ -7,7 +7,7 @@ export function Controlled() {
   return (
     <div className="flex w-[280px] flex-col gap-2">
       <Label>Verify account</Label>
-      <InputOTP maxLength={6} value={value} onChange={setValue}>
+      <InputOTP aria-label="Verification code" maxLength={6} value={value} onChange={setValue}>
         <InputOTP.Group>
           <InputOTP.Slot index={0} />
           <InputOTP.Slot index={1} />

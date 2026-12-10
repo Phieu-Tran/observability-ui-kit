@@ -27,7 +27,7 @@ export function OnComplete() {
   return (
     <Form className="flex w-[280px] flex-col gap-2" onSubmit={handleSubmit}>
       <Label>Verify account</Label>
-      <InputOTP
+      <InputOTP aria-label="Verification code"
         maxLength={6}
         value={value}
         onComplete={handleComplete}

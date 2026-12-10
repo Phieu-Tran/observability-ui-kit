@@ -5,7 +5,7 @@ export function Variants() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <Label>Primary variant</Label>
-        <InputOTP maxLength={6} variant="primary">
+        <InputOTP aria-label="Verification code" maxLength={6} variant="primary">
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />
@@ -21,7 +21,7 @@ export function Variants() {
       </div>
       <div className="flex flex-col gap-2">
         <Label>Secondary variant</Label>
-        <InputOTP maxLength={6} variant="secondary">
+        <InputOTP aria-label="Verification code" maxLength={6} variant="secondary">
           <InputOTP.Group>
             <InputOTP.Slot index={0} />
             <InputOTP.Slot index={1} />

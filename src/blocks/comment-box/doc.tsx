@@ -27,7 +27,8 @@ function Thread() {
         aria-label="Add an update"
         mentionOptions={PEOPLE}
         author={{ name: 'Mai Tran', initials: 'MT' }}
-        placeholder="Post an update, @mention people to loop them in (Ctrl+Enter posts)"
+        placeholder="Post an update…"
+        hint="@mention people to loop them in · Ctrl+Enter posts"
         submitLabel="Post"
         onSubmit={(text, who) => setNotes((l) => [...l, { id: l.length + 1, text, who }])}
       />
@@ -46,7 +47,8 @@ export const doc: BlockDoc = {
     {
       component: 'CommentBox',
       rows: [
-        { name: 'aria-label / placeholder', type: 'string', description: 'Name the field after what is written: "Add an update", "Message Duc".' },
+        { name: 'aria-label / placeholder', type: 'string', description: 'Name the field after what is written: "Add an update", "Message Duc". Keep the placeholder short enough for a phone.' },
+        { name: 'hint', type: 'ReactNode', description: 'Keyboard help under the box from sm up: "@ to mention · Ctrl+Enter posts".' },
         { name: 'onSubmit', type: '(text, mentionedIds) => void', description: 'Trimmed text and who was @mentioned, to notify them.' },
         { name: 'mentionOptions', type: 'MentionOption[]', description: 'People to mention; empty turns suggestions off.' },
         { name: 'value / onChange', type: 'string / (text) => void', description: 'Control the draft (e.g. keep it per conversation); otherwise the box clears after sending.' },

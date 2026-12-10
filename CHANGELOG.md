@@ -26,6 +26,9 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - `Tree` labels can stretch to the row end (for trailing counts).
 
 ### Fixed
+- Invoice lines fit a phone: quantity and unit price move under the item below sm, so the amount stays in view.
+- Composer placeholders no longer clip on phones: `CommentBox` takes a `hint` for keyboard help (Chat, Incident detail).
+- HeroUI doc examples are patched on `docs:sync` (`scripts/heroui-doc-patches.mjs`): avatar images get `alt=""`, InputOTP examples get a name. Clears the image-alt and label findings on the Badge, Table, Tag group and Input OTP pages.
 - 375 px review of every page: AlertItem actions wrap under the text; FilterBar and SearchResults segments scroll from the start instead of being cut on the left; PageHeader actions no longer widen the page; SettingsSection grid no longer overflows; UptimeBar fits 90 days on a phone; TaskList meta wraps under the title; Steps shows only the current title on phones; TraceWaterfall drops the middle axis ticks on phones; Carousel keeps arrows in the controls row when a multi-slide carousel collapses to one slide; SocialSignIn buttons fill their cells; Settings tabs go horizontal on phones; Hosts table and zone switch scroll inside their cards.
 
 ## 0.4.0 · 2026-12-10

@@ -169,7 +169,8 @@ export function IncidentDetail() {
                   value={note}
                   onChange={setNote}
                   placement="top"
-                  placeholder="Post an update, @mention people to loop them in (Ctrl+Enter posts)"
+                  placeholder="Post an update…"
+                  hint="@mention people to loop them in · Ctrl+Enter posts"
                   submitLabel="Post"
                   onSubmit={(text) => {
                     add({ kind: 'comment', title: 'Note', actor: ME, body: text })

@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'nod
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
+import { patchExample } from './heroui-doc-patches.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(import.meta.url)
@@ -134,7 +135,7 @@ for (const file of readdirSync(docsDir).filter((f) => f.endsWith('.md')).sort())
         }
         const n = String(examples.length + 1).padStart(2, '0')
         const fname = `${n}-${kebab(item.title) || 'example'}${i ? `-${i + 1}` : ''}.tsx`
-        writeFileSync(join(dir, fname), code.replace(/^["']use client["'];?\s*\n/, ''))
+        writeFileSync(join(dir, fname), patchExample(code.replace(/^["']use client["'];?\s*\n/, '')))
         examples.push({
           id: fname.replace(/\.tsx$/, ''),
           group: g.label,
