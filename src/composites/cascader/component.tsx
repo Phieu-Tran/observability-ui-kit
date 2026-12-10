@@ -1,7 +1,10 @@
+'use client'
+
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ListBox, SearchField } from '@heroui/react'
 import { ChevronRight } from '@gravity-ui/icons'
 import { PickerField } from '../_field/picker-field'
+import type { DomProps } from '../_dom/dom'
 
 export interface CascaderOption {
   value: string
@@ -10,7 +13,7 @@ export interface CascaderOption {
   disabled?: boolean
 }
 
-export interface CascaderProps {
+export interface CascaderProps extends DomProps {
   options: CascaderOption[]
   label?: ReactNode
   'aria-label'?: string
@@ -77,6 +80,7 @@ export function Cascader({
   isDisabled,
   fullWidth,
   className,
+  ...rest
 }: CascaderProps) {
   const [inner, setInner] = useState<string[]>(defaultValue ?? [])
   const committed = value ?? inner
@@ -226,7 +230,7 @@ export function Cascader({
   )
 
   return (
-    <PickerField
+    <PickerField {...rest}
       label={label}
       aria-label={ariaLabel}
       placeholder={placeholder}

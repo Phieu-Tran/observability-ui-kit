@@ -1,6 +1,9 @@
+'use client'
+
 import { useLayoutEffect, useState, type ReactNode } from 'react'
 import { Button, Table } from '@heroui/react'
 import { ChartLine, LayoutList } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 /** Series color by fixed slot (never by rank). Slots beyond 8 should fold into "Other". */
 export const seriesColor = (slot: number) => `var(--chart-${(slot % 8) + 1})`
@@ -55,7 +58,8 @@ export function ChartFrame({
   table,
   children,
   actions,
-}: {
+  ...rest
+}: DomProps & {
   title?: ReactNode
   description?: ReactNode
   table: { columns: string[]; rows: (string | number)[][] }
@@ -64,7 +68,7 @@ export function ChartFrame({
 }) {
   const [asTable, setAsTable] = useState(false)
   return (
-    <figure className="flex w-full flex-col gap-3">
+    <figure {...rest} className="flex w-full flex-col gap-3">
       {(
         <div className="flex flex-wrap items-start justify-between gap-3">
           <figcaption className="flex min-w-0 flex-col">

@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Avatar, Badge, ListBox, ScrollShadow } from '@heroui/react'
 import { PaperPlane } from '@gravity-ui/icons'
@@ -5,6 +7,7 @@ import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../compo
 import type { MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { CommentBox } from '../comment-box/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface Conversation {
   id: string
@@ -18,7 +21,7 @@ export interface Conversation {
   unread?: number
 }
 
-export interface ConversationListProps {
+export interface ConversationListProps extends DomProps {
   items: Conversation[]
   activeId: string
   onSelect: (id: string) => void
@@ -27,9 +30,9 @@ export interface ConversationListProps {
 }
 
 /** The list of conversations beside a thread: avatar with presence, name, last message, time and unread count. */
-export function ConversationList({ items, activeId, onSelect, 'aria-label': ariaLabel = 'Conversations', className }: ConversationListProps) {
+export function ConversationList({ items, activeId, onSelect, 'aria-label': ariaLabel = 'Conversations', className, ...rest }: ConversationListProps) {
   return (
-    <ListBox
+    <ListBox {...rest}
       aria-label={ariaLabel}
       selectionMode="single"
       disallowEmptySelection
@@ -76,7 +79,7 @@ export interface ThreadMessage {
   status?: 'sending' | 'sent' | 'delivered' | 'read'
 }
 
-export interface ChatThreadProps {
+export interface ChatThreadProps extends DomProps {
   /** The other person or the channel. */
   title: string
   initials: string
@@ -102,13 +105,13 @@ export interface ChatThreadProps {
 }
 
 /** One conversation: header with presence, messages grouped by author with reactions and delivery state, typing indicator, and a composer that sends on Enter (Tabler chat, Slack-style thread). */
-export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel = 'Today', showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className }: ChatThreadProps) {
+export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel = 'Today', showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className, ...rest }: ChatThreadProps) {
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [title, messages.length])
   return (
-    <section className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={`Conversation with ${title}`}>
+    <section {...rest} className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={`Conversation with ${title}`}>
       <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
         <Avatar size="sm" aria-hidden>
           <Avatar.Fallback>{initials}</Avatar.Fallback>

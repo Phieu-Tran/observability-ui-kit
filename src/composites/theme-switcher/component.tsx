@@ -1,5 +1,8 @@
+'use client'
+
 import { Button, Dropdown, Label, ToggleButton, ToggleButtonGroup, Tooltip, useTheme } from '@heroui/react'
 import { Display, Moon, Sun } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 const OPTIONS = [
   { id: 'light', label: 'Light', Icon: Sun },
@@ -7,7 +10,7 @@ const OPTIONS = [
   { id: 'system', label: 'System', Icon: Display },
 ] as const
 
-export interface ThemeSwitcherProps {
+export interface ThemeSwitcherProps extends DomProps {
   /** segmented: three buttons · dropdown: menu · toggle: one icon button that flips light/dark. */
   variant?: 'segmented' | 'dropdown' | 'toggle'
   size?: 'sm' | 'md' | 'lg'
@@ -15,7 +18,7 @@ export interface ThemeSwitcherProps {
 }
 
 /** Light / dark / system switch on top of HeroUI's useTheme (AntD ConfigProvider theme algorithm). */
-export function ThemeSwitcher({ variant = 'segmented', size = 'sm', className }: ThemeSwitcherProps) {
+export function ThemeSwitcher({ variant = 'segmented', size = 'sm', className, ...rest }: ThemeSwitcherProps) {
   const { theme, resolvedTheme, setTheme } = useTheme('system')
 
   if (variant === 'toggle') {
@@ -63,7 +66,7 @@ export function ThemeSwitcher({ variant = 'segmented', size = 'sm', className }:
   }
 
   return (
-    <ToggleButtonGroup
+    <ToggleButtonGroup {...rest}
       aria-label="Color theme"
       size={size}
       selectionMode="single"

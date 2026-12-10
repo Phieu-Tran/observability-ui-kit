@@ -1,13 +1,16 @@
+'use client'
+
 import { useId, useState, type ReactNode } from 'react'
 import { Button, Link } from '@heroui/react'
 import { Bars, Xmark } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface NavbarLink {
   label: string
   href: string
 }
 
-export interface NavbarProps {
+export interface NavbarProps extends DomProps {
   /** Logo and product name. */
   brand: ReactNode
   brandHref?: string
@@ -27,11 +30,11 @@ export interface NavbarProps {
 const linkClass = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm no-underline hover:bg-default ${on ? 'font-medium text-foreground' : 'text-muted'}`
 
 /** Top bar for public pages: brand, links, actions; the links fold into a menu on phones (Tailwind Plus navbar). */
-export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo, sticky = true, 'aria-label': ariaLabel = 'Main', className }: NavbarProps) {
+export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo, sticky = true, 'aria-label': ariaLabel = 'Main', className, ...rest }: NavbarProps) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   return (
-    <header className={['z-30 w-full border-b border-separator bg-background/85 backdrop-blur', sticky && 'sticky top-0', className].filter(Boolean).join(' ')}>
+    <header {...rest} className={['z-30 w-full border-b border-separator bg-background/85 backdrop-blur', sticky && 'sticky top-0', className].filter(Boolean).join(' ')}>
       {skipTo && (
         <a href={`#${skipTo}`} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-3 focus:py-2">
           Skip to content

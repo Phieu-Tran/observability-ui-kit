@@ -48,20 +48,24 @@ port (relabel `instance` to the host name), the exporter is read from `job` by n
 `wmi`… all work; see `techOf`). Graylog search (host Logs tab, Logs page streams) shows the REST request but is not
 wired yet.
 
-## The kit (`src/primitives`, `src/composites`)
+## The kit (`src/primitives`, `src/composites`, `src/domains`, `src/blocks`, `src/app/pages`)
 
-| Layer | Content | Status |
-| --- | --- | --- |
-| 1 · Primitives | 73 HeroUI components, 699 examples from the official docs | done |
-| 2 · Composites | 48 components HeroUI lacks (vs Ant Design, Tabler) + 12 observability | 26 of 48 built |
-| 3 · Blocks | page sections | emerging from the app (`src/app/blocks`) |
-| 4 · Templates | pages | the demo app above |
+| Layer | Content |
+| --- | --- |
+| 1 · Primitives | the 73 HeroUI components, 699 examples from the official docs |
+| 2 · Components | 51 components HeroUI lacks (vs Ant Design, Tabler) + a 24-piece observability pack (`src/domains/observability`) |
+| 3 · Blocks | 36 page sections (`src/blocks`): app frame, page header, data table, command palette, entity drawer… |
+| 4 · Templates | 59 pages in the demo app (`src/app/pages`) |
+
+Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element, and starts with
+`'use client'` for Next.js App Router (the shadcn CLI removes it in projects with `rsc: false`).
 
 ```bash
 npm install
 npm run dev        # app: http://localhost:5173   kit: http://localhost:5173/kit
 npm test           # Vitest
-npm run e2e        # Playwright (installed Chrome): every page in light + dark, axe (app and composites must be clean)
+npm run e2e        # Playwright (installed Chrome): every page in light + dark with axe, plus interaction tests
+npm run kit:build  # regenerate the usage reference, registry.json and the plugin skill (npm test checks them)
 npm run build
 npm run docs:sync  # regenerate examples from node_modules/@heroui/react/docs after an upgrade
 ```

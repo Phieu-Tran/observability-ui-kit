@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Card, Disclosure, Switch, Tabs } from '@heroui/react'
 import { Display, Pause, PlayFill, Xmark } from '@gravity-ui/icons'
 import { Tree, type TreeNode } from '../../composites/tree/component'
+import { mergeRefs, type DomProps } from '../../composites/_dom/dom'
 
 export interface BoardPanel {
   id: string
@@ -27,7 +30,7 @@ export interface BoardTab {
   rows: BoardRow[]
 }
 
-export interface DashboardBoardProps {
+export interface DashboardBoardProps extends DomProps {
   tabs: BoardTab[]
   /** Seconds per tab in TV mode. */
   rotateEvery?: number
@@ -43,7 +46,7 @@ const SPAN = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 6: 'lg:col-span-6', 8: 'l
  * A dashboard as tabs of collapsible rows of panels (Grafana 12 dynamic dashboards): an outline to jump to any panel,
  * "Hide empty panels", and a TV mode that goes full screen and rotates the tabs (PRTG / NOC walls), with pause.
  */
-export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar }: DashboardBoardProps) {
+export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar, ...rest }: DashboardBoardProps) {
   const [tab, setTab] = useState(tabs[0]?.id)
   const [open, setOpen] = useState<Set<string>>(() => new Set(tabs.flatMap((t) => t.rows.filter((r) => !r.collapsed).map((r) => r.id))))
   const [hideEmpty, setHideEmpty] = useState(false)
@@ -91,7 +94,7 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
   }
 
   return (
-    <div ref={root} className={tv ? 'fixed inset-0 z-50 overflow-auto bg-background p-6' : ''}>
+    <div {...rest} ref={mergeRefs(root, rest.ref)} className={tv ? 'fixed inset-0 z-50 overflow-auto bg-background p-6' : ''}>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         {toolbar}
         <Switch isSelected={hideEmpty} onChange={setHideEmpty} className="ms-auto">

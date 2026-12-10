@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card, Link, Separator } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
-export interface AuthLayoutProps {
+export interface AuthLayoutProps extends DomProps {
   /** Logo and product name, top left. */
   brand: ReactNode
   brandHref?: string
@@ -25,9 +28,9 @@ export interface AuthLayoutProps {
 }
 
 /** The frame of sign in, sign up, reset and verification pages: brand, a centered card, a footer link, and an optional cover half (Tabler sign-in, Tailwind Plus sign-in pages). */
-export function AuthLayout({ brand, brandHref = '/', title, subtitle, children, footer, corner, aside, asideLabel = 'About the product', as: Root = 'main', fullHeight = true, className }: AuthLayoutProps) {
+export function AuthLayout({ brand, brandHref = '/', title, subtitle, children, footer, corner, aside, asideLabel = 'About the product', as: Root = 'main', fullHeight = true, className, ...rest }: AuthLayoutProps) {
   return (
-    <Root className={['grid w-full bg-background', fullHeight && 'min-h-screen', aside ? 'lg:grid-cols-2' : '', className].filter(Boolean).join(' ')}>
+    <Root {...rest} className={['grid w-full bg-background', fullHeight && 'min-h-screen', aside ? 'lg:grid-cols-2' : '', className].filter(Boolean).join(' ')}>
       <div className="flex flex-col p-6">
         <div className="flex items-center justify-between gap-2">
           <Link href={brandHref} className="flex items-center gap-2 font-semibold text-foreground no-underline">

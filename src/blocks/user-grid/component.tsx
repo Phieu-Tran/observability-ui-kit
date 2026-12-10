@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Card, Chip, Link } from '@heroui/react'
 import { StatusDot } from '../../composites/status-dot/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface UserCardData {
   id: string
@@ -16,7 +19,7 @@ export interface UserCardData {
   href?: string
 }
 
-export interface UserCardProps {
+export interface UserCardProps extends DomProps {
   user: UserCardData
   /** Buttons at the bottom: Message, Profile. */
   actions?: ReactNode
@@ -25,7 +28,7 @@ export interface UserCardProps {
 }
 
 /** A person as a card: avatar with presence, name (linked to the profile), title, tags and actions. */
-export function UserCard({ user: u, actions, compact }: UserCardProps) {
+export function UserCard({ user: u, actions, compact, ...rest }: UserCardProps) {
   const name = u.href ? (
     <Link href={u.href} className="font-medium text-foreground">
       {u.name}
@@ -50,7 +53,7 @@ export function UserCard({ user: u, actions, compact }: UserCardProps) {
       </Card>
     )
   return (
-    <Card className="h-full">
+    <Card {...rest} className="h-full">
       <Card.Content className="flex flex-col items-center gap-3 p-5 text-center">
         <Avatar className="size-16 text-lg" aria-hidden>
           {u.avatarSrc && <Avatar.Image src={u.avatarSrc} alt="" />}
@@ -76,7 +79,7 @@ export function UserCard({ user: u, actions, compact }: UserCardProps) {
   )
 }
 
-export interface UserGridProps {
+export interface UserGridProps extends DomProps {
   users: UserCardData[]
   actions?: (user: UserCardData) => ReactNode
   compact?: boolean
@@ -90,10 +93,10 @@ export interface UserGridProps {
 const COLS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' }
 
 /** A grid of people: team pages, member directories, "who is on call" (Tailwind Plus grid lists, Tabler user cards). */
-export function UserGrid({ users, actions, compact, columns = 4, 'aria-label': ariaLabel, emptyText = 'Nobody here yet.', className }: UserGridProps) {
+export function UserGrid({ users, actions, compact, columns = 4, 'aria-label': ariaLabel, emptyText = 'Nobody here yet.', className, ...rest }: UserGridProps) {
   if (!users.length) return <p className="text-sm text-muted">{emptyText}</p>
   return (
-    <ul aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>
+    <ul {...rest} aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>
       {users.map((u) => (
         <li key={u.id}>
           <UserCard user={u} compact={compact} actions={actions?.(u)} />

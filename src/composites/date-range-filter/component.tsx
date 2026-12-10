@@ -1,7 +1,10 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { CalendarDate, endOfMonth, startOfMonth, startOfWeek, type DateValue } from '@internationalized/date'
 import { Button, I18nProvider, ListBox, Popover, RangeCalendar, Separator } from '@heroui/react'
 import { Calendar as CalendarIcon, Xmark } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface DateRange {
   start: CalendarDate
@@ -29,7 +32,7 @@ export const DEFAULT_PRESETS: RangePreset[] = [
 const toDate = (d: DateValue) => new CalendarDate(d.year, d.month, d.day)
 const same = (a: DateRange | null, b: DateRange | null) => Boolean(a && b && a.start.compare(b.start) === 0 && a.end.compare(b.end) === 0)
 
-export interface DateRangeFilterProps {
+export interface DateRangeFilterProps extends DomProps {
   value: DateRange | null
   onChange: (range: DateRange | null) => void
   /** "Today" for presets; defaults to the real date. */
@@ -65,6 +68,7 @@ export function DateRangeFilter({
   maxValue,
   'aria-label': ariaLabel = 'Date range',
   size = 'sm',
+  ...rest
 }: DateRangeFilterProps) {
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<DateRange | null>(value)
@@ -89,7 +93,7 @@ export function DateRangeFilter({
   )
 
   return (
-    <I18nProvider locale={locale}>
+    <I18nProvider {...rest} locale={locale}>
       <Popover
         isOpen={open}
         onOpenChange={(o) => {

@@ -1,6 +1,9 @@
+'use client'
+
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Tooltip } from '@heroui/react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 /** Health of one monitored thing (host, pod, device, database). Shared with HostNavigator. */
 export type HealthStatus = 'critical' | 'warning' | 'ok' | 'maintenance' | 'unknown'
@@ -19,7 +22,7 @@ export interface HoneycombItem {
   detail?: string
 }
 
-export interface HoneycombProps {
+export interface HoneycombProps extends DomProps {
   items: HoneycombItem[]
   'aria-label': string
   onSelect?: (id: string) => void
@@ -75,7 +78,7 @@ const GLYPH: Partial<Record<HealthStatus, ReactNode>> = { critical: '!', warning
  * Many hosts at a glance as a honeycomb of hexagons (Zabbix Honeycomb, Checkmk site overview): one cell per item,
  * worst first, a glyph on every non-OK cell so status never rests on colour alone. Arrow keys move between cells.
  */
-export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId, size = 'md', sort = 'status', okTone = 'accent', tint = 'solid', showLegend = true, className }: HoneycombProps) {
+export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId, size = 'md', sort = 'status', okTone = 'accent', tint = 'solid', showLegend = true, className, ...rest }: HoneycombProps) {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const [focus, setFocus] = useState(0)
@@ -111,7 +114,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
   }
 
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       <div ref={box} role="group" aria-label={ariaLabel} className="relative w-full" style={{ height }}>
         {list.map((it, i) => {
             const r = Math.floor(i / cols)

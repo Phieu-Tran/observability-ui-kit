@@ -1,7 +1,10 @@
+'use client'
+
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Switch } from '@heroui/react'
 import { ArrowDownToLine, ChevronRight } from '@gravity-ui/icons'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export type LogLevel = 'ERROR' | 'WARN' | 'INFO' | 'DEBUG'
 
@@ -15,7 +18,7 @@ export interface LogEntry {
   attributes?: Record<string, string | number | boolean>
 }
 
-export interface LogViewerProps {
+export interface LogViewerProps extends DomProps {
   lines: LogEntry[]
   /** Text to highlight in messages (e.g. the current search). */
   highlight?: string
@@ -49,7 +52,7 @@ function mark(text: string, q?: string): ReactNode {
  * highlighted matches; expand a line for its attributes and trace; wrap toggle; follow mode that sticks to
  * the newest line with a "Jump to latest" button when you scroll away.
  */
-export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel = 'Log lines', toolbar }: LogViewerProps) {
+export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 480, 'aria-label': ariaLabel = 'Log lines', toolbar, ...rest }: LogViewerProps) {
   const [wrap, setWrap] = useState(false)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [away, setAway] = useState(false)
@@ -68,7 +71,7 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
     })
 
   return (
-    <div className="flex flex-col gap-2">
+    <div {...rest} className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
         {toolbar}
         <Switch isSelected={wrap} onChange={setWrap} size="sm" className="ms-auto">

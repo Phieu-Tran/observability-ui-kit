@@ -1,5 +1,8 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Avatar, Checkbox, Chip, Form, Input, Label, TextField } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent'
 
@@ -17,7 +20,7 @@ export interface TaskListItem {
   group?: string
 }
 
-export interface TaskListProps {
+export interface TaskListProps extends DomProps {
   items: TaskListItem[]
   onToggle: (id: string, done: boolean) => void
   /** Shows an "Add a task" field at the end; Enter adds. */
@@ -68,7 +71,7 @@ function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProp
 }
 
 /** A checklist of tasks with priority, due date, assignee and tags, grouped, with a quick-add field (Tailwind Plus stacked lists, Todoist-style list view). */
-export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emptyText = 'No tasks.', 'aria-label': ariaLabel = 'Tasks', className }: TaskListProps) {
+export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emptyText = 'No tasks.', 'aria-label': ariaLabel = 'Tasks', className, ...rest }: TaskListProps) {
   const [draft, setDraft] = useState('')
   const groups: { name?: string; items: TaskListItem[] }[] = []
   for (const t of items) {
@@ -79,7 +82,7 @@ export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emp
   if (doneLast) for (const g of groups) g.items.sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)))
   const open = items.filter((t) => !t.done).length
   return (
-    <section aria-label={ariaLabel} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
+    <section {...rest} aria-label={ariaLabel} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
       {items.length === 0 && <p className="text-sm text-muted">{emptyText}</p>}
       {groups.map((g, gi) => (
         <div key={(g.name ?? '') + gi} className="flex flex-col">

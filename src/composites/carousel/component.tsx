@@ -1,8 +1,11 @@
+'use client'
+
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button } from '@heroui/react'
 import { ChevronLeft, ChevronRight, Pause, Play } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface CarouselProps {
+export interface CarouselProps extends DomProps {
   children: ReactNode
   'aria-label': string
   /** Slides visible at once from the sm breakpoint up; phones always show one. */
@@ -23,7 +26,7 @@ const reduceMotion = () => typeof window !== 'undefined' && Boolean(window.match
  * Slides on native scroll-snap (swipe and trackpad just work), with arrows, dots, optional autoplay
  * and the WAI-ARIA carousel pattern: a labelled region, slides named "2 of 5", a live region while paused.
  */
-export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1, autoplay, loop = true, showArrows = true, showDots = true, gap = 16, className }: CarouselProps) {
+export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1, autoplay, loop = true, showArrows = true, showDots = true, gap = 16, className, ...rest }: CarouselProps) {
   const slides = Children.toArray(children)
   const n = slides.length
   const track = useRef<HTMLDivElement>(null)
@@ -82,7 +85,7 @@ export function Carousel({ children, 'aria-label': ariaLabel, slidesPerView = 1,
   const basis = `calc((100% - ${(perView - 1) * gap}px) / ${perView})`
 
   return (
-    <section
+    <section {...rest}
       aria-roledescription="carousel"
       aria-label={ariaLabel}
       className={`relative flex flex-col gap-3 ${className ?? ''}`}

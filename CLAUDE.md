@@ -13,9 +13,9 @@ Observability is one domain pack, not the purpose of the kit.
 
 ## Layers (import only downwards)
 1. `src/primitives` — the 73 HeroUI components; `generated/` is produced by `npm run docs:sync`, never edit by hand.
-2. `src/composites`, `src/domains/*` — components HeroUI lacks, composed from primitives; variants with `tailwind-variants`.
+2. `src/composites`, `src/domains/*` — components HeroUI lacks, composed from primitives; variants with `tailwind-variants`. Each props interface extends `DomProps` (`src/composites/_dom/dom.ts`) and spreads `...rest` on its root element; files start with `'use client'`.
 3. `src/blocks` — reusable page sections.
-4. `src/templates` — full pages.
+4. `src/app/pages` — full pages (the Acme Console demo app; routes in `src/App.tsx`).
 `src/showcase` renders everything.
 
 ## Conventions

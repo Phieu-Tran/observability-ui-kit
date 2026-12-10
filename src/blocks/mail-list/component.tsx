@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, ListBox, ScrollShadow, SearchField, Separator } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface MailItem {
   id: string
@@ -14,7 +17,7 @@ export interface MailItem {
   badges?: ReactNode
 }
 
-export interface MailListProps {
+export interface MailListProps extends DomProps {
   items: MailItem[]
   selectedId?: string | null
   onSelect: (id: string) => void
@@ -26,9 +29,9 @@ export interface MailListProps {
 }
 
 /** A list of messages: sender, subject, preview and time, unread in bold with a dot, one selected; with search above (Tailwind Plus stacked lists, Gmail-style list). */
-export function MailList({ items, selectedId, onSelect, 'aria-label': ariaLabel = 'Messages', search, emptyText = 'No messages', className }: MailListProps) {
+export function MailList({ items, selectedId, onSelect, 'aria-label': ariaLabel = 'Messages', search, emptyText = 'No messages', className, ...rest }: MailListProps) {
   return (
-    <div className={['flex h-full min-w-0 flex-col', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex h-full min-w-0 flex-col', className].filter(Boolean).join(' ')}>
       {search && (
         <>
           <div className="p-3">

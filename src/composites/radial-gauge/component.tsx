@@ -1,8 +1,11 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { PolarAngleAxis, RadialBar, RadialBarChart, ResponsiveContainer } from 'recharts'
 import { useChartMotion } from '../_chart/recharts'
+import type { DomProps } from '../_dom/dom'
 
-export interface RadialGaugeProps {
+export interface RadialGaugeProps extends DomProps {
   value: number
   max?: number
   label: ReactNode
@@ -18,14 +21,14 @@ export interface RadialGaugeProps {
 }
 
 /** Progress / SLO gauge on Recharts RadialBar (AntD Progress dashboard, HeroUI Pro radial chart). */
-export function RadialGauge({ value, max = 100, label, valueLabel, tone = 'auto', invert, size = 140, thickness = 12, shape = 'dial' }: RadialGaugeProps) {
+export function RadialGauge({ value, max = 100, label, valueLabel, tone = 'auto', invert, size = 140, thickness = 12, shape = 'dial', ...rest }: RadialGaugeProps) {
   const motion = useChartMotion()
   const pct = Math.max(0, Math.min(1, value / max))
   const good = invert ? 1 - pct : pct
   const t = tone === 'auto' ? (good >= 0.9 ? 'success' : good >= 0.7 ? 'warning' : 'danger') : tone
   const [start, end] = shape === 'dial' ? [210, -30] : [90, -270]
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div {...rest} className="flex flex-col items-center gap-1">
       <div className="relative" style={{ width: size, height: shape === 'dial' ? size * 0.86 : size }} role="img" aria-label={`${typeof label === 'string' ? label : 'Gauge'}: ${Math.round(pct * 100)}%`}>
         <ResponsiveContainer width="100%" height={size} initialDimension={{ width: size, height: size }}>
           <RadialBarChart data={[{ v: value }]} innerRadius={size / 2 - thickness - 2} outerRadius={size / 2 - 2} startAngle={start} endAngle={end} barSize={thickness} accessibilityLayer={false}>

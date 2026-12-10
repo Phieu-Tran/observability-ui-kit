@@ -1,6 +1,9 @@
+'use client'
+
 import type { ComponentType, ReactNode } from 'react'
 import { Avatar } from '@heroui/react'
 import { ArrowUturnCcwLeft, Bell, CircleCheck, CircleExclamation, Comment, Hand, Rocket } from '@gravity-ui/icons'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export type IncidentEventKind = 'detected' | 'alert' | 'acknowledged' | 'comment' | 'deploy' | 'rollback' | 'mitigated' | 'resolved'
 
@@ -14,7 +17,7 @@ export interface IncidentEvent {
   body?: ReactNode
 }
 
-export interface IncidentTimelineProps {
+export interface IncidentTimelineProps extends DomProps {
   events: IncidentEvent[]
   /** Show time to acknowledge, mitigate and resolve above the list. */
   showSummary?: boolean
@@ -42,7 +45,7 @@ export function duration(ms: number) {
  * An incident's story from detection to resolution (PagerDuty / incident.io timeline): typed events with
  * icons, who did what and when, the gap since the previous event, and MTTA / MTTM / MTTR on top.
  */
-export function IncidentTimeline({ events, showSummary = true, 'aria-label': ariaLabel = 'Incident timeline' }: IncidentTimelineProps) {
+export function IncidentTimeline({ events, showSummary = true, 'aria-label': ariaLabel = 'Incident timeline', ...rest }: IncidentTimelineProps) {
   const list = [...events].sort((a, b) => a.time.getTime() - b.time.getTime())
   const start = list.find((e) => e.kind === 'detected')?.time ?? list[0]?.time
   const at = (k: IncidentEventKind) => list.find((e) => e.kind === k)?.time
@@ -54,7 +57,7 @@ export function IncidentTimeline({ events, showSummary = true, 'aria-label': ari
   ]
 
   return (
-    <div className="flex flex-col gap-5">
+    <div {...rest} className="flex flex-col gap-5">
       {showSummary && (
         <dl className="grid grid-cols-3 gap-3">
           {stats.map((s) => (

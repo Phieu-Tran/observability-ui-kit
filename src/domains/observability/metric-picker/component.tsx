@@ -1,5 +1,8 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { Chip, ListBox, SearchField } from '@heroui/react'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface MetricInfo {
   name: string
@@ -12,7 +15,7 @@ export interface MetricInfo {
   labels?: { name: string; values: number }[]
 }
 
-export interface MetricPickerProps {
+export interface MetricPickerProps extends DomProps {
   metrics: MetricInfo[]
   value?: string | null
   onChange: (name: string) => void
@@ -29,7 +32,7 @@ const fmt = new Intl.NumberFormat('en-US', { notation: 'compact' })
  * Pick a metric by name, with what it is before you query it (Prometheus 3 metrics explorer): type, unit, help text,
  * how many series it has and which labels drive that, so an expensive query is visible before it runs.
  */
-export function MetricPicker({ metrics, value, onChange, highCardinality = 10_000, maxHeight = 360, 'aria-label': ariaLabel = 'Metrics', className }: MetricPickerProps) {
+export function MetricPicker({ metrics, value, onChange, highCardinality = 10_000, maxHeight = 360, 'aria-label': ariaLabel = 'Metrics', className, ...rest }: MetricPickerProps) {
   const [q, setQ] = useState('')
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean)
@@ -39,7 +42,7 @@ export function MetricPicker({ metrics, value, onChange, highCardinality = 10_00
   const selected = metrics.find((m) => m.name === value)
 
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       <SearchField aria-label="Search metrics" value={q} onChange={setQ}>
         <SearchField.Group>
           <SearchField.SearchIcon />

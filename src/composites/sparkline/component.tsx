@@ -1,9 +1,12 @@
+'use client'
+
 import { useId, useMemo } from 'react'
 import { Area, AreaChart, Bar, BarChart, Line, LineChart, ReferenceArea, ResponsiveContainer, YAxis } from 'recharts'
 import { seriesColor } from '../_chart/core'
 import { useChartMotion } from '../_chart/recharts'
+import type { DomProps } from '../_dom/dom'
 
-export interface SparklineProps {
+export interface SparklineProps extends DomProps {
   data: number[]
   type?: 'line' | 'area' | 'bar'
   /** Palette slot (0–7) or any CSS color. */
@@ -22,7 +25,7 @@ export interface SparklineProps {
 }
 
 /** Word-sized trend without axes (Tabler sparkline), on Recharts. */
-export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className, curve = 'smooth', highlight }: SparklineProps) {
+export function Sparkline({ data, type = 'line', color = 0, width = 120, height = 32, showLast, 'aria-label': ariaLabel, className, curve = 'smooth', highlight, ...rest }: SparklineProps) {
   const gid = useId().replace(/:/g, '')
   const motion = useChartMotion()
   const c = typeof color === 'number' ? seriesColor(color) : color
@@ -41,7 +44,7 @@ export function Sparkline({ data, type = 'line', color = 0, width = 120, height 
   const shade = highlight && <ReferenceArea x1={highlight[0]} x2={highlight[1]} fill="var(--accent)" fillOpacity={0.14} ifOverflow="hidden" />
 
   return (
-    <div role="img" aria-label={label} className={className} style={{ width, height }}>
+    <div {...rest} role="img" aria-label={label} className={className} style={{ width, height, ...rest.style }}>
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: typeof width === 'number' ? width : 200, height }}>
         {type === 'bar' ? (
           <BarChart data={rows} margin={margin} barCategoryGap="18%" accessibilityLayer={false}>

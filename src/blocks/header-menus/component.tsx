@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Badge, Button, Description, Dropdown, Header, Label, Separator } from '@heroui/react'
 import { Bell } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface UserMenuItem {
   id: string
@@ -10,7 +13,7 @@ export interface UserMenuItem {
   danger?: boolean
 }
 
-export interface UserMenuProps {
+export interface UserMenuProps extends DomProps {
   name: string
   /** Role, email or workspace under the name. */
   detail?: string
@@ -21,13 +24,13 @@ export interface UserMenuProps {
 }
 
 /** Account menu for an app header: avatar with name and role, then profile, settings and sign out. */
-export function UserMenu({ name, detail, initials, avatarSrc, items, onAction }: UserMenuProps) {
+export function UserMenu({ name, detail, initials, avatarSrc, items, onAction, ...rest }: UserMenuProps) {
   const regular = items.filter((i) => !i.danger)
   const danger = items.filter((i) => i.danger)
   return (
     <Dropdown>
       {/* Named by its visible text (WCAG 2.5.3): the name stays in the DOM on phones, visually hidden. */}
-      <Button variant="ghost" size="sm" className="h-auto gap-2 px-1.5 py-1">
+      <Button {...rest} variant="ghost" size="sm" className="h-auto gap-2 px-1.5 py-1">
         <span aria-hidden className="flex">
           <Avatar size="sm">
             {avatarSrc && <Avatar.Image src={avatarSrc} alt="" />}
@@ -68,7 +71,7 @@ export interface NotificationItem {
   unread?: boolean
 }
 
-export interface NotificationMenuProps {
+export interface NotificationMenuProps extends DomProps {
   items: NotificationItem[]
   /** A notification was chosen: mark it read and go to it. */
   onOpen: (item: NotificationItem) => void
@@ -78,12 +81,12 @@ export interface NotificationMenuProps {
 }
 
 /** Bell with an unread count and a menu of recent notifications (Tabler notifications dropdown). */
-export function NotificationMenu({ items, onOpen, onMarkAllRead, title = 'Notifications', emptyText = 'You are all caught up.' }: NotificationMenuProps) {
+export function NotificationMenu({ items, onOpen, onMarkAllRead, title = 'Notifications', emptyText = 'You are all caught up.', ...rest }: NotificationMenuProps) {
   const unread = items.filter((n) => n.unread).length
   return (
     <Dropdown>
       <Badge.Anchor>
-        <Button isIconOnly size="sm" variant="ghost" aria-label={unread ? `${title}, ${unread} unread` : title}>
+        <Button {...rest} isIconOnly size="sm" variant="ghost" aria-label={unread ? `${title}, ${unread} unread` : title}>
           <Bell />
         </Button>
         {unread > 0 && (

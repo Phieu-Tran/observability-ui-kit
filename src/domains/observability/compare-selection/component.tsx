@@ -1,4 +1,7 @@
+'use client'
+
 import { Button } from '@heroui/react'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface CompareValue {
   value: string
@@ -13,7 +16,7 @@ export interface CompareDimension {
   values: CompareValue[]
 }
 
-export interface CompareSelectionProps {
+export interface CompareSelectionProps extends DomProps {
   dimensions: CompareDimension[]
   /** Click a value to filter by it (BubbleUp: "add WHERE"). */
   onFilter?: (key: string, value: string) => void
@@ -43,11 +46,11 @@ export const difference = (d: CompareDimension) => {
  * Compares the events you selected (a box on a heatmap) with everything else, attribute by attribute, and puts the
  * attributes that differ most first (Honeycomb BubbleUp). Fixed colours for the two groups; numbers are written out.
  */
-export function CompareSelection({ dimensions, onFilter, maxValues = 5, selectionLabel = 'Selection', baselineLabel = 'Baseline', className }: CompareSelectionProps) {
+export function CompareSelection({ dimensions, onFilter, maxValues = 5, selectionLabel = 'Selection', baselineLabel = 'Baseline', className, ...rest }: CompareSelectionProps) {
   const ranked = [...dimensions].map((d) => ({ d, diff: difference(d) })).sort((a, b) => b.diff - a.diff)
   const pct = (n: number) => `${Math.round(n * 100)}%`
   return (
-    <div className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
       <div className="flex flex-wrap gap-4 text-xs" aria-hidden>
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm" style={{ background: SEL }} />

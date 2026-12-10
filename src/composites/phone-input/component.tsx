@@ -1,5 +1,8 @@
+'use client'
+
 import { useState } from 'react'
 import { Description, FieldError, InputGroup, Label, ListBox, Select, TextField } from '@heroui/react'
+import type { DomProps } from '../_dom/dom'
 
 export interface Country {
   code: string
@@ -25,7 +28,7 @@ export interface PhoneValue {
   number: string
 }
 
-export interface PhoneInputProps {
+export interface PhoneInputProps extends DomProps {
   value?: PhoneValue
   defaultValue?: PhoneValue
   onChange?: (v: PhoneValue & { e164: string }) => void
@@ -37,7 +40,7 @@ export interface PhoneInputProps {
 }
 
 /** Phone number with a country / dial-code picker and length validation (Tabler phone input). */
-export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }, onChange, countries = COUNTRIES, label = 'Phone number', description, isRequired, className }: PhoneInputProps) {
+export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }, onChange, countries = COUNTRIES, label = 'Phone number', description, isRequired, className, ...rest }: PhoneInputProps) {
   const [inner, setInner] = useState(defaultValue)
   const v = value ?? inner
   const country = countries.find((c) => c.code === v.country) ?? countries[0]
@@ -48,7 +51,7 @@ export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }
   }
 
   return (
-    <div className={`flex w-full max-w-sm flex-col gap-1 ${className ?? ''}`}>
+    <div {...rest} className={`flex w-full max-w-sm flex-col gap-1 ${className ?? ''}`}>
       <TextField
         validationBehavior="aria"
         type="tel"

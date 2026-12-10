@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { tv, type VariantProps } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 const shape = tv({
   base: 'inline-flex shrink-0 items-center justify-center font-semibold [&>svg]:shrink-0',
@@ -23,7 +26,7 @@ const shape = tv({
 
 type Tone = 'accent' | 'success' | 'warning' | 'danger' | 'default'
 
-export interface ShapeProps extends VariantProps<typeof shape> {
+export interface ShapeProps extends VariantProps<typeof shape>, DomProps {
   children: ReactNode
   /** Chart palette slot 0–7, or a semantic tone. */
   color?: number | Tone
@@ -39,14 +42,14 @@ const toneVar = (c: number | Tone) => (typeof c === 'number' ? `var(--chart-${(c
  * A tinted container for an icon, initials or a number (Tabler avatar shapes / icon tiles): circle, rounded,
  * square or hexagon, in a palette slot or a semantic tone, soft or solid.
  */
-export function Shape({ children, color = 'accent', variant = 'soft', shape: s, size, 'aria-label': ariaLabel, className }: ShapeProps) {
+export function Shape({ children, color = 'accent', variant = 'soft', shape: s, size, 'aria-label': ariaLabel, className, ...rest }: ShapeProps) {
   const c = toneVar(color)
   const style =
     variant === 'solid'
       ? { background: c, color: typeof color === 'string' && color !== 'default' ? `var(--${color}-foreground)` : 'var(--accent-foreground)' }
       : { background: `color-mix(in oklch, ${c} 15%, transparent)`, color: c }
   return (
-    <span role={ariaLabel ? 'img' : undefined} aria-label={ariaLabel} aria-hidden={ariaLabel ? undefined : true} className={shape({ shape: s, size, className })} style={style}>
+    <span {...rest} role={ariaLabel ? 'img' : undefined} aria-label={ariaLabel} aria-hidden={ariaLabel ? undefined : true} className={shape({ shape: s, size, className })} style={{ ...style, ...rest.style }}>
       {children}
     </span>
   )

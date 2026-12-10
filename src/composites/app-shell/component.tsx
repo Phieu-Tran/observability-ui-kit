@@ -1,7 +1,10 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Button, Drawer, ScrollShadow } from '@heroui/react'
 import { Bars, LayoutSideContentLeft } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 const shell = tv({
   slots: {
@@ -20,7 +23,7 @@ const shell = tv({
   defaultVariants: { sidebarPosition: 'left', collapsed: false, stickyHeader: true, headerTone: 'default' },
 })
 
-export interface AppShellProps {
+export interface AppShellProps extends DomProps {
   /** Sidebar content. Rendered in a drawer when the shell is narrower than 1024px (container query). Receives the collapsed state. */
   sidebar?: (state: { collapsed: boolean }) => ReactNode
   /** Brand area at the top of the sidebar. */
@@ -51,13 +54,14 @@ export function AppShell({
   stickyHeader = true,
   headerTone = 'default',
   className,
+  ...rest
 }: AppShellProps) {
   const [collapsed, setCollapsed] = useState(defaultCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
   const s = shell({ sidebarPosition, collapsed, stickyHeader, headerTone })
 
   return (
-    <div className={s.root({ className })}>
+    <div {...rest} className={s.root({ className })}>
       <div className="flex min-h-full">
         {sidebar && (
           <aside className={s.aside()} aria-label="Sidebar">

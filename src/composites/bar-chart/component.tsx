@@ -1,8 +1,11 @@
+'use client'
+
 import { useMemo, type ReactNode } from 'react'
 import { Bar, BarChart as RBarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { barCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../_chart/recharts'
+import type { DomProps } from '../_dom/dom'
 
 export interface BarSeries {
   id: string
@@ -13,7 +16,7 @@ export interface BarSeries {
   color?: string
 }
 
-export interface BarChartProps {
+export interface BarChartProps extends DomProps {
   categories: string[]
   series: BarSeries[]
   title?: ReactNode
@@ -30,7 +33,7 @@ export interface BarChartProps {
 }
 
 /** Grouped / stacked, vertical / horizontal bars on Recharts with rounded data ends and the HeroUI tooltip. */
-export function BarChart({ categories, series, title, description, orientation = 'vertical', stacked, height, formatValue = defaultFormat, showValues, actions }: BarChartProps) {
+export function BarChart({ categories, series, title, description, orientation = 'vertical', stacked, height, formatValue = defaultFormat, showValues, actions, ...rest }: BarChartProps) {
   const motion = useChartMotion()
   const horizontal = orientation === 'horizontal'
   const H = height ?? (horizontal ? Math.max(140, categories.length * (stacked ? 36 : 22 * series.length + 14) + 24) : 260)
@@ -48,7 +51,7 @@ export function BarChart({ categories, series, title, description, orientation =
   const table = { columns: ['Category', ...series.map((s) => s.name)], rows: categories.map((c, ci) => [c, ...series.map((s) => formatValue(s.data[ci]))]) }
 
   return (
-    <ChartFrame title={title} description={description} table={table} actions={actions}>
+    <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
       <div role="img" aria-label={`${typeof title === 'string' ? title : 'Bar chart'}: ${categories.length} categories`} className="w-full" style={{ height: H }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: H }}>
           <RBarChart

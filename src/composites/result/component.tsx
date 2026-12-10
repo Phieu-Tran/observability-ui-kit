@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { CircleCheckFill, CircleInfoFill, CircleXmarkFill, FaceSad, Lock, TriangleExclamationFill, Wrench } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export type ResultStatus = 'success' | 'error' | 'warning' | 'info' | '403' | '404' | '500'
 
@@ -34,7 +37,7 @@ const PRESET: Record<ResultStatus, { tone: 'success' | 'danger' | 'warning' | 'a
   '500': { tone: 'danger', Icon: Wrench, title: 'Server error', code: '500' },
 }
 
-export interface ResultProps {
+export interface ResultProps extends DomProps {
   status: ResultStatus
   title?: ReactNode
   description?: ReactNode
@@ -47,12 +50,12 @@ export interface ResultProps {
 }
 
 /** Outcome of an operation or an error page (AntD Result, Tabler 404/500/maintenance). */
-export function Result({ status, title, description, actions, children, icon, className }: ResultProps) {
+export function Result({ status, title, description, actions, children, icon, className, ...rest }: ResultProps) {
   const p = PRESET[status]
   const s = result({ tone: p.tone })
   const role = status === 'error' || status === '500' ? 'alert' : 'status'
   return (
-    <section role={role} className={s.root({ className })}>
+    <section {...rest} role={role} className={s.root({ className })}>
       {p.code ? (
         <span className={s.code()} aria-hidden>
           {p.code}

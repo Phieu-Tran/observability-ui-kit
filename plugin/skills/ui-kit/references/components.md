@@ -34,9 +34,9 @@ Application frame with sidebar, header, content and footer. The sidebar folds to
 - **Don't use when:** Public marketing pages (use a simple top bar like src/app/layout/SiteLayout.tsx).
 - **Replaces:** AntD Layout (Header, Sider, Content, Footer), Tabler layouts: vertical, folded, right sidebar, navbar dark/sticky
 - **Built from:** Drawer, ScrollShadow, Button, tailwind-variants
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### FloatButton / BackTop
 
@@ -48,8 +48,8 @@ Floating round actions with tooltip and badge, grouped in a corner, plus a back-
 - **Don't use when:** Desktop toolbars; a normal Button in the header is easier to find.
 - **Replaces:** AntD FloatButton, AntD FloatButton.Group, AntD BackTop
 - **Built from:** Button, Tooltip, Badge
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/site/Company.tsx`
 
 ### Masonry
 
@@ -61,9 +61,9 @@ Items of different heights packed into columns, each going to the shortest one. 
 - **Don't use when:** Data that must line up in rows; use a grid or Table.
 - **Replaces:** AntD Masonry, Pinterest-style grids
 - **Built from:** ResizeObserver, any content (Card, Image)
-- **Needs:** only HeroUI
+- **Needs:** kit `_dom/dom`
 - **Used by blocks:** Gallery
-- **Used in the app:** `src/app/pages/Files.tsx` (/files)
+- **Used in the app:** `src/app/pages/Files.tsx`
 
 ### MockupBrowser / Affix
 
@@ -75,8 +75,8 @@ MockupBrowser frames a screenshot or live preview in a browser window. Affix sti
 - **Don't use when:** Affix on many elements in one page.
 - **Replaces:** Tabler / daisyUI mockup-browser, AntD Affix
 - **Built from:** semantic tokens, CSS sticky + IntersectionObserver
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Logs.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### ScrollSpy
 
@@ -88,9 +88,9 @@ MockupBrowser frames a screenshot or live preview in a browser window. Affix sti
 - **Don't use when:** Pages shorter than two screens.
 - **Replaces:** AntD Anchor, Tabler docs "On this page", Bootstrap scrollspy
 - **Built from:** semantic tokens, native anchors
-- **Needs:** only HeroUI
+- **Needs:** kit `_dom/dom`
 - **Used by blocks:** Changelog, FAQ
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### SideNav
 
@@ -102,9 +102,9 @@ Multi-level sidebar menu with sections, icons, badges, an active item and a fold
 - **Don't use when:** Fewer than 4 destinations; use Tabs or a top bar.
 - **Replaces:** AntD Menu (inline), Tabler vertical navbar, Tabler folded sidebar
 - **Built from:** Link, Disclosure, Button, Chip, Tooltip
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### Splitter
 
@@ -116,8 +116,8 @@ Two resizable panes side by side or stacked. Drag the handle, or use the keyboar
 - **Don't use when:** Phones; stack the panes instead (as Inbox does).
 - **Replaces:** AntD Splitter, IDE / mail client split panes
 - **Built from:** WAI-ARIA window splitter, semantic tokens
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Inbox.tsx` (/inbox)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Inbox.tsx`
 
 ### Stack / Grid
 
@@ -130,7 +130,7 @@ Layout primitives with the 4px spacing scale: Stack for one-dimensional flow, Gr
 - **Replaces:** AntD Flex, AntD Space, AntD Grid (Row/Col), Tabler grid, Tabler bento grid
 - **Built from:** Tailwind CSS layout, tailwind-variants
 - **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Used in the app:** `src/app/pages/site/Company.tsx`
 
 ### ThemeSwitcher
 
@@ -142,8 +142,8 @@ Switch between HeroUI’s light and dark default theme or follow the OS. The cho
 - **Don't use when:** Changing the theme itself: it only toggles HeroUI's default light and dark.
 - **Replaces:** AntD ConfigProvider (theme algorithm), Tabler color modes
 - **Built from:** useTheme, ToggleButtonGroup, Dropdown, Button, Tooltip
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), and 28 more pages
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Auth.tsx`, `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, and 28 more pages
 
 ## Data display
 
@@ -157,9 +157,9 @@ Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) wit
 - **Don't use when:** Important content users must see; carousels are skipped.
 - **Replaces:** AntD Carousel, Tabler carousel
 - **Built from:** Button, CSS scroll-snap, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
 - **Used by blocks:** Hero / FeatureGrid / Testimonials / CTA
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### ChatMessage
 
@@ -171,9 +171,9 @@ A chat message with avatar, bubble, time and delivery ticks; emoji reactions as 
 - **Don't use when:** Email-style long messages; use a reading pane.
 - **Replaces:** Tabler chat, Slack-style reactions, messenger delivery ticks
 - **Built from:** Avatar, ToggleButton, Popover, Button, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
 - **Used by blocks:** ChatThread
-- **Used in the app:** `src/app/pages/Chat.tsx` (/chat)
+- **Used in the app:** `src/app/pages/Chat.tsx`
 
 ### DescriptionList
 
@@ -185,9 +185,9 @@ Label/value pairs for detail pages, in 1–4 responsive columns, horizontal or s
 - **Don't use when:** Many records; use Table.
 - **Replaces:** AntD Descriptions, Tabler datagrid
 - **Built from:** <dl> semantics, Chip, Link, tailwind-variants
-- **Needs:** `tailwind-variants`
+- **Needs:** `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** Invoice
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), and 4 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Incidents.tsx`, and 4 more pages
 
 ### EventCalendar
 
@@ -199,8 +199,8 @@ A month grid with events: six weeks as a real table, today marked, a highlighted
 - **Instead / related:** HeroUI Calendar / RangeCalendar to pick dates.
 - **Replaces:** AntD Calendar (month view), FullCalendar dayGridMonth, Tabler calendar
 - **Built from:** Button, Popover, @internationalized/date
-- **Needs:** `@internationalized/date`
-- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar)
+- **Needs:** `@internationalized/date`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/CalendarPage.tsx`
 
 ### FileIcon
 
@@ -212,8 +212,8 @@ An icon tile for a file: the extension picks the icon, the tint and an extension
 - **Don't use when:** Image files where a thumbnail is better (image).
 - **Replaces:** Tabler file icons, AntD Upload list icons
 - **Built from:** @gravity-ui/icons, semantic and chart palette tokens
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Files.tsx` (/files)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Files.tsx`
 
 ### Image + Lightbox
 
@@ -225,9 +225,9 @@ An image with a HeroUI Skeleton while loading, a fallback on error, fixed ratios
 - **Don't use when:** Decorative backgrounds; use CSS.
 - **Replaces:** AntD Image, AntD Image.PreviewGroup, Tabler gallery / lightbox
 - **Built from:** Skeleton, Modal (full), Button, CloseButton, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
 - **Used by blocks:** Gallery
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Files.tsx` (/files)
+- **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/Files.tsx`
 
 ### List
 
@@ -239,8 +239,8 @@ Rows with avatar, title, description, meta and actions; header/footer, bordered 
 - **Don't use when:** Sortable or multi-column data; use Table.
 - **Replaces:** AntD List, Tabler list group, Tabler lists
 - **Built from:** Separator, Skeleton, EmptyState, Avatar, Chip, Button
-- **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm)
+- **Needs:** `tailwind-variants`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Crm.tsx`
 
 ### Result
 
@@ -252,9 +252,9 @@ Full-width outcome block for success, failure, info, warning, and 403/404/500 pa
 - **Don't use when:** Inline field errors (FieldError) or transient notices (toast).
 - **Replaces:** AntD Result, Tabler error-404, Tabler error-500, Tabler error-maintenance
 - **Built from:** Button, Alert, semantic soft colors, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** CookieBanner / TrialEndedBanner
-- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/Inbox.tsx` (/inbox), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 3 more pages
+- **Used in the app:** `src/app/pages/ErrorPages.tsx`, `src/app/pages/Inbox.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Incidents.tsx`, `src/app/pages/obs/Issues.tsx`, and 3 more pages
 
 ### Ribbon
 
@@ -266,9 +266,9 @@ A ribbon that wraps over the edge of a card, with a fold underneath: "Most popul
 - **Don't use when:** More than one ribbon per row.
 - **Replaces:** AntD Badge.Ribbon, Tabler ribbons
 - **Built from:** semantic tokens, any card (Card)
-- **Needs:** only HeroUI
+- **Needs:** kit `_dom/dom`
 - **Used by blocks:** PricingTable
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/ErrorPages.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### Shape
 
@@ -280,9 +280,9 @@ A tinted container for an icon, initials or a number: circle, rounded, square or
 - **Don't use when:** People avatars; use HeroUI Avatar.
 - **Replaces:** Tabler avatar shapes, Tabler icon tiles, AntD Avatar shape
 - **Built from:** tailwind-variants, chart palette and semantic tokens
-- **Needs:** `tailwind-variants`
+- **Needs:** `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** EmptyBlock, Hero / FeatureGrid / Testimonials / CTA, StatsRow
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), and 6 more pages
+- **Used in the app:** `src/app/pages/Auth.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/dashboards/Analytics.tsx`, and 6 more pages
 
 ### Signal
 
@@ -294,8 +294,8 @@ Signal-strength bars for connection or data quality: rising bars lit by level, c
 - **Don't use when:** Exact numbers.
 - **Replaces:** Tabler signal, network / sync quality indicators
 - **Built from:** semantic tokens
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/obs/Hosts.tsx` (/observability/hosts)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/obs/Hosts.tsx`
 
 ### Statistic
 
@@ -307,8 +307,8 @@ A labelled figure with locale-aware formatting, prefix/suffix, count-up animatio
 - **Instead / related:** metric-card when the number has thresholds and a sparkline.
 - **Replaces:** AntD Statistic, AntD Statistic.Countdown (formatting), Tabler countup, Tabler card stats
 - **Built from:** Skeleton, Trending, Intl.NumberFormat
-- **Needs:** `tailwind-variants`, kit `trending`
-- **Used in the app:** `src/app/pages/Files.tsx` (/files), `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id), `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Needs:** `tailwind-variants`, kit `trending`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Files.tsx`, `src/app/pages/obs/Traces.tsx`, `src/app/pages/site/Company.tsx`
 
 ### StatusDot
 
@@ -320,9 +320,9 @@ A colored dot with a label for live states: presence, job state, health. Running
 - **Don't use when:** Colour alone without a label.
 - **Replaces:** Tabler status, Tabler status dot, AntD Badge (status)
 - **Built from:** semantic tokens, tailwind-variants
-- **Needs:** `tailwind-variants`
+- **Needs:** `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** ChatThread, Invoice, UserCard / UserGrid
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), and 17 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/dashboards/Finance.tsx`, and 17 more pages
 
 ### Steps
 
@@ -334,9 +334,9 @@ Shows where the user is in a sequence: horizontal or vertical, numbered, dot or 
 - **Don't use when:** More than ~6 steps; split the flow.
 - **Replaces:** AntD Steps, Tabler steps, Tabler progress steps
 - **Built from:** semantic tokens, tailwind-variants, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** Wizard
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Used in the app:** `src/app/pages/site/Flows.tsx`
 
 ### Timeline
 
@@ -348,8 +348,8 @@ A vertical list of events with colored dots or custom markers, alternate layout,
 - **Instead / related:** incident-timeline for incidents with MTTA/MTTR.
 - **Replaces:** AntD Timeline, Tabler timeline, Tabler activity
 - **Built from:** Spinner, Avatar, Chip, semantic tokens
-- **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/StatusPage.tsx` (/status)
+- **Needs:** `tailwind-variants`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/StatusPage.tsx`
 
 ### Trending
 
@@ -361,9 +361,9 @@ Signed percentage change with an arrow. Color follows meaning, not direction: wi
 - **Don't use when:** Showing absolute values; pair it with Statistic.
 - **Replaces:** Tabler trending, AntD Statistic prefix/suffix arrows
 - **Built from:** @gravity-ui/icons, semantic color tokens
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Services.tsx`
 
 ## Charts
 
@@ -377,8 +377,8 @@ Columns or horizontal bars on Recharts, grouped or stacked, with rounded data en
 - **Don't use when:** Time series with many points; use line-chart.
 - **Replaces:** Tabler chart (bar, column, stacked), AntD Progress list (ranking)
 - **Built from:** Recharts (as in HeroUI Pro), ChartLegend, Table (data view), chart palette tokens
-- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/ObsOverview.tsx` (/observability), and 1 more pages
+- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/ObsOverview.tsx`, and 1 more pages
 
 ### CategoryBar
 
@@ -390,8 +390,8 @@ Parts of one total as a single stacked bar with a legend: pod phases, traffic by
 - **Instead / related:** donut-chart when the total itself is the headline; bar-chart to compare totals across items.
 - **Replaces:** Tremor CategoryBar, Tabler progress (stacked), Grafana bar gauge (stacked)
 - **Built from:** ChartLegend, chart palette tokens
-- **Needs:** `tailwind-variants`, kit `_chart/core`, kit `chart-legend`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), and 5 more pages
+- **Needs:** `tailwind-variants`, kit `_chart/core`, kit `chart-legend`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, and 5 more pages
 
 ### ChartLegend
 
@@ -403,8 +403,8 @@ Series key with dot, line or square swatches, optional values, and toggle button
 - **Don't use when:** Using it alone with a single series.
 - **Replaces:** Tabler legend, chart legends
 - **Built from:** ToggleButton, chart palette tokens
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/StatusPage.tsx` (/status)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/obs/StatusPage.tsx`
 
 ### DonutChart
 
@@ -416,8 +416,8 @@ Parts of a whole as a rounded ring (Recharts Pie) with a center total that follo
 - **Don't use when:** Comparing many categories; use a horizontal bar-chart.
 - **Replaces:** Tabler chart (donut, pie)
 - **Built from:** Recharts (as in HeroUI Pro), ChartLegend, Table (data view), chart palette tokens
-- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/ObsOverview.tsx` (/observability)
+- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/ObsOverview.tsx`
 
 ### LineChart / AreaChart
 
@@ -429,8 +429,8 @@ Time series on Recharts: smooth monotone lines or gradient areas (stacked or not
 - **Instead / related:** time-series-chart for metrics with thresholds and zoom.
 - **Replaces:** Tabler chart (line, area), Tabler charts-advanced
 - **Built from:** Recharts (as in HeroUI Pro), ChartLegend, Table (data view), Button, chart palette tokens
-- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/ObsOverview.tsx` (/observability)
+- **Needs:** `recharts`, kit `chart-legend`, kit `_chart/core`, kit `_chart/recharts`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/ObsOverview.tsx`
 
 ### RadialGauge
 
@@ -442,8 +442,8 @@ A rounded radial progress gauge (dial or full circle) for SLOs, quotas and score
 - **Don't use when:** Several values to compare; use bars.
 - **Replaces:** AntD Progress (dashboard / circle), HeroUI Pro radial chart, Tabler circle progress
 - **Built from:** Recharts RadialBar, semantic tokens
-- **Needs:** `recharts`, kit `_chart/recharts`
-- **Used in the app:** `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/ObsOverview.tsx` (/observability)
+- **Needs:** `recharts`, kit `_chart/recharts`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/ObsOverview.tsx`
 
 ### Sparkline
 
@@ -455,9 +455,9 @@ A word-sized trend without axes on Recharts: line, area or bars, scaled to the d
 - **Don't use when:** When readers need values or axes; use line-chart.
 - **Replaces:** Tabler sparkline, Tabler card with chart
 - **Built from:** Recharts, chart palette tokens
-- **Needs:** `recharts`, kit `_chart/core`, kit `_chart/recharts`
+- **Needs:** `recharts`, kit `_chart/core`, kit `_chart/recharts`, kit `_dom/dom`
 - **Used by blocks:** StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), and 5 more pages
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Endpoints.tsx`, and 5 more pages
 
 ### UptimeBar
 
@@ -469,8 +469,8 @@ A row of availability bars, one per day, coloured by status with a tooltip each 
 - **Don't use when:** Detailed metrics; use time-series-chart.
 - **Replaces:** Atlassian Statuspage uptime bars, Tabler status page
 - **Built from:** Tooltip, semantic tokens
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/ObsOverview.tsx` (/observability), `src/app/pages/obs/Services.tsx` (/observability/services), `src/app/pages/obs/StatusPage.tsx` (/status)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/ObsOverview.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/StatusPage.tsx`
 
 ## Inputs & feedback
 
@@ -484,9 +484,9 @@ A one-line announcement across the page or a section: product news, cookie conse
 - **Instead / related:** HeroUI Alert inside a card or form.
 - **Replaces:** Tabler banner, Tabler cookie banner, Tabler trial ended, AntD Alert banner
 - **Built from:** CloseButton, Button, Link, semantic soft colors
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** CookieBanner / TrialEndedBanner
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/obs/StatusPage.tsx` (/status), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/ErrorPages.tsx`, `src/app/pages/obs/StatusPage.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### Cascader
 
@@ -498,8 +498,8 @@ Pick a value from a hierarchy in cascading columns: each choice opens the next c
 - **Instead / related:** Select when the list is flat.
 - **Replaces:** AntD Cascader, AntD Cascader showSearch / changeOnSelect / expandTrigger
 - **Built from:** Popover, ListBox, SearchField, Label, Select trigger styles (selectVariants)
-- **Needs:** `@gravity-ui/icons`, kit `_field/picker-field`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Needs:** `@gravity-ui/icons`, kit `_field/picker-field`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### CodeBlock
 
@@ -511,8 +511,8 @@ Read-only code with a copy button, optional header with title and language, line
 - **Don't use when:** Inline code in a sentence; use <code>.
 - **Replaces:** Tabler code block, AntD Typography code/copyable
 - **Built from:** Button, Tooltip, ScrollShadow
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Logs.tsx` (/observability/logs)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`
 
 ### DateRangeFilter
 
@@ -524,8 +524,8 @@ A button that opens date presets and a two-month range calendar, shows the chose
 - **Instead / related:** time-range-picker for observability ranges (15m–14d) with refresh.
 - **Replaces:** AntD RangePicker (presets, two panels), Tabler date range picker, reporting "from / to" filters
 - **Built from:** RangeCalendar, Popover, ListBox, Button, I18nProvider
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), and 3 more pages
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/CalendarPage.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, and 3 more pages
 
 ### Dropzone / Upload
 
@@ -537,8 +537,8 @@ Drag-and-drop or browse, with type and size validation, a file list with progres
 - **Don't use when:** Single avatar uploads where a Button is enough.
 - **Replaces:** AntD Upload, AntD Upload.Dragger, Tabler dropzone
 - **Built from:** Button, ProgressBar, CloseButton, Label, toast
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Files.tsx` (/files)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Files.tsx`
 
 ### Mentions
 
@@ -550,9 +550,9 @@ A text area that suggests people after "@" and inserts their name. It reports wh
 - **Don't use when:** Rich text editing.
 - **Replaces:** AntD Mentions, Tabler chat composer
 - **Built from:** TextField, TextArea, Label, Description, Avatar, overlay tokens
-- **Needs:** only HeroUI
+- **Needs:** kit `_dom/dom`
 - **Used by blocks:** ChatThread, CommentBox
-- **Used in the app:** `src/app/pages/Chat.tsx` (/chat), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id)
+- **Used in the app:** `src/app/pages/Chat.tsx`, `src/app/pages/obs/Incidents.tsx`
 
 ### PasswordStrength
 
@@ -564,8 +564,8 @@ Password field with show/hide toggle, a five-level strength meter and a checklis
 - **Don't use when:** Sign-in forms.
 - **Replaces:** Tabler password strength, AntD Input.Password
 - **Built from:** TextField, InputGroup, Button, Meter, Description, FieldError
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock), `src/app/pages/Settings.tsx` (/settings)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Auth.tsx`, `src/app/pages/Settings.tsx`
 
 ### PhoneInput
 
@@ -577,8 +577,8 @@ A phone field with a searchable country / dial-code picker, per-country length v
 - **Don't use when:** Free-text contact fields.
 - **Replaces:** Tabler phone input, AntD Input addonBefore + Select
 - **Built from:** TextField, InputGroup, Select, ListBox, Description, FieldError
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`
 
 ### Popconfirm
 
@@ -590,8 +590,8 @@ A small confirmation bubble anchored to the action, with async confirm (spinner 
 - **Don't use when:** Big irreversible actions; use AlertDialog with a typed confirmation.
 - **Replaces:** AntD Popconfirm
 - **Built from:** Popover, Button, toast
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Users.tsx` (/users)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Users.tsx`
 
 ### Rating
 
@@ -603,8 +603,8 @@ Star rating as a keyboard-accessible radio group, with hover preview, clear-on-r
 - **Don't use when:** Precise scores; use a NumberField or Slider.
 - **Replaces:** AntD Rate, Tabler star rating
 - **Built from:** Label, @gravity-ui/icons, semantic tokens
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/site/Company.tsx`
 
 ### SortableList
 
@@ -616,8 +616,8 @@ Reorder a list by dragging the handle, or from the keyboard: Space picks up, ↑
 - **Don't use when:** Sorting data by a column; use Table sort.
 - **Replaces:** AntD drag sorting, dnd-kit sortable, Tabler sortable list
 - **Built from:** native drag and drop, live region, @gravity-ui/icons
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`
 
 ### SwitchIcon
 
@@ -629,8 +629,8 @@ An icon toggle that animates between two icons (star → filled star, bell → m
 - **Don't use when:** Settings with labels; use Switch.
 - **Replaces:** Tabler switch-icon
 - **Built from:** ToggleButton, @gravity-ui/icons
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Inbox.tsx` (/inbox)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Inbox.tsx`
 
 ### TextShimmer
 
@@ -642,8 +642,8 @@ Text with a light band sweeping across it for in-progress states: "Generating re
 - **Don't use when:** Loading whole blocks; use Skeleton.
 - **Replaces:** AI "thinking" text, shimmer loading labels
 - **Built from:** text tokens (muted → foreground), CSS background-clip
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs)
+- **Needs:** kit `_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Logs.tsx`
 
 ### TimePicker
 
@@ -655,8 +655,8 @@ Type a time segment by segment (HeroUI TimeField) or pick it from hour and minut
 - **Don't use when:** Date and time together; combine with DatePicker.
 - **Replaces:** AntD TimePicker, AntD TimePicker minuteStep / disabledTime / use12Hours
 - **Built from:** TimeField, Popover, ListBox, Button, @internationalized/date Time
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Settings.tsx` (/settings), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/CalendarPage.tsx`, `src/app/pages/Settings.tsx`, `src/app/pages/site/Flows.tsx`
 
 ### Tour
 
@@ -669,7 +669,7 @@ A guided product tour: the page dims, a spotlight follows each target, and a ste
 - **Replaces:** AntD Tour, onboarding walkthroughs
 - **Built from:** Button, CloseButton, overlay tokens (--backdrop), portal
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/)
+- **Used in the app:** `src/app/pages/Dashboard.tsx`
 
 ### Transfer
 
@@ -681,8 +681,8 @@ Move items between two lists: check items on either side and send them across. S
 - **Don't use when:** Under ~8 items; a CheckboxGroup is simpler.
 - **Replaces:** AntD Transfer, AntD Transfer showSearch / oneWay
 - **Built from:** ListBox (multiple), Checkbox (indeterminate), SearchField, Button, Label, Description
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### Tree
 
@@ -694,9 +694,9 @@ Hierarchical list with expand/collapse, full keyboard navigation (WAI-ARIA tree)
 - **Instead / related:** tree-select when the tree lives in a dropdown field.
 - **Replaces:** AntD Tree, AntD DirectoryTree, Tabler file tree
 - **Built from:** Checkbox (indeterminate), @gravity-ui/icons, ARIA tree pattern
-- **Needs:** `@gravity-ui/icons`
+- **Needs:** `@gravity-ui/icons`, kit `_dom/dom`
 - **Used by blocks:** DashboardBoard
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings), `src/app/pages/Users.tsx` (/users), `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Used in the app:** `src/app/pages/Settings.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### TreeSelect
 
@@ -708,8 +708,8 @@ A select whose dropdown is a tree: pick one node, or check leaves with tri-state
 - **Instead / related:** cascader when only leaves matter and the path is the value.
 - **Replaces:** AntD TreeSelect, AntD TreeSelect treeCheckable / SHOW_PARENT / showSearch
 - **Built from:** Tree (kit composite), Popover, SearchField, Chip, Button, Select trigger styles (selectVariants)
-- **Needs:** kit `_field/picker-field`, kit `tree`
-- **Used in the app:** `src/app/pages/Users.tsx` (/users)
+- **Needs:** kit `_field/picker-field`, kit `tree`, kit `_dom/dom`
+- **Used in the app:** `src/app/pages/Users.tsx`
 
 ## Observability
 
@@ -723,8 +723,8 @@ Alerts that share labels as one card: the shared labels sit in the footer, each 
 - **Instead / related:** alert-list for a flat list of alerts with their own firing / acknowledged / resolved state.
 - **Replaces:** karma (Alertmanager dashboard), Alertmanager UI groups, Grafana alert groups
 - **Built from:** Card, Chip, Button, Tooltip, StatusDot
-- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/obs/Alerts.tsx` (/observability/alerts)
+- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Alerts.tsx`
 
 ### AlertList / AlertRuleForm
 
@@ -736,8 +736,8 @@ AlertList shows alerts worst first as HeroUI Alerts with acknowledge, silence an
 - **Don't use when:** Generic notifications; use toast or a notification list.
 - **Replaces:** Grafana alert list, PagerDuty alerts, Prometheus Alertmanager rule editor
 - **Built from:** Alert, Chip, Dropdown, Popconfirm, Select, NumberField, RadioGroup, CheckboxGroup
-- **Needs:** `@gravity-ui/icons`, kit `composites/popconfirm`
-- **Used in the app:** `src/app/pages/obs/Alerts.tsx` (/observability/alerts)
+- **Needs:** `@gravity-ui/icons`, kit `composites/popconfirm`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Alerts.tsx`
 
 ### BreakdownGrid
 
@@ -749,8 +749,8 @@ One metric split by every value of a label as small multiples, highest first: se
 - **Don't use when:** More than ~24 values; filter first or use a table sorted by the metric.
 - **Replaces:** Grafana Metrics Drilldown (breakdown), Netdata NIDL dimensions, Honeycomb group by
 - **Built from:** Sparkline, Button
-- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`
-- **Used in the app:** `src/app/pages/obs/Metrics.tsx` (/observability/metrics)
+- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Metrics.tsx`
 
 ### CompareSelection
 
@@ -762,8 +762,8 @@ What is different about the events you selected (a box on a heatmap) compared wi
 - **Don't use when:** Comparing two time periods of one metric; use time-series-chart with a dashed previous series.
 - **Replaces:** Honeycomb BubbleUp, Datadog Watchdog insights, Dynatrace Davis comparisons
 - **Built from:** Button, chart palette (slots 1 and 2)
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### ForecastChart
 
@@ -775,7 +775,7 @@ A measured series and where its trend is heading: solid history, a dashed trend 
 - **Instead / related:** time-series-chart for what happened; radial-gauge or meter for how full it is now.
 - **Replaces:** Checkmk forecast graphs, Prometheus predict_linear, Datadog forecast()
 - **Built from:** Recharts, ChartFrame (table toggle)
-- **Needs:** `recharts`, kit `composites/_chart/core`, kit `composites/_chart/recharts`
+- **Needs:** `recharts`, kit `composites/_chart/core`, kit `composites/_chart/recharts`, kit `composites/_dom/dom`
 - **Used in the app:** `src/app/pages/obs/host/panels.tsx`
 
 ### Honeycomb
@@ -788,8 +788,8 @@ Many hosts, pods or devices at a glance: one hexagon each, worst first, with a g
 - **Don't use when:** Fewer than ~12 items or when the numbers matter: use a Table or service-health-list.
 - **Replaces:** Zabbix Honeycomb widget, Checkmk site overview, Datadog host map
 - **Built from:** Tooltip, semantic status tokens
-- **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** `tailwind-variants`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### HostNavigator
 
@@ -801,8 +801,8 @@ Sites, groups and hosts as a tree with a status dot on every row. A group shows 
 - **Instead / related:** tree for hierarchies without status; tree-select to pick hosts inside a form.
 - **Replaces:** Zabbix Host navigator, Checkmk host tree, Lens / Headlamp resource tree
 - **Built from:** Tree
-- **Needs:** kit `composites/tree`, kit `honeycomb`
-- **Used in the app:** `src/app/pages/obs/Hosts.tsx` (/observability/hosts)
+- **Needs:** kit `composites/tree`, kit `honeycomb`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Hosts.tsx`
 
 ### IncidentTimeline
 
@@ -814,8 +814,8 @@ An incident from detection to resolution: typed events with icons, who did what,
 - **Instead / related:** timeline for generic activity.
 - **Replaces:** PagerDuty incident timeline, incident.io timeline, postmortem timelines
 - **Built from:** Avatar, @gravity-ui/icons, semantic tokens
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### LatencyHeatmap
 
@@ -827,8 +827,8 @@ Request latency over time as a heatmap: columns are time, rows are latency bucke
 - **Don't use when:** A single percentile; use time-series-chart.
 - **Replaces:** Honeycomb heatmap, Grafana heatmap panel, Datadog distribution
 - **Built from:** ChartFrame (table view), single-hue sequential scale from --chart-1
-- **Needs:** kit `composites/_chart/core`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** kit `composites/_chart/core`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### LogPatterns
 
@@ -840,8 +840,8 @@ Log lines folded into patterns: numbers, ids, IPs and durations become <*>, then
 - **Instead / related:** log-viewer to read the lines of one pattern.
 - **Replaces:** Grafana Logs Drilldown Patterns, Coroot log patterns, Datadog log patterns, Elastic categorization
 - **Built from:** Sparkline, Button
-- **Needs:** kit `composites/sparkline`, kit `log-viewer`
-- **Used in the app:** `src/app/pages/obs/Logs.tsx` (/observability/logs)
+- **Needs:** kit `composites/sparkline`, kit `log-viewer`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Logs.tsx`
 
 ### LogViewer
 
@@ -853,8 +853,8 @@ A terminal-style log stream: monospace lines with level, service and highlighted
 - **Instead / related:** Table when users need sorting and columns.
 - **Replaces:** Grafana Loki logs panel, Datadog live tail, Kibana Discover
 - **Built from:** Switch, Button, StatusDot, role="log"
-- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/host/panels.tsx`
+- **Needs:** `@gravity-ui/icons`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/host/panels.tsx`
 
 ### MetricCard
 
@@ -866,8 +866,8 @@ A KPI card for one metric: value with unit, change vs last period, a status from
 - **Instead / related:** statistic for plain business numbers.
 - **Replaces:** Datadog query value widget, Grafana stat panel, Tabler card with chart
 - **Built from:** Card, Link, Sparkline, Trending, StatusDot
-- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`, kit `composites/trending`
-- **Used in the app:** `src/app/pages/obs/ObsOverview.tsx` (/observability)
+- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`, kit `composites/trending`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/ObsOverview.tsx`
 
 ### MetricCorrelations
 
@@ -879,7 +879,7 @@ A KPI card for one metric: value with unit, change vs last period, a status from
 - **Instead / related:** compare-selection for attributes of events (BubbleUp); breakdown-grid to compare one metric across services.
 - **Replaces:** Netdata metric correlations, Honeycomb BubbleUp (for metrics), Datadog Watchdog root cause
 - **Built from:** Sparkline (highlight), Meter, Chip
-- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`
+- **Needs:** `@gravity-ui/icons`, kit `composites/sparkline`, kit `composites/_dom/dom`
 - **Used in the app:** `src/app/pages/obs/host/panels.tsx`
 
 ### MetricPicker
@@ -892,8 +892,8 @@ Find a metric by name or description and see what it is before you query it: typ
 - **Instead / related:** query-bar when people type filters on known fields.
 - **Replaces:** Prometheus 3 metrics explorer, Grafana metric browser, Datadog metric summary
 - **Built from:** SearchField, ListBox, Chip
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### QueryBar
 
@@ -905,8 +905,8 @@ A search bar that understands filters: type a field name to get its values, comm
 - **Instead / related:** SearchField when there are no fields to filter on.
 - **Replaces:** Datadog / Kibana search bar, GitHub filter syntax
 - **Built from:** TagGroup + Tag.RemoveButton, Button, combobox pattern
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Traces.tsx`
 
 ### QueryInspector
 
@@ -918,8 +918,8 @@ A small code button on a panel that shows the query behind it, with copy, and wh
 - **Instead / related:** code-block when the query is the content of the page, not a detail of a panel.
 - **Replaces:** Grafana panel "Inspect › Query", Datadog widget "Edit › JSON", Netdata chart info
 - **Built from:** Popover, Button, Chip, CodeBlock
-- **Needs:** `@gravity-ui/icons`, kit `composites/code-block`
-- **Used in the app:** `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/alerts/history.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/obs/host/panels.tsx`, and 1 more pages
+- **Needs:** `@gravity-ui/icons`, kit `composites/code-block`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/alerts/history.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/obs/host/panels.tsx`, and 1 more pages
 
 ### ResourceTimeline
 
@@ -931,8 +931,8 @@ What each resource was doing over time, one swimlane per pod, job or host: phase
 - **Instead / related:** incident-timeline for a list of events; trace-waterfall for spans of one request.
 - **Replaces:** Komodor timeline, Radar replay timeline, Gantt of resource states
 - **Built from:** Tooltip, semantic status tokens
-- **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** `tailwind-variants`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### ServiceHealthList
 
@@ -944,8 +944,8 @@ Services at a glance, worst first: status badge, uptime, p95 and error rate, own
 - **Instead / related:** Table when there are many columns.
 - **Replaces:** Datadog service list, Statuspage components, Tabler list group
 - **Built from:** ListBox, StatusDot, Sparkline
-- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Builder.tsx` (/dashboards/production)
+- **Needs:** kit `composites/sparkline`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Builder.tsx`
 
 ### ServiceMap
 
@@ -957,8 +957,8 @@ Services and what they call, left to right by call depth: a status bar on every 
 - **Don't use when:** Hundreds of nodes or exact numbers per call; use a table of dependencies or filter to one service first.
 - **Replaces:** AWS CloudWatch Application Map, New Relic trace map (clustering), Datadog service map, Coroot service map
 - **Built from:** SVG paths, buttons, semantic status tokens
-- **Needs:** `tailwind-variants`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** `tailwind-variants`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### SeverityBadge / SeverityFilter
 
@@ -970,8 +970,8 @@ One 5-level severity scale for alerts, incidents, problems and issues: Critical,
 - **Don't use when:** Health of a thing right now (use StatusDot or Honeycomb statuses); severity is how bad an event is.
 - **Replaces:** Dynatrace severity levels, Zabbix problems by severity, PagerDuty / Opsgenie priorities
 - **Built from:** ToggleButtonGroup, semantic status tokens
-- **Needs:** `@gravity-ui/icons`, `tailwind-variants`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Alerts.tsx` (/observability/alerts), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), and 9 more pages
+- **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 9 more pages
 
 ### SpanDetail
 
@@ -983,8 +983,8 @@ Everything about one span: share of the trace, timing, status with the error tex
 - **Don't use when:** Without a waterfall or list to pick from.
 - **Replaces:** Jaeger span details, OpenTelemetry span attributes / events
 - **Built from:** DescriptionList, StatusDot, semantic tokens
-- **Needs:** kit `composites/description-list`, kit `composites/status-dot`, kit `trace-waterfall`
-- **Used in the app:** `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
+- **Needs:** kit `composites/description-list`, kit `composites/status-dot`, kit `trace-waterfall`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Traces.tsx`
 
 ### TimeRangePicker
 
@@ -996,8 +996,8 @@ The time picker of every observability page: quick ranges 15m–14d (segmented o
 - **Instead / related:** date-range-filter for business reports by day.
 - **Replaces:** Grafana time picker + refresh, Datadog time selector
 - **Built from:** ToggleButtonGroup, Select, Dropdown, DateRangeFilter
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/date-range-filter`
-- **Used in the app:** `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/HostDetail.tsx` (/observability/hosts/:id), and 3 more pages
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/date-range-filter`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/CalendarPage.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, and 3 more pages
 
 ### TimeSeriesChart
 
@@ -1009,8 +1009,8 @@ A metric panel: lines, areas or stacked areas with units, warning and critical t
 - **Instead / related:** line-chart for business charts without thresholds.
 - **Replaces:** Grafana time series panel, Datadog timeseries widget
 - **Built from:** Recharts (as in HeroUI Pro), ChartLegend, ChartFrame, Button
-- **Needs:** `recharts`, `@gravity-ui/icons`, kit `composites/chart-legend`, kit `composites/_chart/core`, kit `composites/_chart/recharts`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Metrics.tsx` (/observability/metrics), `src/app/pages/obs/StatusPage.tsx` (/status), and 1 more pages
+- **Needs:** `recharts`, `@gravity-ui/icons`, kit `composites/chart-legend`, kit `composites/_chart/core`, kit `composites/_chart/recharts`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Incidents.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Metrics.tsx`, `src/app/pages/obs/StatusPage.tsx`, and 1 more pages
 
 ### TraceWaterfall
 
@@ -1022,5 +1022,5 @@ A distributed trace as a waterfall: spans in tree order on one time axis, colour
 - **Don't use when:** Flat lists of durations; use a bar chart.
 - **Replaces:** Jaeger / Tempo trace view, Datadog APM flame-waterfall
 - **Built from:** ListBox, Tooltip, chart palette tokens
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/obs/Traces.tsx` (/observability/traces, /observability/traces/:id)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Traces.tsx`

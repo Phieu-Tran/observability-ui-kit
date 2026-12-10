@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Check, Xmark } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export type StepStatus = 'wait' | 'process' | 'finish' | 'error'
 
@@ -13,7 +16,7 @@ export interface StepItem {
   disabled?: boolean
 }
 
-export interface StepsProps {
+export interface StepsProps extends DomProps {
   items: StepItem[]
   /** Index of the active step (0-based). */
   current: number
@@ -60,7 +63,7 @@ const steps = tv({
 })
 
 /** Progress through a sequence of steps (AntD Steps, Tabler steps / progress step). */
-export function Steps({ items, current, orientation = 'horizontal', variant = 'default', size = 'md', onChange, 'aria-label': ariaLabel = 'Progress', className }: StepsProps) {
+export function Steps({ items, current, orientation = 'horizontal', variant = 'default', size = 'md', onChange, 'aria-label': ariaLabel = 'Progress', className, ...rest }: StepsProps) {
   if (variant === 'progress') {
     // Tabler "progress steps": a segmented bar with the active label.
     return (
@@ -86,7 +89,7 @@ export function Steps({ items, current, orientation = 'horizontal', variant = 'd
   }
 
   return (
-    <ol aria-label={ariaLabel} className={steps({ orientation }).list({ className })}>
+    <ol {...rest} aria-label={ariaLabel} className={steps({ orientation }).list({ className })}>
       {items.map((it, i) => {
         const status: StepStatus = it.status ?? (i < current ? 'finish' : i === current ? 'process' : 'wait')
         const s = steps({ orientation, size, status, dot: variant === 'dot', done: i < current })

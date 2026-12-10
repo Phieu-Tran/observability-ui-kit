@@ -1,5 +1,8 @@
+'use client'
+
 import { Fragment, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Description, Label, TextArea, TextField } from '@heroui/react'
+import type { DomProps } from '../_dom/dom'
 
 export interface MentionOption {
   id: string
@@ -9,7 +12,7 @@ export interface MentionOption {
   avatar?: ReactNode
 }
 
-export interface MentionsProps {
+export interface MentionsProps extends DomProps {
   options: MentionOption[]
   value?: string
   defaultValue?: string
@@ -80,6 +83,7 @@ export function Mentions({
   isDisabled,
   className,
   textAreaClassName,
+  ...rest
 }: MentionsProps) {
   const [inner, setInner] = useState(defaultValue)
   const text = value ?? inner
@@ -152,7 +156,7 @@ export function Mentions({
   const activeId = open ? `${id}-opt-${matches[Math.min(active, matches.length - 1)]?.id}` : undefined
 
   return (
-    <TextField aria-label={label ? undefined : ariaLabel} value={text} onChange={update} isDisabled={isDisabled} className={`relative ${className ?? ''}`}>
+    <TextField {...rest} aria-label={label ? undefined : ariaLabel} value={text} onChange={update} isDisabled={isDisabled} className={`relative ${className ?? ''}`}>
       {label && <Label>{label}</Label>}
       <TextArea
         ref={ref}

@@ -4,7 +4,7 @@ The kit is **copy-in source**, like shadcn/ui: there is no npm package. You own 
 
 ## 1. Check the fit first
 
-The target project needs React 19, Tailwind CSS v4 and HeroUI v3 (`@heroui/react` + `@heroui/styles`). If it is on HeroUI v2, Tailwind v3 or another design system, take the ideas, not the files.
+The target project needs React 19, Tailwind CSS v4 and HeroUI v3 (`@heroui/react` + `@heroui/styles`). Next.js App Router works: every kit file starts with `'use client'` (set `"rsc": true` in `components.json` so the shadcn CLI keeps it). If it is on HeroUI v2, Tailwind v3 or another design system, take the ideas, not the files.
 
 ## 2. Pick the pieces
 

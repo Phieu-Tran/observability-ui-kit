@@ -1,11 +1,14 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Card, Chip } from '@heroui/react'
 import { Carousel } from '../../composites/carousel/component'
 import { Shape } from '../../composites/shape/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 const wrap = (className?: string, base = 'mx-auto w-full max-w-6xl px-4') => [base, className].filter(Boolean).join(' ')
 
-export interface HeroProps {
+export interface HeroProps extends DomProps {
   /** Small chip above the title: "New in 2.14…". */
   eyebrow?: ReactNode
   /** The page `h1`. */
@@ -21,9 +24,9 @@ export interface HeroProps {
 }
 
 /** The top of a landing page: eyebrow, headline, one sentence, the main actions and a product shot (Tailwind Plus hero sections). */
-export function Hero({ eyebrow, title, subtitle, actions, note, media, className }: HeroProps) {
+export function Hero({ eyebrow, title, subtitle, actions, note, media, className, ...rest }: HeroProps) {
   return (
-    <section className={wrap(className, 'mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 pt-16 pb-10 text-center')}>
+    <section {...rest} className={wrap(className, 'mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 pt-16 pb-10 text-center')}>
       {eyebrow && (
         <Chip variant="soft" color="accent">
           {eyebrow}
@@ -38,7 +41,7 @@ export function Hero({ eyebrow, title, subtitle, actions, note, media, className
   )
 }
 
-export interface LogoCloudProps {
+export interface LogoCloudProps extends DomProps {
   title?: ReactNode
   /** Names or logo elements. */
   logos: ReactNode[]
@@ -46,9 +49,9 @@ export interface LogoCloudProps {
 }
 
 /** "Trusted by" row of customer names or logos. */
-export function LogoCloud({ title = 'Trusted by', logos, className }: LogoCloudProps) {
+export function LogoCloud({ title = 'Trusted by', logos, className, ...rest }: LogoCloudProps) {
   return (
-    <section aria-label={typeof title === 'string' ? title : 'Customers'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
+    <section {...rest} aria-label={typeof title === 'string' ? title : 'Customers'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
       <p className="mb-4 text-center text-sm text-muted">{title}</p>
       <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-lg font-semibold text-muted">
         {logos.map((l, i) => (
@@ -65,7 +68,7 @@ export interface Feature {
   text: ReactNode
 }
 
-export interface FeatureGridProps {
+export interface FeatureGridProps extends DomProps {
   title: ReactNode
   subtitle?: ReactNode
   features: Feature[]
@@ -75,9 +78,9 @@ export interface FeatureGridProps {
 }
 
 /** Section heading and a grid of features, each with a tinted icon, a title and a sentence (Tailwind Plus feature sections). */
-export function FeatureGrid({ title, subtitle, features, columns = 3, className }: FeatureGridProps) {
+export function FeatureGrid({ title, subtitle, features, columns = 3, className, ...rest }: FeatureGridProps) {
   return (
-    <section aria-label={typeof title === 'string' ? title : 'Features'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
+    <section {...rest} aria-label={typeof title === 'string' ? title : 'Features'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
       <h2 className="mb-2 text-center text-3xl font-semibold tracking-tight">{title}</h2>
       {subtitle && <p className="mb-10 text-center text-muted">{subtitle}</p>}
       <ul className={`grid gap-4 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : ''}`}>
@@ -104,7 +107,7 @@ export interface Testimonial {
   initials?: string
 }
 
-export interface TestimonialsProps {
+export interface TestimonialsProps extends DomProps {
   title: ReactNode
   items: Testimonial[]
   /** Quotes visible at once on wide screens; more scroll in a carousel. */
@@ -115,9 +118,9 @@ export interface TestimonialsProps {
 }
 
 /** Customer quotes in a carousel with names and roles (Tailwind Plus testimonials). */
-export function Testimonials({ title, items, perView = 2, autoplay, className }: TestimonialsProps) {
+export function Testimonials({ title, items, perView = 2, autoplay, className, ...rest }: TestimonialsProps) {
   return (
-    <section aria-label={typeof title === 'string' ? title : 'Testimonials'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
+    <section {...rest} aria-label={typeof title === 'string' ? title : 'Testimonials'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-12')}>
       <h2 className="mb-8 text-center text-3xl font-semibold tracking-tight">{title}</h2>
       <Carousel aria-label="Testimonials" slidesPerView={perView} autoplay={autoplay}>
         {items.map((q) => (
@@ -141,7 +144,7 @@ export function Testimonials({ title, items, perView = 2, autoplay, className }:
   )
 }
 
-export interface CallToActionProps {
+export interface CallToActionProps extends DomProps {
   title: ReactNode
   text?: ReactNode
   actions: ReactNode
@@ -149,9 +152,9 @@ export interface CallToActionProps {
 }
 
 /** The closing band of a landing page: one line, one sentence, the main action on an accent background. */
-export function CallToAction({ title, text, actions, className }: CallToActionProps) {
+export function CallToAction({ title, text, actions, className, ...rest }: CallToActionProps) {
   return (
-    <section aria-label={typeof title === 'string' ? title : 'Get started'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-16')}>
+    <section {...rest} aria-label={typeof title === 'string' ? title : 'Get started'} className={wrap(className, 'mx-auto w-full max-w-6xl px-4 py-16')}>
       <div className="flex flex-col items-center gap-4 rounded-3xl bg-accent px-6 py-12 text-center text-accent-foreground">
         <h2 className="text-3xl font-semibold tracking-tight">{title}</h2>
         {text && <p className="max-w-xl opacity-90">{text}</p>}

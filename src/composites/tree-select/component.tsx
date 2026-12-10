@@ -1,9 +1,12 @@
+'use client'
+
 import { useMemo, useState, type ReactNode } from 'react'
 import { Button, Chip, SearchField } from '@heroui/react'
 import { PickerField } from '../_field/picker-field'
 import { Tree, type TreeNode } from '../tree/component'
+import type { DomProps } from '../_dom/dom'
 
-export interface TreeSelectProps {
+export interface TreeSelectProps extends DomProps {
   items: TreeNode[]
   label?: ReactNode
   'aria-label'?: string
@@ -86,6 +89,7 @@ export function TreeSelect({
   isDisabled,
   fullWidth,
   className,
+  ...rest
 }: TreeSelectProps) {
   const [inner, setInner] = useState<string[]>(defaultValue ?? [])
   const ids = value ?? inner
@@ -152,7 +156,7 @@ export function TreeSelect({
   )
 
   return (
-    <PickerField
+    <PickerField {...rest}
       label={label}
       aria-label={ariaLabel}
       placeholder={placeholder}

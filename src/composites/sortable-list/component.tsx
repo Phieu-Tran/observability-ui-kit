@@ -1,7 +1,10 @@
+'use client'
+
 import { useId, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { Grip } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface SortableListProps<T> {
+export interface SortableListProps<T> extends DomProps {
   items: T[]
   getKey: (item: T) => string
   /** Plain-text name used for the handle and announcements. */
@@ -23,7 +26,7 @@ const move = <T,>(list: T[], from: number, to: number) => {
  * Reorder items by dragging the handle, or from the keyboard (dnd-kit / AntD drag sorting): focus a handle,
  * Space to pick up, ↑/↓ to move, Space to drop, Esc to cancel. Every step is announced.
  */
-export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'aria-label': ariaLabel, className }: SortableListProps<T>) {
+export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'aria-label': ariaLabel, className, ...rest }: SortableListProps<T>) {
   const [picked, setPicked] = useState<string | null>(null)
   const [dragging, setDragging] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -84,7 +87,7 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
       <p id={`${id}-help`} className="sr-only">
         Press Space to pick up an item, the up and down arrows to move it, Space to drop it, Escape to cancel.
       </p>
-      <ul aria-label={ariaLabel} className={`flex flex-col gap-1.5 ${className ?? ''}`}>
+      <ul {...rest} aria-label={ariaLabel} className={`flex flex-col gap-1.5 ${className ?? ''}`}>
         {items.map((item, index) => {
           const key = getKey(item)
           const isPicked = picked === key || dragging === key

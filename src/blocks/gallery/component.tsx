@@ -1,6 +1,9 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Image, Lightbox } from '../../composites/image/component'
 import { Masonry } from '../../composites/masonry/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface GalleryItem {
   id: string
@@ -13,7 +16,7 @@ export interface GalleryItem {
   height: number
 }
 
-export interface GalleryProps {
+export interface GalleryProps extends DomProps {
   items: GalleryItem[]
   'aria-label': string
   /** Masonry keeps each picture's shape; grid crops them to one ratio. */
@@ -34,13 +37,13 @@ export interface GalleryProps {
 }
 
 /** Pictures in a masonry or even grid that open full screen with ← / → browsing and thumbnails (Tailwind Plus image grids, Tabler gallery). */
-export function Gallery({ items, 'aria-label': ariaLabel, layout = 'masonry', ratio = '4 / 3', columns = { base: 2, md: 3, xl: 4 }, minTileWidth = '12rem', captions = true, download, header, className }: GalleryProps) {
+export function Gallery({ items, 'aria-label': ariaLabel, layout = 'masonry', ratio = '4 / 3', columns = { base: 2, md: 3, xl: 4 }, minTileWidth = '12rem', captions = true, download, header, className, ...rest }: GalleryProps) {
   const [open, setOpen] = useState<number | null>(null)
   const tile = (it: GalleryItem, i: number) => (
     <Image src={it.src} alt={it.alt} ratio={layout === 'grid' ? ratio : `${it.width} / ${it.height}`} zoomOnHover onPress={() => setOpen(i)} pressLabel={`Open ${it.alt || `picture ${i + 1}`}`} caption={captions ? it.caption : undefined} />
   )
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       {header && <div className="text-sm text-muted">{header}</div>}
       {layout === 'masonry' ? (
         <Masonry aria-label={ariaLabel} items={items} getKey={(it) => it.id} columns={columns} gap={12} render={tile} />

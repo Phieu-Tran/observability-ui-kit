@@ -2,9 +2,13 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
-## Unreleased
+## 0.1.1 · 2026-12-10
+
+First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>#v0.1.1` pins it.
 
 ### Added
+- Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element (`DomProps`, `src/composites/_dom/dom.ts`, with `mergeRefs` where a component has its own ref), and every kit file starts with `'use client'` for Next.js App Router.
+- CI (`.github/workflows/ci.yml`): lint, unit tests (including the generated-file checks), build, then the full e2e suite. E2E now runs axe in dark mode too, and `e2e/interactions.spec.ts` checks tooltips on hover and the command palette from the keyboard.
 - Distribution: `registry.json` makes every block and component a shadcn item installable straight from GitHub (`npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>`, dependencies and chart tokens included, files under `src/ui/` with the kit layout), checked on a fresh Vite + HeroUI project. A Claude Code plugin (`plugin/`, marketplace in `.claude-plugin/`) carries the ui-kit skill and a `/observability-ui-kit:kit-add` command. `npm run kit:build` regenerates the usage reference, the registry and the plugin skill; `npm test` fails if any is stale. The chart tokens moved to `src/styles/kit.css`.
 - ui-kit skill: a "Monitoring screens" section (host first, integrate before adding a menu entry, show the query, real metric names with sample data, say it in words, alert and investigation patterns) and a "prototype first" step for large changes in `references/extend.md`.
 - Operations screens, batch 2 of the research, built into existing pages (no new menu entries): **Alerts** now reads Alertmanager-shaped data and groups alerts karma-style (`AlertGroup`: shared labels in the footer, 24-hour strip, one-click Ack as a 1-hour silence, silenced and inhibited alerts kept visible), a Watchdog (dead man's switch) line that turns red when it stops arriving, a **Silences** tab (active / scheduled / expired, expire, recreate, editor with matchers) and a **History** tab (state changes per hour and Pending → Firing → Normal transitions). Hosts › By service shows the last scrape and its error, and a **Coverage** matrix of hosts × exporters. A host's System tab says when each filesystem fills up with a `ForecastChart` for disks and memory, and dragging across the CPU chart ranks what else changed (`MetricCorrelations`). The Graylog tab adds buffers, heap, inputs, index sets and the search cluster. Metrics adds a series and cardinality card. Also: `TimeSeriesChart` `onSelect` / `selection`, `Sparkline` `highlight`, `BarChart` series `color` for states.
@@ -23,6 +27,10 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
 
 ### Changed
+- Pages load as separate chunks (`React.lazy` per route): the main bundle shrinks from 3.3 MB to 2.2 MB.
+- `src/showcase/quality.json` no longer changes on every e2e run (no timestamps, stable ids, sorted keys).
+- Lint: `only-export-components` is off for kit folders (they export helpers next to components by design), so the real warnings show; missing keys fixed.
+- README and CLAUDE.md describe the current layers (75 components, 36 blocks, 59 pages).
 - The kit is named **Observability UI Kit** (repo `Phieu-Tran/observability-ui-kit`, plugin `observability-ui-kit`, command `/observability-ui-kit:kit-add`), so a public repo is not mistaken for an official HeroUI product. It is still built only from HeroUI v3.
 - Colour rules written down in the ui-kit skill: categorical (who), status (how it is), sequential (how much). The categorical palette order is now blue, orange, teal, purple, pink, green, amber, red (slots 4 and 7 swapped) so orange and amber are not neighbours; batch 2 pieces recoloured to match: calm accent for normal timeline bars and OK map nodes, grey baselines in CompareSelection, accent heatmap, grey INFO/DEBUG trends in LogPatterns.
 - The Logs line drawer is now an `EntityDrawer` (Details / Context / Raw).
@@ -31,6 +39,11 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 - `Tree` labels can stretch to the row end (for trailing counts).
 
 ### Fixed
+- Tooltips never opened on UptimeBar days, TraceWaterfall spans and ResourceTimeline segments (bare spans as triggers): they use `Tooltip.Trigger` now, kept out of the tab order.
+- CommandPalette works from the search field: ↑/↓ move through results while typing and Enter opens one (HeroUI `Autocomplete.Filter`).
+- CommandPalette search: "da nang" finds "Đà Nẵng" (đ is mapped, any accent folded), and letters of every script are kept ("東京", "Москва") instead of being dropped.
+- TraceWaterfall drew nothing for spans whose parent is missing from the trace; they are now roots marked "parent missing", and parent cycles cannot hide spans.
+- StatsRow highlight card used a hard-coded white; it uses the accent foreground token.
 - Invoice lines fit a phone: quantity and unit price move under the item below sm, so the amount stays in view.
 - Composer placeholders no longer clip on phones: `CommentBox` takes a `hint` for keyboard help (Chat, Incident detail).
 - HeroUI doc examples are patched on `docs:sync` (`scripts/heroui-doc-patches.mjs`): avatar images get `alt=""`, InputOTP examples get a name, ScrollShadow examples become focusable. Clears the findings on the Badge, Table, Tag group, Input OTP and Scroll shadow pages. Left upstream (inside HeroUI components): Pagination ellipsis buttons, empty ListBox sections, one Input group example.

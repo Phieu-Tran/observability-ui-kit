@@ -1,13 +1,16 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card } from '@heroui/react'
 import { Steps } from '../../composites/steps/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface WizardStep {
   title: string
   description?: string
 }
 
-export interface WizardProps {
+export interface WizardProps extends DomProps {
   /** Names the progress indicator: "Checkout progress". */
   'aria-label': string
   steps: (string | WizardStep)[]
@@ -33,11 +36,11 @@ export interface WizardProps {
 const asStep = (s: string | WizardStep): WizardStep => (typeof s === 'string' ? { title: s } : s)
 
 /** A multi-step flow: progress steps, the current step in a card, Back / Continue (Tabler wizard, Tailwind Plus step forms). */
-export function Wizard({ 'aria-label': ariaLabel, steps, current, children, onBack, onNext, backLabel = 'Back', nextLabel, isNextDisabled, nextFormId, extra, heading, className }: WizardProps) {
+export function Wizard({ 'aria-label': ariaLabel, steps, current, children, onBack, onNext, backLabel = 'Back', nextLabel, isNextDisabled, nextFormId, extra, heading, className, ...rest }: WizardProps) {
   const items = steps.map(asStep)
   const last = current >= items.length - 1
   return (
-    <div className={['flex w-full flex-col gap-6', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-6', className].filter(Boolean).join(' ')}>
       <Steps aria-label={ariaLabel} current={current} items={items} />
       <Card>
         <Card.Header>

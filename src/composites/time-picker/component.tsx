@@ -1,14 +1,17 @@
+'use client'
+
 import { useRef, useState, type ReactNode } from 'react'
 import { Time } from '@internationalized/date'
 import { Button, Description, FieldError, Label, ListBox, Popover, TimeField } from '@heroui/react'
 import { Clock } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface TimePreset {
   label: string
   value: Time
 }
 
-export interface TimePickerProps {
+export interface TimePickerProps extends DomProps {
   label?: ReactNode
   'aria-label'?: string
   value?: Time | null
@@ -53,6 +56,7 @@ export function TimePicker({
   isDisabled,
   isInvalid,
   className,
+  ...rest
 }: TimePickerProps) {
   const [inner, setInner] = useState<Time | null>(defaultValue)
   const v = value !== undefined ? value : inner
@@ -120,7 +124,7 @@ export function TimePicker({
   )
 
   return (
-    <TimeField
+    <TimeField {...rest}
       aria-label={label ? undefined : ariaLabel}
       value={v}
       onChange={(t) => set(t ? new Time(t.hour, t.minute) : null)}

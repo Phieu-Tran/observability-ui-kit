@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Spinner } from '@heroui/react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export interface TimelineItem {
   id: string
@@ -15,7 +18,7 @@ export interface TimelineItem {
   extra?: ReactNode
 }
 
-export interface TimelineProps {
+export interface TimelineProps extends DomProps {
   items: TimelineItem[]
   /** left: time above the title · alternate: time on the opposite side (≥ sm). */
   mode?: 'left' | 'alternate'
@@ -36,11 +39,11 @@ const dot = tv({
 })
 
 /** Vertical sequence of events (AntD Timeline, Tabler timeline / activity). */
-export function Timeline({ items, mode = 'left', pending, reverse, 'aria-label': ariaLabel = 'Timeline', className }: TimelineProps) {
+export function Timeline({ items, mode = 'left', pending, reverse, 'aria-label': ariaLabel = 'Timeline', className, ...rest }: TimelineProps) {
   const list = reverse ? [...items].reverse() : items
   const alt = mode === 'alternate'
   return (
-    <ol aria-label={ariaLabel} className={`relative flex flex-col ${className ?? ''}`}>
+    <ol {...rest} aria-label={ariaLabel} className={`relative flex flex-col ${className ?? ''}`}>
       {list.map((it, i) => (
         <li key={it.id} className={`relative grid gap-x-4 pb-6 last:pb-0 ${alt ? 'grid-cols-[1.5rem_1fr] sm:grid-cols-[1fr_1.5rem_1fr]' : 'grid-cols-[1.5rem_1fr]'}`}>
           {alt && <div className="hidden pt-0.5 text-end text-xs text-muted sm:block">{it.time}</div>}

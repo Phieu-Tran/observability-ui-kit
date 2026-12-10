@@ -1,6 +1,9 @@
+'use client'
+
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Button, Kbd, ListBox, Modal, SearchField } from '@heroui/react'
+import { Autocomplete, Button, Kbd, ListBox, Modal, SearchField } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface CommandItem {
   id: string
@@ -11,7 +14,7 @@ export interface CommandItem {
   keywords?: string
 }
 
-export interface CommandPaletteProps {
+export interface CommandPaletteProps extends DomProps {
   items: CommandItem[]
   onSelect: (item: CommandItem) => void
   /** Dialog heading. */
@@ -25,20 +28,24 @@ export interface CommandPaletteProps {
   initialCount?: number
   /** Most rows shown for a query. */
   limit?: number
-  /** Extra attributes for the trigger, e.g. a `data-tour` hook. */
+  /** Extra attributes for the trigger, e.g. a `data-tour` hook. Same as passing them to the component (DOM props go to the trigger). */
   triggerAttributes?: Record<`data-${string}`, string>
   emptyText?: (query: string) => ReactNode
   /** Adds "See all results for …" at the end while there is a query, e.g. to open a search page. */
   onSeeAll?: (query: string) => void
 }
 
-// Fold accents and punctuation so "mai tran", "Mai Trần" and "mai-tran" all match.
-const norm = (s: string) =>
+/**
+ * Fold case, accents, spaces and punctuation so "mai tran", "Mai Trần" and "mai-tran" match, and "da nang" finds
+ * "Đà Nẵng" (đ has no accent to strip, so it is mapped). Letters of every script are kept: "東京", "Москва".
+ */
+export const norm = (s: string) =>
   s
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/\p{M}/gu, '')
+    .replace(/[đĐ]/g, 'd')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, '')
 
 /** Ctrl+K search across pages and records: a trigger button, a dialog with a search field and a result list (shadcn Command, Tabler search). */
 export function CommandPalette({
@@ -53,6 +60,7 @@ export function CommandPalette({
   triggerAttributes,
   emptyText = (q) => <>Nothing matches “{q}”.</>,
   onSeeAll,
+  ...rest
 }: CommandPaletteProps) {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
@@ -82,7 +90,7 @@ export function CommandPalette({
 
   return (
     <Modal>
-      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts={shortcut ? `Control+${shortcut.toUpperCase()}` : undefined} {...triggerAttributes}>
+      <Button {...rest} variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts={shortcut ? `Control+${shortcut.toUpperCase()}` : undefined} {...triggerAttributes}>
         <Magnifier />
         <span className="flex-1 text-start">{triggerLabel}</span>
         {shortcut && (
@@ -99,48 +107,51 @@ export function CommandPalette({
               <Modal.Heading>{title}</Modal.Heading>
             </Modal.Header>
             <Modal.Body className="flex flex-col gap-3">
-              <SearchField aria-label={title} value={q} onChange={setQ} autoFocus>
-                <SearchField.Group>
-                  <SearchField.SearchIcon />
-                  <SearchField.Input placeholder={placeholder} />
-                  <SearchField.ClearButton />
-                </SearchField.Group>
-              </SearchField>
-              <ListBox
-                aria-label="Results"
-                className="max-h-96 overflow-auto"
-                onAction={(k) => {
-                  if (k === '__all' && onSeeAll) {
-                    const query = q
+              {/* Autocomplete.Filter ties the field to the list: ↑/↓ move through results while typing, Enter opens one. */}
+              <Autocomplete.Filter inputValue={q} onInputChange={setQ}>
+                <SearchField aria-label={title} autoFocus>
+                  <SearchField.Group>
+                    <SearchField.SearchIcon />
+                    <SearchField.Input placeholder={placeholder} />
+                    <SearchField.ClearButton />
+                  </SearchField.Group>
+                </SearchField>
+                <ListBox
+                  aria-label="Results"
+                  className="max-h-96 overflow-auto"
+                  onAction={(k) => {
+                    if (k === '__all' && onSeeAll) {
+                      const query = q
+                      close()
+                      onSeeAll(query)
+                      return
+                    }
+                    const hit = items.find((i) => i.id === k)
+                    if (!hit) return
                     close()
-                    onSeeAll(query)
-                    return
-                  }
-                  const hit = items.find((i) => i.id === k)
-                  if (!hit) return
-                  close()
-                  onSelect(hit)
-                }}
-                renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText(q)}</p>}
-              >
-                {[
-                  ...results.map((i) => (
-                    <ListBox.Item key={i.id} id={i.id} textValue={i.label}>
-                      <div className="flex w-full items-center justify-between gap-3">
-                        <span>{i.label}</span>
-                        {i.hint && <span className="text-xs text-muted">{i.hint}</span>}
-                      </div>
-                    </ListBox.Item>
-                  )),
-                  ...(onSeeAll && q.trim()
-                    ? [
-                        <ListBox.Item key="__all" id="__all" textValue={`See all results for ${q}`}>
-                          <span className="text-accent">See all results for “{q.trim()}”</span>
-                        </ListBox.Item>,
-                      ]
-                    : []),
-                ]}
-              </ListBox>
+                    onSelect(hit)
+                  }}
+                  renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText(q)}</p>}
+                >
+                  {[
+                    ...results.map((i) => (
+                      <ListBox.Item key={i.id} id={i.id} textValue={i.label}>
+                        <div className="flex w-full items-center justify-between gap-3">
+                          <span>{i.label}</span>
+                          {i.hint && <span className="text-xs text-muted">{i.hint}</span>}
+                        </div>
+                      </ListBox.Item>
+                    )),
+                    ...(onSeeAll && q.trim()
+                      ? [
+                          <ListBox.Item key="__all" id="__all" textValue={`See all results for ${q}`}>
+                            <span className="text-accent">See all results for “{q.trim()}”</span>
+                          </ListBox.Item>,
+                        ]
+                      : []),
+                  ]}
+                </ListBox>
+              </Autocomplete.Filter>
             </Modal.Body>
           </Modal.Dialog>
         </Modal.Container>

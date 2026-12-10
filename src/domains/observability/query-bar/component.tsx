@@ -1,6 +1,9 @@
+'use client'
+
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Button, Tag, TagGroup } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface QueryField {
   key: string
@@ -37,7 +40,7 @@ export function parseQuery(q: string, fields: QueryField[]): ParsedQuery {
 const toString = (p: ParsedQuery) =>
   [...p.filters.map((f) => `${f.negate ? '-' : ''}${f.key}:${/\s/.test(f.value) ? `"${f.value}"` : f.value}`), p.text].filter(Boolean).join(' ')
 
-export interface QueryBarProps {
+export interface QueryBarProps extends DomProps {
   fields: QueryField[]
   value?: string
   defaultValue?: string
@@ -53,7 +56,7 @@ export interface QueryBarProps {
  * A search bar that understands filters (Datadog / Kibana / GitHub search): type "service:" to get values,
  * committed filters become removable tags, "-key:value" excludes, free text stays free text.
  */
-export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange, placeholder = 'Search or filter, e.g. service:checkout level:error', 'aria-label': ariaLabel = 'Query', className }: QueryBarProps) {
+export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange, placeholder = 'Search or filter, e.g. service:checkout level:error', 'aria-label': ariaLabel = 'Query', className, ...rest }: QueryBarProps) {
   const [inner, setInner] = useState(defaultValue)
   const query = value ?? inner
   const parsed = useMemo(() => parseQuery(query, fields), [query, fields])
@@ -122,7 +125,7 @@ export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange,
   }
 
   return (
-    <div className={`relative ${className ?? ''}`}>
+    <div {...rest} className={`relative ${className ?? ''}`}>
       <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-field border border-[var(--field-border)] bg-field px-2 py-1 shadow-field focus-within:border-[var(--field-border-focus)] focus-within:ring-2 focus-within:ring-focus">
         <Magnifier className="ms-1 size-4 shrink-0 text-muted" aria-hidden />
         {parsed.filters.length > 0 && (

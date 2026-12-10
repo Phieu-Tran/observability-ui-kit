@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export type StatusKind = 'online' | 'offline' | 'busy' | 'away' | 'running' | 'stopped' | 'pending' | 'error' | 'success' | 'warning' | 'info'
 
@@ -34,7 +37,7 @@ const dot = tv({
   defaultVariants: { size: 'md', variant: 'plain' },
 })
 
-export interface StatusDotProps {
+export interface StatusDotProps extends DomProps {
   status: StatusKind
   /** Visible text; defaults to the status name. Pass `null` for a dot only (still labelled for screen readers). */
   label?: ReactNode | null
@@ -46,12 +49,12 @@ export interface StatusDotProps {
 }
 
 /** Colored dot with a label for live states (Tabler status, AntD Badge status). */
-export function StatusDot({ status, label, pulse, size, variant, className }: StatusDotProps) {
+export function StatusDot({ status, label, pulse, size, variant, className, ...rest }: StatusDotProps) {
   const k = KIND[status]
   const s = dot({ color: k.color, size, variant })
   const text = label === undefined ? k.label : label
   return (
-    <span className={s.root({ className })} role="status" aria-label={label === null ? k.label : undefined}>
+    <span {...rest} className={s.root({ className })} role="status" aria-label={label === null ? k.label : undefined}>
       <span className={s.dot()} aria-hidden>
         {(pulse ?? k.pulse) && <span className={s.ping()} />}
       </span>

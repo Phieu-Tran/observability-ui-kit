@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card, Chip, Label, Meter } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface UsageMeter {
   id: string
@@ -10,7 +13,7 @@ export interface UsageMeter {
   unit?: string
 }
 
-export interface PlanUsageProps {
+export interface PlanUsageProps extends DomProps {
   plan: {
     name: string
     /** Already formatted: "$39 / seat / month". */
@@ -31,10 +34,10 @@ export interface PlanUsageProps {
 const STATUS_TONE = { active: 'success', trial: 'accent', 'past due': 'danger', cancelled: 'default' } as const
 
 /** The current plan with its next invoice, and usage against each limit, warning near the limit (Tailwind Plus billing, Stripe-style usage). */
-export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, onManage, upgradeLabel = 'Upgrade', className }: PlanUsageProps) {
+export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, onManage, upgradeLabel = 'Upgrade', className, ...rest }: PlanUsageProps) {
   const near = usage.filter((u) => u.value / u.max >= warnAt)
   return (
-    <Card className={['w-full', className].filter(Boolean).join(' ')}>
+    <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       <Card.Content className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">

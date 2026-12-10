@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card, Link } from '@heroui/react'
 import { Banner } from '../../composites/banner/component'
 import { Result } from '../../composites/result/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface CookieBannerProps {
   /** Show it until the visitor chooses; keep the choice in your own storage. */
@@ -61,7 +64,7 @@ export function CookieBanner({
   )
 }
 
-export interface TrialBannerProps {
+export interface TrialBannerProps extends DomProps {
   /** "ending": a bar at the top of the app. "ended": the page shown instead of the app. */
   state: 'ending' | 'ended'
   /** Days left while ending. */
@@ -79,7 +82,7 @@ export interface TrialBannerProps {
 }
 
 /** The trial's end: a warning bar while days remain, then a full-page state that keeps data and points to plans and export. */
-export function TrialBanner({ state, daysLeft = 0, onChoosePlan, onExport, onDismiss, retention = '30 days', children, className }: TrialBannerProps) {
+export function TrialBanner({ state, daysLeft = 0, onChoosePlan, onExport, onDismiss, retention = '30 days', children, className, ...rest }: TrialBannerProps) {
   if (state === 'ending')
     return (
       <Banner
@@ -99,7 +102,7 @@ export function TrialBanner({ state, daysLeft = 0, onChoosePlan, onExport, onDis
       </Banner>
     )
   return (
-    <div className={['mx-auto flex w-full max-w-3xl flex-col gap-8', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['mx-auto flex w-full max-w-3xl flex-col gap-8', className].filter(Boolean).join(' ')}>
       <Result
         status="warning"
         title="Your trial has ended"

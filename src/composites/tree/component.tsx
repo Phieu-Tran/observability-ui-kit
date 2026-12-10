@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Checkbox } from '@heroui/react'
 import { ChevronRight } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface TreeNode {
   id: string
@@ -12,7 +15,7 @@ export interface TreeNode {
   disabled?: boolean
 }
 
-export interface TreeProps {
+export interface TreeProps extends DomProps {
   items: TreeNode[]
   'aria-label': string
   /** none: navigation tree · single: one active node · multiple: checkboxes with parent/child propagation. */
@@ -29,7 +32,7 @@ const leaves = (n: TreeNode): string[] => (n.children?.length ? n.children.flatM
 const textOf = (n: TreeNode) => n.textValue ?? (typeof n.label === 'string' ? n.label : n.id)
 
 /** Hierarchical list with expand/collapse, keyboard navigation and tri-state checkboxes (AntD Tree). */
-export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', selectedKeys, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, onAction, className }: TreeProps) {
+export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', selectedKeys, defaultSelectedKeys, onSelectionChange, defaultExpandedKeys, onAction, className, ...rest }: TreeProps) {
   const [expanded, setExpanded] = useState(() => new Set(defaultExpandedKeys))
   const [innerSel, setInnerSel] = useState(() => new Set(defaultSelectedKeys))
   const selected = selectedKeys ?? innerSel
@@ -196,7 +199,7 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
     })
 
   return (
-    <ul role="tree" aria-label={ariaLabel} aria-multiselectable={selectionMode === 'multiple' || undefined} className={`flex flex-col ${className ?? ''}`}>
+    <ul {...rest} role="tree" aria-label={ariaLabel} aria-multiselectable={selectionMode === 'multiple' || undefined} className={`flex flex-col ${className ?? ''}`}>
       {render(items, 1)}
     </ul>
   )

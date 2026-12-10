@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card, Checkbox, Label, ProgressBar } from '@heroui/react'
 import { Xmark } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface ChecklistStep {
   id: string
@@ -11,7 +14,7 @@ export interface ChecklistStep {
   action?: { label: string; onPress: () => void }
 }
 
-export interface OnboardingChecklistProps {
+export interface OnboardingChecklistProps extends DomProps {
   title?: string
   steps: ChecklistStep[]
   /** Tick or untick a step by hand. */
@@ -27,11 +30,11 @@ export interface OnboardingChecklistProps {
 }
 
 /** First-run checklist on a dashboard: progress, steps with the button that does each one, and a way to hide it when done (Linear / Vercel-style getting started). */
-export function OnboardingChecklist({ title = 'Get started', steps, onToggle, headerAction, onDismiss, alwaysDismissible, doneText = 'All set. You can hide this card.', className }: OnboardingChecklistProps) {
+export function OnboardingChecklist({ title = 'Get started', steps, onToggle, headerAction, onDismiss, alwaysDismissible, doneText = 'All set. You can hide this card.', className, ...rest }: OnboardingChecklistProps) {
   const done = steps.filter((s) => s.done).length
   const complete = done === steps.length
   return (
-    <Card className={['w-full', className].filter(Boolean).join(' ')}>
+    <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       <Card.Header className="flex-row items-start justify-between gap-2">
         <div>
           <Card.Title>{title}</Card.Title>

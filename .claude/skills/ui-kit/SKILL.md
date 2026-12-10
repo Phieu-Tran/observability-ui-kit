@@ -49,6 +49,7 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - Status is never colour alone: a word or icon goes with it. On monitoring pages the normal state (Running, Ready, OK) uses the accent, problems use danger / warning, and done, maintenance or no data stay grey (`src/app/palette.ts`).
 - A row's details open in the EntityDrawer, with the open object and tab in the URL, rather than on a new page.
 - Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
+- Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root (`DomProps` from `src/composites/_dom/dom.ts`): use them instead of wrapping in an extra `<div>`. Files start with `'use client'` so they work in Next.js App Router.
 - Every component and block: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
 
 ## Monitoring screens (observability pack)

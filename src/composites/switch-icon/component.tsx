@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { ToggleButton } from '@heroui/react'
+import type { DomProps } from '../_dom/dom'
 
-export interface SwitchIconProps {
+export interface SwitchIconProps extends DomProps {
   /** Icon while off. */
   off: ReactNode
   /** Icon while on. */
@@ -37,10 +40,10 @@ const TONE = { accent: 'text-accent', success: 'text-success', warning: 'text-wa
  * An icon toggle that animates between two icons (Tabler switch-icon): star / filled star, bell / muted bell.
  * It is a HeroUI ToggleButton, so it is a real toggle with aria-pressed.
  */
-export function SwitchIcon({ off, on, 'aria-label': ariaLabel, isSelected, defaultSelected, onChange, animation = 'scale', tone = 'warning', size = 'sm', isDisabled, className }: SwitchIconProps) {
+export function SwitchIcon({ off, on, 'aria-label': ariaLabel, isSelected, defaultSelected, onChange, animation = 'scale', tone = 'warning', size = 'sm', isDisabled, className, ...rest }: SwitchIconProps) {
   const swap = 'absolute inset-0 flex items-center justify-center transition-all duration-200 ease-out motion-reduce:transition-none'
   return (
-    <ToggleButton
+    <ToggleButton {...rest}
       isIconOnly
       size={size}
       variant="ghost"

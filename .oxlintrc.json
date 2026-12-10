@@ -4,5 +4,11 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/composites/**", "src/domains/**", "src/blocks/**", "src/primitives/**", "src/showcase/**", "**/doc.tsx", "**/*.test.tsx"],
+      "rules": { "react/only-export-components": "off" }
+    }
+  ]
 }

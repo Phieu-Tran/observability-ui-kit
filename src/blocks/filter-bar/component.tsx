@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, ListBox, SearchField, Select, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { Xmark } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface FilterOption {
   id: string
@@ -22,7 +25,7 @@ export interface FilterSelect {
   width?: string
 }
 
-export interface FilterBarProps {
+export interface FilterBarProps extends DomProps {
   search?: { value: string; onChange: (value: string) => void; placeholder?: string; 'aria-label': string }
   /** One status at a time, with counts: All · Active · Invited. */
   segments?: { 'aria-label': string; options: FilterOption[]; value: string; onChange: (id: string) => void }
@@ -38,9 +41,9 @@ export interface FilterBarProps {
 const ANY = '__any'
 
 /** Search, a status switch with counts and dropdown filters above a list or table, with one "Clear filters" (Tailwind Plus filters, Tabler table toolbar). */
-export function FilterBar({ search, segments, filters, onClear, isFiltered, end, className }: FilterBarProps) {
+export function FilterBar({ search, segments, filters, onClear, isFiltered, end, className, ...rest }: FilterBarProps) {
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       {segments && (
         <ToggleButtonGroup
           aria-label={segments['aria-label']}

@@ -1,6 +1,9 @@
+'use client'
+
 import { useState, type DragEvent, type ReactNode } from 'react'
 import { Button, Card, Dropdown, Label } from '@heroui/react'
 import { EllipsisVertical, Plus } from '@gravity-ui/icons'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface KanbanColumn {
   id: string
@@ -9,7 +12,7 @@ export interface KanbanColumn {
   limit?: number
 }
 
-export interface KanbanBoardProps<T> {
+export interface KanbanBoardProps<T> extends DomProps {
   columns: KanbanColumn[]
   items: T[]
   getId: (item: T) => string
@@ -30,10 +33,10 @@ export interface KanbanBoardProps<T> {
 const DND_TYPE = 'text/kanban-card'
 
 /** Columns of cards moved by drag and drop, or by a "Move to" menu for keyboard and touch (Trello-style board, Tabler kanban). */
-export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, renderCard, onMove, onAdd, columnWidth = '16rem', className }: KanbanBoardProps<T>) {
+export function KanbanBoard<T>({ columns, items, getId, getColumn, getTitle, renderCard, onMove, onAdd, columnWidth = '16rem', className, ...rest }: KanbanBoardProps<T>) {
   const [over, setOver] = useState<string | null>(null)
   return (
-    <div className={['grid w-full grid-flow-col gap-4 overflow-x-auto pb-2', className].filter(Boolean).join(' ')} style={{ gridAutoColumns: `minmax(${columnWidth}, 1fr)` }}>
+    <div {...rest} className={['grid w-full grid-flow-col gap-4 overflow-x-auto pb-2', className].filter(Boolean).join(' ')} style={{ ...rest.style, gridAutoColumns: `minmax(${columnWidth}, 1fr)` }}>
       {columns.map((c) => {
         const cards = items.filter((i) => getColumn(i) === c.id)
         const full = c.limit !== undefined && cards.length > c.limit

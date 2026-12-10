@@ -1,6 +1,9 @@
+'use client'
+
 import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { Button, CloseButton, ProgressBar, Label } from '@heroui/react'
 import { CircleCheckFill, CircleExclamationFill, CloudArrowUpIn, File as FileIcon } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface UploadItem {
   id: string
@@ -12,7 +15,7 @@ export interface UploadItem {
   error?: string
 }
 
-export interface DropzoneProps {
+export interface DropzoneProps extends DomProps {
   /** Same as <input accept>, e.g. "image/*,.pdf". */
   accept?: string
   multiple?: boolean
@@ -44,7 +47,7 @@ function matches(file: File, accept?: string) {
 }
 
 /** Drag-and-drop or click-to-browse file upload with validation and a progress list (AntD Upload.Dragger, Tabler dropzone). */
-export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label = 'Upload files', hint, onFiles, onReject, items = [], onRemove, className }: DropzoneProps) {
+export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label = 'Upload files', hint, onFiles, onReject, items = [], onRemove, className, ...rest }: DropzoneProps) {
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   const hintId = useId()
@@ -70,7 +73,7 @@ export function Dropzone({ accept, multiple = true, maxSize, isDisabled, label =
   }
 
   return (
-    <div className={`flex w-full flex-col gap-3 ${className ?? ''}`}>
+    <div {...rest} className={`flex w-full flex-col gap-3 ${className ?? ''}`}>
       <Label>{label}</Label>
       <div
         onDragOver={(e) => {

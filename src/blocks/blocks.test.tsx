@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { ActivityFeed } from './activity-feed/component'
 import { ChartCard } from './chart-card/component'
-import { CommandPalette } from './command-palette/component'
+import { CommandPalette, norm } from './command-palette/component'
 import { DataTable, pageList } from './data-table/component'
 import { EmptyBlock } from './empty-block/component'
 import { DashboardBoard } from './dashboard-board/component'
@@ -48,6 +48,23 @@ describe('page frame blocks', () => {
     expect(within(list).getAllByRole('option')).toHaveLength(1)
     await user.click(within(list).getByRole('option', { name: /Mai/ }))
     expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 'mai' }))
+  })
+
+  it('CommandPalette: arrow keys and Enter work from the search field', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<CommandPalette items={[{ id: 'hosts', label: 'Hosts' }, { id: 'hcm', label: 'Host HCM' }, { id: 'logs', label: 'Logs' }]} onSelect={onSelect} />)
+    await user.click(screen.getByRole('button', { name: /Search/ }))
+    await user.type(screen.getByRole('searchbox'), 'host')
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 'hcm' }))
+  })
+
+  it('CommandPalette search folds đ and accents and keeps every script', () => {
+    expect(norm('Đà Nẵng')).toBe(norm('da nang'))
+    expect(norm('Mai Trần')).toBe('maitran')
+    expect(norm('東京 タワー')).toBe('東京タワー')
+    expect(norm('Москва')).toBe('москва')
   })
 
   it('NotificationMenu names the unread count; UserMenu is named by the person', () => {

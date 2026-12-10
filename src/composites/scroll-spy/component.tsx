@@ -1,4 +1,7 @@
+'use client'
+
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import type { DomProps } from '../_dom/dom'
 
 export interface ScrollSpyItem {
   /** Id of the section element on the page. */
@@ -8,7 +11,7 @@ export interface ScrollSpyItem {
   level?: 1 | 2
 }
 
-export interface ScrollSpyProps {
+export interface ScrollSpyProps extends DomProps {
   items: ScrollSpyItem[]
   'aria-label'?: string
   /** Pixels hidden under a sticky header; sections count as current below this line. */
@@ -23,7 +26,7 @@ const reduceMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion:
  * "On this page" navigation that follows the reader (AntD Anchor, Tabler docs nav): the section at the top
  * of the viewport is marked aria-current="location"; links scroll smoothly and move focus to the section.
  */
-export function ScrollSpy({ items, 'aria-label': ariaLabel = 'On this page', offset = 96, onActiveChange, className }: ScrollSpyProps) {
+export function ScrollSpy({ items, 'aria-label': ariaLabel = 'On this page', offset = 96, onActiveChange, className, ...rest }: ScrollSpyProps) {
   const [active, setActive] = useState(items[0]?.id)
   // After a click, the chosen link stays current until the smooth scroll settles
   // (otherwise a short last section near the page bottom would steal it).
@@ -73,7 +76,7 @@ export function ScrollSpy({ items, 'aria-label': ariaLabel = 'On this page', off
   }
 
   return (
-    <nav aria-label={ariaLabel} className={className}>
+    <nav {...rest} aria-label={ariaLabel} className={className}>
       <p className="mb-2 text-xs font-medium tracking-wide text-muted uppercase">{ariaLabel}</p>
       <ul className="flex flex-col border-s border-separator">
         {items.map((i) => {

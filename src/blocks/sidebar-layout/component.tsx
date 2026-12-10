@@ -1,9 +1,12 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Breadcrumbs } from '@heroui/react'
 import { AppShell } from '../../composites/app-shell/component'
 import { SideNav, type SideNavSection } from '../../composites/side-nav/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
-export interface SidebarLayoutProps {
+export interface SidebarLayoutProps extends DomProps {
   /** Logo at the top of the sidebar; gets the folded state so it can shrink to an icon. */
   brand: (state: { collapsed: boolean }) => ReactNode
   /** Navigation sections, as for SideNav. */
@@ -26,9 +29,9 @@ export interface SidebarLayoutProps {
 const WIDTH = { full: '', xl: 'max-w-xl', '7xl': 'max-w-7xl' }
 
 /** The frame of a signed-in app: folding sidebar with sections, header with breadcrumbs, search and menus (shadcn sidebar blocks, Tabler vertical layout). */
-export function SidebarLayout({ brand, sections, activeId, breadcrumbs, search, actions, footer, contentWidth = '7xl', children, className }: SidebarLayoutProps) {
+export function SidebarLayout({ brand, sections, activeId, breadcrumbs, search, actions, footer, contentWidth = '7xl', children, className, ...rest }: SidebarLayoutProps) {
   return (
-    <AppShell
+    <AppShell {...rest}
       className={className ?? 'min-h-screen'}
       brand={brand}
       sidebar={({ collapsed }) => <SideNav sections={sections} activeId={activeId} collapsed={collapsed} />}

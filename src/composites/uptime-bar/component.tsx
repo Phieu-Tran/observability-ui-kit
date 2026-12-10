@@ -1,6 +1,18 @@
-import { Tooltip } from '@heroui/react'
+'use client'
 
-export interface UptimeBarProps {
+import type { HTMLAttributes } from 'react'
+import { Tooltip } from '@heroui/react'
+import type { DomProps } from '../_dom/dom'
+
+/**
+ * A hover-only tooltip trigger: Tooltip.Trigger renders a focusable role="button"; inside a labelled image or a list
+ * option that nests one interactive element in another (axe nested-interactive), so drop the role and tab stop.
+ * The information is in the parent's accessible name already.
+ */
+const passive = (props: HTMLAttributes<HTMLDivElement>) => <div {...props} role={undefined} tabIndex={undefined} />
+
+
+export interface UptimeBarProps extends DomProps {
   /** Availability per period (oldest first), 0 to 1. */
   data: number[]
   /** Name used in the summary, e.g. a service name. */
@@ -23,13 +35,13 @@ export interface UptimeBarProps {
  * A row of availability bars (Atlassian / Tabler status page): one bar per day coloured by status,
  * a tooltip per bar, and one spoken summary for the whole row.
  */
-export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, height = 32, showLegend = true, startLabel, endLabel = 'Today', className }: UptimeBarProps) {
+export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, height = 32, showLegend = true, startLabel, endLabel = 'Today', className, ...rest }: UptimeBarProps) {
   const avg = data.length ? data.reduce((a, v) => a + v, 0) / data.length : 1
   const pct = (avg * 100).toFixed(2)
   const bad = data.filter((v) => v < warn).length
   const label = labelFor ?? ((i: number, v: number) => `${data.length - 1 - i === 0 ? 'Today' : `${data.length - 1 - i} days ago`}: ${(v * 100).toFixed(2)}% available`)
   return (
-    <div className={`flex flex-col gap-1 ${className ?? ''}`}>
+    <div {...rest} className={`flex flex-col gap-1 ${className ?? ''}`}>
       <div
         className="flex items-stretch gap-px sm:gap-[2px]"
         style={{ height }}
@@ -38,7 +50,8 @@ export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, hei
       >
         {data.map((v, i) => (
           <Tooltip key={i} delay={0} closeDelay={0}>
-            <span className={`min-w-px flex-1 rounded-[2px] ${v >= good ? 'bg-success' : v >= warn ? 'bg-warning' : 'bg-danger'}`} aria-hidden />
+            {/* The trigger must be Tooltip.Trigger (a bare span never opens it). Out of the tab order: the bar's label already says it all. */}
+            <Tooltip.Trigger render={passive} aria-hidden className={`min-w-px flex-1 rounded-[2px] ${v >= good ? 'bg-success' : v >= warn ? 'bg-warning' : 'bg-danger'}`} />
             <Tooltip.Content>
               <p className="text-xs">{label(i, v)}</p>
             </Tooltip.Content>

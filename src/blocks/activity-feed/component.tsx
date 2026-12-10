@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Button, Card } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface ActivityActor {
   name: string
@@ -23,7 +26,7 @@ export interface ActivityEntry {
   day?: string
 }
 
-export interface ActivityFeedProps {
+export interface ActivityFeedProps extends DomProps {
   items: ActivityEntry[]
   /** Wraps the feed in a card with this heading. */
   title?: ReactNode
@@ -60,7 +63,7 @@ function Entry({ e, last }: { e: ActivityEntry; last: boolean }) {
 }
 
 /** Who did what, when: avatars, verb and target, an optional quote, grouped by day (Tailwind Plus feeds, Tabler activity). */
-export function ActivityFeed({ items, title, action, onLoadMore, emptyText = 'No activity yet.', 'aria-label': ariaLabel = 'Activity', className }: ActivityFeedProps) {
+export function ActivityFeed({ items, title, action, onLoadMore, emptyText = 'No activity yet.', 'aria-label': ariaLabel = 'Activity', className, ...rest }: ActivityFeedProps) {
   // Keep the order given; start a new group whenever the day changes.
   const groups: { day?: string; items: ActivityEntry[] }[] = []
   for (const e of items) {
@@ -96,7 +99,7 @@ export function ActivityFeed({ items, title, action, onLoadMore, emptyText = 'No
       </section>
     )
   return (
-    <Card className={['w-full', className].filter(Boolean).join(' ')}>
+    <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       <Card.Header className="flex-row items-center justify-between gap-2">
         <Card.Title>{title}</Card.Title>
         {action}

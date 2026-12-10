@@ -1,7 +1,10 @@
+'use client'
+
 import { useId, useMemo, type ReactNode } from 'react'
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 /** Least squares line through the points, and how far the points sit from it. */
 export function fitLinear(values: number[]) {
@@ -36,7 +39,7 @@ export function forecast(values: number[], horizon: number, capacity?: number) {
   return { center, lower, upper, slope, reachesAt: reach === undefined || reach < 0 ? undefined : reach }
 }
 
-export interface ForecastChartProps {
+export interface ForecastChartProps extends DomProps {
   title?: ReactNode
   description?: ReactNode
   /** Labels of the measured points. */
@@ -59,7 +62,7 @@ export interface ForecastChartProps {
  * A measured series and its forecast (Checkmk forecast graphs): solid history, a dashed trend with a band that
  * widens with distance, a "now" divider, the capacity line and the point where the trend meets it.
  */
-export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel = 'capacity', formatValue = defaultFormat, height = 220, actions, verdict }: ForecastChartProps) {
+export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel = 'capacity', formatValue = defaultFormat, height = 220, actions, verdict, ...rest }: ForecastChartProps) {
   const motion = useChartMotion()
   const gid = useId().replace(/:/g, '')
   const f = useMemo(() => forecast(values, futureLabels.length, capacity), [values, futureLabels.length, capacity])
@@ -71,7 +74,7 @@ export function ForecastChart({ title, description, labels, values, futureLabels
   const hitLabel = f.reachesAt !== undefined ? futureLabels[f.reachesAt] : undefined
   const said = verdict?.(hitLabel, f.reachesAt) ?? (hitLabel ? `Reaches ${capacityLabel} around ${hitLabel}` : `Does not reach ${capacityLabel} before ${futureLabels.at(-1)}`)
   return (
-    <ChartFrame
+    <ChartFrame {...rest}
       title={title}
       description={description}
       actions={actions}

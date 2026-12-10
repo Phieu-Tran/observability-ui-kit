@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useState, type ReactNode } from 'react'
 import { Badge, Button, Tooltip } from '@heroui/react'
 import { ArrowUp } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 const position = tv({
   base: 'z-40 flex gap-3',
@@ -19,7 +22,7 @@ const position = tv({
   defaultVariants: { placement: 'bottom-right', strategy: 'fixed', direction: 'column' },
 })
 
-export interface FloatButtonProps {
+export interface FloatButtonProps extends DomProps {
   icon: ReactNode
   /** Accessible name, also shown as tooltip. */
   label: string
@@ -30,9 +33,9 @@ export interface FloatButtonProps {
 }
 
 /** Round icon action that floats above the page (AntD FloatButton). */
-export function FloatButton({ icon, label, onPress, variant = 'primary', badge }: FloatButtonProps) {
+export function FloatButton({ icon, label, onPress, variant = 'primary', badge, ...rest }: FloatButtonProps) {
   const button = (
-    <Button isIconOnly aria-label={label} variant={variant} className="size-12 rounded-full shadow-lg" onPress={onPress}>
+    <Button {...rest} isIconOnly aria-label={label} variant={variant} className="size-12 rounded-full shadow-lg" onPress={onPress}>
       {icon}
     </Button>
   )
@@ -66,7 +69,7 @@ export function FloatButtonGroup({ children, placement, strategy, direction }: F
   return <div className={position({ placement, strategy, direction })}>{children}</div>
 }
 
-export interface BackTopProps {
+export interface BackTopProps extends DomProps {
   /** Show after the page (or `target`) scrolled this many pixels. */
   threshold?: number
   /** Scroll container; defaults to the window. */
@@ -75,7 +78,7 @@ export interface BackTopProps {
 }
 
 /** Scroll-to-top button that appears after scrolling (AntD FloatButton.BackTop). */
-export function BackTop({ threshold = 300, target, label = 'Back to top' }: BackTopProps) {
+export function BackTop({ threshold = 300, target, label = 'Back to top', ...rest }: BackTopProps) {
   const [visible, setVisible] = useState(false)
   useEffect(() => {
     const el = target?.() ?? null
@@ -87,7 +90,7 @@ export function BackTop({ threshold = 300, target, label = 'Back to top' }: Back
   }, [threshold, target])
   if (!visible) return null
   return (
-    <FloatButton
+    <FloatButton {...rest}
       icon={<ArrowUp />}
       label={label}
       variant="secondary"

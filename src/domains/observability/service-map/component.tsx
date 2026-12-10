@@ -1,5 +1,8 @@
+'use client'
+
 import { useMemo, useState, type ReactNode } from 'react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export type MapStatus = 'ok' | 'warning' | 'critical' | 'unknown'
 
@@ -23,7 +26,7 @@ export interface MapEdge {
   status?: MapStatus
 }
 
-export interface ServiceMapProps {
+export interface ServiceMapProps extends DomProps {
   nodes: MapNode[]
   edges: MapEdge[]
   'aria-label': string
@@ -77,7 +80,7 @@ function layers(nodes: MapNode[], edges: MapEdge[]) {
  * status bar on every node, failing calls in colour, groups boxed, unmonitored dependencies dashed, quiet healthy nodes
  * folded into "+N". Nodes are buttons whose names say what they call, so the map also works without seeing the lines.
  */
-export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6 }: ServiceMapProps) {
+export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6, ...rest }: ServiceMapProps) {
   const [expanded, setExpanded] = useState<Set<number>>(new Set())
   const cols = useMemo(() => layers(nodes, edges), [nodes, edges])
 
@@ -107,7 +110,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
   const calls = (id: string) => edges.filter((e) => e.from === id).map((e) => byId.get(e.to)?.label ?? e.to)
 
   return (
-    <div className="w-full overflow-x-auto" role="group" aria-label={ariaLabel}>
+    <div {...rest} className="w-full overflow-x-auto" role="group" aria-label={ariaLabel}>
       <div className="relative" style={{ width, height: height + 8 }}>
         {boxes.map((b) => (
           <div key={b.key} className="absolute rounded-2xl border border-dashed border-separator" style={{ left: b.x, top: b.y, width: NODE_W + 12, height: b.h }} aria-hidden>

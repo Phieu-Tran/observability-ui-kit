@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Lock } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface MockupBrowserProps {
+export interface MockupBrowserProps extends DomProps {
   children: ReactNode
   /** Shown in the address bar. */
   url?: string
@@ -9,9 +12,9 @@ export interface MockupBrowserProps {
 }
 
 /** A browser window frame for screenshots and live previews on landing and docs pages (Tabler / daisyUI mockup). */
-export function MockupBrowser({ children, url = 'acme.io', className }: MockupBrowserProps) {
+export function MockupBrowser({ children, url = 'acme.io', className, ...rest }: MockupBrowserProps) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-separator bg-surface shadow-surface ${className ?? ''}`}>
+    <div {...rest} className={`overflow-hidden rounded-2xl border border-separator bg-surface shadow-surface ${className ?? ''}`}>
       <div className="flex items-center gap-3 border-b border-separator bg-surface-secondary px-3 py-2" aria-hidden>
         <span className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-danger/70" />

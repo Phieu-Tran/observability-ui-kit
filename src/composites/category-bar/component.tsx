@@ -1,6 +1,9 @@
+'use client'
+
 import { tv } from 'tailwind-variants'
 import { seriesColor } from '../_chart/core'
 import { ChartLegend } from '../chart-legend/component'
+import type { DomProps } from '../_dom/dom'
 
 export type CategoryTone = 'success' | 'warning' | 'danger' | 'accent' | 'neutral'
 
@@ -14,7 +17,7 @@ export interface CategorySegment {
   slot?: number
 }
 
-export interface CategoryBarProps {
+export interface CategoryBarProps extends DomProps {
   segments: CategorySegment[]
   /** Names the whole bar; the accessible text adds each part and its share. */
   'aria-label': string
@@ -49,14 +52,14 @@ export const segmentColor = (s: CategorySegment, i: number) => (s.tone ? TONE[s.
  * Parts of one total as a single stacked bar with a legend (Tremor CategoryBar, Tabler progress stacked):
  * pod phases, traffic by team, disk by type. Reads as one sentence for screen readers.
  */
-export function CategoryBar({ segments, 'aria-label': ariaLabel, show = 'percent', formatValue = (v) => new Intl.NumberFormat('en-US').format(v), legend = 'horizontal', size, className }: CategoryBarProps) {
+export function CategoryBar({ segments, 'aria-label': ariaLabel, show = 'percent', formatValue = (v) => new Intl.NumberFormat('en-US').format(v), legend = 'horizontal', size, className, ...rest }: CategoryBarProps) {
   const total = segments.reduce((a, s) => a + Math.max(0, s.value), 0)
   const pct = (v: number) => (total ? Math.round((v / total) * 100) : 0)
   const after = (s: CategorySegment) =>
     show === 'none' ? undefined : show === 'value' ? formatValue(s.value) : show === 'percent' ? `${pct(s.value)}%` : `${formatValue(s.value)} · ${pct(s.value)}%`
   const sentence = `${ariaLabel}: ${segments.map((s) => `${s.label} ${formatValue(s.value)} (${pct(s.value)}%)`).join(', ')}`
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       <div role="img" aria-label={sentence} className={bar({ size })}>
         {segments.map((s, i) =>
           s.value > 0 ? <span key={s.id} className="h-full first:rounded-s-full last:rounded-e-full" style={{ width: `${(s.value / total) * 100}%`, background: segmentColor(s, i) }} /> : null,

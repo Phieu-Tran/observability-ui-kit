@@ -1,10 +1,13 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Card, Link } from '@heroui/react'
 import { Sparkline } from '../../../composites/sparkline/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import { Trending } from '../../../composites/trending/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
-export interface MetricCardProps {
+export interface MetricCardProps extends DomProps {
   label: string
   value: number
   unit?: string
@@ -42,11 +45,11 @@ const DOT: Record<Level, { status: 'success' | 'warning' | 'error'; label: strin
  * A KPI card for a metric (Datadog query value / Grafana stat): value with unit, change vs last period,
  * status from warning and critical thresholds, and a sparkline of the recent trend.
  */
-export function MetricCard({ label, value, unit, precision = 1, data, trend, invert, thresholds, slot = 0, href, footer }: MetricCardProps) {
+export function MetricCard({ label, value, unit, precision = 1, data, trend, invert, thresholds, slot = 0, href, footer, ...rest }: MetricCardProps) {
   const level = levelOf(value, thresholds, invert)
   const shown = new Intl.NumberFormat('en-US', { maximumFractionDigits: precision, minimumFractionDigits: precision }).format(value)
   return (
-    <Card className={level === 'critical' ? 'ring-1 ring-danger/50' : level === 'warning' ? 'ring-1 ring-warning/50' : undefined}>
+    <Card {...rest} className={level === 'critical' ? 'ring-1 ring-danger/50' : level === 'warning' ? 'ring-1 ring-warning/50' : undefined}>
       <Card.Content className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted">{label}</span>

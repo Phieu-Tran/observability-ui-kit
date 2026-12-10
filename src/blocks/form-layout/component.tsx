@@ -1,7 +1,10 @@
+'use client'
+
 import { Children, Fragment, type FormEvent, type ReactNode } from 'react'
 import { Alert, Button, Card, Form, Separator, Spinner } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
-export interface FormSectionProps {
+export interface FormSectionProps extends DomProps {
   title: string
   description?: ReactNode
   /** Fields per row from small screens up. */
@@ -10,9 +13,9 @@ export interface FormSectionProps {
 }
 
 /** A titled group of fields inside a FormLayout. */
-export function FormSection({ title, description, columns = 1, children }: FormSectionProps) {
+export function FormSection({ title, description, columns = 1, children, ...rest }: FormSectionProps) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-4">
+    <fieldset {...rest} className="flex min-w-0 flex-col gap-4">
       <legend className="mb-1 flex flex-col gap-0.5">
         <span className="font-semibold">{title}</span>
         {description && <span className="text-sm text-muted">{description}</span>}
@@ -22,7 +25,7 @@ export function FormSection({ title, description, columns = 1, children }: FormS
   )
 }
 
-export interface FormLayoutProps {
+export interface FormLayoutProps extends DomProps {
   title?: ReactNode
   description?: ReactNode
   /** FormSections (separated by rules) or plain fields. */
@@ -48,7 +51,7 @@ export interface FormLayoutProps {
 }
 
 /** A form page or panel: title, sections of fields, a form-level error, and Cancel / Save at the end (Tailwind Plus form layouts, Tabler forms). */
-export function FormLayout({ title, description, children, onSubmit, submitLabel = 'Save', onCancel, cancelLabel = 'Cancel', isSubmitting, error, id, hideActions, note, card = true, className }: FormLayoutProps) {
+export function FormLayout({ title, description, children, onSubmit, submitLabel = 'Save', onCancel, cancelLabel = 'Cancel', isSubmitting, error, id, hideActions, note, card = true, className, ...rest }: FormLayoutProps) {
   const parts = Children.toArray(children)
   const body = (
     <Form
@@ -105,7 +108,7 @@ export function FormLayout({ title, description, children, onSubmit, submitLabel
       </div>
     )
   return (
-    <Card className={['w-full', className].filter(Boolean).join(' ')}>
+    <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       {(title || description) && (
         <Card.Header>
           {title && <Card.Title>{title}</Card.Title>}

@@ -1,7 +1,10 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Button, Card, Chip, Link, Tooltip } from '@heroui/react'
 import { BellSlash, Check } from '@gravity-ui/icons'
 import { StatusDot } from '../../../composites/status-dot/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export type AlertGroupSeverity = 'critical' | 'warning' | 'info'
 
@@ -18,7 +21,7 @@ export interface AlertGroupAlert {
   href?: string
 }
 
-export interface AlertGroupProps {
+export interface AlertGroupProps extends DomProps {
   /** Usually the alertname, or the value of the label the page groups by. */
   title: ReactNode
   severity?: AlertGroupSeverity
@@ -84,8 +87,11 @@ export function HourStrip({ counts, label }: { counts: number[]; label: string }
  * Alerts that share labels, as one card (karma): the shared labels sit in the footer, each alert shows only what
  * differs; one click acknowledges the whole group with a short silence. Silenced and inhibited alerts stay visible.
  */
-export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [], history, onAck, onSilence, maxShown = 5, now = Date.now(), className }: AlertGroupProps) {
+export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [], history, onAck, onSilence, maxShown = 5, now: nowProp, className, ...rest }: AlertGroupProps) {
   const [all, setAll] = useState(false)
+  // Read the clock once per mount, not on every render.
+  const [mountedAt] = useState(() => Date.now())
+  const now = nowProp ?? mountedAt
   // One alert has nothing to compare with: its labels stay on the row, no footer.
   const shared = alerts.length > 1 ? commonLabels(alerts) : {}
   const hidden = new Set([...hideLabels, ...Object.keys(shared)])
@@ -93,7 +99,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
   const shown = all ? alerts : alerts.slice(0, maxShown)
   const name = typeof title === 'string' ? title : 'Alert group'
   return (
-    <Card className={className}>
+    <Card {...rest} className={className}>
       <Card.Header className="flex flex-col gap-1.5">
         {/* The name keeps its width; on a narrow card the buttons move to the next line instead of eating it. */}
         <div className="flex flex-wrap items-center gap-2">

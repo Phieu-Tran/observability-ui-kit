@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Button, Popover, ToggleButton } from '@heroui/react'
 import { Check, CheckDouble, Clock, FaceSmile } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface Reaction {
   emoji: string
@@ -9,7 +12,7 @@ export interface Reaction {
   mine?: boolean
 }
 
-export interface ChatMessageProps {
+export interface ChatMessageProps extends DomProps {
   author: { name: string; initials: string }
   /** Sent by the current user: right-aligned, accent bubble. */
   mine?: boolean
@@ -39,10 +42,10 @@ const STATUS = {
  * One chat message (Tabler chat, Slack-style reactions): avatar, bubble, time, delivery ticks, emoji reactions
  * as toggle buttons, and a reaction picker. Consecutive messages from one author can be grouped.
  */
-export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'] }: ChatMessageProps) {
+export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'], ...rest }: ChatMessageProps) {
   const S = status ? STATUS[status] : null
   return (
-    <li className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
+    <li {...rest} className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
       {grouped ? (
         <span className="w-7 shrink-0" aria-hidden />
       ) : (

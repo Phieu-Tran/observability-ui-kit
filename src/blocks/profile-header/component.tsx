@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Avatar, Card } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
-export interface ProfileHeaderProps {
+export interface ProfileHeaderProps extends DomProps {
   name: string
   initials: string
   avatarSrc?: string
@@ -17,9 +20,9 @@ export interface ProfileHeaderProps {
 }
 
 /** The top of a profile or team page: cover band, large avatar, name as the page heading, meta line and actions (Tabler profile, Tailwind Plus profile headers). */
-export function ProfileHeader({ name, initials, avatarSrc, meta = [], actions, cover, children, className }: ProfileHeaderProps) {
+export function ProfileHeader({ name, initials, avatarSrc, meta = [], actions, cover, children, className, ...rest }: ProfileHeaderProps) {
   return (
-    <Card className={['w-full overflow-hidden p-0', className].filter(Boolean).join(' ')}>
+    <Card {...rest} className={['w-full overflow-hidden p-0', className].filter(Boolean).join(' ')}>
       <div className={cover ? 'h-32' : 'h-32 bg-gradient-to-r from-accent/70 via-accent/40 to-success/40'} style={cover ? { background: cover } : undefined} aria-hidden />
       <Card.Content className="-mt-10 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex items-end gap-4">

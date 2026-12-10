@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, useState, type ReactNode } from 'react'
 import { Button, Checkbox, Description, Label, ListBox, SearchField } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface TransferItem {
   key: string
@@ -9,7 +12,7 @@ export interface TransferItem {
   disabled?: boolean
 }
 
-export interface TransferProps {
+export interface TransferProps extends DomProps {
   dataSource: TransferItem[]
   /** Keys in the right-hand list. */
   targetKeys?: string[]
@@ -134,6 +137,7 @@ export function Transfer({
   listHeight = 240,
   renderItem,
   className,
+  ...rest
 }: TransferProps) {
   const [inner, setInner] = useState<string[]>(defaultTargetKeys)
   const target = targetKeys ?? inner
@@ -156,7 +160,7 @@ export function Transfer({
   }
 
   return (
-    <div className={`flex flex-col items-stretch gap-3 sm:flex-row sm:items-center ${className ?? ''}`}>
+    <div {...rest} className={`flex flex-col items-stretch gap-3 sm:flex-row sm:items-center ${className ?? ''}`}>
       <Pane name={names[0]} title={titles[0]} items={left} checked={leftChecked} onChecked={setLeftChecked} showSearch={showSearch} height={listHeight} renderItem={renderItem} />
       <div className="flex justify-center gap-2 sm:flex-col">
         <Button isIconOnly size="sm" variant="secondary" aria-label={`Move to ${names[1]}`} isDisabled={!leftChecked.size} onPress={() => move('right')}>

@@ -1,7 +1,10 @@
+'use client'
+
 import { useMemo } from 'react'
 import { Button } from '@heroui/react'
 import { Sparkline } from '../../../composites/sparkline/component'
 import type { LogEntry, LogLevel } from '../log-viewer/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface LogPattern {
   template: string
@@ -51,7 +54,7 @@ export function findPatterns(lines: LogEntry[], buckets = 12): LogPattern[] {
   return [...map.values()].sort((a, b) => b.count - a.count)
 }
 
-export interface LogPatternsProps {
+export interface LogPatternsProps extends DomProps {
   lines: LogEntry[]
   /** Filter the log view to one pattern. */
   onSelect?: (pattern: LogPattern) => void
@@ -66,12 +69,12 @@ const LEVEL_TEXT: Record<LogLevel, string> = { ERROR: 'text-danger', WARN: 'text
  * Log lines folded into patterns (Grafana Logs Drilldown, Coroot): the template with variables as <*>, how many lines,
  * the share of all lines, a trend over the range and the services that log it. Errors stand out by level, not by colour alone.
  */
-export function LogPatterns({ lines, onSelect, buckets = 12, max = 20, 'aria-label': ariaLabel = 'Log patterns' }: LogPatternsProps) {
+export function LogPatterns({ lines, onSelect, buckets = 12, max = 20, 'aria-label': ariaLabel = 'Log patterns', ...rest }: LogPatternsProps) {
   const patterns = useMemo(() => findPatterns(lines, buckets).slice(0, max), [lines, buckets, max])
   const total = lines.length || 1
-  if (!patterns.length) return <p className="py-8 text-center text-sm text-muted">No lines to group.</p>
+  if (!patterns.length) return <p {...rest} className="py-8 text-center text-sm text-muted">No lines to group.</p>
   return (
-    <ul className="flex flex-col divide-y divide-separator" aria-label={ariaLabel}>
+    <ul {...rest} className="flex flex-col divide-y divide-separator" aria-label={ariaLabel}>
       {patterns.map((p) => (
         <li key={p.template} className="grid grid-cols-[4.5rem_1fr] items-center gap-x-3 gap-y-1 py-2.5 sm:grid-cols-[4.5rem_1fr_8rem_auto]">
           <span className="flex flex-col">

@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Card, Chip } from '@heroui/react'
 import { ScrollSpy } from '../../composites/scroll-spy/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export type ReleaseKind = 'upcoming' | 'latest' | 'feature' | 'fix' | 'breaking'
 
@@ -13,7 +16,7 @@ export interface Release {
   notes: ReactNode[]
 }
 
-export interface ChangelogProps {
+export interface ChangelogProps extends DomProps {
   releases: Release[]
   /** An "On this page" rail listing versions on wide screens. */
   rail?: boolean
@@ -27,7 +30,7 @@ export interface ChangelogProps {
 const KIND_COLOR: Record<ReleaseKind, 'default' | 'success' | 'warning' | 'accent' | 'danger'> = { upcoming: 'default', latest: 'success', fix: 'warning', feature: 'accent', breaking: 'danger' }
 
 /** Product releases, newest first: version, date, a kind chip, a summary and notes, each with its own anchor and an optional rail (Tailwind Plus changelog, Tabler changelog). */
-export function Changelog({ releases, rail, idPrefix = 'v', extra = [], className }: ChangelogProps) {
+export function Changelog({ releases, rail, idPrefix = 'v', extra = [], className, ...rest }: ChangelogProps) {
   const anchor = (v: string) => `${idPrefix}${v.replace(/\./g, '-')}`
   const body = (
     <div className="flex min-w-0 flex-col gap-4">
@@ -65,7 +68,7 @@ export function Changelog({ releases, rail, idPrefix = 'v', extra = [], classNam
   )
   if (!rail) return <div className={['w-full', className].filter(Boolean).join(' ')}>{body}</div>
   return (
-    <div className={['grid w-full gap-6 xl:grid-cols-[1fr_14rem]', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['grid w-full gap-6 xl:grid-cols-[1fr_14rem]', className].filter(Boolean).join(' ')}>
       {body}
       <ScrollSpy items={[...releases.map((r) => ({ id: anchor(r.version), label: `v${r.version}` })), ...extra.map((x) => ({ id: x.id, label: x.label }))]} offset={88} className="top-20 hidden self-start xl:sticky xl:block" />
     </div>

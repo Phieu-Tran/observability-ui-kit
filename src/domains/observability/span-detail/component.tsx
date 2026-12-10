@@ -1,9 +1,12 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { DescriptionList } from '../../../composites/description-list/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import type { WaterfallSpan } from '../trace-waterfall/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
-export interface SpanDetailProps {
+export interface SpanDetailProps extends DomProps {
   span: WaterfallSpan
   /** Whole trace duration in ms, for the share bar. */
   traceDuration: number
@@ -20,10 +23,10 @@ export interface SpanDetailProps {
  * Everything about one span (Jaeger span details): timing and share of the trace, status, attributes as
  * key/value rows in monospace, and in-span events on a mini timeline.
  */
-export function SpanDetail({ span, traceDuration, attributes = {}, events = [], errorMessage, actions }: SpanDetailProps) {
+export function SpanDetail({ span, traceDuration, attributes = {}, events = [], errorMessage, actions, ...rest }: SpanDetailProps) {
   const share = traceDuration ? (span.duration / traceDuration) * 100 : 0
   return (
-    <section aria-label={`Span ${span.name}`} className="flex flex-col gap-4">
+    <section {...rest} aria-label={`Span ${span.name}`} className="flex flex-col gap-4">
       <header className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col">
           <h3 className="truncate font-semibold">{span.name}</h3>

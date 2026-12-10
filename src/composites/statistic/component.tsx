@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Skeleton } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import { Trending } from '../trending/component'
+import type { DomProps } from '../_dom/dom'
 
 const stat = tv({
   slots: {
@@ -41,7 +44,7 @@ function useCountUp(target: number, enabled: boolean, duration = 800) {
   return n
 }
 
-export interface StatisticProps {
+export interface StatisticProps extends DomProps {
   label: ReactNode
   value: number | string
   prefix?: ReactNode
@@ -64,7 +67,7 @@ export interface StatisticProps {
 }
 
 /** Labelled number with prefix/suffix, formatting, count-up and trend (AntD Statistic). */
-export function Statistic({ label, value, prefix, suffix, precision, format, locale, trend, invertTrend, caption, countUp, loading, size, className }: StatisticProps) {
+export function Statistic({ label, value, prefix, suffix, precision, format, locale, trend, invertTrend, caption, countUp, loading, size, className, ...rest }: StatisticProps) {
   const s = stat({ size })
   const numeric = typeof value === 'number'
   const animated = useCountUp(numeric ? value : 0, Boolean(countUp && numeric))
@@ -72,7 +75,7 @@ export function Statistic({ label, value, prefix, suffix, precision, format, loc
     ? new Intl.NumberFormat(locale, { minimumFractionDigits: precision, maximumFractionDigits: precision ?? 2, ...format }).format(countUp ? animated : value)
     : value
   return (
-    <div className={s.root({ className })}>
+    <div {...rest} className={s.root({ className })}>
       <span className={s.label()}>{label}</span>
       {loading ? (
         <Skeleton className="h-9 w-32 rounded-lg" />

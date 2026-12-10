@@ -19,7 +19,8 @@ const UPSTREAM: Record<string, RegExp[]> = {
 
 /** Opens a showcase page in light and dark, records console errors, failed demos, axe; writes the Quality entry. */
 export async function checkPage(page: Page, { url, key, examples, upstreamKey }: { url: string; key: string; examples?: number; upstreamKey?: string }) {
-  const result: Record<string, unknown> = { checkedAt: new Date().toISOString() }
+  // No timestamps or random ids in the result: quality.json is tracked, and a re-run with the same outcome must not change it.
+  const result: Record<string, unknown> = {}
   for (const scheme of ['light', 'dark'] as const) {
     const errors: string[] = []
     const upstream: string[] = []
@@ -48,14 +49,24 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
     await page.screenshot({ path: `e2e/.screenshots/${key.replace(/[:/?]/g, '_')}-${scheme}.png`, fullPage: false })
     result[scheme] = { ok: errors.length === 0, errors, upstream: [...new Set(upstream)], network: network.length }
 
-    if (scheme === 'light') {
+    {
+      // axe in both schemes: dark mode has its own tokens and can break where light does not.
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
       const serious = axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
       // color-contrast comes from the HeroUI default theme tokens (muted 4.43:1 on background),
       // which the kit must keep unchanged; it is reported separately.
       const contrast = serious.find((v) => v.id === 'color-contrast')
       const other = serious.filter((v) => v.id !== 'color-contrast')
-      result.axe = { violations: other.length, ids: other.map((v) => `${v.id} (${v.nodes.length})`), themeContrastNodes: contrast?.nodes.length ?? 0, details: other.flatMap((v) => v.nodes.slice(0, 3).map((n) => `${v.id}: ${n.target.join(' ')}`)) }
+      const stable = (t: string) => t.replace(/react-aria\d+-_r_\w+?_/g, 'react-aria-id').replace(/_r_\w+?_/g, 'r-id')
+      const prev = result.axe as { violations: number; ids: string[]; themeContrastNodes: number; details: string[] } | undefined
+      const ids = other.map((v) => `${v.id} (${v.nodes.length})${scheme === 'dark' ? ' [dark]' : ''}`)
+      const details = other.flatMap((v) => v.nodes.slice(0, 3).map((n) => stable(`${v.id}: ${n.target.join(' ')}`)))
+      result.axe = {
+        violations: (prev?.violations ?? 0) + other.length,
+        ids: [...(prev?.ids ?? []), ...ids],
+        themeContrastNodes: (prev?.themeContrastNodes ?? 0) + (contrast?.nodes.length ?? 0),
+        details: [...(prev?.details ?? []), ...details],
+      }
     }
   }
   // '?' is not allowed in Windows file names; collect-quality turns %3F back into '?'.

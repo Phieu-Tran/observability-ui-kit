@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, type ReactNode } from 'react'
 import { Tree, type TreeNode } from '../../../composites/tree/component'
 import { HEALTH_LABEL, worstHealth, type HealthStatus } from '../honeycomb/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface HostNavNode {
   id: string
@@ -11,7 +14,7 @@ export interface HostNavNode {
   children?: HostNavNode[]
 }
 
-export interface HostNavigatorProps {
+export interface HostNavigatorProps extends DomProps {
   items: HostNavNode[]
   'aria-label': string
   selectedId?: string | null
@@ -42,7 +45,7 @@ const isProblem = (s: HealthStatus) => s === 'critical' || s === 'warning' || s 
  * Sites, groups and hosts as a tree with a status dot on every row (Zabbix Host navigator): a group shows the worst status
  * below it and how many hosts have problems, so a collapsed tree still says where to look.
  */
-export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSelect, problemsOnly, defaultExpandedKeys, okTone = 'accent', className }: HostNavigatorProps) {
+export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSelect, problemsOnly, defaultExpandedKeys, okTone = 'accent', className, ...rest }: HostNavigatorProps) {
   const tree = useMemo(() => {
     const build = (n: HostNavNode): TreeNode | null => {
       const hosts = leaves(n)
@@ -73,7 +76,7 @@ export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSe
   }, [items, problemsOnly, okTone])
 
   return (
-    <Tree
+    <Tree {...rest}
       aria-label={ariaLabel}
       items={tree}
       selectionMode="single"

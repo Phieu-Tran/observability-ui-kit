@@ -1,5 +1,8 @@
+'use client'
+
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Drawer, Tabs } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface EntityTab {
   id: string
@@ -9,7 +12,7 @@ export interface EntityTab {
   content: ReactNode
 }
 
-export interface EntityDrawerProps {
+export interface EntityDrawerProps extends DomProps {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
   /** The kind of thing, above the title: Pod, Host, Service, Span, Alert. */
@@ -73,6 +76,7 @@ export function EntityDrawer({
   minWidth = 380,
   resizable = true,
   onWidthChange,
+  ...rest
 }: EntityDrawerProps) {
   const smUp = useSmUp()
   const [width, setWidth] = useState(defaultWidth)
@@ -106,7 +110,7 @@ export function EntityDrawer({
     <Drawer>
       <Drawer.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
         <Drawer.Content placement="right">
-          <Drawer.Dialog className="relative w-full max-w-full sm:max-w-[92vw]" style={smUp ? { width } : undefined}>
+          <Drawer.Dialog {...rest} className="relative w-full max-w-full sm:max-w-[92vw]" style={{ ...rest.style, ...(smUp ? { width } : {}) }}>
             {resizable && smUp && (
               <div
                 role="separator"

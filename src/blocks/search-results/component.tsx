@@ -1,5 +1,8 @@
+'use client'
+
 import { Fragment, type ReactNode } from 'react'
 import { Chip, Link, Skeleton, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface SearchResult {
   id: string
@@ -12,7 +15,7 @@ export interface SearchResult {
   meta?: ReactNode
 }
 
-export interface SearchResultsProps {
+export interface SearchResultsProps extends DomProps {
   query: string
   results: SearchResult[]
   /** Filters by kind, shown with counts; "all" is added first. */
@@ -44,11 +47,11 @@ export function highlight(text: string, query: string): ReactNode {
 }
 
 /** A search results page: count for the query, filters by kind with counts, results with the matching words marked, loading and empty states (Tailwind Plus search results, Algolia-style). */
-export function SearchResults({ query, results, types, activeType = 'all', onTypeChange, isLoading, emptyText = 'Try fewer words, or check the spelling.', className }: SearchResultsProps) {
+export function SearchResults({ query, results, types, activeType = 'all', onTypeChange, isLoading, emptyText = 'Try fewer words, or check the spelling.', className, ...rest }: SearchResultsProps) {
   const shown = activeType === 'all' ? results : results.filter((r) => r.type === activeType)
   const label = (id: string) => types?.find((t) => t.id === id)?.label ?? id
   return (
-    <div className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
       <p className="text-sm text-muted" aria-live="polite">
         {isLoading ? 'Searching…' : `${shown.length} result${shown.length === 1 ? '' : 's'} for “${query}”`}
       </p>

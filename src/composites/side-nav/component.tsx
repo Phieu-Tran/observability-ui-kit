@@ -1,7 +1,10 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Button, Chip, Disclosure, Link, Tooltip } from '@heroui/react'
 import { ChevronDown } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export interface SideNavItem {
   id: string
@@ -18,7 +21,7 @@ export interface SideNavSection {
   items: SideNavItem[]
 }
 
-export interface SideNavProps {
+export interface SideNavProps extends DomProps {
   sections: SideNavSection[]
   /** id of the current item; its parents open automatically. */
   activeId?: string
@@ -101,9 +104,9 @@ function NavRow({ item, depth, activeId, collapsed, onNavigate }: { item: SideNa
 }
 
 /** Multi-level sidebar menu (AntD Menu inline mode, Tabler vertical / folded navbar). */
-export function SideNav({ sections, activeId, collapsed, onNavigate, 'aria-label': ariaLabel = 'Main' }: SideNavProps) {
+export function SideNav({ sections, activeId, collapsed, onNavigate, 'aria-label': ariaLabel = 'Main', ...rest }: SideNavProps) {
   return (
-    <nav aria-label={ariaLabel} className="flex flex-col gap-4">
+    <nav {...rest} aria-label={ariaLabel} className="flex flex-col gap-4">
       {sections.map((s, i) => (
         <div key={s.title ?? i} className="flex flex-col gap-0.5">
           {s.title && !collapsed && <span className="px-2 pb-1 text-xs font-semibold tracking-wide text-muted uppercase">{s.title}</span>}

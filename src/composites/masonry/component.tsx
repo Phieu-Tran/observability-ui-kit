@@ -1,8 +1,11 @@
+'use client'
+
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { mergeRefs, type DomProps } from '../_dom/dom'
 
 type Cols = number | { base?: number; sm?: number; md?: number; lg?: number; xl?: number }
 
-export interface MasonryProps<T> {
+export interface MasonryProps<T> extends DomProps {
   items: T[]
   getKey: (item: T) => string
   render: (item: T, index: number) => ReactNode
@@ -31,7 +34,7 @@ function columnCount(cols: Cols, width: number) {
  * Pinterest-style layout (AntD Masonry): each item goes to the shortest column, so heights pack
  * tightly, while the DOM, tab order and screen-reader order stay in item order.
  */
-export function Masonry<T>({ items, getKey, render, columns = { base: 1, sm: 2, lg: 3 }, gap = 16, className, 'aria-label': ariaLabel }: MasonryProps<T>) {
+export function Masonry<T>({ items, getKey, render, columns = { base: 1, sm: 2, lg: 3 }, gap = 16, className, 'aria-label': ariaLabel, ...rest }: MasonryProps<T>) {
   const box = useRef<HTMLDivElement>(null)
   const nodes = useRef(new Map<string, HTMLElement>())
   const [width, setWidth] = useState(0)
@@ -73,7 +76,7 @@ export function Masonry<T>({ items, getKey, render, columns = { base: 1, sm: 2, 
   const ready = width > 0 && items.every((it) => heights[getKey(it)] !== undefined)
 
   return (
-    <div ref={box} role={ariaLabel ? 'list' : undefined} aria-label={ariaLabel} className={`relative ${className ?? ''}`} style={{ height: ready ? height : undefined }}>
+    <div {...rest} ref={mergeRefs(box, rest.ref)} role={ariaLabel ? 'list' : undefined} aria-label={ariaLabel} className={`relative ${className ?? ''}`} style={{ ...rest.style, height: ready ? height : undefined }}>
       {items.map((it, i) => {
         const k = getKey(it)
         return (

@@ -1,6 +1,9 @@
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+'use client'
 
-export interface SplitterProps {
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { mergeRefs, type DomProps } from '../_dom/dom'
+
+export interface SplitterProps extends DomProps {
   /** Exactly two panes. */
   children: [ReactNode, ReactNode]
   /** horizontal: side by side, the handle moves left/right · vertical: stacked. */
@@ -36,6 +39,7 @@ export function Splitter({
   collapsible,
   'aria-label': ariaLabel = 'Resize panes',
   className,
+  ...rest
 }: SplitterProps) {
   const [inner, setInner] = useState(defaultSize)
   const value = size ?? inner
@@ -84,7 +88,7 @@ export function Splitter({
   }
 
   return (
-    <div ref={box} className={`flex min-h-0 min-w-0 ${horizontal ? 'flex-row' : 'flex-col'} ${dragging ? (horizontal ? 'cursor-col-resize select-none' : 'cursor-row-resize select-none') : ''} ${className ?? ''}`}>
+    <div {...rest} ref={mergeRefs(box, rest.ref)} className={`flex min-h-0 min-w-0 ${horizontal ? 'flex-row' : 'flex-col'} ${dragging ? (horizontal ? 'cursor-col-resize select-none' : 'cursor-row-resize select-none') : ''} ${className ?? ''}`}>
       <div id={`${id}-a`} className="min-h-0 min-w-0 overflow-auto" style={{ flexBasis: `${value}%`, flexGrow: 0, flexShrink: 0 }}>
         {children[0]}
       </div>

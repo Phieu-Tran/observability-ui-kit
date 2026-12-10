@@ -1,7 +1,10 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { CloseButton } from '@heroui/react'
 import { CircleCheckFill, CircleInfoFill, Megaphone, TriangleExclamationFill } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 const banner = tv({
   slots: {
@@ -24,7 +27,7 @@ const banner = tv({
 
 const ICONS = { accent: Megaphone, neutral: CircleInfoFill, success: CircleCheckFill, warning: TriangleExclamationFill, danger: TriangleExclamationFill }
 
-export interface BannerProps {
+export interface BannerProps extends DomProps {
   tone?: 'accent' | 'neutral' | 'success' | 'warning' | 'danger'
   title?: ReactNode
   children?: ReactNode
@@ -39,13 +42,13 @@ export interface BannerProps {
 }
 
 /** Full-width announcement bar (Tabler banner, cookie / trial / maintenance notices). */
-export function Banner({ tone = 'accent', title, children, action, dismissible, onDismiss, icon, rounded, className }: BannerProps) {
+export function Banner({ tone = 'accent', title, children, action, dismissible, onDismiss, icon, rounded, className, ...rest }: BannerProps) {
   const [open, setOpen] = useState(true)
   if (!open) return null
   const s = banner({ tone, rounded })
   const Icon = ICONS[tone]
   return (
-    <div role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'} className={s.root({ className })}>
+    <div {...rest} role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'} className={s.root({ className })}>
       {icon !== false && <span className="flex" aria-hidden>{icon ?? <Icon className={s.icon()} />}</span>}
       <div className={s.body()}>
         {title && <strong className="font-semibold">{title}</strong>}

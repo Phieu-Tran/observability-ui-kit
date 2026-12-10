@@ -1,6 +1,9 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { EmptyState, Separator, Skeleton } from '@heroui/react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export interface ListItemData {
   id: string
@@ -14,7 +17,7 @@ export interface ListItemData {
   actions?: ReactNode
 }
 
-export interface ListProps {
+export interface ListProps extends DomProps {
   items: ListItemData[]
   header?: ReactNode
   footer?: ReactNode
@@ -45,10 +48,10 @@ const list = tv({
 })
 
 /** Generic list of rows with avatar, text, meta and actions (AntD List, Tabler list group). */
-export function List({ items, header, footer, bordered, size, loading, loadingRows = 3, emptyContent = 'No items', 'aria-label': ariaLabel, className }: ListProps) {
+export function List({ items, header, footer, bordered, size, loading, loadingRows = 3, emptyContent = 'No items', 'aria-label': ariaLabel, className, ...rest }: ListProps) {
   const s = list({ bordered, size })
   return (
-    <section className={s.root({ className })} aria-label={ariaLabel} aria-busy={loading || undefined}>
+    <section {...rest} className={s.root({ className })} aria-label={ariaLabel} aria-busy={loading || undefined}>
       {header && (
         <>
           <div className={s.head()}>{header}</div>

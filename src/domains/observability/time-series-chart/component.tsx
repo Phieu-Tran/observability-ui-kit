@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Button } from '@heroui/react'
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -5,6 +7,7 @@ import { ArrowRotateLeft, ArrowUpFromLine, Gear, Sparkles, TriangleExclamation }
 import { ChartLegend } from '../../../composites/chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface TimeSeries {
   id: string
@@ -13,7 +16,7 @@ export interface TimeSeries {
   slot?: number
 }
 
-export interface TimeSeriesChartProps {
+export interface TimeSeriesChartProps extends DomProps {
   series: TimeSeries[]
   /** One label per point (time). */
   labels: string[]
@@ -67,7 +70,7 @@ const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <Tr
  * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
  * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
  */
-export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls, ...rest }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [zoom, setZoom] = useState<[number, number] | null>(null)
@@ -98,7 +101,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
   }
 
   return (
-    <ChartFrame
+    <ChartFrame {...rest}
       title={title}
       description={description}
       table={{ columns: ['Time', ...series.map((s) => s.name)], rows: labels.slice(lo, hi + 1).map((l, i) => [l, ...series.map((s) => fmt(s.data[lo + i]))]) }}

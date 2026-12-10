@@ -9,5 +9,8 @@ export default function collect() {
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     merged[f.replace(/\.json$/, '').replace('__', ':').replace(/~/g, '/').replace(/%3F/g, '?')] = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
   }
-  writeFileSync(target, JSON.stringify(merged, null, 1) + '\n')
+  // Sorted keys, no run timestamps: the file only changes when a result does.
+  for (const v of Object.values(merged) as Record<string, unknown>[]) delete v.checkedAt
+  const sorted = Object.fromEntries(Object.keys(merged).sort().map((k) => [k, merged[k]]))
+  writeFileSync(target, JSON.stringify(sorted, null, 1) + '\n')
 }

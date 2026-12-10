@@ -25,8 +25,8 @@ Global search for an app header: a trigger with the Ctrl/⌘+K hint opens a dial
 - **Don't use when:** Filtering one list on a page; use SearchField or FilterBar.
 - **Replaces:** shadcn Command / command menu, Tabler search, Tailwind Plus command palettes
 - **Built from:** Modal, SearchField, ListBox, Kbd, Button
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### Footer
 
@@ -38,8 +38,8 @@ Site footer: brand and a short blurb, link columns, and a bottom line for copyri
 - **Don't use when:** Inside an app frame; SidebarLayout has its own small footer.
 - **Replaces:** Tailwind Plus footers, Tabler footer
 - **Built from:** Link
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### Navbar
 
@@ -51,8 +51,8 @@ Top bar for public pages: brand, primary links with the current page marked, and
 - **Instead / related:** SidebarLayout for signed-in apps with many destinations.
 - **Replaces:** Tailwind Plus navbars, Tabler navbar, AntD Layout.Header
 - **Built from:** Link, Button
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### PageHeader
 
@@ -64,8 +64,8 @@ The top of every page: optional breadcrumbs, a pretitle, the h1, a description a
 - **Don't use when:** Section titles inside a page; use a Card header.
 - **Replaces:** Tabler page header, Tailwind Plus page headings, AntD PageHeader
 - **Built from:** Breadcrumbs, Button
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 22 more pages
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 22 more pages
 
 ### SidebarLayout
 
@@ -77,8 +77,8 @@ The whole frame of a signed-in app in one block: folding sidebar with nav sectio
 - **Instead / related:** Navbar + Footer for public pages; AppShell directly when you need a different header.
 - **Replaces:** shadcn sidebar blocks, Tabler vertical layout, Tailwind Plus sidebar application shells
 - **Built from:** AppShell, SideNav, Breadcrumbs
-- **Needs:** kit `composites/app-shell`, kit `composites/side-nav`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Needs:** kit `composites/app-shell`, kit `composites/side-nav`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### UserMenu / NotificationMenu
 
@@ -90,8 +90,8 @@ The two menus at the end of an app header: the account menu (avatar, name, role;
 - **Don't use when:** Notifications that need actions per item (approve, reply); build an inbox page.
 - **Replaces:** Tabler user and notification dropdowns, Tailwind Plus profile dropdowns
 - **Built from:** Dropdown, Avatar, Badge, Button
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/Blank.tsx` (/blank), `src/app/pages/CalendarPage.tsx` (/calendar), `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/Chat.tsx` (/chat), `src/app/pages/Dashboard.tsx` (/), and 23 more pages
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ## Data
 
@@ -105,8 +105,8 @@ Who did what to what, and when: avatar with an event icon, the actor, verb and t
 - **Instead / related:** Timeline for dated milestones; IncidentTimeline for incidents.
 - **Replaces:** Tailwind Plus feeds, Tabler activity, GitHub-style activity log
 - **Built from:** Avatar, Card, Button
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Profile.tsx`
 
 ### ChartCard
 
@@ -119,7 +119,7 @@ The frame around one chart on a dashboard: title and description, a metric switc
 - **Replaces:** Tabler chart cards, HeroUI Pro chart cards, Tailwind Plus card headings
 - **Built from:** Card, ToggleButtonGroup
 - **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance)
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Finance.tsx`
 
 ### DashboardBoard
 
@@ -131,8 +131,8 @@ A dashboard as tabs of collapsible rows of panels: an outline to jump to any pan
 - **Don't use when:** A single overview page with a fixed layout (compose StatsRow and ChartCard directly) or editing layouts by drag and drop (not supported).
 - **Replaces:** Grafana 12 dynamic dashboards (tabs, rows, outline), PRTG / NOC wall rotation, Checkmk dashlets
 - **Built from:** Tabs, Disclosure, Card, Switch, Tree
-- **Needs:** `@gravity-ui/icons`, kit `composites/tree`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx` (/dashboards/production)
+- **Needs:** `@gravity-ui/icons`, kit `composites/tree`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`
 
 ### DataTable
 
@@ -144,8 +144,8 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Instead / related:** List or ActivityFeed for a few rows without columns; LogViewer for streaming lines.
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Issues.tsx` (/observability/issues, /observability/issues/:id), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Services.tsx` (/observability/services), `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
 
 ### EmptyBlock
 
@@ -157,8 +157,8 @@ What a section shows before it has data: an icon, what will appear here, and the
 - **Instead / related:** Result for whole-page outcomes (404, success, no access).
 - **Replaces:** Tailwind Plus empty states, Tabler empty, AntD Empty
 - **Built from:** Card, Shape, Button
-- **Needs:** kit `composites/shape`
-- **Used in the app:** `src/app/pages/Blank.tsx` (/blank), `src/app/pages/Users.tsx` (/users), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Needs:** kit `composites/shape`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Blank.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`
 
 ### EntityDrawer
 
@@ -170,8 +170,8 @@ The detail panel for any row: it slides in from the end and keeps the list visib
 - **Don't use when:** Editing forms with many fields (use a page or Modal) and anything people compare side by side (use a Splitter).
 - **Replaces:** Grafana Traces Drilldown drawer, AWS CloudWatch side panel, Komodor / Headlamp resource drawer, Datadog side panel
 - **Built from:** Drawer, Tabs
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/obs/Endpoints.tsx` (/observability/endpoints), `src/app/pages/obs/Hosts.tsx` (/observability/hosts), `src/app/pages/obs/Kubernetes.tsx` (/observability/kubernetes), `src/app/pages/obs/Logs.tsx` (/observability/logs), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### FilterBar
 
@@ -183,8 +183,8 @@ The row of controls above a list or table: a status switch with counts, search, 
 - **Instead / related:** QueryBar when users filter by many fields with key:value.
 - **Replaces:** Tailwind Plus filters, Tabler table toolbar, AntD Table filter bar
 - **Built from:** SearchField, Select, ToggleButtonGroup, Button
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Users.tsx` (/users), `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx`
 
 ### KanbanBoard
 
@@ -196,8 +196,8 @@ Columns of cards that move by drag and drop, or with the card's "Move to" menu o
 - **Don't use when:** More than ~7 columns or hundreds of cards; use DataTable with a stage filter.
 - **Replaces:** Tabler kanban, Trello-style board, AntD drag and drop board recipe
 - **Built from:** Card, Dropdown, Button, native drag and drop
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Tasks.tsx` (/tasks)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Tasks.tsx`
 
 ### StatsRow
 
@@ -209,8 +209,8 @@ A row of KPI cards: label, value, change against the previous period, an optiona
 - **Instead / related:** MetricCard (observability) when values have healthy/warning/critical thresholds.
 - **Replaces:** Tailwind Plus stats, Tabler stat cards, AntD Statistic in Card
 - **Built from:** Card, Shape, Sparkline, Trending
-- **Needs:** `@gravity-ui/icons`, kit `composites/shape`, kit `composites/sparkline`, kit `composites/trending`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/), `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/dashboards/Analytics.tsx` (/dashboards/analytics), `src/app/pages/dashboards/Crm.tsx` (/dashboards/crm), `src/app/pages/dashboards/Finance.tsx` (/dashboards/finance), `src/app/pages/obs/Services.tsx` (/observability/services)
+- **Needs:** `@gravity-ui/icons`, kit `composites/shape`, kit `composites/sparkline`, kit `composites/trending`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Services.tsx`
 
 ### TaskList
 
@@ -222,8 +222,8 @@ A to-do list: check off tasks, see priority, due date (overdue in red with the w
 - **Instead / related:** KanbanBoard when the stage of each task matters most.
 - **Replaces:** Tailwind Plus stacked lists, Tabler tasks, Todoist / Linear list view
 - **Built from:** Checkbox, Chip, Avatar, Form, TextField
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Tasks.tsx` (/tasks)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Tasks.tsx`
 
 ## Forms
 
@@ -237,8 +237,8 @@ The frame of sign-in, sign-up, password reset and verification pages: brand and 
 - **Don't use when:** Re-authentication inside the app; use a Modal.
 - **Replaces:** Tabler sign-in, sign-up, forgot password, Tailwind Plus sign-in and registration, Sign in (cover) / Sign in (illustration)
 - **Built from:** Card, Link, Button, Separator
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Auth.tsx` (/sign-in, /sign-up, /forgot-password, /two-factor, /sign-in/illustration, /sign-in/magic-link, /verify-email, /lock)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Auth.tsx`
 
 ### CommentBox
 
@@ -250,8 +250,8 @@ Write a comment, incident update or chat message: author avatar, @mentions with 
 - **Don't use when:** Long rich-text documents; use a rich text editor.
 - **Replaces:** GitHub / Linear comment box, Tabler chat composer, AntD Comment editor
 - **Built from:** Mentions, Form, Avatar, Button
-- **Needs:** kit `composites/mentions`
-- **Used in the app:** `src/app/pages/obs/Incidents.tsx` (/observability/incidents, /observability/incidents/:id)
+- **Needs:** kit `composites/mentions`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/obs/Incidents.tsx`
 
 ### FormLayout
 
@@ -263,8 +263,8 @@ A form page or panel: title and purpose, sections of fields (one or two columns)
 - **Instead / related:** SettingsSection for settings pages; Wizard when it takes several steps; a Modal with a Form for 1–3 fields.
 - **Replaces:** Tailwind Plus form layouts, Tabler forms, AntD Form layout
 - **Built from:** Form, Card, Alert, Button, Separator
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/site/Flows.tsx`
 
 ### SettingsSection
 
@@ -276,8 +276,8 @@ One group of settings: what it is and who it affects on the left, the fields on 
 - **Don't use when:** Forms that create something; use FormLayout.
 - **Replaces:** Tabler settings, Tailwind Plus settings screens, AntD Form in Card
 - **Built from:** Switch
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Settings.tsx` (/settings)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Settings.tsx`
 
 ### Wizard
 
@@ -289,8 +289,8 @@ A multi-step flow: progress steps, the current step in a card titled after it, a
 - **Don't use when:** Steps people want to do in any order; use tabs or one long FormLayout.
 - **Replaces:** Tabler wizard, Tailwind Plus step forms, AntD Steps + Form
 - **Built from:** Steps, Card, Button
-- **Needs:** kit `composites/steps`
-- **Used in the app:** `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Needs:** kit `composites/steps`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/site/Flows.tsx`
 
 ## Commerce
 
@@ -304,8 +304,8 @@ The two halves of a checkout: an order summary with lines, discounts, tax, total
 - **Don't use when:** Collecting card numbers; send people to the payment provider's own form.
 - **Replaces:** Tailwind Plus checkout and order summaries, Tabler cart, Stripe-style saved payment methods
 - **Built from:** RadioGroup, TextField, Form, Button, Separator
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/site/Flows.tsx`
 
 ### Invoice
 
@@ -317,8 +317,8 @@ A printable invoice: seller and buyer, invoice number, dates and status, line it
 - **Instead / related:** DataTable for the list of invoices.
 - **Replaces:** Tabler invoice, Tailwind Plus invoice, AntD invoice recipe
 - **Built from:** Card, Table, DescriptionList, StatusDot, Separator
-- **Needs:** kit `composites/description-list`, kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id)
+- **Needs:** kit `composites/description-list`, kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`
 
 ### PlanUsage
 
@@ -330,8 +330,8 @@ The current plan with its price, status and next invoice, and a meter for each l
 - **Instead / related:** StatsRow for usage numbers without limits.
 - **Replaces:** Tailwind Plus billing / usage, Tabler plan card, Stripe-style usage meters
 - **Built from:** Card, Meter, Chip, Button
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`
 
 ### PricingTable
 
@@ -343,8 +343,8 @@ Plans side by side: price for the chosen billing period, what each includes, the
 - **Don't use when:** Usage-based prices that need a calculator; build a quote form.
 - **Replaces:** Tailwind Plus pricing sections, Tabler pricing cards and table, HeroUI Pro pricing
 - **Built from:** Card, Switch, Ribbon, Table, Button, Chip
-- **Needs:** `@gravity-ui/icons`, kit `composites/ribbon`
-- **Used in the app:** `src/app/pages/Billing.tsx` (/billing, /billing/invoices/:id), `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** `@gravity-ui/icons`, kit `composites/ribbon`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/ErrorPages.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ## Content
 
@@ -358,8 +358,8 @@ Releases newest first, each a card with its version as a heading, a kind chip (u
 - **Instead / related:** ActivityFeed for who-did-what events; Timeline for milestones.
 - **Replaces:** Tailwind Plus changelog, Tabler changelog, Keep a Changelog page
 - **Built from:** Card, Chip, ScrollSpy
-- **Needs:** kit `composites/scroll-spy`
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog)
+- **Needs:** kit `composites/scroll-spy`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Changelog.tsx`
 
 ### ChatThread
 
@@ -371,8 +371,8 @@ A conversation: header with presence and actions, messages grouped by author wit
 - **Instead / related:** CommentBox with ActivityFeed for comments on a record.
 - **Replaces:** Tabler chat, Slack-style thread, Tailwind Plus chat
 - **Built from:** ChatMessage, CommentBox, ListBox, ScrollShadow, Avatar, Badge
-- **Needs:** `@gravity-ui/icons`, kit `composites/chat-message`, kit `composites/mentions`, kit `composites/status-dot`, kit `comment-box`
-- **Used in the app:** `src/app/pages/Chat.tsx` (/chat)
+- **Needs:** `@gravity-ui/icons`, kit `composites/chat-message`, kit `composites/mentions`, kit `composites/status-dot`, kit `comment-box`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Chat.tsx`
 
 ### FAQ
 
@@ -384,8 +384,8 @@ Questions and answers in titled sections: one accordion per section, an optional
 - **Don't use when:** Long documentation; write docs pages with headings.
 - **Replaces:** Tailwind Plus FAQ sections, Tabler FAQ, AntD Collapse FAQ
 - **Built from:** Accordion, SearchField, ScrollSpy
-- **Needs:** kit `composites/scroll-spy`
-- **Used in the app:** `src/app/pages/Changelog.tsx` (/changelog), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** kit `composites/scroll-spy`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Changelog.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### Gallery
 
@@ -397,8 +397,8 @@ Pictures in a masonry (each keeps its shape) or an even grid (cropped to one rat
 - **Instead / related:** Image for one picture; Carousel for a few highlights.
 - **Replaces:** Tailwind Plus image grids, Tabler gallery, AntD Image.PreviewGroup
 - **Built from:** Image, Lightbox, Masonry
-- **Needs:** kit `composites/image`, kit `composites/masonry`
-- **Used in the app:** `src/app/pages/Files.tsx` (/files)
+- **Needs:** kit `composites/image`, kit `composites/masonry`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Files.tsx`
 
 ### MailList
 
@@ -410,8 +410,8 @@ A list of messages beside a reading pane: sender, subject, preview and time, unr
 - **Instead / related:** DataTable when the items have many columns to sort.
 - **Replaces:** Tailwind Plus stacked lists (inbox), Tabler inbox list, Gmail-style message list
 - **Built from:** ListBox, Avatar, SearchField, ScrollShadow
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Inbox.tsx` (/inbox)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Inbox.tsx`
 
 ### ProfileHeader
 
@@ -423,8 +423,8 @@ The top of a profile or team page: a cover band, a large avatar overlapping it, 
 - **Don't use when:** Small person rows in lists; use UserCard or List.
 - **Replaces:** Tabler profile, Tailwind Plus profile headers, AntD Descriptions header
 - **Built from:** Card, Avatar
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Profile.tsx`
 
 ### SearchResults
 
@@ -436,8 +436,8 @@ A full search results page: how many results for the query, filters by kind with
 - **Instead / related:** CommandPalette for jumping somewhere quickly.
 - **Replaces:** Tailwind Plus search results, Tabler search results, Algolia-style results
 - **Built from:** ToggleButtonGroup, Chip, Link, Skeleton
-- **Needs:** only HeroUI
-- **Used in the app:** `src/app/pages/Search.tsx` (/search)
+- **Needs:** kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Search.tsx`
 
 ### UserCard / UserGrid
 
@@ -449,8 +449,8 @@ People as cards: avatar, name linked to the profile, title, tags and presence, w
 - **Instead / related:** DataTable when people are managed (roles, status, bulk actions).
 - **Replaces:** Tailwind Plus grid lists, Tabler user cards, AntD Card.Meta with Avatar
 - **Built from:** Card, Avatar, Chip, Link, StatusDot
-- **Needs:** kit `composites/status-dot`
-- **Used in the app:** `src/app/pages/Profile.tsx` (/users/:id, /profile), `src/app/pages/site/Company.tsx` (/careers, /terms, /about)
+- **Needs:** kit `composites/status-dot`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Profile.tsx`, `src/app/pages/site/Company.tsx`
 
 ## Marketing
 
@@ -464,8 +464,8 @@ The sections of a landing page, to stack in order: Hero (eyebrow, headline, acti
 - **Don't use when:** Inside the signed-in app; use PageHeader and cards.
 - **Replaces:** Tailwind Plus hero, logo cloud, feature, testimonial and CTA sections, HeroUI Pro marketing blocks
 - **Built from:** Card, Chip, Avatar, Shape, Carousel
-- **Needs:** kit `composites/carousel`, kit `composites/shape`
-- **Used in the app:** `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** kit `composites/carousel`, kit `composites/shape`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/site/Company.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ## Notices
 
@@ -479,8 +479,8 @@ Notices about the account or the visit. CookieBanner asks for consent with "Reje
 - **Instead / related:** Banner for other page-wide notices; Alert inside a card.
 - **Replaces:** Tailwind Plus banners and cookie notices, Tabler trial ended page, AntD Alert banner
 - **Built from:** Banner, Result, Card, Button, Link
-- **Needs:** kit `composites/banner`, kit `composites/result`
-- **Used in the app:** `src/app/pages/ErrorPages.tsx` (/404, /500, /maintenance, /trial-ended, *), `src/app/pages/site/Company.tsx` (/careers, /terms, /about), `src/app/pages/site/Flows.tsx` (/checkout, /onboarding, /cart), `src/app/pages/site/Marketing.tsx` (/landing, /pricing, /faq)
+- **Needs:** kit `composites/banner`, kit `composites/result`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/ErrorPages.tsx`, `src/app/pages/site/Company.tsx`, `src/app/pages/site/Flows.tsx`, `src/app/pages/site/Marketing.tsx`
 
 ### OnboardingChecklist
 
@@ -492,5 +492,5 @@ A getting-started card for new workspaces: progress, each step with a short why 
 - **Instead / related:** Wizard when the steps must happen in one sitting; Tour to explain the screen.
 - **Replaces:** Tabler onboarding card, Linear / Vercel getting started, AntD Steps checklist
 - **Built from:** Card, Checkbox, ProgressBar, Button
-- **Needs:** `@gravity-ui/icons`
-- **Used in the app:** `src/app/pages/Dashboard.tsx` (/)
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`
+- **Used in the app:** `src/app/pages/Dashboard.tsx`

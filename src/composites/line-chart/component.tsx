@@ -1,8 +1,11 @@
+'use client'
+
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../_chart/recharts'
+import type { DomProps } from '../_dom/dom'
 
 export interface LineSeries {
   id: string
@@ -14,7 +17,7 @@ export interface LineSeries {
   dashed?: boolean
 }
 
-export interface LineChartProps {
+export interface LineChartProps extends DomProps {
   series: LineSeries[]
   /** X labels, one per data point. */
   labels: string[]
@@ -58,6 +61,7 @@ export function LineChart({
   curve = 'smooth',
   minimal = false,
   actions,
+  ...rest
 }: LineChartProps) {
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const gid = useId().replace(/:/g, '')
@@ -73,7 +77,7 @@ export function LineChart({
   }
 
   return (
-    <ChartFrame title={title} description={description} table={table} actions={actions}>
+    <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
       <div role="img" aria-label={`${typeof title === 'string' ? title : 'Line chart'}: ${visible.map((s) => s.name).join(', ')}`} className="w-full" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
           <ComposedChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>

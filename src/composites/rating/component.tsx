@@ -1,7 +1,10 @@
+'use client'
+
 import { useState } from 'react'
 import { Label } from '@heroui/react'
 import { Star, StarFill } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 const rating = tv({
   slots: { star: 'transition-colors', button: 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default' },
@@ -9,7 +12,7 @@ const rating = tv({
   defaultVariants: { size: 'md' },
 })
 
-export interface RatingProps {
+export interface RatingProps extends DomProps {
   value?: number
   defaultValue?: number
   onChange?: (value: number) => void
@@ -24,7 +27,7 @@ export interface RatingProps {
 }
 
 /** Star rating input / display (AntD Rate, Tabler star rating). Implemented as a radio group. */
-export function Rating({ value, defaultValue = 0, onChange, max = 5, label = 'Rating', readOnly, isDisabled, size, showValue, className }: RatingProps) {
+export function Rating({ value, defaultValue = 0, onChange, max = 5, label = 'Rating', readOnly, isDisabled, size, showValue, className, ...rest }: RatingProps) {
   const [inner, setInner] = useState(defaultValue)
   const [hover, setHover] = useState<number | null>(null)
   const current = value ?? inner
@@ -49,7 +52,7 @@ export function Rating({ value, defaultValue = 0, onChange, max = 5, label = 'Ra
   }
 
   return (
-    <div className={`flex flex-col gap-1 ${className ?? ''}`}>
+    <div {...rest} className={`flex flex-col gap-1 ${className ?? ''}`}>
       <Label id={`${label}-label`}>{label}</Label>
       <div
         role="radiogroup"

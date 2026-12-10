@@ -1,5 +1,17 @@
+'use client'
+
+import type { HTMLAttributes } from 'react'
 import { Tooltip } from '@heroui/react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../../../composites/_dom/dom'
+
+/**
+ * A hover-only tooltip trigger: Tooltip.Trigger renders a focusable role="button"; inside a labelled image or a list
+ * option that nests one interactive element in another (axe nested-interactive), so drop the role and tab stop.
+ * The information is in the parent's accessible name already.
+ */
+const passive = (props: HTMLAttributes<HTMLDivElement>) => <div {...props} role={undefined} tabIndex={undefined} />
+
 
 export type TimelineTone = 'accent' | 'warning' | 'danger' | 'neutral'
 
@@ -26,7 +38,7 @@ export interface TimelineMarker {
   kind?: 'deploy' | 'config' | 'incident'
 }
 
-export interface ResourceTimelineProps {
+export interface ResourceTimelineProps extends DomProps {
   lanes: TimelineLane[]
   /** Start and end of the visible window. */
   range: [number, number]
@@ -61,12 +73,12 @@ const bar = tv({
  * What each resource was doing over time, one swimlane per resource (Komodor timeline, Radar replay): coloured phase bars,
  * deploys and config changes as lines across all lanes, hover synced with a table next to it. Each lane also reads as a sentence.
  */
-export function ResourceTimeline({ lanes, range, formatTime, markers = [], ticks = 5, highlightId, onHover, onSelect, 'aria-label': ariaLabel, className }: ResourceTimelineProps) {
+export function ResourceTimeline({ lanes, range, formatTime, markers = [], ticks = 5, highlightId, onHover, onSelect, 'aria-label': ariaLabel, className, ...rest }: ResourceTimelineProps) {
   const [a, b] = range
   const pct = (t: number) => `${(Math.min(Math.max(t, a), b) - a) / (b - a) * 100}%`
   const tickAt = Array.from({ length: ticks }, (_, i) => a + ((b - a) * i) / (ticks - 1))
   return (
-    <div className={['flex w-full flex-col gap-2', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-2', className].filter(Boolean).join(' ')}>
       <div className="grid grid-cols-[minmax(7rem,12rem)_1fr] gap-x-3 px-1">
         <span />
         <div className="relative h-4 text-xs text-muted tabular-nums" aria-hidden>
@@ -101,7 +113,7 @@ export function ResourceTimeline({ lanes, range, formatTime, markers = [], ticks
               <div className="relative h-6" aria-hidden>
                 {l.segments.map((s, i) => (
                   <Tooltip key={i} delay={150}>
-                    <span className={bar({ tone: s.tone, className: highlightId && !hi ? 'opacity-50' : '' })} style={{ insetInlineStart: pct(s.from), width: `calc(${pct(s.to)} - ${pct(s.from)} - 1px)` }} />
+                    <Tooltip.Trigger render={passive} className={bar({ tone: s.tone, className: highlightId && !hi ? 'opacity-50' : '' })} style={{ insetInlineStart: pct(s.from), width: `calc(${pct(s.to)} - ${pct(s.from)} - 1px)` }} />
                     <Tooltip.Content>
                       <p className="font-medium">{s.state}</p>
                       <p className="text-xs tabular-nums">

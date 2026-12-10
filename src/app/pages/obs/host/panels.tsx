@@ -432,7 +432,7 @@ export function PostgresPanels({ instance, up, range }: { instance: string; up: 
         <SimpleTable
           label="Slowest queries"
           columns={['Query', 'Database', 'Calls', 'Mean']}
-          rows={of(slow.data, instance).map((q) => [<span className="line-clamp-2 font-mono text-xs">{q.metric.query}</span>, q.metric.datname, num(Number(q.metric.calls)), `${(q.value * 1000).toFixed(0)} ms`])}
+          rows={of(slow.data, instance).map((q) => [<span key="k435-6" className="line-clamp-2 font-mono text-xs">{q.metric.query}</span>, q.metric.datname, num(Number(q.metric.calls)), `${(q.value * 1000).toFixed(0)} ms`])}
         />
       </Panel>
     </Stack>
@@ -489,8 +489,8 @@ export function MongoPanels({ instance, range }: { instance: string; range: Time
             rows={rs.map((m) => {
               const l = lag.data.find((x) => x.metric.member_idx === m.metric.member_idx)?.value
               return [
-                <span className="font-mono text-[13px]">{m.metric.member_idx}</span>,
-                <StatusDot status={m.metric.member_state === 'PRIMARY' ? 'info' : m.metric.member_state === 'SECONDARY' ? 'info' : 'warning'} label={m.metric.member_state} size="sm" />,
+                <span key="k492-21" className="font-mono text-[13px]">{m.metric.member_idx}</span>,
+                <StatusDot key="k493-26" status={m.metric.member_state === 'PRIMARY' ? 'info' : m.metric.member_state === 'SECONDARY' ? 'info' : 'warning'} label={m.metric.member_state} size="sm" />,
                 l === undefined ? '–' : l > 10_000 ? <span className="text-danger">{(l / 1000).toFixed(0)} s</span> : `${l} ms`,
               ]
             })}
@@ -656,12 +656,12 @@ export function GraylogPanels({ instance, range }: { instance: string; range: Ti
           label="Inputs"
           columns={['Input', 'Port', 'State', 'Messages']}
           rows={inputs.map((x) => [
-            <span className="flex flex-col">
+            <span key="k659-17" className="flex flex-col">
               <span>{x.title}</span>
               {x.detail && <span className="font-mono text-[11px] text-danger">{x.detail}</span>}
             </span>,
-            <span className="font-mono text-[13px]">{x.port}</span>,
-            <StatusDot status={x.state === 'RUNNING' ? PAL.okDot : x.state === 'FAILED' ? 'error' : 'warning'} label={x.state.toLowerCase()} size="sm" pulse={false} />,
+            <span key="k663-17" className="font-mono text-[13px]">{x.port}</span>,
+            <StatusDot key="k664-22" status={x.state === 'RUNNING' ? PAL.okDot : x.state === 'FAILED' ? 'error' : 'warning'} label={x.state.toLowerCase()} size="sm" pulse={false} />,
             `${num(x.rate)}/s`,
           ])}
         />
@@ -671,7 +671,7 @@ export function GraylogPanels({ instance, range }: { instance: string; range: Ti
           label="Index sets"
           columns={['Index set', 'Rotation', 'Retention', 'Shards × copies', 'Streams', 'Size']}
           rows={INDEX_SETS.map((x) => [
-            <span className="flex flex-col">
+            <span key="k674-17" className="flex flex-col">
               <span>{x.title}</span>
               <span className="font-mono text-[11px] text-muted">
                 {x.prefix}_* · {x.indices} indices
@@ -679,12 +679,12 @@ export function GraylogPanels({ instance, range }: { instance: string; range: Ti
             </span>,
             x.rotation,
             x.retention,
-            <span className={`whitespace-nowrap ${x.replicas === 0 ? 'text-warning' : ''}`}>
+            <span key="k682-17" className={`whitespace-nowrap ${x.replicas === 0 ? 'text-warning' : ''}`}>
               {x.shards} × {x.replicas + 1}
               {x.replicas === 0 && ' · no replica'}
             </span>,
-            <span className="text-sm text-muted">{x.streams.join(', ')}</span>,
-            <span className="whitespace-nowrap">{bytes(x.sizeBytes)}</span>,
+            <span key="k686-17" className="text-sm text-muted">{x.streams.join(', ')}</span>,
+            <span key="k687-17" className="whitespace-nowrap">{bytes(x.sizeBytes)}</span>,
           ])}
         />
       </Panel>
@@ -706,7 +706,7 @@ export function HostChecks({ host }: { host: string }) {
         rows={list.map((p) => {
           const up = ok.data.find((x) => x.metric.instance === p.instance)?.value === 1
           const d = dur.data.find((x) => x.metric.instance === p.instance)?.values.at(-1)
-          return [<span className="font-mono text-[13px]">{p.instance}</span>, p.job.replace('blackbox-', ''), <StatusDot status={up ? 'info' : 'error'} label={up ? 'up' : 'down'} size="sm" />, d ? `${(d * 1000).toFixed(0)} ms` : '–']
+          return [<span key="k709-6" className="font-mono text-[13px]">{p.instance}</span>, p.job.replace('blackbox-', ''), <StatusDot key="k709-12" status={up ? 'info' : 'error'} label={up ? 'up' : 'down'} size="sm" />, d ? `${(d * 1000).toFixed(0)} ms` : '–']
         })}
       />
     </Panel>

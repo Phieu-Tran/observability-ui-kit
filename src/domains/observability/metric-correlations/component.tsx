@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Chip, Meter } from '@heroui/react'
 import { ArrowDown, ArrowUp } from '@gravity-ui/icons'
 import { Sparkline } from '../../../composites/sparkline/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export interface CorrelationInput {
   id: string
@@ -48,7 +51,7 @@ export function rankChanges(items: CorrelationInput[], from: number, to: number,
     .sort((a, b) => b.score - a.score)
 }
 
-export interface MetricCorrelationsProps {
+export interface MetricCorrelationsProps extends DomProps {
   items: CorrelationInput[]
   /** The selected window, as point indexes. */
   from: number
@@ -67,12 +70,12 @@ export interface MetricCorrelationsProps {
  * "What else changed then?": every metric of the host ranked by how much the selected window differs from just
  * before it, with the window drawn on a sparkline. Colour is one hue (a score, not a status).
  */
-export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, threshold = 0.35, windowLabel }: MetricCorrelationsProps) {
+export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, threshold = 0.35, windowLabel, ...rest }: MetricCorrelationsProps) {
   const ranked = rankChanges(items, from, to, baseline)
   const top = ranked.filter((r) => r.score >= threshold).slice(0, limit)
-  const rest = ranked.length - top.length
+  const unchanged = ranked.length - top.length
   return (
-    <section className="flex flex-col gap-3" aria-label="Metrics that changed">
+    <section {...rest} className="flex flex-col gap-3" aria-label="Metrics that changed">
       <p className="text-sm text-muted">
         {top.length} of {items.length} metrics changed{windowLabel ? <> in {windowLabel}</> : null}, compared with the {baseline}× longer stretch just before.
       </p>
@@ -107,7 +110,7 @@ export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, t
           )
         })}
       </ol>
-      {rest > 0 && <p className="text-xs text-muted">{rest} more {rest === 1 ? "metric" : "metrics"} did not change much.</p>}
+      {unchanged > 0 && <p className="text-xs text-muted">{unchanged} more {unchanged === 1 ? 'metric' : 'metrics'} did not change much.</p>}
     </section>
   )
 }

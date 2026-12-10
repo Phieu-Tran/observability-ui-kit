@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Alert, Button, Checkbox, CheckboxGroup, Chip, Dropdown, Label, Link, ListBox, NumberField, Radio, RadioGroup, Select } from '@heroui/react'
 import { BellSlash } from '@gravity-ui/icons'
 import { Popconfirm } from '../../../composites/popconfirm/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 export type AlertSeverity = 'critical' | 'warning' | 'info'
 
@@ -116,7 +119,7 @@ export interface AlertRule {
   channels: string[]
 }
 
-export interface AlertRuleFormProps {
+export interface AlertRuleFormProps extends DomProps {
   value: AlertRule
   onChange: (rule: AlertRule) => void
   metrics?: string[]
@@ -138,6 +141,7 @@ export function AlertRuleForm({
     ['slack', 'Slack #incidents'],
     ['email', 'Email'],
   ],
+  ...rest
 }: AlertRuleFormProps) {
   const set = (p: Partial<AlertRule>) => onChange({ ...value, ...p })
   const sel = (label: string, v: string, opts: string[], on: (x: string) => void) => (
@@ -160,7 +164,7 @@ export function AlertRuleForm({
     </Select>
   )
   return (
-    <div className="flex flex-col gap-4">
+    <div {...rest} className="flex flex-col gap-4">
       <div className="grid grid-cols-[2fr_1fr] gap-3">
         {sel('Metric', value.metric, metrics, (metric) => set({ metric }))}
         {sel('Condition', value.op, ['>', '>=', '<', '<='], (op) => set({ op: op as AlertRule['op'] }))}

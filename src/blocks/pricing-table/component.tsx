@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Button, Card, Chip, Switch, Table } from '@heroui/react'
 import { Check, CircleCheck } from '@gravity-ui/icons'
 import { Ribbon } from '../../composites/ribbon/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface PricingPlan {
   id: string
@@ -22,7 +25,7 @@ export interface PricingCompareRow {
   values: (boolean | string)[]
 }
 
-export interface PricingTableProps {
+export interface PricingTableProps extends DomProps {
   plans: PricingPlan[]
   billing: 'monthly' | 'yearly'
   /** Shows the monthly / yearly switch. */
@@ -67,11 +70,12 @@ export function PricingTable({
   heading,
   popularLabel = 'Most popular',
   className,
+  ...rest
 }: PricingTableProps) {
   const fmt = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v)
   const cols = plans.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : plans.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
   return (
-    <div className={['flex w-full flex-col gap-6', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-6', className].filter(Boolean).join(' ')}>
       {(heading || onBillingChange) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {heading && <h2 className="text-lg font-semibold">{heading}</h2>}

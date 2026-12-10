@@ -1,12 +1,15 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Breadcrumbs } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface PageHeaderCrumb {
   label: string
   href?: string
 }
 
-export interface PageHeaderProps {
+export interface PageHeaderProps extends DomProps {
   title: ReactNode
   /** Small uppercase line above the title: the section or the record type. */
   pretitle?: ReactNode
@@ -21,9 +24,9 @@ export interface PageHeaderProps {
 }
 
 /** The top of a page: where you are, what it is, and the page's main actions (Tabler page header). */
-export function PageHeader({ title, pretitle, description, actions, breadcrumbs, children, className }: PageHeaderProps) {
+export function PageHeader({ title, pretitle, description, actions, breadcrumbs, children, className, ...rest }: PageHeaderProps) {
   return (
-    <header className={['mb-6 flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
+    <header {...rest} className={['mb-6 flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
       {breadcrumbs && breadcrumbs.length > 0 && (
         <Breadcrumbs>
           {breadcrumbs.map((c, i) => (

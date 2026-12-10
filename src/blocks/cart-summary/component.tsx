@@ -1,5 +1,8 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Button, Description, FieldError, Form, Input, Label, Radio, RadioGroup, Separator, TextField } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface CartLine {
   id: string
@@ -9,7 +12,7 @@ export interface CartLine {
   amount: number
 }
 
-export interface CartSummaryProps {
+export interface CartSummaryProps extends DomProps {
   lines: CartLine[]
   /** Negative amounts, shown in the success color. */
   discounts?: CartLine[]
@@ -27,13 +30,13 @@ export interface CartSummaryProps {
 }
 
 /** The order summary of a cart or checkout: lines, discounts, tax, total, and a promo code field (Tailwind Plus order summaries). */
-export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', onApplyPromo, note, heading = 'Order summary', currency = 'USD', locale = 'en-US', className }: CartSummaryProps) {
+export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', onApplyPromo, note, heading = 'Order summary', currency = 'USD', locale = 'en-US', className, ...rest }: CartSummaryProps) {
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | undefined>()
   const money = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(v)
   const total = [...lines, ...discounts].reduce((a, l) => a + l.amount, 0) + (tax?.amount ?? 0)
   return (
-    <aside aria-label={heading} className={['flex w-full flex-col gap-3 rounded-2xl bg-surface-secondary p-4 text-sm', className].filter(Boolean).join(' ')}>
+    <aside {...rest} aria-label={heading} className={['flex w-full flex-col gap-3 rounded-2xl bg-surface-secondary p-4 text-sm', className].filter(Boolean).join(' ')}>
       <h2 className="font-medium">{heading}</h2>
       <dl className="flex flex-col gap-2">
         {lines.map((l) => (
@@ -99,7 +102,7 @@ export interface PaymentOption {
   isDisabled?: boolean
 }
 
-export interface PaymentMethodProps {
+export interface PaymentMethodProps extends DomProps {
   options: PaymentOption[]
   value: string
   onChange: (id: string) => void
@@ -112,9 +115,9 @@ export interface PaymentMethodProps {
 }
 
 /** Pick a saved card, invoice or another method as cards with a radio; new cards are added through the provider's own form, never typed here. */
-export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': ariaLabel = 'Payment method', note, className }: PaymentMethodProps) {
+export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': ariaLabel = 'Payment method', note, className, ...rest }: PaymentMethodProps) {
   return (
-    <div className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       <RadioGroup value={value} onChange={onChange} aria-label={ariaLabel}>
         {options.map((o) => (
           <Radio key={o.id} value={o.id} isDisabled={o.isDisabled} className="rounded-2xl border border-separator p-3 data-[selected=true]:border-accent">

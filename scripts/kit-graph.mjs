@@ -14,6 +14,7 @@ const dirsIn = (p) => (existsSync(join(SRC, p)) ? readdirSync(join(SRC, p), { wi
 export const LIBS = {
   'composites/_chart': 'chart-core',
   'composites/_field': 'picker-field',
+  'composites/_dom': 'dom-props',
 }
 
 /** Every addable unit, keyed by its folder under src/ (e.g. "blocks/data-table"). */

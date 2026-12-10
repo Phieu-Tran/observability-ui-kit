@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, useState, type ReactNode } from 'react'
 import type { Selection, SortDescriptor } from '@heroui/react'
 import { Checkbox, Pagination, Table } from '@heroui/react'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface DataTableColumn<T> {
   id: string
@@ -16,7 +19,7 @@ export interface DataTableColumn<T> {
   className?: string
 }
 
-export interface DataTableProps<T> {
+export interface DataTableProps<T> extends DomProps {
   'aria-label': string
   columns: DataTableColumn<T>[]
   rows: T[]
@@ -88,6 +91,7 @@ export function DataTable<T>({
   summary = ({ from, to, total }) => `Showing ${from}–${to} of ${total}`,
   minWidth = 640,
   variant = 'secondary',
+  ...rest
 }: DataTableProps<T>) {
   const [sort, setSort] = useState<SortDescriptor | undefined>(defaultSort)
   const [selected, setSelected] = useState<Selection>(new Set())
@@ -119,7 +123,7 @@ export function DataTable<T>({
   const to = pageSize > 0 ? Math.min(current * pageSize, sorted.length) : sorted.length
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div {...rest} className="flex w-full flex-col gap-4">
       {(toolbar || (bulkActions && selectedIds.length > 0)) && (
         <div className="flex flex-wrap items-center gap-2">
           {toolbar}

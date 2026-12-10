@@ -1,8 +1,11 @@
+'use client'
+
 import { useState } from 'react'
 import { Button, ScrollShadow, Tooltip } from '@heroui/react'
 import { Check, Copy } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface CodeBlockProps {
+export interface CodeBlockProps extends DomProps {
   code: string
   /** Shown in the header bar. */
   language?: string
@@ -15,7 +18,7 @@ export interface CodeBlockProps {
 }
 
 /** Read-only code with copy button, optional header, line numbers and highlighted lines (Tabler code block). */
-export function CodeBlock({ code, language, title, showLineNumbers, highlight = [], maxHeight = 480, className }: CodeBlockProps) {
+export function CodeBlock({ code, language, title, showLineNumbers, highlight = [], maxHeight = 480, className, ...rest }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
   const lines = code.replace(/\n$/, '').split('\n')
   const copy = (
@@ -39,7 +42,7 @@ export function CodeBlock({ code, language, title, showLineNumbers, highlight = 
     </Tooltip>
   )
   return (
-    <div className={`overflow-hidden rounded-xl border border-separator bg-surface-secondary ${className ?? ''}`}>
+    <div {...rest} className={`overflow-hidden rounded-xl border border-separator bg-surface-secondary ${className ?? ''}`}>
       {(title || language) && (
         <div className="flex items-center justify-between gap-2 border-b border-separator px-3 py-1.5">
           <span className="text-xs font-medium text-foreground">{title}</span>

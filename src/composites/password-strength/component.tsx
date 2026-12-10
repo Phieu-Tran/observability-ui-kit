@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 import { Button, Description, FieldError, InputGroup, Label, Meter, TextField } from '@heroui/react'
 import { Check, Eye, EyeSlash, Xmark } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 export interface PasswordRule {
   id: string
@@ -27,7 +30,7 @@ export function scorePassword(v: string, rules = DEFAULT_RULES) {
   return v ? rules.filter((r) => r.test(v)).length : 0
 }
 
-export interface PasswordStrengthProps {
+export interface PasswordStrengthProps extends DomProps {
   value?: string
   defaultValue?: string
   onChange?: (v: string) => void
@@ -39,7 +42,7 @@ export interface PasswordStrengthProps {
 }
 
 /** Password field with show/hide, strength meter and live rule checklist (Tabler password strength). */
-export function PasswordStrength({ value, defaultValue = '', onChange, label = 'Password', rules = DEFAULT_RULES, name = 'password', isRequired, className }: PasswordStrengthProps) {
+export function PasswordStrength({ value, defaultValue = '', onChange, label = 'Password', rules = DEFAULT_RULES, name = 'password', isRequired, className, ...rest }: PasswordStrengthProps) {
   const [inner, setInner] = useState(defaultValue)
   const [show, setShow] = useState(false)
   const v = value ?? inner
@@ -47,7 +50,7 @@ export function PasswordStrength({ value, defaultValue = '', onChange, label = '
   const level = LEVELS[Math.round((score / rules.length) * (LEVELS.length - 1))]
 
   return (
-    <TextField
+    <TextField {...rest}
       validationBehavior="aria"
       className={`flex w-full max-w-sm flex-col gap-2 ${className ?? ''}`}
       name={name}

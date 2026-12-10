@@ -33,7 +33,7 @@ export function QualityPanel({ qualityKey, examples, hasTests }: { qualityKey: s
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted">
-        {q?.checkedAt ? `Last automated check: ${new Date(q.checkedAt).toLocaleString()}` : 'Not yet checked by the automated run (npm run e2e).'}
+        {q ? 'Checked by the automated run (npm run e2e, light and dark).' : 'Not yet checked by the automated run (npm run e2e).'}
       </p>
       <ul className="flex flex-col gap-2">
         {QUALITY_CRITERIA.map((c, i) => {

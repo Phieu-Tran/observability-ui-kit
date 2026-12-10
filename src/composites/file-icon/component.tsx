@@ -1,5 +1,8 @@
+'use client'
+
 import type { ComponentType } from 'react'
 import { File, FileCode, FileText, FileZipper, Folder, Picture, Video, MusicNote, FileLetterX, FileLetterW, FileLetterP } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
 type Kind = 'folder' | 'pdf' | 'sheet' | 'doc' | 'slides' | 'image' | 'video' | 'audio' | 'archive' | 'code' | 'text' | 'file'
 
@@ -39,7 +42,7 @@ export function fileKind(name: string, isFolder = false): Kind {
   return KIND_OF[ext] ?? 'file'
 }
 
-export interface FileIconProps {
+export interface FileIconProps extends DomProps {
   /** File name; the extension picks icon, colour and badge. */
   name: string
   isFolder?: boolean
@@ -54,17 +57,17 @@ export interface FileIconProps {
 const SIZES = { sm: 'size-8 rounded-lg [&>svg]:size-4', md: 'size-10 rounded-xl [&>svg]:size-5', lg: 'size-14 rounded-2xl [&>svg]:size-7' }
 
 /** An icon tile for a file type (Tabler file icons): icon and tint from the extension, optional extension badge. */
-export function FileIcon({ name, isFolder, size = 'md', showExtension = true, labelled, className }: FileIconProps) {
+export function FileIcon({ name, isFolder, size = 'md', showExtension = true, labelled, className, ...rest }: FileIconProps) {
   const kind = fileKind(name, isFolder)
   const { icon: Icon, color, label } = LOOK[kind]
   const ext = !isFolder && name.includes('.') ? name.split('.').pop()!.toUpperCase() : ''
   return (
-    <span
+    <span {...rest}
       role={labelled ? 'img' : undefined}
       aria-label={labelled ? label : undefined}
       aria-hidden={labelled ? undefined : true}
       className={`relative inline-flex shrink-0 items-center justify-center ${SIZES[size]} ${className ?? ''}`}
-      style={{ background: `color-mix(in oklch, ${color} 14%, transparent)`, color }}
+      style={{ background: `color-mix(in oklch, ${color} 14%, transparent)`, color, ...rest.style }}
     >
       <Icon />
       {showExtension && ext && size !== 'sm' && (

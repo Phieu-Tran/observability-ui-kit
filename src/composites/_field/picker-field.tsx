@@ -1,8 +1,11 @@
+'use client'
+
 import { useId, type ReactNode } from 'react'
 import { cn, Description, Label, Popover, selectVariants } from '@heroui/react'
 import { ChevronDown } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface PickerFieldProps {
+export interface PickerFieldProps extends DomProps {
   label?: ReactNode
   /** Accessible name when there is no visible label. */
   'aria-label'?: string
@@ -44,6 +47,7 @@ export function PickerField({
   content,
   contentClassName,
   placement = 'bottom start',
+  ...rest
 }: PickerFieldProps) {
   const s = selectVariants({ fullWidth })
   const id = useId()
@@ -54,7 +58,7 @@ export function PickerField({
   const name = typeof label === 'string' ? label : ariaLabel ?? 'Picker'
 
   return (
-    <div className={cn(s.base(), className)} data-invalid={isInvalid || undefined} data-disabled={isDisabled || undefined}>
+    <div {...rest} className={cn(s.base(), className)} data-invalid={isInvalid || undefined} data-disabled={isDisabled || undefined}>
       {label && <Label id={labelId}>{label}</Label>}
       <Popover isOpen={isOpen && !isDisabled} onOpenChange={(o) => !isDisabled && onOpenChange(o)}>
         <Popover.Trigger

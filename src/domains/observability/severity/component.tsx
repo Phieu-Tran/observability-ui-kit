@@ -1,7 +1,10 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { ArrowDown, CircleExclamation, CircleInfo, OctagonXmark, TriangleExclamation } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 /** One severity scale for alerts, incidents, problems and issues (Dynatrace's 5 levels). */
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info'
@@ -32,7 +35,7 @@ const badge = tv({
   defaultVariants: { size: 'sm' },
 })
 
-export interface SeverityBadgeProps {
+export interface SeverityBadgeProps extends DomProps {
   severity: Severity
   /** "S1 Critical" instead of "Critical", for teams that speak in levels. */
   showLevel?: boolean
@@ -41,10 +44,10 @@ export interface SeverityBadgeProps {
 }
 
 /** A severity as an icon, a word and (optionally) its level: never colour alone. */
-export function SeverityBadge({ severity, showLevel, size, className }: SeverityBadgeProps) {
+export function SeverityBadge({ severity, showLevel, size, className, ...rest }: SeverityBadgeProps) {
   const s = SEVERITY[severity]
   return (
-    <span className={badge({ severity, size, className })}>
+    <span {...rest} className={badge({ severity, size, className })}>
       <span className="flex" aria-hidden>
         {s.icon}
       </span>
@@ -53,7 +56,7 @@ export function SeverityBadge({ severity, showLevel, size, className }: Severity
   )
 }
 
-export interface SeverityFilterProps {
+export interface SeverityFilterProps extends DomProps {
   /** How many items have each severity. */
   counts: Partial<Record<Severity, number>>
   /** Severities shown; all when empty. */
@@ -63,9 +66,9 @@ export interface SeverityFilterProps {
 }
 
 /** "Problems by severity" as a filter: one toggle per level with its count (Zabbix widget, Dynatrace filter). */
-export function SeverityFilter({ counts, value, onChange, 'aria-label': ariaLabel = 'Severity' }: SeverityFilterProps) {
+export function SeverityFilter({ counts, value, onChange, 'aria-label': ariaLabel = 'Severity', ...rest }: SeverityFilterProps) {
   return (
-    <ToggleButtonGroup aria-label={ariaLabel} size="sm" selectionMode="multiple" selectedKeys={value} onSelectionChange={(k) => onChange(SEVERITY_ORDER.filter((s) => k.has(s)))} className="max-w-full justify-start self-start overflow-x-auto">
+    <ToggleButtonGroup {...rest} aria-label={ariaLabel} size="sm" selectionMode="multiple" selectedKeys={value} onSelectionChange={(k) => onChange(SEVERITY_ORDER.filter((s) => k.has(s)))} className="max-w-full justify-start self-start overflow-x-auto">
       {SEVERITY_ORDER.map((s, i) => (
         <ToggleButton key={s} id={s}>
           {i > 0 && <ToggleButtonGroup.Separator />}

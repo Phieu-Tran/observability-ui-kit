@@ -1,4 +1,7 @@
-export interface SignalProps {
+'use client'
+
+import type { DomProps } from '../_dom/dom'
+export interface SignalProps extends DomProps {
   /** Number of lit bars, 0 to max. */
   value: number
   max?: number
@@ -17,14 +20,14 @@ const W = { sm: 3, md: 4, lg: 5 }
 const WORD = ['none', 'weak', 'fair', 'good', 'excellent']
 
 /** Signal-strength bars (Tabler signal / connection quality): rising bars, lit by level and coloured by meaning. */
-export function Signal({ value, max = 4, tone = 'auto', size = 'md', label = 'Signal', showLabel, className }: SignalProps) {
+export function Signal({ value, max = 4, tone = 'auto', size = 'md', label = 'Signal', showLabel, className, ...rest }: SignalProps) {
   const v = Math.max(0, Math.min(max, Math.round(value)))
   const ratio = max ? v / max : 0
   const t = tone === 'auto' ? (ratio >= 0.75 ? 'success' : ratio >= 0.4 ? 'warning' : 'danger') : tone
   const word = max === 4 ? WORD[v] : `${v} of ${max}`
   const h = H[size]
   return (
-    <span className={`inline-flex items-center gap-2 ${className ?? ''}`}>
+    <span {...rest} className={`inline-flex items-center gap-2 ${className ?? ''}`}>
       <span role="img" aria-label={`${label}: ${word} (${v} of ${max} bars)`} className="inline-flex items-end" style={{ gap: W[size] / 2, height: h }}>
         {Array.from({ length: max }, (_, i) => (
           <span

@@ -1,8 +1,11 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Avatar, Button, Form } from '@heroui/react'
 import { Mentions, type MentionOption } from '../../composites/mentions/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
-export interface CommentBoxProps {
+export interface CommentBoxProps extends DomProps {
   /** People (or anything) that can be @mentioned. */
   mentionOptions?: MentionOption[]
   /** Controlled text; leave out to let the box keep its own draft. */
@@ -49,6 +52,7 @@ export function CommentBox({
   placement = 'bottom',
   isDisabled,
   className,
+  ...rest
 }: CommentBoxProps) {
   const [own, setOwn] = useState('')
   const [mentioned, setMentioned] = useState<string[]>([])
@@ -61,7 +65,7 @@ export function CommentBox({
     if (value === undefined) setOwn('')
   }
   return (
-    <Form
+    <Form {...rest}
       className={['flex w-full items-start gap-2', className].filter(Boolean).join(' ')}
       onSubmit={(e) => {
         e.preventDefault()

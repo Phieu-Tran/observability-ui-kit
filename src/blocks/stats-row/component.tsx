@@ -1,9 +1,12 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { Card } from '@heroui/react'
 import { ArrowDownRight, ArrowUpRight } from '@gravity-ui/icons'
 import { Shape } from '../../composites/shape/component'
 import { Sparkline } from '../../composites/sparkline/component'
 import { Trending } from '../../composites/trending/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface StatItem {
   id: string
@@ -29,7 +32,7 @@ export interface StatItem {
   highlight?: boolean
 }
 
-export interface StatsRowProps {
+export interface StatsRowProps extends DomProps {
   items: StatItem[]
   /** Cards per row on wide screens; they wrap to 2 and then 1. */
   columns?: 2 | 3 | 4 | 5
@@ -63,7 +66,7 @@ function Highlight({ s, locale }: { s: StatItem; locale?: string }) {
       {(s.trend !== undefined || s.caption) && (
         <div className="relative mt-1 flex items-center gap-2 text-xs">
           {s.trend !== undefined && (
-            <span className="inline-flex items-center gap-0.5 rounded-full bg-white/20 px-2 py-0.5 font-medium">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-accent-foreground/20 px-2 py-0.5 font-medium">
               {s.trend >= 0 ? <ArrowUpRight className="size-3" aria-hidden /> : <ArrowDownRight className="size-3" aria-hidden />}
               {trendText(s.trend)}
             </span>
@@ -73,7 +76,7 @@ function Highlight({ s, locale }: { s: StatItem; locale?: string }) {
       )}
       {s.data && s.data.length > 1 && (
         <div className="relative mt-4">
-          <Sparkline data={s.data} color="rgba(255,255,255,0.95)" type="area" width="100%" height={48} aria-label={`${s.label} trend`} />
+          <Sparkline data={s.data} color="var(--accent-foreground)" type="area" width="100%" height={48} aria-label={`${s.label} trend`} />
         </div>
       )}
     </div>
@@ -114,9 +117,9 @@ function StatCard({ s, locale }: { s: StatItem; locale?: string }) {
 }
 
 /** A row of KPI cards: label, value, trend against a period, optional icon tile, sparkline and one highlighted card (Tailwind Plus stats, Tabler cards). */
-export function StatsRow({ items, columns = 4, leading, trailing, locale, 'aria-label': ariaLabel = 'Key figures', className }: StatsRowProps) {
+export function StatsRow({ items, columns = 4, leading, trailing, locale, 'aria-label': ariaLabel = 'Key figures', className, ...rest }: StatsRowProps) {
   return (
-    <section aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>
+    <section {...rest} aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>
       {leading}
       {items.map((s) => (s.highlight ? <Highlight key={s.id} s={s} locale={locale} /> : <StatCard key={s.id} s={s} locale={locale} />))}
       {trailing}

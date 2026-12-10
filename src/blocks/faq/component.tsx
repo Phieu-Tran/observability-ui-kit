@@ -1,6 +1,9 @@
+'use client'
+
 import { useMemo, useState, type ReactNode } from 'react'
 import { Accordion, SearchField } from '@heroui/react'
 import { ScrollSpy } from '../../composites/scroll-spy/component'
+import type { DomProps } from '../../composites/_dom/dom'
 
 export interface FaqItem {
   question: string
@@ -15,7 +18,7 @@ export interface FaqSection {
   items: FaqItem[]
 }
 
-export interface FaqProps {
+export interface FaqProps extends DomProps {
   sections: FaqSection[]
   /** A search field above the questions. */
   searchable?: boolean
@@ -31,7 +34,7 @@ export interface FaqProps {
 const text = (i: FaqItem) => `${i.question} ${typeof i.answer === 'string' ? i.answer : (i.answerText ?? '')}`.toLowerCase()
 
 /** Questions and answers in sections: search across them, expand one at a time, jump with an "On this page" rail (Tailwind Plus FAQ sections, Tabler FAQ). */
-export function Faq({ sections, searchable, rail, headingLevel = 2, variant = 'surface', className }: FaqProps) {
+export function Faq({ sections, searchable, rail, headingLevel = 2, variant = 'surface', className, ...rest }: FaqProps) {
   const [q, setQ] = useState('')
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -69,7 +72,7 @@ export function Faq({ sections, searchable, rail, headingLevel = 2, variant = 's
     </div>
   )
   return (
-    <div className={['flex w-full flex-col gap-8', className].filter(Boolean).join(' ')}>
+    <div {...rest} className={['flex w-full flex-col gap-8', className].filter(Boolean).join(' ')}>
       {searchable && (
         <div className="flex flex-col items-center gap-2">
           <SearchField aria-label="Search questions" value={q} onChange={setQ} className="w-full max-w-md">

@@ -1,8 +1,11 @@
+'use client'
+
 import { Button, Chip, Popover } from '@heroui/react'
 import { Code } from '@gravity-ui/icons'
 import { CodeBlock } from '../../../composites/code-block/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
-export interface QueryInspectorProps {
+export interface QueryInspectorProps extends DomProps {
   /** The query behind the panel: PromQL, LogQL, a Graylog search… */
   query: string
   /** What the panel shows, in one sentence. */
@@ -18,10 +21,10 @@ export interface QueryInspectorProps {
  * A small button on a panel that shows the query behind it, with copy (Grafana "Inspect › Query"): people can check the
  * number, paste it into Prometheus, and see whether the panel reads live data.
  */
-export function QueryInspector({ query, help, language = 'promql', source, label = 'Show query' }: QueryInspectorProps) {
+export function QueryInspector({ query, help, language = 'promql', source, label = 'Show query', ...rest }: QueryInspectorProps) {
   return (
     <Popover>
-      <Button isIconOnly size="sm" variant="ghost" aria-label={label} className="size-7 min-w-7 text-muted">
+      <Button {...rest} isIconOnly size="sm" variant="ghost" aria-label={label} className="size-7 min-w-7 text-muted">
         <Code />
       </Button>
       <Popover.Content className="w-[min(36rem,calc(100vw-2rem))]">

@@ -1,6 +1,9 @@
-import type { ReactNode } from 'react'
+'use client'
 
-export interface RibbonProps {
+import type { ReactNode } from 'react'
+import type { DomProps } from '../_dom/dom'
+
+export interface RibbonProps extends DomProps {
   /** The card or tile the ribbon hangs on. */
   children: ReactNode
   /** Ribbon label; nothing renders when empty, so it can wrap every card in a list. */
@@ -14,10 +17,10 @@ export interface RibbonProps {
  * A ribbon that wraps over the edge of a card (AntD Badge.Ribbon): "Most popular", "New", "Beta".
  * The fold underneath is a darker shade of the same token, so it works in light and dark.
  */
-export function Ribbon({ children, text, placement = 'end', tone = 'accent', className }: RibbonProps) {
+export function Ribbon({ children, text, placement = 'end', tone = 'accent', className, ...rest }: RibbonProps) {
   const end = placement === 'end'
   return (
-    <div className={`relative ${className ?? ''}`}>
+    <div {...rest} className={`relative ${className ?? ''}`}>
       {children}
       {text ? (
       <div className={`pointer-events-none absolute top-3 z-10 ${end ? '-end-2' : '-start-2'}`}>

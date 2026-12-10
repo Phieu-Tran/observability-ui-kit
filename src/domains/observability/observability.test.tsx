@@ -23,7 +23,7 @@ import { MetricCard } from './metric-card/component'
 import { parseQuery, QueryBar } from './query-bar/component'
 import { ServiceHealthList } from './service-health-list/component'
 import { TimeSeriesChart } from './time-series-chart/component'
-import { TraceWaterfall } from './trace-waterfall/component'
+import { TraceWaterfall, treeOrder } from './trace-waterfall/component'
 
 // Every observability demo must render, like the composites.
 const docs = import.meta.glob<{ doc: CompositeDoc }>('./*/doc.tsx', { eager: true })
@@ -118,6 +118,19 @@ describe('IncidentTimeline', () => {
 })
 
 describe('TraceWaterfall', () => {
+  it('draws spans whose parent is missing as marked roots, and survives cycles', () => {
+    const rows = treeOrder([
+      { id: 'a', service: 'api', name: 'GET /', start: 0, duration: 50 },
+      { id: 'b', parent: 'gone', service: 'db', name: 'query', start: 10, duration: 5 },
+      { id: 'x', parent: 'y', service: 'q', name: 'x', start: 1, duration: 1 },
+      { id: 'y', parent: 'x', service: 'q', name: 'y', start: 2, duration: 1 },
+    ])
+    expect(rows.map((r) => r.s.id).sort()).toEqual(['a', 'b', 'x', 'y'])
+    expect(rows.find((r) => r.s.id === 'b')).toMatchObject({ d: 0, orphan: true })
+    render(<TraceWaterfall spans={[{ id: 'b', parent: 'gone', service: 'db', name: 'query', start: 10, duration: 5 }]} />)
+    expect(screen.getByRole('option', { name: /parent missing/ })).toBeInTheDocument()
+  })
+
   it('lists spans in tree order and selects with the keyboard', async () => {
     const onSelect = vi.fn()
     render(

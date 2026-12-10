@@ -1,7 +1,10 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { ChartFrame } from '../../../composites/_chart/core'
+import type { DomProps } from '../../../composites/_dom/dom'
 
-export interface LatencyHeatmapProps {
+export interface LatencyHeatmapProps extends DomProps {
   /** Time labels, one per column (oldest first). */
   columns: string[]
   /** Latency bucket labels from fastest to slowest, e.g. ["<50ms", "50–100ms", …]. */
@@ -38,7 +41,7 @@ const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mi
  * buckets (slow at the top), colour is how many requests landed there. Hover a cell for the count;
  * the table view lists every number.
  */
-export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount = (n) => n.toLocaleString('en-US'), selection, onSelectionChange }: LatencyHeatmapProps) {
+export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount = (n) => n.toLocaleString('en-US'), selection, onSelectionChange, ...rest }: LatencyHeatmapProps) {
   const [hover, setHover] = useState<{ c: number; b: number } | null>(null)
   const [anchor, setAnchor] = useState<{ c: number; b: number } | null>(null)
   const [draft, setDraft] = useState<HeatmapSelection | null>(null)
@@ -52,7 +55,7 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
   const rows = [...buckets.keys()].reverse()
 
   return (
-    <ChartFrame
+    <ChartFrame {...rest}
       title={title}
       description={description}
       table={{ columns: ['Time', ...buckets], rows: columns.map((t, c) => [t, ...buckets.map((_, b) => formatCount(counts[c]?.[b] ?? 0))]) }}

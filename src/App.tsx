@@ -1,48 +1,70 @@
 import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
-import { RouterProvider, Toast } from '@heroui/react'
-import type { ReactNode } from 'react'
-import { ForgotPassword, LockScreen, MagicLink, SignIn, SignInIllustration, SignUp, TwoFactor, VerifyEmail } from './app/pages/Auth'
-import { Blank } from './app/pages/Blank'
-import { About, Careers, Terms } from './app/pages/site/Company'
-import { ServiceCatalog } from './app/pages/obs/Services'
-import { Kubernetes } from './app/pages/obs/Kubernetes'
-import { HostDetail } from './app/pages/obs/HostDetail'
-import { Endpoints } from './app/pages/obs/Endpoints'
-import { IssueDetail, IssueList } from './app/pages/obs/Issues'
-import { DashboardBuilder } from './app/pages/dashboards/Builder'
-import { Billing, Invoice } from './app/pages/Billing'
-import { CalendarPage } from './app/pages/CalendarPage'
-import { Changelog } from './app/pages/Changelog'
-import { Chat } from './app/pages/Chat'
-import { Dashboard } from './app/pages/Dashboard'
-import { Files } from './app/pages/Files'
-import { Inbox } from './app/pages/Inbox'
-import { Tasks } from './app/pages/Tasks'
-import { Alerts } from './app/pages/obs/Alerts'
-import { AnalyticsDashboard } from './app/pages/dashboards/Analytics'
-import { Faq, Landing, Pricing } from './app/pages/site/Marketing'
-import { Cart, Checkout, Onboarding } from './app/pages/site/Flows'
-import { CrmDashboard } from './app/pages/dashboards/Crm'
-import { FinanceDashboard } from './app/pages/dashboards/Finance'
-import { IncidentDetail, IncidentList } from './app/pages/obs/Incidents'
-import { Hosts } from './app/pages/obs/Hosts'
-import { Logs } from './app/pages/obs/Logs'
-import { Metrics } from './app/pages/obs/Metrics'
-import { ObsOverview } from './app/pages/obs/ObsOverview'
-import { StatusPage } from './app/pages/obs/StatusPage'
-import { TraceDetail, TraceList } from './app/pages/obs/Traces'
-import { MaintenancePage, NotFoundPage, ServerErrorPage, TrialEndedPage } from './app/pages/ErrorPages'
-import { Search } from './app/pages/Search'
-import { Profile } from './app/pages/Profile'
-import { Settings } from './app/pages/Settings'
-import { Users } from './app/pages/Users'
+import { RouterProvider, Spinner, Toast } from '@heroui/react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { blocks, composites, observability, templates } from './showcase/catalog'
-import { CompositePage } from './showcase/pages/CompositePage'
-import { GettingStarted } from './showcase/pages/GettingStarted'
-import { LayerList } from './showcase/pages/LayerList'
-import { NotFound } from './showcase/pages/NotFound'
-import { Overview } from './showcase/pages/Overview'
-import { PrimitivePage } from './showcase/pages/PrimitivePage'
+
+// Every page is its own chunk, loaded when its route is opened (the first load only fetches the page you open).
+const ForgotPassword = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.ForgotPassword })))
+const LockScreen = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.LockScreen })))
+const MagicLink = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.MagicLink })))
+const SignIn = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.SignIn })))
+const SignInIllustration = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.SignInIllustration })))
+const SignUp = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.SignUp })))
+const TwoFactor = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.TwoFactor })))
+const VerifyEmail = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.VerifyEmail })))
+const Blank = lazy(() => import('./app/pages/Blank').then((m) => ({ default: m.Blank })))
+const About = lazy(() => import('./app/pages/site/Company').then((m) => ({ default: m.About })))
+const Careers = lazy(() => import('./app/pages/site/Company').then((m) => ({ default: m.Careers })))
+const Terms = lazy(() => import('./app/pages/site/Company').then((m) => ({ default: m.Terms })))
+const ServiceCatalog = lazy(() => import('./app/pages/obs/Services').then((m) => ({ default: m.ServiceCatalog })))
+const Kubernetes = lazy(() => import('./app/pages/obs/Kubernetes').then((m) => ({ default: m.Kubernetes })))
+const HostDetail = lazy(() => import('./app/pages/obs/HostDetail').then((m) => ({ default: m.HostDetail })))
+const Endpoints = lazy(() => import('./app/pages/obs/Endpoints').then((m) => ({ default: m.Endpoints })))
+const IssueDetail = lazy(() => import('./app/pages/obs/Issues').then((m) => ({ default: m.IssueDetail })))
+const IssueList = lazy(() => import('./app/pages/obs/Issues').then((m) => ({ default: m.IssueList })))
+const DashboardBuilder = lazy(() => import('./app/pages/dashboards/Builder').then((m) => ({ default: m.DashboardBuilder })))
+const Billing = lazy(() => import('./app/pages/Billing').then((m) => ({ default: m.Billing })))
+const Invoice = lazy(() => import('./app/pages/Billing').then((m) => ({ default: m.Invoice })))
+const CalendarPage = lazy(() => import('./app/pages/CalendarPage').then((m) => ({ default: m.CalendarPage })))
+const Changelog = lazy(() => import('./app/pages/Changelog').then((m) => ({ default: m.Changelog })))
+const Chat = lazy(() => import('./app/pages/Chat').then((m) => ({ default: m.Chat })))
+const Dashboard = lazy(() => import('./app/pages/Dashboard').then((m) => ({ default: m.Dashboard })))
+const Files = lazy(() => import('./app/pages/Files').then((m) => ({ default: m.Files })))
+const Inbox = lazy(() => import('./app/pages/Inbox').then((m) => ({ default: m.Inbox })))
+const Tasks = lazy(() => import('./app/pages/Tasks').then((m) => ({ default: m.Tasks })))
+const Alerts = lazy(() => import('./app/pages/obs/Alerts').then((m) => ({ default: m.Alerts })))
+const AnalyticsDashboard = lazy(() => import('./app/pages/dashboards/Analytics').then((m) => ({ default: m.AnalyticsDashboard })))
+const Faq = lazy(() => import('./app/pages/site/Marketing').then((m) => ({ default: m.Faq })))
+const Landing = lazy(() => import('./app/pages/site/Marketing').then((m) => ({ default: m.Landing })))
+const Pricing = lazy(() => import('./app/pages/site/Marketing').then((m) => ({ default: m.Pricing })))
+const Cart = lazy(() => import('./app/pages/site/Flows').then((m) => ({ default: m.Cart })))
+const Checkout = lazy(() => import('./app/pages/site/Flows').then((m) => ({ default: m.Checkout })))
+const Onboarding = lazy(() => import('./app/pages/site/Flows').then((m) => ({ default: m.Onboarding })))
+const CrmDashboard = lazy(() => import('./app/pages/dashboards/Crm').then((m) => ({ default: m.CrmDashboard })))
+const FinanceDashboard = lazy(() => import('./app/pages/dashboards/Finance').then((m) => ({ default: m.FinanceDashboard })))
+const IncidentDetail = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentDetail })))
+const IncidentList = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentList })))
+const Hosts = lazy(() => import('./app/pages/obs/Hosts').then((m) => ({ default: m.Hosts })))
+const Logs = lazy(() => import('./app/pages/obs/Logs').then((m) => ({ default: m.Logs })))
+const Metrics = lazy(() => import('./app/pages/obs/Metrics').then((m) => ({ default: m.Metrics })))
+const ObsOverview = lazy(() => import('./app/pages/obs/ObsOverview').then((m) => ({ default: m.ObsOverview })))
+const StatusPage = lazy(() => import('./app/pages/obs/StatusPage').then((m) => ({ default: m.StatusPage })))
+const TraceDetail = lazy(() => import('./app/pages/obs/Traces').then((m) => ({ default: m.TraceDetail })))
+const TraceList = lazy(() => import('./app/pages/obs/Traces').then((m) => ({ default: m.TraceList })))
+const MaintenancePage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.MaintenancePage })))
+const NotFoundPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.NotFoundPage })))
+const ServerErrorPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.ServerErrorPage })))
+const TrialEndedPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.TrialEndedPage })))
+const Search = lazy(() => import('./app/pages/Search').then((m) => ({ default: m.Search })))
+const Profile = lazy(() => import('./app/pages/Profile').then((m) => ({ default: m.Profile })))
+const Settings = lazy(() => import('./app/pages/Settings').then((m) => ({ default: m.Settings })))
+const Users = lazy(() => import('./app/pages/Users').then((m) => ({ default: m.Users })))
+const CompositePage = lazy(() => import('./showcase/pages/CompositePage').then((m) => ({ default: m.CompositePage })))
+const GettingStarted = lazy(() => import('./showcase/pages/GettingStarted').then((m) => ({ default: m.GettingStarted })))
+const LayerList = lazy(() => import('./showcase/pages/LayerList').then((m) => ({ default: m.LayerList })))
+const NotFound = lazy(() => import('./showcase/pages/NotFound').then((m) => ({ default: m.NotFound })))
+const Overview = lazy(() => import('./showcase/pages/Overview').then((m) => ({ default: m.Overview })))
+const PrimitivePage = lazy(() => import('./showcase/pages/PrimitivePage').then((m) => ({ default: m.PrimitivePage })))
 
 // External URLs must pass through untouched; react-router would resolve them as relative paths.
 const isExternal = (to: string) => /^[a-z]+:/i.test(to)
@@ -62,8 +84,17 @@ export function HeroRouter({ children }: { children: ReactNode }) {
   )
 }
 
+function PageLoading() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center" role="status" aria-label="Loading page">
+      <Spinner />
+    </div>
+  )
+}
+
 export function AppRoutes() {
   return (
+    <Suspense fallback={<PageLoading />}>
     <Routes>
       {/* The demo product: every page is a feature composed from the kit. */}
       <Route path="/" element={<Dashboard />} />
@@ -138,6 +169,7 @@ export function AppRoutes() {
       <Route path="/kit/*" element={<NotFound />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    </Suspense>
   )
 }
 

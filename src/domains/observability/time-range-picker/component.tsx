@@ -1,7 +1,10 @@
+'use client'
+
 import { Button, Dropdown, Label, ListBox, Select, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { CalendarDate, today as todayIn, getLocalTimeZone } from '@internationalized/date'
 import { ArrowsRotateRight } from '@gravity-ui/icons'
 import { DateRangeFilter, type DateRange } from '../../../composites/date-range-filter/component'
+import type { DomProps } from '../../../composites/_dom/dom'
 
 /** The quick ranges observability tools agree on. */
 export const QUICK_RANGES = ['15m', '30m', '1h', '6h', '24h', '7d', '14d'] as const
@@ -19,7 +22,7 @@ export const RANGE_TITLE: Record<QuickRange, string> = {
 export const REFRESH = ['off', '10s', '30s', '1m', '5m'] as const
 export type Refresh = (typeof REFRESH)[number]
 
-export interface TimeRangePickerProps<R extends string = QuickRange> {
+export interface TimeRangePickerProps<R extends string = QuickRange> extends DomProps {
   value: R
   onChange: (r: R) => void
   /** Quick ranges to offer, short label → spoken title. */
@@ -51,6 +54,7 @@ export function TimeRangePicker<R extends string = QuickRange>({
   onCustomChange,
   today,
   maxDays = 90,
+  ...rest
 }: TimeRangePickerProps<R>) {
   const quick = custom ? [] : [value]
   const pickQuick = (r: R) => {
@@ -58,7 +62,7 @@ export function TimeRangePicker<R extends string = QuickRange>({
     onChange(r)
   }
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div {...rest} className="flex flex-wrap items-center gap-2">
       <ToggleButtonGroup
         aria-label="Time range"
         size="sm"

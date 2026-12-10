@@ -1,8 +1,11 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { useChartMotion } from '../_chart/recharts'
+import type { DomProps } from '../_dom/dom'
 
 export interface DonutSegment {
   id: string
@@ -11,7 +14,7 @@ export interface DonutSegment {
   slot?: number
 }
 
-export interface DonutChartProps {
+export interface DonutChartProps extends DomProps {
   segments: DonutSegment[]
   title?: ReactNode
   description?: ReactNode
@@ -26,7 +29,7 @@ export interface DonutChartProps {
 }
 
 /** Parts of a whole as a rounded ring (Recharts Pie) with a center total that follows hover, legend with shares, table view. */
-export function DonutChart({ segments, title, description, size = 180, thickness = 22, centerLabel, centerCaption = 'Total', formatValue = defaultFormat, actions }: DonutChartProps) {
+export function DonutChart({ segments, title, description, size = 180, thickness = 22, centerLabel, centerCaption = 'Total', formatValue = defaultFormat, actions, ...rest }: DonutChartProps) {
   const [hover, setHover] = useState<number | null>(null)
   const motion = useChartMotion()
   const total = segments.reduce((a, s) => a + s.value, 0) || 1
@@ -35,7 +38,7 @@ export function DonutChart({ segments, title, description, size = 180, thickness
   const table = { columns: ['Segment', 'Value', 'Share'], rows: segments.map((s) => [s.label, formatValue(s.value), pct(s.value)]) }
 
   return (
-    <ChartFrame title={title} description={description} table={table} actions={actions}>
+    <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
       <div className="flex flex-wrap items-center justify-center gap-6">
         <div
           className="relative shrink-0"

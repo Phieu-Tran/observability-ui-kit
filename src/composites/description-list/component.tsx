@@ -1,5 +1,8 @@
+'use client'
+
 import type { ReactNode } from 'react'
 import { tv } from 'tailwind-variants'
+import type { DomProps } from '../_dom/dom'
 
 export interface DescriptionItem {
   label: ReactNode
@@ -8,7 +11,7 @@ export interface DescriptionItem {
   span?: number
 }
 
-export interface DescriptionListProps {
+export interface DescriptionListProps extends DomProps {
   items: DescriptionItem[]
   title?: ReactNode
   /** Actions on the right of the title. */
@@ -47,10 +50,10 @@ const dl = tv({
 })
 
 /** Read-only key/value details (AntD Descriptions, Tabler datagrid). */
-export function DescriptionList({ items, title, extra, columns = 2, layout, bordered, size, className }: DescriptionListProps) {
+export function DescriptionList({ items, title, extra, columns = 2, layout, bordered, size, className, ...rest }: DescriptionListProps) {
   const s = dl({ layout, bordered, size })
   return (
-    <section className={`flex flex-col gap-3 ${className ?? ''}`}>
+    <section {...rest} className={`flex flex-col gap-3 ${className ?? ''}`}>
       {(title || extra) && (
         <div className="flex items-center justify-between gap-3">
           {title && <h3 className="font-semibold">{title}</h3>}

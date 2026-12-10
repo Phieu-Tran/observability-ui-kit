@@ -1,8 +1,11 @@
+'use client'
+
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Modal, Skeleton } from '@heroui/react'
 import { ArrowDownToLine, ChevronLeft, ChevronRight, Picture } from '@gravity-ui/icons'
+import type { DomProps } from '../_dom/dom'
 
-export interface ImageProps {
+export interface ImageProps extends DomProps {
   src: string
   alt: string
   /** CSS aspect ratio, e.g. "4 / 3". Without it the image keeps its own height. */
@@ -27,7 +30,7 @@ const RADIUS = { none: 'rounded-none', md: 'rounded-md', xl: 'rounded-xl', '2xl'
  * An image with a HeroUI Skeleton while it loads, a fallback when it fails, optional fixed ratio,
  * hover zoom, caption, and a press action (AntD Image). Pair it with Lightbox for previews.
  */
-export function Image({ src, alt, ratio, fit = 'cover', radius = 'xl', caption, fallback, zoomOnHover, onPress, pressLabel, loading = 'lazy', className }: ImageProps) {
+export function Image({ src, alt, ratio, fit = 'cover', radius = 'xl', caption, fallback, zoomOnHover, onPress, pressLabel, loading = 'lazy', className, ...rest }: ImageProps) {
   // State is keyed by src, so a new src starts loading again and a cached image that finished
   // before React attached its handlers (data URLs, memory cache) still counts as loaded.
   const [done, setDone] = useState<{ src: string; ok: boolean } | null>(null)
@@ -63,7 +66,7 @@ export function Image({ src, alt, ratio, fit = 'cover', radius = 'xl', caption, 
   )
 
   return (
-    <figure className={`flex flex-col gap-2 ${className ?? ''}`}>
+    <figure {...rest} className={`flex flex-col gap-2 ${className ?? ''}`}>
       {onPress ? (
         <button type="button" onClick={onPress} aria-label={pressLabel ?? `Open ${alt}`} className={`block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${RADIUS[radius]}`}>
           {frame}
@@ -84,7 +87,7 @@ export interface LightboxItem {
   download?: boolean
 }
 
-export interface LightboxProps {
+export interface LightboxProps extends DomProps {
   items: LightboxItem[]
   /** Index of the open item, or null when closed. */
   index: number | null
@@ -94,7 +97,7 @@ export interface LightboxProps {
 }
 
 /** Full-screen preview in a HeroUI Modal: ← / → to browse, thumbnails, counter, caption, download. */
-export function Lightbox({ items, index, onIndexChange, showThumbnails = true }: LightboxProps) {
+export function Lightbox({ items, index, onIndexChange, showThumbnails = true, ...rest }: LightboxProps) {
   const open = index !== null && items.length > 0
   const i = Math.min(Math.max(index ?? 0, 0), Math.max(items.length - 1, 0))
   const item = items[i]
@@ -120,7 +123,7 @@ export function Lightbox({ items, index, onIndexChange, showThumbnails = true }:
     <Modal>
       <Modal.Backdrop isOpen={open} onOpenChange={(o) => !o && onIndexChange(null)}>
         <Modal.Container size="full">
-          <Modal.Dialog aria-label={item ? `${item.alt}, ${i + 1} of ${items.length}` : 'Image preview'} className="flex h-full max-h-none flex-col p-0">
+          <Modal.Dialog {...rest} aria-label={item ? `${item.alt}, ${i + 1} of ${items.length}` : 'Image preview'} className="flex h-full max-h-none flex-col p-0">
             <Modal.CloseTrigger className="z-10" />
             {item && (
               <>
