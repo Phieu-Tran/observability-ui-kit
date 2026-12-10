@@ -13,15 +13,15 @@ A general-purpose UI kit built **only** from HeroUI v3 with its default theme. O
 |---|---|---|---|
 | 1 Primitives | `@heroui/react` (docs: `node_modules/@heroui/react/docs/components/*.md`) | Button, Select, Table, Modal… 73 components | HeroUI already has it. **Always check here first.** |
 | 2 Components | `src/composites/<slug>`, `src/domains/<domain>/<slug>` | What HeroUI lacks: charts, pickers, timelines, log viewer… | Layer 1 has nothing that fits. |
-| 3 Blocks | `src/blocks` (planned; today they live in the app pages) | Reusable page sections: KPI row, settings section, pricing table | Several pages need the same section. |
+| 3 Blocks | `src/blocks/<slug>` ([references/blocks.md](references/blocks.md)) | Page sections: app frame, page header, KPI row, chart card, data table with filters, task list, board… | A page needs a whole section, not one control. |
 | 4 Templates | `src/app/pages/**` (routes in `src/App.tsx`) | Whole pages | Starting a new screen: copy the closest page. |
 
 ## How to decide (do this in order)
 
 1. **Name the job, not the widget.** "Let ops see which service is worst", not "I need a list".
-2. Look it up in [references/recipes.md](references/recipes.md): job → page to copy → components it uses.
-3. For each component, read its entry in [references/components.md](references/components.md): **Use when / Don't use when / Instead**. If "Don't use when" matches your case, follow "Instead".
-4. Prefer, in this order: a HeroUI primitive → a kit component → composing two kit components → a new component (see [references/extend.md](references/extend.md)). Do not build a new component when a prop on an existing one would do.
+2. Look it up in [references/recipes.md](references/recipes.md): job → page to copy → blocks and components it uses.
+3. For each block or component, read its entry in [references/blocks.md](references/blocks.md) or [references/components.md](references/components.md): **Use when / Don't use when / Instead**. If "Don't use when" matches your case, follow "Instead".
+4. Build a page top-down: a frame block (SidebarLayout or Navbar + Footer), then section blocks (PageHeader, StatsRow, ChartCard, DataTable…), then components and primitives inside them. Prefer, in this order: an existing block → a HeroUI primitive → a kit component → composing two → something new (see [references/extend.md](references/extend.md)). Do not build new when a prop on an existing piece would do.
 5. Copy the working usage from the page listed under **Used in the app**, not from memory.
 
 ### Should I use the kit at all?
@@ -35,11 +35,13 @@ No (or only take the ideas) when: the product uses another design system, needs 
 - Colours from tokens only (`bg-surface`, `text-muted`, `border-separator`, `text-success`, `var(--chart-1..8)`); never hex in components. Do not change the default theme. Visual rules: `DESIGN.md`.
 - Charts: Recharts styled through `src/composites/_chart/recharts.tsx`; categorical colours are palette slots, fixed per entity.
 - Status is never colour alone: a word or icon goes with it.
-- Every component: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
+- Blocks take data through props and report actions through callbacks; they never fetch, route or read app state, so they copy into another project as is.
+- Every component and block: a `doc.tsx` (showcase), a unit test, and it passes `npm run e2e` (light, dark, axe).
 
 ## References (load only what you need)
 
-- [references/components.md](references/components.md): every kit component, generated from the code: use / don't use / instead / deps / where used. Regenerate with `npm run usage:build`.
+- [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.
+- [references/components.md](references/components.md): every kit component, generated from the code: use / don't use / instead / deps / which blocks use it / where used. Regenerate both with `npm run usage:build`.
 - [references/recipes.md](references/recipes.md): features and pages → which pieces to use.
 - [references/adopt.md](references/adopt.md): bringing kit pieces into another project (copy vs import, dependencies, CSS).
 - [references/extend.md](references/extend.md): adding or changing a component, keeping docs and tests in sync, when NOT to add one.

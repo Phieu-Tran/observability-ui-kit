@@ -1,20 +1,19 @@
 import { useNavigate } from 'react-router-dom'
-import { useState, type ComponentType, type ReactNode } from 'react'
+import { useState } from 'react'
 import { CalendarDate } from '@internationalized/date'
-import { Avatar, AvatarGroup, Button, Card, Checkbox, Label, Link, ProgressBar, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
-import { ArrowDownToLine, ArrowUpRight, Persons, Plus, ShoppingCart, Wallet } from '@gravity-ui/icons'
+import { Avatar, AvatarGroup, Button, Card, Checkbox, Label, Link, ProgressBar, Table } from '@heroui/react'
+import { ArrowDownToLine, Persons, Plus, ShoppingCart, Wallet } from '@gravity-ui/icons'
 import { Banner } from '../../composites/banner/component'
 import { BarChart } from '../../composites/bar-chart/component'
 import { DateRangeFilter, type DateRange } from '../../composites/date-range-filter/component'
-import { Shape } from '../../composites/shape/component'
 import { ServiceHealthList } from '../../domains/observability/service-health-list/component'
 import { Tour, type TourStep } from '../../composites/tour/component'
 import { DonutChart } from '../../composites/donut-chart/component'
 import { LineChart } from '../../composites/line-chart/component'
-import { Sparkline } from '../../composites/sparkline/component'
 import { StatusDot } from '../../composites/status-dot/component'
-import { Trending } from '../../composites/trending/component'
-import { PageHeader } from '../blocks/PageHeader'
+import { ChartCard } from '../../blocks/chart-card/component'
+import { PageHeader } from '../../blocks/page-header/component'
+import { StatsRow } from '../../blocks/stats-row/component'
 import { APP_TODAY } from '../blocks/TimeRangePicker'
 import { me, users } from '../data/people'
 import { daily, money, monthly } from '../data/seed'
@@ -50,55 +49,6 @@ const ORDERS = users.slice(2, 8).map((u, i) => ({
   date: `${i * 17 + 4} min ago`,
 }))
 const ORDER_KIND = { paid: 'success', pending: 'pending', refunded: 'offline', failed: 'error' } as const
-
-/** Soft tinted icon tile (Tabler "avatar bg-*-lt"), colored by a chart slot so it works in both themes. */
-
-/** The highlighted balance card: accent gradient, white text, soft decorative circles. */
-function HeroCard() {
-  return (
-    <div className="relative overflow-hidden rounded-3xl p-5 text-accent-foreground shadow-surface" style={{ background: 'linear-gradient(135deg, var(--accent), color-mix(in oklch, var(--accent) 55%, var(--chart-7)))' }}>
-      <span className="pointer-events-none absolute -end-10 -top-12 size-40 rounded-full bg-white/10" aria-hidden />
-      <span className="pointer-events-none absolute -bottom-16 end-16 size-32 rounded-full bg-white/10" aria-hidden />
-      <div className="relative flex items-center gap-2 text-sm opacity-90">
-        <Wallet className="size-4" aria-hidden />
-        Revenue this month
-      </div>
-      <p className="relative mt-3 text-3xl font-semibold tracking-tight tabular-nums">$128,430</p>
-      <div className="relative mt-1 flex items-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-0.5 rounded-full bg-white/20 px-2 py-0.5 font-medium">
-          <ArrowUpRight className="size-3" aria-hidden />
-          8.1%
-        </span>
-        <span className="opacity-90">vs $118,800 last month</span>
-      </div>
-      <div className="relative mt-4">
-        <Sparkline data={rolling(SERIES.revenue.current)} color="rgba(255,255,255,0.95)" type="area" width="100%" height={48} aria-label="Revenue, last 30 days, rising" />
-      </div>
-    </div>
-  )
-}
-
-function StatCard({ icon: Icon, slot, label, value, trend, invert, data }: { icon: ComponentType<{ className?: string }>; slot: number; label: string; value: ReactNode; trend: number; invert?: boolean; data: number[] }) {
-  return (
-    <Card>
-      <Card.Content className="flex flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <Shape color={slot}>
-            <Icon />
-          </Shape>
-          <span className="text-sm text-muted">{label}</span>
-        </div>
-        <div className="flex items-end justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <span className="text-2xl font-semibold tracking-tight tabular-nums">{value}</span>
-            <Trending value={trend} invert={invert} size="sm" />
-          </div>
-          <Sparkline data={rolling(data)} color={slot} type="area" width={96} height={36} aria-label={`${label} trend`} />
-        </div>
-      </Card.Content>
-    </Card>
-  )
-}
 
 const TOUR: TourStep[] = [
   { title: 'Welcome to Acme Console', description: 'A one-minute tour of the dashboard. Esc skips at any time.' },
@@ -205,27 +155,22 @@ export function Dashboard() {
       <div className="grid gap-5 xl:grid-cols-12">
         {/* Left: balances + main chart */}
         <div className="flex flex-col gap-5 xl:col-span-8">
-          <div data-tour="kpis" className="grid gap-5 md:grid-cols-3">
-            <HeroCard />
-            <StatCard icon={Persons} slot={2} label="Active users" value="48.2k" trend={12.4} data={SERIES.users.current} />
-            <StatCard icon={ShoppingCart} slot={1} label="Orders" value="1,284" trend={-2.1} data={SERIES.orders.current} />
+          <div data-tour="kpis">
+            <StatsRow
+              columns={3}
+              items={[
+                { id: 'revenue', label: 'Revenue this month', value: 128430, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, trend: 8.1, caption: 'vs $118,800 last month', icon: <Wallet />, data: rolling(SERIES.revenue.current), highlight: true },
+                { id: 'users', label: 'Active users', value: '48.2k', trend: 12.4, icon: <Persons />, slot: 2, data: rolling(SERIES.users.current) },
+                { id: 'orders', label: 'Orders', value: '1,284', trend: -2.1, icon: <ShoppingCart />, slot: 1, data: rolling(SERIES.orders.current) },
+              ]}
+            />
           </div>
-          <Card data-tour="performance">
-            <Card.Header className="flex-row flex-wrap items-start justify-between gap-3">
-              <div>
-                <Card.Title>Performance</Card.Title>
-                <Card.Description>This period vs the previous one</Card.Description>
-              </div>
-              <ToggleButtonGroup aria-label="Metric" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[metric]} onSelectionChange={(k) => setMetric([...k][0] as SeriesKey)}>
-                {(Object.keys(SERIES) as SeriesKey[]).map((k, i) => (
-                  <ToggleButton key={k} id={k}>
-                    {i > 0 && <ToggleButtonGroup.Separator />}
-                    {SERIES[k].label}
-                  </ToggleButton>
-                ))}
-              </ToggleButtonGroup>
-            </Card.Header>
-            <Card.Content>
+          <ChartCard
+            data-tour="performance"
+            title="Performance"
+            description="This period vs the previous one"
+            metrics={{ options: (Object.keys(SERIES) as SeriesKey[]).map((k) => ({ id: k, label: SERIES[k].label })), value: metric, onChange: (k) => setMetric(k as SeriesKey) }}
+          >
               <LineChart
                 title={s.label}
                 height={300}
@@ -238,8 +183,7 @@ export function Dashboard() {
                   { id: 'previous', name: 'Previous period', data: [...s.previous], slot: 6, dashed: true },
                 ]}
               />
-            </Card.Content>
-          </Card>
+          </ChartCard>
         </div>
 
         {/* Right: team + transactions */}

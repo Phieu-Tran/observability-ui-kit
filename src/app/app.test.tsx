@@ -78,7 +78,9 @@ describe('features', () => {
     renderAt('/tasks')
     const done = await screen.findByRole('region', { name: 'Done' })
     const before = within(done).queryAllByRole('article').length + within(done).getAllByText(/^T-\d+$/).length
-    await user.click(screen.getByRole('button', { name: 'Move T-140' }))
+    // The card's menu is named after its title; find it from the task id shown on the card.
+    const card = screen.getByText('T-140').closest('[draggable="true"]') as HTMLElement
+    await user.click(within(card).getByRole('button', { name: /^Move / }))
     await user.click(await screen.findByRole('menuitem', { name: 'Move to Done' }))
     expect(within(done).getAllByText(/^T-\d+$/).length).toBeGreaterThan(before - within(done).queryAllByRole('article').length)
     expect(within(done).getByText('T-140')).toBeInTheDocument()

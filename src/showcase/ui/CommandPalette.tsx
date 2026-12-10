@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button, Kbd, ListBox, Modal, SearchField } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
+import { builtBlocks } from '../blocks'
+import { composites } from '../composites'
 import { primitives } from '../registry'
 
 interface Entry {
@@ -15,6 +17,8 @@ const ENTRIES: Entry[] = [
   { id: 'home', label: 'Overview', hint: 'Showcase', to: '/kit' },
   { id: 'start', label: 'Getting started', hint: 'Showcase', to: '/kit/getting-started' },
   ...primitives.map((p) => ({ id: `p-${p.slug}`, label: p.title, hint: p.category, to: `/kit/primitives/${p.slug}` })),
+  ...composites.map((c) => ({ id: `c-${c.slug}`, label: c.name, hint: `Component · ${c.group}`, to: `/kit/composites/${c.slug}` })),
+  ...builtBlocks.map((b) => ({ id: `b-${b.slug}`, label: b.name, hint: `Block · ${b.group}`, to: `/kit/blocks/${b.slug}` })),
   ...primitives.flatMap((p) =>
     p.examples.map((e) => ({ id: `e-${p.slug}-${e.id}`, label: `${p.title} › ${e.title}`, hint: 'Example', to: `/kit/primitives/${p.slug}#${e.id}` })),
   ),

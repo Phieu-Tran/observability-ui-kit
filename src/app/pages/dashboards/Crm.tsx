@@ -3,9 +3,9 @@ import { BarChart } from '../../../composites/bar-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { List } from '../../../composites/list/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
-import { Statistic } from '../../../composites/statistic/component'
 import { Timeline } from '../../../composites/timeline/component'
-import { PageHeader } from '../../blocks/PageHeader'
+import { PageHeader } from '../../../blocks/page-header/component'
+import { StatsRow } from '../../../blocks/stats-row/component'
 import { monthly } from '../../data/seed'
 import { AppLayout } from '../../layout/AppLayout'
 
@@ -41,28 +41,14 @@ export function CrmDashboard() {
   return (
     <AppLayout crumbs={[{ label: 'Dashboards' }, { label: 'CRM' }]}>
       <PageHeader pretitle="Dashboards" title="Sales CRM" description="Pipeline and revenue for 2026" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card>
-          <Card.Content>
-            <Statistic label="Revenue won (YTD)" value={won.reduce((a, v) => a + v, 0)} format={{ style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 }} trend={18.4} caption="vs 2025" size="sm" />
-          </Card.Content>
-        </Card>
-        <Card>
-          <Card.Content>
-            <Statistic label="Open pipeline" value={STAGES.slice(0, 4).reduce((a, s) => a + s.value, 0)} format={{ style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 }} trend={6.1} caption="vs last month" size="sm" />
-          </Card.Content>
-        </Card>
-        <Card>
-          <Card.Content>
-            <Statistic label="Average deal" value={32_400} format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }} trend={-3.2} caption="vs last quarter" size="sm" />
-          </Card.Content>
-        </Card>
-        <Card>
-          <Card.Content>
-            <Statistic label="Sales cycle" value={38} suffix="days" trend={-8} invertTrend caption="faster than Q3" size="sm" />
-          </Card.Content>
-        </Card>
-      </div>
+      <StatsRow
+        items={[
+          { id: 'won', label: 'Revenue won (YTD)', value: won.reduce((a, v) => a + v, 0), format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 }, trend: 18.4, caption: 'vs 2025' },
+          { id: 'pipeline', label: 'Open pipeline', value: STAGES.slice(0, 4).reduce((a, s) => a + s.value, 0), format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 }, trend: 6.1, caption: 'vs last month' },
+          { id: 'avg', label: 'Average deal', value: 32_400, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, trend: -3.2, caption: 'vs last quarter' },
+          { id: 'cycle', label: 'Sales cycle', value: 38, suffix: 'days', trend: -8, invertTrend: true, caption: 'faster than Q3' },
+        ]}
+      />
 
       <Card className="mt-4">
         <Card.Header>

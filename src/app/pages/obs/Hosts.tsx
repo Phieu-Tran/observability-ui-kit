@@ -3,7 +3,7 @@ import { Card, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/rea
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
 import { Signal } from '../../../composites/signal/component'
-import { PageHeader } from '../../blocks/PageHeader'
+import { PageHeader } from '../../../blocks/page-header/component'
 import { hosts } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 

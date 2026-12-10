@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Card, Chip, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { Card, Chip, Meter, Table } from '@heroui/react'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { Signal } from '../../../composites/signal/component'
-import { Statistic } from '../../../composites/statistic/component'
-import { PageHeader } from '../../blocks/PageHeader'
+import { ChartCard } from '../../../blocks/chart-card/component'
+import { PageHeader } from '../../../blocks/page-header/component'
+import { StatsRow } from '../../../blocks/stats-row/component'
 import { APP_TODAY } from '../../blocks/TimeRangePicker'
 import { daily, rng } from '../../data/seed'
 import { AppLayout } from '../../layout/AppLayout'
@@ -50,14 +51,9 @@ export function AnalyticsDashboard() {
   return (
     <AppLayout crumbs={[{ label: 'Dashboards' }, { label: 'Analytics' }]}>
       <PageHeader pretitle="Dashboards" title="Analytics" description="acme.io · last 30 days vs the 30 days before" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {(Object.keys(METRICS) as MetricKey[]).map((key) => (
-          <Card key={key}>
-            <Card.Content>
-              <Statistic label={METRICS[key].label} value={sum(METRICS[key].current)} format={{ notation: 'compact', maximumFractionDigits: 1 }} trend={change(key)} caption="vs previous 30 days" size="sm" />
-            </Card.Content>
-          </Card>
-        ))}
+      <StatsRow
+        items={(Object.keys(METRICS) as MetricKey[]).map((key) => ({ id: key, label: METRICS[key].label, value: sum(METRICS[key].current), format: { notation: 'compact', maximumFractionDigits: 1 }, trend: change(key), caption: 'vs previous 30 days' }))}
+        trailing={
         <Card>
           <Card.Content className="flex flex-col gap-2">
             <span className="text-sm text-muted">Right now</span>
@@ -68,25 +64,16 @@ export function AnalyticsDashboard() {
             <span className="text-xs text-muted">visitors on the site in the last 5 minutes</span>
           </Card.Content>
         </Card>
-      </div>
+        }
+      />
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
-          <Card.Header className="flex-row flex-wrap items-start justify-between gap-3">
-            <div>
-              <Card.Title>Traffic</Card.Title>
-              <Card.Description>The dashed line is the previous 30 days</Card.Description>
-            </div>
-            <ToggleButtonGroup aria-label="Metric" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[metric]} onSelectionChange={(s) => setMetric([...s][0] as MetricKey)}>
-              {(Object.keys(METRICS) as MetricKey[]).map((key, i) => (
-                <ToggleButton key={key} id={key}>
-                  {i > 0 && <ToggleButtonGroup.Separator />}
-                  {METRICS[key].label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
-          </Card.Header>
-          <Card.Content>
+        <ChartCard
+          className="xl:col-span-2"
+          title="Traffic"
+          description="The dashed line is the previous 30 days"
+          metrics={{ options: (Object.keys(METRICS) as MetricKey[]).map((key) => ({ id: key, label: METRICS[key].label })), value: metric, onChange: (k) => setMetric(k as MetricKey) }}
+        >
             <LineChart
               title={m.label}
               area
@@ -98,8 +85,7 @@ export function AnalyticsDashboard() {
                 { id: 'previous', name: 'Previous 30 days', data: m.previous, slot: 6, dashed: true },
               ]}
             />
-          </Card.Content>
-        </Card>
+        </ChartCard>
         <Card>
           <Card.Content>
             <BarChart

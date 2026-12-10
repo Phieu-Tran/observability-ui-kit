@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import type { Key, Selection, SortDescriptor } from '@heroui/react'
+import type { Key } from '@heroui/react'
 import {
   Avatar,
   Button,
   Card,
-  Checkbox,
   Chip,
   Description,
   Drawer,
@@ -16,23 +15,20 @@ import {
   Label,
   ListBox,
   Modal,
-  Pagination,
-  SearchField,
   Select,
-  Table,
-  ToggleButton,
-  ToggleButtonGroup,
   TextField,
   toast,
 } from '@heroui/react'
-import { EllipsisVertical, Envelope, PersonPlus, TrashBin } from '@gravity-ui/icons'
+import { EllipsisVertical, Envelope, Magnifier, PersonPlus, TrashBin } from '@gravity-ui/icons'
+import { DataTable, type DataTableColumn } from '../../blocks/data-table/component'
+import { EmptyBlock } from '../../blocks/empty-block/component'
+import { FilterBar } from '../../blocks/filter-bar/component'
 import { DescriptionList } from '../../composites/description-list/component'
 import { Popconfirm } from '../../composites/popconfirm/component'
-import { Result } from '../../composites/result/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { TreeSelect } from '../../composites/tree-select/component'
 import { SERVICE_TREE } from '../data/org'
-import { PageHeader } from '../blocks/PageHeader'
+import { PageHeader } from '../../blocks/page-header/component'
 import { TEAM_NAMES, users as seedUsers, type Role, type User, type UserStatus } from '../data/people'
 import { fmtDate, NOW, relative } from '../data/seed'
 import { AppLayout } from '../layout/AppLayout'
@@ -40,18 +36,6 @@ import { AppLayout } from '../layout/AppLayout'
 const ROLES: Role[] = ['Owner', 'Admin', 'Editor', 'Viewer']
 const STATUS_KIND = { active: 'success', invited: 'pending', suspended: 'error' } as const satisfies Record<UserStatus, string>
 const PAGE = 10
-
-function SelectionBox({ label }: { label: string }) {
-  return (
-    <Checkbox aria-label={label} slot="selection">
-      <Checkbox.Content>
-        <Checkbox.Control>
-          <Checkbox.Indicator />
-        </Checkbox.Control>
-      </Checkbox.Content>
-    </Checkbox>
-  )
-}
 
 function InviteModal({ isOpen, onOpenChange, onInvite }: { isOpen: boolean; onOpenChange: (o: boolean) => void; onInvite: (u: User) => void }) {
   const [role, setRole] = useState<Key | null>('Editor')
@@ -224,11 +208,9 @@ function UserDrawer({ user, onClose, onOpenProfile }: { user: User | null; onClo
 export function Users() {
   const navigate = useNavigate()
   const [list, setList] = useState<User[]>(seedUsers)
-  const [tab, setTab] = useState<Key>('all')
+  const [tab, setTab] = useState('all')
   const [query, setQuery] = useState('')
-  const [role, setRole] = useState<Key | null>('any')
-  const [sort, setSort] = useState<SortDescriptor>({ column: 'name', direction: 'ascending' })
-  const [selected, setSelected] = useState<Selection>(new Set())
+  const [role, setRole] = useState('')
   const [page, setPage] = useState(1)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [detail, setDetail] = useState<User | null>(null)
@@ -237,32 +219,89 @@ export function Users() {
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const filtered = list.filter((u) => (tab === 'all' || u.status === tab) && (role === 'any' || !role || u.role === role) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q) || u.team.toLowerCase().includes(q)))
-    const col = sort.column as keyof User
-    return [...filtered].sort((a, b) => {
-      const av = a[col] instanceof Date ? (a[col] as Date).getTime() : String(a[col])
-      const bv = b[col] instanceof Date ? (b[col] as Date).getTime() : String(b[col])
-      const cmp = av < bv ? -1 : av > bv ? 1 : 0
-      return sort.direction === 'descending' ? -cmp : cmp
-    })
-  }, [list, tab, role, query, sort])
+    return list.filter((u) => (tab === 'all' || u.status === tab) && (!role || u.role === role) && (!q || u.name.toLowerCase().includes(q) || u.email.includes(q) || u.team.toLowerCase().includes(q)))
+  }, [list, tab, role, query])
 
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE))
-  const current = Math.min(page, pages)
-  const visible = rows.slice((current - 1) * PAGE, current * PAGE)
-  const selectedIds = selected === 'all' ? rows.map((r) => r.id) : [...selected].map(String)
-
-  const sortable = (id: string, label: string, rowHeader = false) => (
-    <Table.Column allowsSorting id={id} isRowHeader={rowHeader}>
-      {({ sortDirection }) => <Table.SortableColumnHeader sortDirection={sortDirection}>{label}</Table.SortableColumnHeader>}
-    </Table.Column>
-  )
+  // Any filter change sends the user back to page 1.
+  const filter =
+    <V,>(set: (v: V) => void) =>
+    (v: V) => {
+      set(v)
+      setPage(1)
+    }
 
   const remove = (ids: string[]) => {
     setList((l) => l.filter((u) => !ids.includes(u.id) || u.role === 'Owner'))
-    setSelected(new Set())
     toast.success(`${ids.length} user${ids.length > 1 ? 's' : ''} removed`)
   }
+
+  const columns: DataTableColumn<User>[] = [
+    {
+      id: 'name',
+      header: 'Name',
+      sortValue: (u) => u.name,
+      cell: (u) => (
+        <div className="flex items-center gap-3">
+          <Avatar size="sm">
+            <Avatar.Fallback>{u.initials}</Avatar.Fallback>
+          </Avatar>
+          <div className="flex min-w-0 flex-col">
+            <span className="font-medium">{u.name}</span>
+            <span className="truncate text-xs text-muted">{u.email}</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 'role',
+      header: 'Role',
+      sortValue: (u) => u.role,
+      cell: (u) => (
+        <Chip size="sm" variant="soft" color={u.role === 'Owner' ? 'accent' : 'default'}>
+          {u.role}
+        </Chip>
+      ),
+    },
+    { id: 'team', header: 'Team', sortValue: (u) => u.team, cell: (u) => u.team },
+    { id: 'status', header: 'Status', sortValue: (u) => u.status, cell: (u) => <StatusDot status={STATUS_KIND[u.status]} label={u.status} size="sm" variant="badge" /> },
+    { id: 'lastActive', header: 'Last active', sortValue: (u) => u.lastActive.getTime(), cell: (u) => <span className="text-sm text-muted">{relative(u.lastActive)}</span> },
+    {
+      id: 'actions',
+      header: 'Actions',
+      hideHeader: true,
+      cell: (u) => (
+        <Dropdown>
+          <Button isIconOnly size="sm" variant="ghost" aria-label={`Actions for ${u.name}`}>
+            <EllipsisVertical />
+          </Button>
+          <Dropdown.Popover placement="bottom end">
+            <Dropdown.Menu
+              aria-label={`Actions for ${u.name}`}
+              onAction={(k) => {
+                if (k === 'view') setDetail(u)
+                if (k === 'profile') navigate(`/users/${u.id}`)
+                if (k === 'suspend') {
+                  setList((l) => l.map((x) => (x.id === u.id ? { ...x, status: x.status === 'suspended' ? 'active' : 'suspended' } : x)))
+                  toast(`${u.name} ${u.status === 'suspended' ? 'reactivated' : 'suspended'}`)
+                }
+              }}
+              disabledKeys={u.role === 'Owner' ? ['suspend'] : []}
+            >
+              <Dropdown.Item id="view" textValue="Quick view">
+                <Label>Quick view</Label>
+              </Dropdown.Item>
+              <Dropdown.Item id="profile" textValue="Open profile">
+                <Label>Open profile</Label>
+              </Dropdown.Item>
+              <Dropdown.Item id="suspend" textValue="Suspend" variant="danger">
+                <Label>{u.status === 'suspended' ? 'Reactivate' : 'Suspend'}</Label>
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown.Popover>
+        </Dropdown>
+      ),
+    },
+  ]
 
   return (
     <AppLayout crumbs={[{ label: 'Admin' }, { label: 'Users' }]}>
@@ -279,192 +318,65 @@ export function Users() {
       />
 
       <Card>
-        <Card.Content className="flex flex-col gap-4">
-          <ToggleButtonGroup
-            aria-label="Filter by status"
-            size="sm"
-            selectionMode="single"
-            disallowEmptySelection
-            selectedKeys={[tab]}
-            onSelectionChange={(k) => {
-              setTab([...k][0] ?? 'all')
-              setPage(1)
-            }}
-            className="self-start"
-          >
-            {(['all', 'active', 'invited', 'suspended'] as const).map((k, i) => (
-              <ToggleButton key={k} id={k}>
-                {i > 0 && <ToggleButtonGroup.Separator />}
-                <span className="capitalize">{k}</span>
-                <span className="ms-1 text-muted tabular-nums">{counts[k]}</span>
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <SearchField
-              aria-label="Search users"
-              value={query}
-              onChange={(v) => {
-                setQuery(v)
-                setPage(1)
-              }}
-            >
-              <SearchField.Group>
-                <SearchField.SearchIcon />
-                <SearchField.Input className="w-64" placeholder="Name, email or team" />
-                <SearchField.ClearButton />
-              </SearchField.Group>
-            </SearchField>
-            <Select aria-label="Role" className="w-40" value={role} onChange={(k) => setRole(k)}>
-              <Select.Trigger>
-                <Select.Value />
-                <Select.Indicator />
-              </Select.Trigger>
-              <Select.Popover>
-                <ListBox>
-                  {['any', ...ROLES].map((r) => (
-                    <ListBox.Item key={r} id={r} textValue={r === 'any' ? 'Any role' : r}>
-                      {r === 'any' ? 'Any role' : r}
-                      <ListBox.ItemIndicator />
-                    </ListBox.Item>
-                  ))}
-                </ListBox>
-              </Select.Popover>
-            </Select>
-            {selectedIds.length > 0 && (
-              <div className="ms-auto flex items-center gap-2" role="toolbar" aria-label="Bulk actions">
-                <span className="text-sm text-muted">{selectedIds.length} selected</span>
-                <Button size="sm" variant="secondary" onPress={() => toast(`Reminder sent to ${selectedIds.length} people`)}>
+        <Card.Content>
+          <DataTable
+            aria-label="Users"
+            columns={columns}
+            rows={rows}
+            getRowId={(u) => u.id}
+            getRowLabel={(u) => u.name}
+            defaultSort={{ column: 'name', direction: 'ascending' }}
+            selectable
+            pageSize={PAGE}
+            page={page}
+            onPageChange={setPage}
+            minWidth={760}
+            onRowAction={setDetail}
+            summary={({ from, to, total }) => `Showing ${from}–${to} of ${total} · updated ${fmtDate(NOW)}`}
+            toolbar={
+              <FilterBar
+                segments={{
+                  'aria-label': 'Filter by status',
+                  value: tab,
+                  onChange: filter(setTab),
+                  options: (['all', 'active', 'invited', 'suspended'] as const).map((k) => ({ id: k, label: k[0].toUpperCase() + k.slice(1), count: counts[k] })),
+                }}
+                search={{ 'aria-label': 'Search users', value: query, onChange: filter(setQuery), placeholder: 'Name, email or team' }}
+                filters={[{ id: 'role', label: 'Role', value: role, onChange: filter(setRole), options: ROLES.map((r) => ({ id: r, label: r })) }]}
+                isFiltered={Boolean(query || role || tab !== 'all')}
+                onClear={() => {
+                  setQuery('')
+                  setRole('')
+                  setTab('all')
+                  setPage(1)
+                }}
+              />
+            }
+            bulkActions={(ids, clear) => (
+              <>
+                <Button size="sm" variant="secondary" onPress={() => toast(`Reminder sent to ${ids.length} people`)}>
                   <Envelope />
                   Send reminder
                 </Button>
-                <Popconfirm tone="danger" title={`Remove ${selectedIds.length} users?`} description="They lose access immediately. The owner is never removed." confirmLabel="Remove" onConfirm={() => remove(selectedIds)}>
+                <Popconfirm
+                  tone="danger"
+                  title={`Remove ${ids.length} users?`}
+                  description="They lose access immediately. The owner is never removed."
+                  confirmLabel="Remove"
+                  onConfirm={() => {
+                    remove(ids)
+                    clear()
+                  }}
+                >
                   <Button size="sm" variant="danger-soft">
                     <TrashBin />
                     Remove
                   </Button>
                 </Popconfirm>
-              </div>
+              </>
             )}
-          </div>
-
-          <Table variant="secondary">
-            <Table.ScrollContainer>
-              <Table.Content
-                aria-label="Users"
-                className="min-w-[760px]"
-                selectionMode="multiple"
-                selectedKeys={selected}
-                onSelectionChange={setSelected}
-                sortDescriptor={sort}
-                onSortChange={setSort}
-                onRowAction={(k) => setDetail(list.find((u) => u.id === k) ?? null)}
-              >
-                <Table.Header>
-                  <Table.Column className="pe-0">
-                    <SelectionBox label="Select all users" />
-                  </Table.Column>
-                  {sortable('name', 'Name', true)}
-                  {sortable('role', 'Role')}
-                  {sortable('team', 'Team')}
-                  {sortable('status', 'Status')}
-                  {sortable('lastActive', 'Last active')}
-                  <Table.Column>
-                    <span className="sr-only">Actions</span>
-                  </Table.Column>
-                </Table.Header>
-                <Table.Body renderEmptyState={() => <Result status="info" title="No users match" description="Try another search or clear the filters." />}>
-                  {visible.map((u) => (
-                    <Table.Row key={u.id} id={u.id}>
-                      <Table.Cell className="pe-0">
-                        <SelectionBox label={`Select ${u.name}`} />
-                      </Table.Cell>
-                      <Table.Cell>
-                        <div className="flex items-center gap-3">
-                          <Avatar size="sm">
-                            <Avatar.Fallback>{u.initials}</Avatar.Fallback>
-                          </Avatar>
-                          <div className="flex min-w-0 flex-col">
-                            <span className="font-medium">{u.name}</span>
-                            <span className="truncate text-xs text-muted">{u.email}</span>
-                          </div>
-                        </div>
-                      </Table.Cell>
-                      <Table.Cell>
-                        <Chip size="sm" variant="soft" color={u.role === 'Owner' ? 'accent' : 'default'}>
-                          {u.role}
-                        </Chip>
-                      </Table.Cell>
-                      <Table.Cell>{u.team}</Table.Cell>
-                      <Table.Cell>
-                        <StatusDot status={STATUS_KIND[u.status]} label={u.status} size="sm" variant="badge" />
-                      </Table.Cell>
-                      <Table.Cell className="text-sm text-muted">{relative(u.lastActive)}</Table.Cell>
-                      <Table.Cell>
-                        <Dropdown>
-                          <Button isIconOnly size="sm" variant="ghost" aria-label={`Actions for ${u.name}`}>
-                            <EllipsisVertical />
-                          </Button>
-                          <Dropdown.Popover placement="bottom end">
-                            <Dropdown.Menu
-                              aria-label={`Actions for ${u.name}`}
-                              onAction={(k) => {
-                                if (k === 'view') setDetail(u)
-                                if (k === 'profile') navigate(`/users/${u.id}`)
-                                if (k === 'suspend') {
-                                  setList((l) => l.map((x) => (x.id === u.id ? { ...x, status: x.status === 'suspended' ? 'active' : 'suspended' } : x)))
-                                  toast(`${u.name} ${u.status === 'suspended' ? 'reactivated' : 'suspended'}`)
-                                }
-                              }}
-                              disabledKeys={u.role === 'Owner' ? ['suspend'] : []}
-                            >
-                              <Dropdown.Item id="view" textValue="Quick view">
-                                <Label>Quick view</Label>
-                              </Dropdown.Item>
-                              <Dropdown.Item id="profile" textValue="Open profile">
-                                <Label>Open profile</Label>
-                              </Dropdown.Item>
-                              <Dropdown.Item id="suspend" textValue="Suspend" variant="danger">
-                                <Label>{u.status === 'suspended' ? 'Reactivate' : 'Suspend'}</Label>
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown.Popover>
-                        </Dropdown>
-                      </Table.Cell>
-                    </Table.Row>
-                  ))}
-                </Table.Body>
-              </Table.Content>
-            </Table.ScrollContainer>
-          </Table>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-muted">
-              Showing {rows.length ? (current - 1) * PAGE + 1 : 0}–{Math.min(current * PAGE, rows.length)} of {rows.length} · updated {fmtDate(NOW)}
-            </span>
-            <Pagination size="sm">
-              <Pagination.Content>
-                <Pagination.Item>
-                  <Pagination.Previous aria-label="Previous page" isDisabled={current === 1} onPress={() => setPage(current - 1)}>
-                    <Pagination.PreviousIcon />
-                  </Pagination.Previous>
-                </Pagination.Item>
-                {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
-                  <Pagination.Item key={p}>
-                    <Pagination.Link isActive={p === current} onPress={() => setPage(p)}>
-                      {p}
-                    </Pagination.Link>
-                  </Pagination.Item>
-                ))}
-                <Pagination.Item>
-                  <Pagination.Next aria-label="Next page" isDisabled={current === pages} onPress={() => setPage(current + 1)}>
-                    <Pagination.NextIcon />
-                  </Pagination.Next>
-                </Pagination.Item>
-              </Pagination.Content>
-            </Pagination>
-          </div>
+            emptyState={<EmptyBlock card={false} size="sm" icon={<Magnifier />} title="No users match" description="Try another search or clear the filters." />}
+          />
         </Card.Content>
       </Card>
 

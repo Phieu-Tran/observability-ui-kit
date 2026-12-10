@@ -3,7 +3,7 @@ import { artwork } from '../../composites/_demo/art'
 import { Carousel } from '../../composites/carousel/component'
 import { Image } from '../../composites/image/component'
 import { ScrollSpy } from '../../composites/scroll-spy/component'
-import { PageHeader } from '../blocks/PageHeader'
+import { PageHeader } from '../../blocks/page-header/component'
 import { AppLayout } from '../layout/AppLayout'
 
 type Tag = 'upcoming' | 'latest' | 'feature' | 'fix'

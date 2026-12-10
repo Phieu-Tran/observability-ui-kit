@@ -105,7 +105,8 @@ export function AppRoutes() {
         path="/kit/composites"
         element={<LayerList title="Layer 2 · Composites" intro="Components HeroUI does not ship, built from HeroUI primitives to cover Ant Design and Tabler." items={[...composites, ...observability]} />}
       />
-      <Route path="/kit/blocks" element={<LayerList title="Layer 3 · Blocks" intro="Reusable page sections drawn from Tabler’s page catalog." items={blocks} />} />
+      <Route path="/kit/blocks/:slug" element={<CompositePage kind="block" />} />
+      <Route path="/kit/blocks" element={<LayerList title="Layer 3 · Blocks" intro="Reusable page sections. Data comes in through props and actions go out through callbacks, so a block can be copied into another project as is." items={blocks} />} />
       <Route path="/kit/templates" element={<LayerList title="Layer 4 · Templates" intro="Complete pages in 9 packs, including observability." items={templates} />} />
       <Route path="/kit/*" element={<NotFound />} />
       <Route path="*" element={<NotFoundPage />} />

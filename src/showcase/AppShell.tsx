@@ -4,6 +4,7 @@ import { Breadcrumbs, Button, Chip, Drawer, Link, ScrollShadow, Separator } from
 import { Bars, LogoGithub } from '@gravity-ui/icons'
 import { HEROUI_VERSION, primitives, primitivesByCategory } from './registry'
 import { blocks, composites, templates } from './catalog'
+import { BLOCK_GROUPS, builtBlocks } from './blocks'
 import { COMPOSITE_GROUPS, composites as builtComposites } from './composites'
 import { CommandPalette } from './ui/CommandPalette'
 import { ThemeSwitcher } from '../composites/theme-switcher/component'
@@ -66,8 +67,20 @@ function SidebarNav() {
             ))}
         </div>
       ))}
-      <SectionTitle extra={<Chip size="sm" variant="soft">{blocks.length}</Chip>}>Layer 3 · Blocks</SectionTitle>
-      <NavLink to="/kit/blocks">Planned list</NavLink>
+      <SectionTitle extra={<Chip size="sm" variant="soft">{builtBlocks.length}/{blocks.length}</Chip>}>Layer 3 · Blocks</SectionTitle>
+      <NavLink to="/kit/blocks">All blocks</NavLink>
+      {BLOCK_GROUPS.filter((g) => builtBlocks.some((b) => b.group === g)).map((g) => (
+        <div key={g} className="flex flex-col gap-0.5">
+          <span className="mt-2 px-2 text-xs font-medium text-muted">{g}</span>
+          {builtBlocks
+            .filter((b) => b.group === g)
+            .map((b) => (
+              <NavLink key={b.slug} to={`/kit/blocks/${b.slug}`} count={b.demos.length}>
+                {b.name}
+              </NavLink>
+            ))}
+        </div>
+      ))}
       <SectionTitle extra={<Chip size="sm" variant="soft">{templates.length}</Chip>}>Layer 4 · Templates</SectionTitle>
       <NavLink to="/kit/templates">Planned list</NavLink>
     </nav>

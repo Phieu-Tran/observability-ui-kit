@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { Card, Chip, Meter, Table, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { Card, Chip, Meter, Table } from '@heroui/react'
 import { ArrowDownLeft, ArrowUpRight, CreditCard, Wallet } from '@gravity-ui/icons'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
-import { Shape } from '../../../composites/shape/component'
-import { Statistic } from '../../../composites/statistic/component'
 import { StatusDot } from '../../../composites/status-dot/component'
-import { PageHeader } from '../../blocks/PageHeader'
+import { ChartCard } from '../../../blocks/chart-card/component'
+import { PageHeader } from '../../../blocks/page-header/component'
+import { StatsRow } from '../../../blocks/stats-row/component'
 import { monthly } from '../../data/seed'
 import { AppLayout } from '../../layout/AppLayout'
 
@@ -42,38 +42,22 @@ export function FinanceDashboard() {
   return (
     <AppLayout crumbs={[{ label: 'Dashboards' }, { label: 'Finance' }]}>
       <PageHeader pretitle="Dashboards" title="Finance" description="Acme Inc. · fiscal year 2026" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {[
-          { label: 'Cash balance', value: 2_418_300, trend: 4.2, icon: <Wallet />, color: 0 },
-          { label: 'Income (Dec)', value: INCOME[11], trend: 7.8, icon: <ArrowDownLeft />, color: 2 },
-          { label: 'Expenses (Dec)', value: EXPENSES[11], trend: 2.1, invert: true, icon: <ArrowUpRight />, color: 1 },
-          { label: 'Card spend', value: 18_240, trend: -12.5, invert: true, icon: <CreditCard />, color: 6 },
-        ].map((k) => (
-          <Card key={k.label}>
-            <Card.Content className="flex flex-row items-start gap-3">
-              <Shape color={k.color}>{k.icon}</Shape>
-              <Statistic label={k.label} value={k.value} format={{ style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }} trend={k.trend} invertTrend={k.invert} size="sm" />
-            </Card.Content>
-          </Card>
-        ))}
-      </div>
+      <StatsRow
+        items={[
+          { id: 'cash', label: 'Cash balance', value: 2_418_300, trend: 4.2, icon: <Wallet />, slot: 0 },
+          { id: 'in', label: 'Income (Dec)', value: INCOME[11], trend: 7.8, icon: <ArrowDownLeft />, slot: 2 },
+          { id: 'out', label: 'Expenses (Dec)', value: EXPENSES[11], trend: 2.1, invertTrend: true, icon: <ArrowUpRight />, slot: 1 },
+          { id: 'card', label: 'Card spend', value: 18_240, trend: -12.5, invertTrend: true, icon: <CreditCard />, slot: 6 },
+        ].map((k) => ({ ...k, format: { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 } }))}
+      />
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
-          <Card.Header className="flex-row flex-wrap items-start justify-between gap-3">
-            <div>
-              <Card.Title>Cash flow</Card.Title>
-              <Card.Description>Monthly income and expenses</Card.Description>
-            </div>
-            <ToggleButtonGroup aria-label="Cash flow view" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(s) => setView([...s][0] as 'bars' | 'net')}>
-              <ToggleButton id="bars">In and out</ToggleButton>
-              <ToggleButton id="net">
-                <ToggleButtonGroup.Separator />
-                Net
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </Card.Header>
-          <Card.Content>
+        <ChartCard
+          className="xl:col-span-2"
+          title="Cash flow"
+          description="Monthly income and expenses"
+          metrics={{ 'aria-label': 'Cash flow view', options: [{ id: 'bars', label: 'In and out' }, { id: 'net', label: 'Net' }], value: view, onChange: (v) => setView(v as 'bars' | 'net') }}
+        >
             {view === 'bars' ? (
               <BarChart
                 title="Income and expenses"
@@ -88,8 +72,7 @@ export function FinanceDashboard() {
             ) : (
               <LineChart title="Net cash flow" area height={280} labels={MONTHS} formatValue={short} series={[{ id: 'net', name: 'Net', data: net, slot: 0 }]} />
             )}
-          </Card.Content>
-        </Card>
+        </ChartCard>
         <Card>
           <Card.Header>
             <Card.Title>Runway</Card.Title>

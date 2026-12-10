@@ -1,6 +1,6 @@
 {
  "accordion": {
-  "checkedAt": "2026-12-09T15:13:08.523Z",
+  "checkedAt": "2026-12-10T02:24:39.182Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -21,7 +21,7 @@
   }
  },
  "alert-dialog": {
-  "checkedAt": "2026-12-09T15:13:09.797Z",
+  "checkedAt": "2026-12-10T02:24:41.850Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -42,7 +42,7 @@
   }
  },
  "alert": {
-  "checkedAt": "2026-12-09T15:13:11.363Z",
+  "checkedAt": "2026-12-10T02:24:43.264Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -63,7 +63,7 @@
   }
  },
  "app:/": {
-  "checkedAt": "2026-12-09T18:17:45.158Z",
+  "checkedAt": "2026-12-10T02:21:11.262Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -84,7 +84,7 @@
   }
  },
  "app:/404": {
-  "checkedAt": "2026-12-09T18:18:59.577Z",
+  "checkedAt": "2026-12-10T02:22:29.179Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -105,7 +105,7 @@
   }
  },
  "app:/500": {
-  "checkedAt": "2026-12-09T18:19:03.992Z",
+  "checkedAt": "2026-12-10T02:22:35.326Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -126,7 +126,7 @@
   }
  },
  "app:/billing": {
-  "checkedAt": "2026-12-09T18:18:33.794Z",
+  "checkedAt": "2026-12-10T02:22:02.650Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -147,7 +147,7 @@
   }
  },
  "app:/billing/invoices/INV-2026-012": {
-  "checkedAt": "2026-12-09T18:18:38.513Z",
+  "checkedAt": "2026-12-10T02:22:08.147Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -168,7 +168,7 @@
   }
  },
  "app:/calendar": {
-  "checkedAt": "2026-12-09T18:18:22.616Z",
+  "checkedAt": "2026-12-10T02:21:50.215Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -189,7 +189,7 @@
   }
  },
  "app:/changelog": {
-  "checkedAt": "2026-12-09T18:18:39.778Z",
+  "checkedAt": "2026-12-10T02:22:08.914Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -210,7 +210,7 @@
   }
  },
  "app:/chat": {
-  "checkedAt": "2026-12-09T18:18:16.046Z",
+  "checkedAt": "2026-12-10T02:21:44.110Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -231,7 +231,7 @@
   }
  },
  "app:/files": {
-  "checkedAt": "2026-12-09T18:18:23.977Z",
+  "checkedAt": "2026-12-10T02:21:51.865Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -252,7 +252,7 @@
   }
  },
  "app:/forgot-password": {
-  "checkedAt": "2026-12-09T18:18:56.072Z",
+  "checkedAt": "2026-12-10T02:22:26.515Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -273,7 +273,7 @@
   }
  },
  "app:/inbox": {
-  "checkedAt": "2026-12-09T18:18:15.434Z",
+  "checkedAt": "2026-12-10T02:21:42.723Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -294,7 +294,7 @@
   }
  },
  "app:/maintenance": {
-  "checkedAt": "2026-12-09T18:19:04.322Z",
+  "checkedAt": "2026-12-10T02:22:35.365Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -315,7 +315,7 @@
   }
  },
  "app:/observability": {
-  "checkedAt": "2026-12-09T18:17:54.364Z",
+  "checkedAt": "2026-12-10T02:21:21.176Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -336,7 +336,7 @@
   }
  },
  "app:/observability/alerts": {
-  "checkedAt": "2026-12-09T18:18:05.081Z",
+  "checkedAt": "2026-12-10T02:21:31.437Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -357,7 +357,7 @@
   }
  },
  "app:/observability/hosts": {
-  "checkedAt": "2026-12-09T18:18:13.000Z",
+  "checkedAt": "2026-12-10T02:21:39.658Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -378,7 +378,7 @@
   }
  },
  "app:/observability/logs": {
-  "checkedAt": "2026-12-09T18:17:55.969Z",
+  "checkedAt": "2026-12-10T02:21:22.633Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -399,7 +399,7 @@
   }
  },
  "app:/observability/metrics": {
-  "checkedAt": "2026-12-09T18:17:55.514Z",
+  "checkedAt": "2026-12-10T02:21:21.685Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -420,7 +420,7 @@
   }
  },
  "app:/observability/traces": {
-  "checkedAt": "2026-12-09T18:17:56.133Z",
+  "checkedAt": "2026-12-10T02:21:23.049Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -441,7 +441,7 @@
   }
  },
  "app:/observability/traces/9f3a31af": {
-  "checkedAt": "2026-12-09T18:18:04.370Z",
+  "checkedAt": "2026-12-10T02:21:30.329Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -462,7 +462,7 @@
   }
  },
  "app:/profile": {
-  "checkedAt": "2026-12-09T18:18:31.580Z",
+  "checkedAt": "2026-12-10T02:22:00.320Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -483,7 +483,7 @@
   }
  },
  "app:/settings": {
-  "checkedAt": "2026-12-09T18:18:32.694Z",
+  "checkedAt": "2026-12-10T02:22:01.158Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -504,7 +504,7 @@
   }
  },
  "app:/sign-in": {
-  "checkedAt": "2026-12-09T18:18:51.097Z",
+  "checkedAt": "2026-12-10T02:22:20.920Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -525,7 +525,7 @@
   }
  },
  "app:/sign-up": {
-  "checkedAt": "2026-12-09T18:18:55.417Z",
+  "checkedAt": "2026-12-10T02:22:26.216Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -546,7 +546,7 @@
   }
  },
  "app:/status": {
-  "checkedAt": "2026-12-09T18:18:13.714Z",
+  "checkedAt": "2026-12-10T02:21:41.074Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -567,7 +567,7 @@
   }
  },
  "app:/tasks": {
-  "checkedAt": "2026-12-09T18:18:21.669Z",
+  "checkedAt": "2026-12-10T02:21:49.915Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -588,7 +588,7 @@
   }
  },
  "app:/two-factor": {
-  "checkedAt": "2026-12-09T18:18:57.066Z",
+  "checkedAt": "2026-12-10T02:22:27.088Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -609,7 +609,7 @@
   }
  },
  "app:/users": {
-  "checkedAt": "2026-12-09T18:18:24.484Z",
+  "checkedAt": "2026-12-10T02:21:53.011Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -630,7 +630,7 @@
   }
  },
  "app:/users/u5": {
-  "checkedAt": "2026-12-09T18:18:30.137Z",
+  "checkedAt": "2026-12-10T02:21:59.488Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -651,7 +651,7 @@
   }
  },
  "autocomplete": {
-  "checkedAt": "2026-12-09T15:13:13.336Z",
+  "checkedAt": "2026-12-10T02:24:43.590Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -672,7 +672,7 @@
   }
  },
  "avatar-group": {
-  "checkedAt": "2026-12-09T15:13:18.391Z",
+  "checkedAt": "2026-12-10T02:24:49.010Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -693,7 +693,7 @@
   }
  },
  "avatar": {
-  "checkedAt": "2026-12-09T15:13:20.023Z",
+  "checkedAt": "2026-12-10T02:24:50.915Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -714,7 +714,7 @@
   }
  },
  "badge": {
-  "checkedAt": "2026-12-09T15:13:20.697Z",
+  "checkedAt": "2026-12-10T02:24:52.346Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -741,7 +741,7 @@
   }
  },
  "breadcrumbs": {
-  "checkedAt": "2026-12-09T15:13:23.852Z",
+  "checkedAt": "2026-12-10T02:24:54.167Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -768,7 +768,7 @@
   }
  },
  "button-group": {
-  "checkedAt": "2026-12-09T15:13:27.546Z",
+  "checkedAt": "2026-12-10T02:24:58.838Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -789,7 +789,7 @@
   }
  },
  "button": {
-  "checkedAt": "2026-12-09T15:13:29.430Z",
+  "checkedAt": "2026-12-10T02:25:00.457Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -810,7 +810,7 @@
   }
  },
  "calendar": {
-  "checkedAt": "2026-12-09T15:13:30.449Z",
+  "checkedAt": "2026-12-10T02:25:02.911Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -820,7 +820,7 @@
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrastNodes": 15,
    "details": []
   },
   "dark": {
@@ -831,7 +831,7 @@
   }
  },
  "card": {
-  "checkedAt": "2026-12-09T15:13:33.149Z",
+  "checkedAt": "2026-12-10T02:25:03.592Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -852,7 +852,7 @@
   }
  },
  "checkbox-group": {
-  "checkedAt": "2026-12-09T15:13:37.316Z",
+  "checkedAt": "2026-12-10T02:25:08.349Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -873,7 +873,7 @@
   }
  },
  "checkbox": {
-  "checkedAt": "2026-12-09T15:13:39.571Z",
+  "checkedAt": "2026-12-10T02:25:10.533Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -894,7 +894,7 @@
   }
  },
  "chip": {
-  "checkedAt": "2026-12-09T15:13:42.667Z",
+  "checkedAt": "2026-12-10T02:25:12.986Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -915,7 +915,7 @@
   }
  },
  "close-button": {
-  "checkedAt": "2026-12-09T15:13:46.392Z",
+  "checkedAt": "2026-12-10T02:25:17.261Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -936,7 +936,7 @@
   }
  },
  "color-area": {
-  "checkedAt": "2026-12-09T15:13:48.708Z",
+  "checkedAt": "2026-12-10T02:25:18.222Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -957,7 +957,7 @@
   }
  },
  "color-field": {
-  "checkedAt": "2026-12-09T15:13:48.883Z",
+  "checkedAt": "2026-12-10T02:25:19.610Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -982,7 +982,7 @@
   }
  },
  "color-picker": {
-  "checkedAt": "2026-12-09T15:13:52.064Z",
+  "checkedAt": "2026-12-10T02:25:22.445Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1003,7 +1003,7 @@
   }
  },
  "color-slider": {
-  "checkedAt": "2026-12-09T15:13:55.125Z",
+  "checkedAt": "2026-12-10T02:25:26.072Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1024,7 +1024,7 @@
   }
  },
  "color-swatch-picker": {
-  "checkedAt": "2026-12-09T15:13:57.899Z",
+  "checkedAt": "2026-12-10T02:25:27.415Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1045,7 +1045,7 @@
   }
  },
  "color-swatch": {
-  "checkedAt": "2026-12-09T15:13:58.580Z",
+  "checkedAt": "2026-12-10T02:25:28.638Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1066,7 +1066,7 @@
   }
  },
  "combo-box": {
-  "checkedAt": "2026-12-09T15:14:00.748Z",
+  "checkedAt": "2026-12-10T02:25:31.849Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1087,7 +1087,7 @@
   }
  },
  "composite:app-shell": {
-  "checkedAt": "2026-12-09T18:19:04.929Z",
+  "checkedAt": "2026-12-10T02:22:57.849Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1108,7 +1108,7 @@
   }
  },
  "composite:banner": {
-  "checkedAt": "2026-12-09T18:19:07.729Z",
+  "checkedAt": "2026-12-10T02:23:01.345Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1129,7 +1129,7 @@
   }
  },
  "composite:bar-chart": {
-  "checkedAt": "2026-12-09T18:19:09.820Z",
+  "checkedAt": "2026-12-10T02:23:02.932Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1150,7 +1150,7 @@
   }
  },
  "composite:chart-legend": {
-  "checkedAt": "2026-12-09T18:19:12.694Z",
+  "checkedAt": "2026-12-10T02:23:08.194Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1171,7 +1171,7 @@
   }
  },
  "composite:code-block": {
-  "checkedAt": "2026-12-09T18:19:18.020Z",
+  "checkedAt": "2026-12-10T02:23:12.490Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1192,7 +1192,7 @@
   }
  },
  "composite:date-range-filter": {
-  "checkedAt": "2026-12-09T18:19:18.304Z",
+  "checkedAt": "2026-12-10T02:23:13.466Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1213,7 +1213,7 @@
   }
  },
  "composite:description-list": {
-  "checkedAt": "2026-12-09T18:19:18.402Z",
+  "checkedAt": "2026-12-10T02:23:16.663Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1234,7 +1234,7 @@
   }
  },
  "composite:donut-chart": {
-  "checkedAt": "2026-12-09T18:19:21.577Z",
+  "checkedAt": "2026-12-10T02:23:22.826Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1255,7 +1255,7 @@
   }
  },
  "composite:dropzone": {
-  "checkedAt": "2026-12-09T18:19:23.604Z",
+  "checkedAt": "2026-12-10T02:23:23.557Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1276,7 +1276,7 @@
   }
  },
  "composite:float-button": {
-  "checkedAt": "2026-12-09T18:19:27.260Z",
+  "checkedAt": "2026-12-10T02:23:30.475Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1297,7 +1297,7 @@
   }
  },
  "composite:line-chart": {
-  "checkedAt": "2026-12-09T18:19:29.817Z",
+  "checkedAt": "2026-12-10T02:23:31.636Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1318,7 +1318,7 @@
   }
  },
  "composite:list": {
-  "checkedAt": "2026-12-09T18:19:30.429Z",
+  "checkedAt": "2026-12-10T02:23:32.588Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1339,7 +1339,7 @@
   }
  },
  "composite:password-strength": {
-  "checkedAt": "2026-12-09T18:19:36.205Z",
+  "checkedAt": "2026-12-10T02:23:38.271Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1360,7 +1360,7 @@
   }
  },
  "composite:phone-input": {
-  "checkedAt": "2026-12-09T18:19:37.980Z",
+  "checkedAt": "2026-12-10T02:23:41.861Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1381,7 +1381,7 @@
   }
  },
  "composite:popconfirm": {
-  "checkedAt": "2026-12-09T18:19:39.153Z",
+  "checkedAt": "2026-12-10T02:23:42.579Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1402,7 +1402,7 @@
   }
  },
  "composite:rating": {
-  "checkedAt": "2026-12-09T18:19:41.577Z",
+  "checkedAt": "2026-12-10T02:23:43.846Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1423,7 +1423,7 @@
   }
  },
  "composite:result": {
-  "checkedAt": "2026-12-09T18:19:42.887Z",
+  "checkedAt": "2026-12-10T02:23:47.734Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1444,7 +1444,7 @@
   }
  },
  "composite:side-nav": {
-  "checkedAt": "2026-12-09T18:19:48.217Z",
+  "checkedAt": "2026-12-10T02:23:53.150Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1465,7 +1465,7 @@
   }
  },
  "composite:sparkline": {
-  "checkedAt": "2026-12-09T18:19:52.810Z",
+  "checkedAt": "2026-12-10T02:23:55.708Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1486,7 +1486,7 @@
   }
  },
  "composite:stack-grid": {
-  "checkedAt": "2026-12-09T18:19:55.072Z",
+  "checkedAt": "2026-12-10T02:23:59.841Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1507,7 +1507,7 @@
   }
  },
  "composite:statistic": {
-  "checkedAt": "2026-12-09T18:19:56.591Z",
+  "checkedAt": "2026-12-10T02:24:00.505Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1528,7 +1528,7 @@
   }
  },
  "composite:status-dot": {
-  "checkedAt": "2026-12-09T18:19:58.287Z",
+  "checkedAt": "2026-12-10T02:24:01.522Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1549,7 +1549,7 @@
   }
  },
  "composite:steps": {
-  "checkedAt": "2026-12-09T18:19:58.833Z",
+  "checkedAt": "2026-12-10T02:24:04.618Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1570,7 +1570,7 @@
   }
  },
  "composite:theme-switcher": {
-  "checkedAt": "2026-12-09T18:20:03.773Z",
+  "checkedAt": "2026-12-10T02:24:07.325Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1591,7 +1591,7 @@
   }
  },
  "composite:timeline": {
-  "checkedAt": "2026-12-09T18:20:05.204Z",
+  "checkedAt": "2026-12-10T02:24:11.193Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1612,7 +1612,7 @@
   }
  },
  "composite:tree": {
-  "checkedAt": "2026-12-09T18:20:09.495Z",
+  "checkedAt": "2026-12-10T02:24:17.849Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1633,7 +1633,7 @@
   }
  },
  "composite:trending": {
-  "checkedAt": "2026-12-09T18:20:13.034Z",
+  "checkedAt": "2026-12-10T02:24:18.764Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1654,7 +1654,7 @@
   }
  },
  "date-field": {
-  "checkedAt": "2026-12-09T15:14:04.406Z",
+  "checkedAt": "2026-12-10T02:25:35.187Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1675,7 +1675,7 @@
   }
  },
  "date-picker": {
-  "checkedAt": "2026-12-09T15:14:07.570Z",
+  "checkedAt": "2026-12-10T02:25:38.439Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1696,7 +1696,7 @@
   }
  },
  "date-range-picker": {
-  "checkedAt": "2026-12-09T15:14:07.820Z",
+  "checkedAt": "2026-12-10T02:25:38.569Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1717,7 +1717,7 @@
   }
  },
  "description": {
-  "checkedAt": "2026-12-09T15:14:14.578Z",
+  "checkedAt": "2026-12-10T02:25:41.307Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1738,7 +1738,7 @@
   }
  },
  "disclosure-group": {
-  "checkedAt": "2026-12-09T15:14:14.732Z",
+  "checkedAt": "2026-12-10T02:25:45.897Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1759,7 +1759,7 @@
   }
  },
  "disclosure": {
-  "checkedAt": "2026-12-09T15:14:16.963Z",
+  "checkedAt": "2026-12-10T02:25:48.262Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1780,7 +1780,7 @@
   }
  },
  "drawer": {
-  "checkedAt": "2026-12-09T15:14:17.709Z",
+  "checkedAt": "2026-12-10T02:25:48.788Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1801,7 +1801,7 @@
   }
  },
  "dropdown": {
-  "checkedAt": "2026-12-09T15:14:23.221Z",
+  "checkedAt": "2026-12-10T02:25:50.223Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1822,7 +1822,7 @@
   }
  },
  "error-message": {
-  "checkedAt": "2026-12-09T15:14:25.032Z",
+  "checkedAt": "2026-12-10T02:25:55.520Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1843,7 +1843,7 @@
   }
  },
  "field-error": {
-  "checkedAt": "2026-12-09T15:14:26.862Z",
+  "checkedAt": "2026-12-10T02:25:57.340Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1864,7 +1864,7 @@
   }
  },
  "fieldset": {
-  "checkedAt": "2026-12-09T15:14:26.854Z",
+  "checkedAt": "2026-12-10T02:25:58.599Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1885,7 +1885,7 @@
   }
  },
  "form": {
-  "checkedAt": "2026-12-09T15:14:32.757Z",
+  "checkedAt": "2026-12-10T02:25:59.776Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1906,7 +1906,7 @@
   }
  },
  "input-group": {
-  "checkedAt": "2026-12-09T15:14:33.842Z",
+  "checkedAt": "2026-12-10T02:26:04.446Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1920,7 +1920,7 @@
    ],
    "themeContrastNodes": 18,
    "details": [
-    "label: #react-aria5603882959-_r_2k_"
+    "label: #react-aria2253053172-_r_2k_"
    ]
   },
   "dark": {
@@ -1931,7 +1931,7 @@
   }
  },
  "input-otp": {
-  "checkedAt": "2026-12-09T15:14:36.260Z",
+  "checkedAt": "2026-12-10T02:26:05.820Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1958,7 +1958,7 @@
   }
  },
  "input": {
-  "checkedAt": "2026-12-09T15:14:36.200Z",
+  "checkedAt": "2026-12-10T02:26:07.314Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -1979,7 +1979,7 @@
   }
  },
  "kbd": {
-  "checkedAt": "2026-12-09T15:14:41.648Z",
+  "checkedAt": "2026-12-10T02:26:08.964Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2000,7 +2000,7 @@
   }
  },
  "label": {
-  "checkedAt": "2026-12-09T15:14:42.965Z",
+  "checkedAt": "2026-12-10T02:26:13.635Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2021,7 +2021,7 @@
   }
  },
  "link": {
-  "checkedAt": "2026-12-09T15:14:44.477Z",
+  "checkedAt": "2026-12-10T02:26:14.931Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2042,7 +2042,7 @@
   }
  },
  "list-box": {
-  "checkedAt": "2026-12-09T15:14:45.672Z",
+  "checkedAt": "2026-12-10T02:26:16.092Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2056,8 +2056,8 @@
    ],
    "themeContrastNodes": 13,
    "details": [
-    "aria-required-children: #react-aria972783741-_r_5d_",
-    "aria-required-children: #react-aria972783741-_r_1c_"
+    "aria-required-children: #react-aria3322608866-_r_2k_",
+    "aria-required-children: #react-aria3322608866-_r_2p_"
    ]
   },
   "dark": {
@@ -2068,7 +2068,7 @@
   }
  },
  "meter": {
-  "checkedAt": "2026-12-09T15:14:50.699Z",
+  "checkedAt": "2026-12-10T02:26:17.442Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2089,7 +2089,7 @@
   }
  },
  "modal": {
-  "checkedAt": "2026-12-09T15:14:51.587Z",
+  "checkedAt": "2026-12-10T02:26:22.375Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2110,7 +2110,7 @@
   }
  },
  "number-field": {
-  "checkedAt": "2026-12-09T15:14:52.985Z",
+  "checkedAt": "2026-12-10T02:26:23.612Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2131,7 +2131,7 @@
   }
  },
  "pagination": {
-  "checkedAt": "2026-12-09T15:14:56.946Z",
+  "checkedAt": "2026-12-10T02:26:27.088Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2145,8 +2145,8 @@
    ],
    "themeContrastNodes": 12,
    "details": [
-    "button-name: #react-aria1479788141-_r_31_",
-    "button-name: #react-aria1479788141-_r_39_"
+    "button-name: #react-aria4085135057-_r_31_",
+    "button-name: #react-aria4085135057-_r_39_"
    ]
   },
   "dark": {
@@ -2157,7 +2157,7 @@
   }
  },
  "popover": {
-  "checkedAt": "2026-12-09T15:14:59.779Z",
+  "checkedAt": "2026-12-10T02:26:27.248Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2178,7 +2178,7 @@
   }
  },
  "progress-bar": {
-  "checkedAt": "2026-12-09T15:15:01.403Z",
+  "checkedAt": "2026-12-10T02:26:31.239Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2199,7 +2199,7 @@
   }
  },
  "progress-circle": {
-  "checkedAt": "2026-12-09T15:15:02.685Z",
+  "checkedAt": "2026-12-10T02:26:34.107Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2220,7 +2220,7 @@
   }
  },
  "radio-group": {
-  "checkedAt": "2026-12-09T15:15:06.165Z",
+  "checkedAt": "2026-12-10T02:26:36.769Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2241,7 +2241,7 @@
   }
  },
  "range-calendar": {
-  "checkedAt": "2026-12-09T15:15:09.131Z",
+  "checkedAt": "2026-12-10T02:26:37.348Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2251,7 +2251,7 @@
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrastNodes": 22,
    "details": []
   },
   "dark": {
@@ -2262,7 +2262,7 @@
   }
  },
  "scroll-shadow": {
-  "checkedAt": "2026-12-09T15:15:11.037Z",
+  "checkedAt": "2026-12-10T02:26:40.075Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2289,7 +2289,7 @@
   }
  },
  "search-field": {
-  "checkedAt": "2026-12-09T15:15:11.979Z",
+  "checkedAt": "2026-12-10T02:26:43.506Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2310,7 +2310,7 @@
   }
  },
  "select": {
-  "checkedAt": "2026-12-09T15:15:16.092Z",
+  "checkedAt": "2026-12-10T02:26:46.884Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2331,7 +2331,7 @@
   }
  },
  "separator": {
-  "checkedAt": "2026-12-09T15:15:19.668Z",
+  "checkedAt": "2026-12-10T02:26:49.149Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2352,7 +2352,7 @@
   }
  },
  "sheet": {
-  "checkedAt": "2026-12-09T15:15:21.927Z",
+  "checkedAt": "2026-12-10T02:26:52.884Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2373,7 +2373,7 @@
   }
  },
  "skeleton": {
-  "checkedAt": "2026-12-09T15:15:25.032Z",
+  "checkedAt": "2026-12-10T02:26:54.457Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2394,7 +2394,7 @@
   }
  },
  "slider": {
-  "checkedAt": "2026-12-09T15:15:27.511Z",
+  "checkedAt": "2026-12-10T02:26:57.256Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2415,7 +2415,7 @@
   }
  },
  "spinner": {
-  "checkedAt": "2026-12-09T15:15:29.445Z",
+  "checkedAt": "2026-12-10T02:26:58.876Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2436,7 +2436,7 @@
   }
  },
  "surface": {
-  "checkedAt": "2026-12-09T15:15:30.718Z",
+  "checkedAt": "2026-12-10T02:27:01.882Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2457,7 +2457,7 @@
   }
  },
  "switch": {
-  "checkedAt": "2026-12-09T15:15:33.610Z",
+  "checkedAt": "2026-12-10T02:27:04.056Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2478,7 +2478,7 @@
   }
  },
  "table": {
-  "checkedAt": "2026-12-09T15:15:36.635Z",
+  "checkedAt": "2026-12-10T02:27:07.331Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2492,9 +2492,9 @@
    ],
    "themeContrastNodes": 65,
    "details": [
-    "image-alt: #react-aria8720912112-_r_c7_ > .gap-3.items-center.flex > .avatar.avatar--sm > img",
-    "image-alt: #react-aria8720912112-_r_cq_ > .gap-3.items-center.flex > .avatar.avatar--sm > img",
-    "image-alt: #react-aria8720912112-_r_dd_ > .gap-3.items-center.flex > .avatar.avatar--sm > img"
+    "image-alt: #react-aria3099131928-_r_c7_ > .gap-3.items-center.flex > .avatar.avatar--sm > img",
+    "image-alt: #react-aria3099131928-_r_cq_ > .gap-3.items-center.flex > .avatar.avatar--sm > img",
+    "image-alt: #react-aria3099131928-_r_dd_ > .gap-3.items-center.flex > .avatar.avatar--sm > img"
    ]
   },
   "dark": {
@@ -2505,7 +2505,7 @@
   }
  },
  "tabs": {
-  "checkedAt": "2026-12-09T15:15:38.742Z",
+  "checkedAt": "2026-12-10T02:27:08.757Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2526,7 +2526,7 @@
   }
  },
  "tag-group": {
-  "checkedAt": "2026-12-09T15:15:39.554Z",
+  "checkedAt": "2026-12-10T02:27:10.214Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2540,9 +2540,9 @@
    ],
    "themeContrastNodes": 13,
    "details": [
-    "image-alt: #react-aria1470988096-_r_3c_-fred > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img",
-    "image-alt: #react-aria1470988096-_r_3c_-michael > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img",
-    "image-alt: #react-aria1470988096-_r_3c_-jane > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img"
+    "image-alt: #react-aria6393565915-_r_7h_-fred > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img",
+    "image-alt: #react-aria6393565915-_r_7h_-michael > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img",
+    "image-alt: #react-aria6393565915-_r_7h_-jane > div[role=\"gridcell\"][aria-colindex=\"1\"] > .avatar--sm.avatar.size-4 > img"
    ]
   },
   "dark": {
@@ -2553,7 +2553,7 @@
   }
  },
  "text-area": {
-  "checkedAt": "2026-12-09T15:15:42.705Z",
+  "checkedAt": "2026-12-10T02:27:13.299Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2574,7 +2574,7 @@
   }
  },
  "text-field": {
-  "checkedAt": "2026-12-09T15:15:47.947Z",
+  "checkedAt": "2026-12-10T02:27:18.906Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2595,7 +2595,7 @@
   }
  },
  "time-field": {
-  "checkedAt": "2026-12-09T15:15:48.132Z",
+  "checkedAt": "2026-12-10T02:27:18.902Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2616,7 +2616,7 @@
   }
  },
  "toast": {
-  "checkedAt": "2026-12-09T15:15:50.763Z",
+  "checkedAt": "2026-12-10T02:27:20.805Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2637,7 +2637,7 @@
   }
  },
  "toggle-button-group": {
-  "checkedAt": "2026-12-09T15:15:51.281Z",
+  "checkedAt": "2026-12-10T02:27:21.966Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2658,7 +2658,7 @@
   }
  },
  "toggle-button": {
-  "checkedAt": "2026-12-09T15:15:56.971Z",
+  "checkedAt": "2026-12-10T02:27:28.483Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2679,7 +2679,7 @@
   }
  },
  "toolbar": {
-  "checkedAt": "2026-12-09T15:15:57.631Z",
+  "checkedAt": "2026-12-10T02:27:29.089Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2700,7 +2700,7 @@
   }
  },
  "tooltip": {
-  "checkedAt": "2026-12-09T15:15:59.120Z",
+  "checkedAt": "2026-12-10T02:27:29.891Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2721,7 +2721,7 @@
   }
  },
  "typography": {
-  "checkedAt": "2026-12-09T15:16:00.195Z",
+  "checkedAt": "2026-12-10T02:27:30.987Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2742,7 +2742,7 @@
   }
  },
  "composite:radial-gauge": {
-  "checkedAt": "2026-12-09T18:19:40.205Z",
+  "checkedAt": "2026-12-10T02:23:43.533Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2763,7 +2763,7 @@
   }
  },
  "composite:cascader": {
-  "checkedAt": "2026-12-09T18:19:12.559Z",
+  "checkedAt": "2026-12-10T02:23:05.410Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2784,7 +2784,7 @@
   }
  },
  "composite:mentions": {
-  "checkedAt": "2026-12-09T18:19:33.882Z",
+  "checkedAt": "2026-12-10T02:23:36.915Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2805,7 +2805,7 @@
   }
  },
  "composite:time-picker": {
-  "checkedAt": "2026-12-09T18:20:04.220Z",
+  "checkedAt": "2026-12-10T02:24:10.603Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2826,7 +2826,7 @@
   }
  },
  "composite:transfer": {
-  "checkedAt": "2026-12-09T18:20:09.160Z",
+  "checkedAt": "2026-12-10T02:24:14.349Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2847,7 +2847,7 @@
   }
  },
  "composite:tree-select": {
-  "checkedAt": "2026-12-09T18:20:10.784Z",
+  "checkedAt": "2026-12-10T02:24:17.891Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2868,7 +2868,7 @@
   }
  },
  "composite:carousel": {
-  "checkedAt": "2026-12-09T18:19:12.284Z",
+  "checkedAt": "2026-12-10T02:23:04.241Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2889,7 +2889,7 @@
   }
  },
  "composite:image": {
-  "checkedAt": "2026-12-09T18:19:28.627Z",
+  "checkedAt": "2026-12-10T02:23:31.079Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2910,7 +2910,7 @@
   }
  },
  "composite:masonry": {
-  "checkedAt": "2026-12-09T18:19:32.455Z",
+  "checkedAt": "2026-12-10T02:23:36.320Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2931,7 +2931,7 @@
   }
  },
  "composite:scroll-spy": {
-  "checkedAt": "2026-12-09T18:19:45.917Z",
+  "checkedAt": "2026-12-10T02:23:49.029Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2952,7 +2952,7 @@
   }
  },
  "composite:splitter": {
-  "checkedAt": "2026-12-09T18:19:53.304Z",
+  "checkedAt": "2026-12-10T02:23:59.095Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2973,7 +2973,7 @@
   }
  },
  "composite:tour": {
-  "checkedAt": "2026-12-09T18:20:08.008Z",
+  "checkedAt": "2026-12-10T02:24:12.103Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -2994,7 +2994,7 @@
   }
  },
  "composite:chat-message": {
-  "checkedAt": "2026-12-09T18:19:15.914Z",
+  "checkedAt": "2026-12-10T02:23:12.047Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3015,7 +3015,7 @@
   }
  },
  "composite:event-calendar": {
-  "checkedAt": "2026-12-09T18:19:24.135Z",
+  "checkedAt": "2026-12-10T02:23:23.794Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3036,7 +3036,7 @@
   }
  },
  "composite:file-icon": {
-  "checkedAt": "2026-12-09T18:19:24.134Z",
+  "checkedAt": "2026-12-10T02:23:25.713Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3057,7 +3057,7 @@
   }
  },
  "composite:mockup-affix": {
-  "checkedAt": "2026-12-09T18:19:35.267Z",
+  "checkedAt": "2026-12-10T02:23:38.081Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3078,7 +3078,7 @@
   }
  },
  "composite:ribbon": {
-  "checkedAt": "2026-12-09T18:19:44.678Z",
+  "checkedAt": "2026-12-10T02:23:48.460Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3099,7 +3099,7 @@
   }
  },
  "composite:shape": {
-  "checkedAt": "2026-12-09T18:19:47.736Z",
+  "checkedAt": "2026-12-10T02:23:49.831Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3120,7 +3120,7 @@
   }
  },
  "composite:signal": {
-  "checkedAt": "2026-12-09T18:19:49.661Z",
+  "checkedAt": "2026-12-10T02:23:54.081Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3141,7 +3141,7 @@
   }
  },
  "composite:sortable-list": {
-  "checkedAt": "2026-12-09T18:19:51.313Z",
+  "checkedAt": "2026-12-10T02:23:54.891Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3162,7 +3162,7 @@
   }
  },
  "composite:switch-icon": {
-  "checkedAt": "2026-12-09T18:20:00.308Z",
+  "checkedAt": "2026-12-10T02:24:05.144Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3183,7 +3183,7 @@
   }
  },
  "composite:text-shimmer": {
-  "checkedAt": "2026-12-09T18:20:01.862Z",
+  "checkedAt": "2026-12-10T02:24:05.929Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3204,7 +3204,7 @@
   }
  },
  "composite:uptime-bar": {
-  "checkedAt": "2026-12-09T18:20:14.209Z",
+  "checkedAt": "2026-12-10T02:24:20.908Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3225,7 +3225,7 @@
   }
  },
  "app:/observability/incidents": {
-  "checkedAt": "2026-12-09T18:18:06.877Z",
+  "checkedAt": "2026-12-10T02:21:33.471Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3246,7 +3246,7 @@
   }
  },
  "app:/observability/incidents/INC-213": {
-  "checkedAt": "2026-12-09T18:18:07.312Z",
+  "checkedAt": "2026-12-10T02:21:34.152Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3267,7 +3267,7 @@
   }
  },
  "composite:incident-timeline": {
-  "checkedAt": "2026-12-09T18:20:16.326Z",
+  "checkedAt": "2026-12-10T02:24:24.097Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3288,7 +3288,7 @@
   }
  },
  "composite:latency-heatmap": {
-  "checkedAt": "2026-12-09T18:20:18.377Z",
+  "checkedAt": "2026-12-10T02:24:24.790Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3309,7 +3309,7 @@
   }
  },
  "composite:metric-card": {
-  "checkedAt": "2026-12-09T18:20:20.712Z",
+  "checkedAt": "2026-12-10T02:24:30.247Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3330,7 +3330,7 @@
   }
  },
  "composite:query-bar": {
-  "checkedAt": "2026-12-09T18:20:21.827Z",
+  "checkedAt": "2026-12-10T02:24:30.950Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3351,7 +3351,7 @@
   }
  },
  "composite:time-series-chart": {
-  "checkedAt": "2026-12-09T18:20:27.392Z",
+  "checkedAt": "2026-12-10T02:24:37.021Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3372,7 +3372,7 @@
   }
  },
  "composite:alert-list": {
-  "checkedAt": "2026-12-09T18:20:15.170Z",
+  "checkedAt": "2026-12-10T02:24:23.292Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3393,7 +3393,7 @@
   }
  },
  "composite:log-viewer": {
-  "checkedAt": "2026-12-09T18:20:19.482Z",
+  "checkedAt": "2026-12-10T02:24:27.443Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3414,7 +3414,7 @@
   }
  },
  "composite:service-health-list": {
-  "checkedAt": "2026-12-09T18:20:23.843Z",
+  "checkedAt": "2026-12-10T02:24:31.534Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3435,7 +3435,7 @@
   }
  },
  "composite:span-detail": {
-  "checkedAt": "2026-12-09T18:20:25.093Z",
+  "checkedAt": "2026-12-10T02:24:33.703Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3456,7 +3456,7 @@
   }
  },
  "composite:time-range-picker": {
-  "checkedAt": "2026-12-09T18:20:26.367Z",
+  "checkedAt": "2026-12-10T02:24:36.671Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3477,7 +3477,7 @@
   }
  },
  "composite:trace-waterfall": {
-  "checkedAt": "2026-12-09T18:20:29.697Z",
+  "checkedAt": "2026-12-10T02:24:37.676Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3498,7 +3498,7 @@
   }
  },
  "app:/dashboards/analytics": {
-  "checkedAt": "2026-12-09T18:17:44.787Z",
+  "checkedAt": "2026-12-10T02:21:11.100Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3519,7 +3519,7 @@
   }
  },
  "app:/dashboards/crm": {
-  "checkedAt": "2026-12-09T18:17:44.908Z",
+  "checkedAt": "2026-12-10T02:21:10.883Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3540,7 +3540,7 @@
   }
  },
  "app:/dashboards/finance": {
-  "checkedAt": "2026-12-09T18:17:44.878Z",
+  "checkedAt": "2026-12-10T02:21:11.255Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3561,7 +3561,7 @@
   }
  },
  "app:/checkout": {
-  "checkedAt": "2026-12-09T18:18:48.044Z",
+  "checkedAt": "2026-12-10T02:22:17.999Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3582,7 +3582,7 @@
   }
  },
  "app:/faq": {
-  "checkedAt": "2026-12-09T18:18:47.066Z",
+  "checkedAt": "2026-12-10T02:22:17.477Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3603,7 +3603,7 @@
   }
  },
  "app:/landing": {
-  "checkedAt": "2026-12-09T18:18:41.085Z",
+  "checkedAt": "2026-12-10T02:22:10.129Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3624,7 +3624,7 @@
   }
  },
  "app:/onboarding": {
-  "checkedAt": "2026-12-09T18:18:49.286Z",
+  "checkedAt": "2026-12-10T02:22:18.810Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3645,7 +3645,7 @@
   }
  },
  "app:/pricing": {
-  "checkedAt": "2026-12-09T18:18:42.630Z",
+  "checkedAt": "2026-12-10T02:22:11.982Z",
   "light": {
    "ok": true,
    "errors": [],
@@ -3656,6 +3656,300 @@
    "violations": 0,
    "ids": [],
    "themeContrastNodes": 23,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:activity-feed": {
+  "checkedAt": "2026-12-10T02:22:35.692Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 14,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:chart-card": {
+  "checkedAt": "2026-12-10T02:22:37.103Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 14,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:command-palette": {
+  "checkedAt": "2026-12-10T02:22:41.408Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 16,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:data-table": {
+  "checkedAt": "2026-12-10T02:22:43.601Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 23,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:empty-block": {
+  "checkedAt": "2026-12-10T02:22:44.565Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 15,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:filter-bar": {
+  "checkedAt": "2026-12-10T02:22:44.834Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 16,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:footer": {
+  "checkedAt": "2026-12-10T02:22:47.120Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 14,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:header-menus": {
+  "checkedAt": "2026-12-10T02:22:49.554Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 14,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:kanban-board": {
+  "checkedAt": "2026-12-10T02:22:50.709Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 39,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:navbar": {
+  "checkedAt": "2026-12-10T02:22:51.066Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 15,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:page-header": {
+  "checkedAt": "2026-12-10T02:22:52.382Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 19,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:sidebar-layout": {
+  "checkedAt": "2026-12-10T02:22:55.280Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 18,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:stats-row": {
+  "checkedAt": "2026-12-10T02:22:56.408Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 19,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  }
+ },
+ "block:task-list": {
+  "checkedAt": "2026-12-10T02:22:56.408Z",
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": [],
+   "network": 0
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrastNodes": 15,
    "details": []
   },
   "dark": {

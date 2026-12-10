@@ -1,0 +1,132 @@
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Button, Kbd, ListBox, Modal, SearchField } from '@heroui/react'
+import { Magnifier } from '@gravity-ui/icons'
+
+export interface CommandItem {
+  id: string
+  label: string
+  /** Kind or place shown at the end of the row: "Page", "User", "Service". */
+  hint?: string
+  /** Extra words that should match, e.g. an email or an alias. */
+  keywords?: string
+}
+
+export interface CommandPaletteProps {
+  items: CommandItem[]
+  onSelect: (item: CommandItem) => void
+  /** Dialog heading. */
+  title?: string
+  placeholder?: string
+  /** Text on the trigger button. */
+  triggerLabel?: string
+  /** Letter opened with Ctrl/⌘; `false` turns the shortcut off. */
+  shortcut?: string | false
+  /** Rows shown before typing. */
+  initialCount?: number
+  /** Most rows shown for a query. */
+  limit?: number
+  /** Extra attributes for the trigger, e.g. a `data-tour` hook. */
+  triggerAttributes?: Record<`data-${string}`, string>
+  emptyText?: (query: string) => ReactNode
+}
+
+// Fold accents and punctuation so "mai tran", "Mai Trần" and "mai-tran" all match.
+const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+
+/** Ctrl+K search across pages and records: a trigger button, a dialog with a search field and a result list (shadcn Command, Tabler search). */
+export function CommandPalette({
+  items,
+  onSelect,
+  title = 'Search',
+  placeholder = 'Type to search…',
+  triggerLabel = 'Search…',
+  shortcut = 'k',
+  initialCount = 12,
+  limit = 30,
+  triggerAttributes,
+  emptyText = (q) => <>Nothing matches “{q}”.</>,
+}: CommandPaletteProps) {
+  const [open, setOpen] = useState(false)
+  const [q, setQ] = useState('')
+
+  useEffect(() => {
+    if (!shortcut) return
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === shortcut.toLowerCase()) {
+        e.preventDefault()
+        setOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [shortcut])
+
+  const results = useMemo(() => {
+    const n = norm(q)
+    if (!n) return items.slice(0, initialCount)
+    return items.filter((i) => norm(`${i.label} ${i.hint ?? ''} ${i.keywords ?? ''}`).includes(n)).slice(0, limit)
+  }, [items, q, initialCount, limit])
+
+  const close = () => {
+    setOpen(false)
+    setQ('')
+  }
+
+  return (
+    <Modal>
+      <Button variant="secondary" size="sm" className="w-full max-w-72 justify-start text-muted" onPress={() => setOpen(true)} aria-keyshortcuts={shortcut ? `Control+${shortcut.toUpperCase()}` : undefined} {...triggerAttributes}>
+        <Magnifier />
+        <span className="flex-1 text-start">{triggerLabel}</span>
+        {shortcut && (
+          <Kbd className="hidden sm:inline-flex">
+            <Kbd.Abbr keyValue="ctrl" />
+            <Kbd.Content>{shortcut.toUpperCase()}</Kbd.Content>
+          </Kbd>
+        )}
+      </Button>
+      <Modal.Backdrop isOpen={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
+        <Modal.Container placement="top">
+          <Modal.Dialog className="sm:max-w-xl">
+            <Modal.Header>
+              <Modal.Heading>{title}</Modal.Heading>
+            </Modal.Header>
+            <Modal.Body className="flex flex-col gap-3">
+              <SearchField aria-label={title} value={q} onChange={setQ} autoFocus>
+                <SearchField.Group>
+                  <SearchField.SearchIcon />
+                  <SearchField.Input placeholder={placeholder} />
+                  <SearchField.ClearButton />
+                </SearchField.Group>
+              </SearchField>
+              <ListBox
+                aria-label="Results"
+                className="max-h-96 overflow-auto"
+                onAction={(k) => {
+                  const hit = items.find((i) => i.id === k)
+                  if (!hit) return
+                  close()
+                  onSelect(hit)
+                }}
+                renderEmptyState={() => <p className="p-3 text-sm text-muted">{emptyText(q)}</p>}
+              >
+                {results.map((i) => (
+                  <ListBox.Item key={i.id} id={i.id} textValue={i.label}>
+                    <div className="flex w-full items-center justify-between gap-3">
+                      <span>{i.label}</span>
+                      {i.hint && <span className="text-xs text-muted">{i.hint}</span>}
+                    </div>
+                  </ListBox.Item>
+                ))}
+              </ListBox>
+            </Modal.Body>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
+    </Modal>
+  )
+}

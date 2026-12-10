@@ -4,7 +4,7 @@ import { Archive, ArrowShapeTurnUpLeft, Envelope, PencilToSquare, Star, StarFill
 import { Result } from '../../composites/result/component'
 import { Splitter } from '../../composites/splitter/component'
 import { SwitchIcon } from '../../composites/switch-icon/component'
-import { PageHeader } from '../blocks/PageHeader'
+import { PageHeader } from '../../blocks/page-header/component'
 import { relative } from '../data/seed'
 import { mails as seed, type Mail } from '../data/workspace'
 import { AppLayout } from '../layout/AppLayout'

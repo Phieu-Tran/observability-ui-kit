@@ -1,4 +1,5 @@
 // Planned items for layers 2-4 (see the plan). Status flips to "done" when a showcase page exists.
+import { builtBlocks } from './blocks'
 import { composites as builtComposites } from './composites'
 
 export type Status = 'done' | 'planned'
@@ -39,14 +40,21 @@ export const observability: CatalogItem[] = withStatus(
   ]),
 )
 
-export const blocks: CatalogItem[] = [
-  ...planned('Page frame', ['Navbar', 'Sidebar', 'PageHeader', 'Footer', 'CommandPalette', 'UserMenu / NotificationMenu']),
+const BUILT_BLOCKS: Record<string, string> = Object.fromEntries(builtBlocks.map((b) => [b.name, b.slug]))
+
+const PLANNED_BLOCKS: CatalogItem[] = [
+  ...planned('Page frame', ['Navbar', 'SidebarLayout', 'PageHeader', 'Footer', 'CommandPalette', 'UserMenu / NotificationMenu']),
   ...planned('Data', ['StatsRow', 'ChartCard', 'DataTable', 'FilterBar', 'ActivityFeed', 'TaskList', 'KanbanBoard', 'EmptyBlock']),
   ...planned('Forms', ['FormLayout', 'SettingsSection', 'Wizard', 'AuthForm', 'CommentBox']),
   ...planned('Commerce', ['PricingTable', 'PlanUsage', 'Invoice', 'CartSummary / PaymentMethod']),
   ...planned('Content', ['ProfileHeader', 'UserCard / UserGrid', 'Gallery', 'FAQ', 'Changelog', 'ChatThread', 'MailList', 'SearchResults']),
   ...planned('Marketing', ['Hero / FeatureGrid / Testimonials / CTA']),
   ...planned('Notices', ['CookieBanner / TrialEndedBanner', 'OnboardingChecklist']),
+]
+/** Planned blocks flip to done when a block with the same name has a doc.tsx; extra built blocks are appended. */
+export const blocks: CatalogItem[] = [
+  ...PLANNED_BLOCKS.map((i) => (BUILT_BLOCKS[i.name] ? { ...i, status: 'done' as const, to: `/kit/blocks/${BUILT_BLOCKS[i.name]}` } : i)),
+  ...builtBlocks.filter((b) => !PLANNED_BLOCKS.some((i) => i.name === b.name)).map((b) => ({ name: b.name, group: b.group, status: 'done' as const, to: `/kit/blocks/${b.slug}` })),
 ]
 
 /** Templates that exist as pages of the Acme Console demo app (group/name → route). */

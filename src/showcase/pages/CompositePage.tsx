@@ -3,6 +3,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { Chip, Separator, Table, Tabs } from '@heroui/react'
 import { CodeBlock } from '../../composites/code-block/component'
 import { AppShell } from '../AppShell'
+import { blockImportPath, findBlock, loadBlockDocSource, loadBlockSource } from '../blocks'
 import { findComposite, importPath, loadComponentSource, loadDocSource } from '../composites'
 import { DemoFrame } from '../ui/DemoFrame'
 import { Inline } from '../ui/Markdown'
@@ -11,27 +12,37 @@ import { QualityPanel } from '../ui/QualityPanel'
 import { NotFound } from './NotFound'
 
 // Interaction tests import each component they cover; demo renders are covered for all.
-const testSources = import.meta.glob<string>(['../../composites/*.test.tsx', '../../domains/*/*.test.tsx'], { query: '?raw', import: 'default', eager: true })
+const testSources = import.meta.glob<string>(['../../composites/*.test.tsx', '../../domains/*/*.test.tsx', '../../blocks/*.test.tsx'], { query: '?raw', import: 'default', eager: true })
 const tested = (slug: string) => Object.values(testSources).some((src) => src.includes(`./${slug}/component'`))
 
-function SourceTab({ slug }: { slug: string }) {
+/** Layer 2 (composites, domain packs) and layer 3 (blocks) share this page. */
+const LAYERS = {
+  composite: { find: findComposite, importPath, loadSource: loadComponentSource, loadDoc: loadDocSource, list: { label: 'Composites', to: '/kit/composites' }, chip: 'Kit composite' },
+  block: { find: findBlock, importPath: blockImportPath, loadSource: loadBlockSource, loadDoc: loadBlockDocSource, list: { label: 'Blocks', to: '/kit/blocks' }, chip: 'Kit block' },
+}
+export type DocKind = keyof typeof LAYERS
+
+function SourceTab({ slug, kind }: { slug: string; kind: DocKind }) {
+  const layer = LAYERS[kind]
   const [code, setCode] = useState<{ component: string; doc: string } | null>(null)
   useEffect(() => {
-    void Promise.all([loadComponentSource(slug), loadDocSource(slug)]).then(([component, doc]) => setCode({ component, doc }))
-  }, [slug])
+    void Promise.all([layer.loadSource(slug), layer.loadDoc(slug)]).then(([component, doc]) => setCode({ component, doc }))
+  }, [slug, layer])
   if (!code) return null
+  const dir = layer.importPath(slug).replace(/^@/, 'src').replace(/\/component$/, '')
   return (
     <div className="flex flex-col gap-4">
-      <CodeBlock title={`src/composites/${slug}/component.tsx`} language="tsx" code={code.component} showLineNumbers maxHeight={640} />
-      <CodeBlock title={`src/composites/${slug}/doc.tsx (demos)`} language="tsx" code={code.doc} maxHeight={480} />
+      <CodeBlock title={`${dir}/component.tsx`} language="tsx" code={code.component} showLineNumbers maxHeight={640} />
+      <CodeBlock title={`${dir}/doc.tsx (demos)`} language="tsx" code={code.doc} maxHeight={480} />
     </div>
   )
 }
 
-export function CompositePage() {
+export function CompositePage({ kind = 'composite' }: { kind?: DocKind }) {
   const { slug } = useParams()
   const { hash } = useLocation()
-  const c = findComposite(slug)
+  const layer = LAYERS[kind]
+  const c = layer.find(slug)
   const [width, setWidth] = useState('full')
   const [dir, setDir] = useState<'ltr' | 'rtl'>('ltr')
 
@@ -44,7 +55,7 @@ export function CompositePage() {
   const hasTests = tested(c.slug)
 
   return (
-    <AppShell crumbs={[{ label: 'Composites', to: '/kit/composites' }, { label: c.group }, { label: c.name }]}>
+    <AppShell crumbs={[layer.list, { label: c.group }, { label: c.name }]}>
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -53,7 +64,7 @@ export function CompositePage() {
               {c.group}
             </Chip>
             <Chip size="sm" variant="soft" color="accent">
-              Kit composite
+              {layer.chip}
             </Chip>
           </div>
           <p className="max-w-3xl text-muted">{c.description}</p>
@@ -73,7 +84,7 @@ export function CompositePage() {
               </Chip>
             ))}
           </div>
-          <p className="font-mono text-xs text-muted">import {'{ … }'} from '{importPath(c.slug)}'</p>
+          <p className="font-mono text-xs text-muted">import {'{ … }'} from '{layer.importPath(c.slug)}'</p>
         </header>
 
         <PreviewBar width={width} setWidth={setWidth} dir={dir} setDir={setDir} note={`${c.demos.length} demos · theme switch in the header`} />
@@ -155,11 +166,11 @@ export function CompositePage() {
           </Tabs.Panel>
 
           <Tabs.Panel id="source" className="pt-6">
-            <SourceTab slug={c.slug} />
+            <SourceTab slug={c.slug} kind={kind} />
           </Tabs.Panel>
 
           <Tabs.Panel id="quality" className="pt-6">
-            <QualityPanel qualityKey={`composite:${c.slug}`} examples={c.demos.length} hasTests={hasTests} />
+            <QualityPanel qualityKey={`${kind}:${c.slug}`} examples={c.demos.length} hasTests={hasTests} />
           </Tabs.Panel>
         </Tabs>
       </div>

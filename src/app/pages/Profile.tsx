@@ -1,16 +1,18 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, Tabs, toast } from '@heroui/react'
-import { Comment, Envelope, MapPin, PersonPlus } from '@gravity-ui/icons'
+import { CircleExclamation, Comment, Envelope, Gear, MapPin, PersonPlus, Rocket } from '@gravity-ui/icons'
+import { ActivityFeed } from '../../blocks/activity-feed/component'
+import { StatsRow } from '../../blocks/stats-row/component'
 import { DescriptionList } from '../../composites/description-list/component'
 import { List } from '../../composites/list/component'
-import { Statistic } from '../../composites/statistic/component'
 import { StatusDot } from '../../composites/status-dot/component'
-import { Timeline } from '../../composites/timeline/component'
 import { me, teams, users } from '../data/people'
-import { fmtDate, relative } from '../data/seed'
+import { fmtDate, NOW, relative } from '../data/seed'
 import { activity, tasks } from '../data/workspace'
 import { AppLayout } from '../layout/AppLayout'
 import { NotFoundPage } from './ErrorPages'
+
+const KIND_ICON = { deploy: <Rocket />, comment: <Comment />, incident: <CircleExclamation />, user: <PersonPlus />, config: <Gear /> }
 
 /** Profile of the signed-in user (/profile) or any member (/users/:id). */
 export function Profile() {
@@ -63,19 +65,15 @@ export function Profile() {
         </Card.Content>
       </Card>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        {[
-          { label: 'Incidents resolved', value: 37, trend: 12 },
-          { label: 'Deploys this month', value: 54, trend: 5.2 },
-          { label: 'Mean time to ack', value: 4.2, suffix: 'min', trend: -18, invert: true },
-        ].map((s) => (
-          <Card key={s.label}>
-            <Card.Content>
-              <Statistic label={s.label} value={s.value} suffix={s.suffix} trend={s.trend} invertTrend={s.invert} size="sm" />
-            </Card.Content>
-          </Card>
-        ))}
-      </div>
+      <StatsRow
+        className="mt-4"
+        columns={3}
+        items={[
+          { id: 'resolved', label: 'Incidents resolved', value: 37, trend: 12 },
+          { id: 'deploys', label: 'Deploys this month', value: 54, trend: 5.2 },
+          { id: 'ack', label: 'Mean time to ack', value: 4.2, suffix: 'min', trend: -18, invertTrend: true },
+        ]}
+      />
 
       <Card className="mt-4">
         <Card.Content>
@@ -114,7 +112,17 @@ export function Profile() {
               />
             </Tabs.Panel>
             <Tabs.Panel id="activity" className="pt-6">
-              <Timeline items={activity.map((a) => ({ id: a.id, time: relative(a.time), title: `${a.who} ${a.action} ${a.target}`, color: a.kind === 'incident' ? 'danger' : a.kind === 'deploy' ? 'success' : 'accent' }))} />
+              <ActivityFeed
+                items={activity.map((a) => ({
+                  id: a.id,
+                  actor: { name: a.who, initials: a.initials },
+                  action: a.action,
+                  target: a.target,
+                  time: relative(a.time),
+                  icon: KIND_ICON[a.kind],
+                  day: a.time.getTime() > NOW.getTime() - 864e5 ? 'Today' : 'Earlier',
+                }))}
+              />
             </Tabs.Panel>
             <Tabs.Panel id="team" className="pt-6">
               <List

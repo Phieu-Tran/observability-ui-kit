@@ -1,14 +1,31 @@
 # HeroUI UI Kit
 
-> A general-purpose UI kit built only from HeroUI v3 (default theme), in four layers: HeroUI primitives, kit components (composites and domain packs), blocks, templates. A demo app (Acme Console) shows every component inside a real feature.
+> A general-purpose UI kit built only from HeroUI v3 (default theme), in four layers: HeroUI primitives, kit components (composites and domain packs), blocks (page sections), templates (pages). A demo app (Acme Console) shows every piece inside a real feature.
 
 ## Guides
 - [Skill: how to use and extend the kit](.claude/skills/ui-kit/SKILL.md)
-- [Choosing components by feature](.claude/skills/ui-kit/references/recipes.md)
+- [Choosing pieces by feature](.claude/skills/ui-kit/references/recipes.md)
+- [Component reference](.claude/skills/ui-kit/references/components.md) · [Block reference](.claude/skills/ui-kit/references/blocks.md)
 - [Bringing the kit into another project](.claude/skills/ui-kit/references/adopt.md)
-- [Adding or changing a component](.claude/skills/ui-kit/references/extend.md)
+- [Adding or changing a component or block](.claude/skills/ui-kit/references/extend.md)
 - [Upgrading packages and replacing technology](.claude/skills/ui-kit/references/upgrade.md) · [Changelog](CHANGELOG.md)
 - [Design rules](DESIGN.md) · [Agent rules](CLAUDE.md)
+
+## Blocks
+- [ActivityFeed](src/blocks/activity-feed/component.tsx): Who did what and when: audit log, profile activity, project history.
+- [ChartCard](src/blocks/chart-card/component.tsx): Any chart on a dashboard: title, period, metric switch, the chart and a takeaway.
+- [CommandPalette](src/blocks/command-palette/component.tsx): Global search in an app header when there are more than ~15 destinations or many records to jump to.
+- [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders.
+- [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
+- [FilterBar](src/blocks/filter-bar/component.tsx): Above a table or list: status with counts, search, 1–3 dropdown filters.
+- [Footer](src/blocks/footer/component.tsx): Public pages: link columns, legal and copyright.
+- [KanbanBoard](src/blocks/kanban-board/component.tsx): Work that moves through stages: tasks, deals, hiring pipelines.
+- [Navbar](src/blocks/navbar/component.tsx): Public pages (marketing, docs, status): brand, 3–6 links, sign in and the main call to action.
+- [PageHeader](src/blocks/page-header/component.tsx): The top of every page: h1, one-line description, the page's main actions; tabs or filters under it.
+- [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
+- [StatsRow](src/blocks/stats-row/component.tsx): 3–5 headline numbers at the top of a dashboard, with change against a period.
+- [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board.
+- [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
 
 ## Components
 - [AlertList / AlertRuleForm](src/domains/observability/alert-list/component.tsx): Alert triage with acknowledge/silence/resolve, and the alert rule form.
