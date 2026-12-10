@@ -5,6 +5,7 @@ import { Button, Chip, SearchField } from '@heroui/react'
 import { PickerField } from '../_field/picker-field'
 import { Tree, type TreeNode } from '../tree/component'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface TreeSelectProps extends DomProps {
   items: TreeNode[]
@@ -78,7 +79,7 @@ export function TreeSelect({
   items,
   label,
   'aria-label': ariaLabel,
-  placeholder = 'Select…',
+  placeholder,
   selectionMode = 'single',
   value,
   defaultValue,
@@ -91,6 +92,7 @@ export function TreeSelect({
   className,
   ...rest
 }: TreeSelectProps) {
+  const { t } = useKitI18n()
   const [inner, setInner] = useState<string[]>(defaultValue ?? [])
   const ids = value ?? inner
   const selected = useMemo(() => new Set(ids), [ids])
@@ -112,10 +114,10 @@ export function TreeSelect({
     <div className="flex w-72 flex-col">
       {showSearch && (
         <div className="border-b border-separator p-2">
-          <SearchField aria-label="Search" value={query} onChange={setQuery}>
+          <SearchField aria-label={t('common.search')} value={query} onChange={setQuery}>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search…" />
+              <SearchField.Input placeholder={t('common.searchEllipsis')} />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -125,7 +127,7 @@ export function TreeSelect({
         {shown.length ? (
           <Tree
             key={q /* re-expand when the filter changes */}
-            aria-label={typeof label === 'string' ? label : ariaLabel ?? 'Options'}
+            aria-label={typeof label === 'string' ? label : ariaLabel ?? t('common.options')}
             items={shown}
             selectionMode={selectionMode}
             selectedKeys={selected}
@@ -139,15 +141,15 @@ export function TreeSelect({
             }}
           />
         ) : (
-          <p className="px-3 py-6 text-center text-sm text-muted">No matches</p>
+          <p className="px-3 py-6 text-center text-sm text-muted">{t('common.noMatches')}</p>
         )}
       </div>
       {multiple && (
         <div className="flex items-center justify-between border-t border-separator px-3 py-2 text-xs text-muted">
-          <span>{ids.length} selected</span>
+          <span>{t('common.selected', { count: ids.length })}</span>
           {ids.length > 0 && (
             <Button size="sm" variant="ghost" className="h-6 px-2 text-xs" onPress={() => set([])}>
-              Clear
+              {t('common.clear')}
             </Button>
           )}
         </div>
@@ -159,7 +161,7 @@ export function TreeSelect({
     <PickerField {...rest}
       label={label}
       aria-label={ariaLabel}
-      placeholder={placeholder}
+      placeholder={placeholder ?? t('common.select')}
       valueText={text}
       isOpen={open}
       onOpenChange={(o) => {

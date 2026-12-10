@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Avatar, ListBox, ScrollShadow, SearchField, Separator } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface MailItem {
   id: string
@@ -29,16 +30,19 @@ export interface MailListProps extends DomProps {
 }
 
 /** A list of messages: sender, subject, preview and time, unread in bold with a dot, one selected; with search above (Tailwind Plus stacked lists, Gmail-style list). */
-export function MailList({ items, selectedId, onSelect, 'aria-label': ariaLabel = 'Messages', search, emptyText = 'No messages', className, ...rest }: MailListProps) {
+export function MailList({ items, selectedId, onSelect, 'aria-label': ariaLabelIn, search, emptyText: emptyTextIn, className, ...rest }: MailListProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('mail.label')
+  const emptyText = emptyTextIn ?? t('mail.empty')
   return (
     <div {...rest} className={['flex h-full min-w-0 flex-col', className].filter(Boolean).join(' ')}>
       {search && (
         <>
           <div className="p-3">
-            <SearchField aria-label={`Search ${ariaLabel.toLowerCase()}`} value={search.value} onChange={search.onChange}>
+            <SearchField aria-label={t('mail.search', { name: ariaLabel.toLowerCase() })} value={search.value} onChange={search.onChange}>
               <SearchField.Group>
                 <SearchField.SearchIcon />
-                <SearchField.Input placeholder={search.placeholder ?? 'Search'} />
+                <SearchField.Input placeholder={search.placeholder ?? t('common.search')} />
                 <SearchField.ClearButton />
               </SearchField.Group>
             </SearchField>

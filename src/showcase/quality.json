@@ -3,2440 +3,2196 @@
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "alert": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "alert-dialog": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/404": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 4,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/500": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 4,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/about": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 31,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/billing": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 18,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/billing/invoices/INV-2026-012": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/blank": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 9,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/calendar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/careers": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/cart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 34,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/changelog": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/chat": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/checkout": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 28,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/dashboards/analytics": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/dashboards/crm": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 28,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/dashboards/finance": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/dashboards/production": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 12,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/faq": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 25,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/files": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 12,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/forgot-password": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 2,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/inbox": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 12,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/landing": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 33,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/lock": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 3,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/maintenance": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 2,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 29,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/alerts": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 117,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/alerts?tab=history": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/alerts?tab=silences": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/alerts?watchdog=missing": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 116,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/endpoints": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 20,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/endpoints?tab=certificates": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 28,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/endpoints?tab=domains": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/endpoints?target=https%3A%2F%2Fbilling.acme.io%2Fhealth": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 0,
+   "themeContrast": false,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 8,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/hcm-win-02": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 10,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-pg-02?tab=postgres": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-pg-03": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-pg-03?tab=system": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-pg-04?tab=mongodb": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-sw-01": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-vm-01?tab=kafka": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 12,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-vm-02?tab=elasticsearch": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 11,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-vm-03?tab=graylog": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 24,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts/sgp-vm-04?tab=graylog": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 27,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts?host=sgp-pg-02": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 1,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts?view=services": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 49,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/hosts?view=services&show=coverage": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 38,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/incidents": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/incidents/INC-213": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/issues": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 27,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/issues/ACME-1F3": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/kubernetes": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 40,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/kubernetes?view=timeline": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/logs": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/logs?stream=61b2a0f3c1e4": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/logs?view=patterns": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/metrics": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 12,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/services": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/services?service=billing": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 2,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/traces": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/observability/traces/9f3a31af": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/onboarding": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 25,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/pricing": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 29,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/profile": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 11,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/search?q=checkout": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/settings": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/sign-in": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 3,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/sign-in/illustration": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 3,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/sign-in/magic-link": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 2,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/sign-up": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 3,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/status": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 3,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/tasks": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 35,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/tasks?view=list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/terms": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 31,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/trial-ended": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 10,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/two-factor": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 0,
+   "themeContrast": false,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/users": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/users/u5": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "app:/verify-email": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 1,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "autocomplete": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "avatar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 1
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 1
+   "upstream": []
   }
  },
  "avatar-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "badge": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:activity-feed": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:auth-layout": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 20,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:cart-summary": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:changelog": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:chart-card": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:chat-thread": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 26,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:command-palette": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:comment-box": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:dashboard-board": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:data-table": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 28,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:empty-block": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:entity-drawer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:faq": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:filter-bar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:footer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:form-layout": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:gallery": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:header-menus": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:invoice": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:kanban-board": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 40,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:mail-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:marketing-sections": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:navbar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:notice-banners": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:onboarding-checklist": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:page-header": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:plan-usage": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:pricing-table": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 25,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:profile-header": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:search-results": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:settings-section": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:sidebar-layout": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:stats-row": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:task-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:user-grid": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "block:wizard": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "breadcrumbs": {
@@ -2446,13 +2202,12 @@
    "upstream": [
     "In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <li> li \n\n  ...\n    <Suspense fallback={<HeroUI.Spinner>}>\n      <RenderFunction>\n        <HeroUI.Breadcrumbs render={function render}>\n          <Breadcrumbs data-slot=\"breadcrumbs\" render={function render} className=\"",
     "<%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. li <li>"
-   ],
-   "network": 0
+   ]
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
@@ -2461,188 +2216,169 @@
    "upstream": [
     "In HTML, %s cannot be a descendant of <%s>.\nThis will cause a hydration error.%s <li> li \n\n  ...\n    <Suspense fallback={<HeroUI.Spinner>}>\n      <RenderFunction>\n        <HeroUI.Breadcrumbs render={function render}>\n          <Breadcrumbs data-slot=\"breadcrumbs\" render={function render} className=\"",
     "<%s> cannot contain a nested %s.\nSee this log for the ancestor stack trace. li <li>"
-   ],
-   "network": 0
+   ]
   }
  },
  "button": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 39,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "button-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 43,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "calendar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "card": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "checkbox": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 18,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "checkbox-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "chip": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 27,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "close-button": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "color-area": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "color-field": {
@@ -2651,13 +2387,12 @@
    "errors": [],
    "upstream": [
     "%s contains an input of type %s with both value and defaultValue props. Input elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. Mor"
-   ],
-   "network": 0
+   ]
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
@@ -2665,1876 +2400,1688 @@
    "errors": [],
    "upstream": [
     "%s contains an input of type %s with both value and defaultValue props. Input elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. Mor"
-   ],
-   "network": 0
+   ]
   }
  },
  "color-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "color-slider": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "color-swatch": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "color-swatch-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "combo-box": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 25,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:alert-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 32,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:alert-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:app-shell": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:banner": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 27,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:bar-chart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:breakdown-grid": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:carousel": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:cascader": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:category-bar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:chart-legend": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:chat-message": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 41,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:code-block": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:compare-selection": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 31,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:date-range-filter": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:description-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:donut-chart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:dropzone": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:event-calendar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 20,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:file-icon": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 28,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:float-button": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:forecast-chart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:honeycomb": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:host-navigator": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:image": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:incident-timeline": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 18,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:latency-heatmap": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:line-chart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:log-patterns": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:log-viewer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 114,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:masonry": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:mentions": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:metric-card": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:metric-correlations": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:metric-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 34,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:mockup-affix": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:password-strength": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 25,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:phone-input": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:popconfirm": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:query-bar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:query-inspector": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:radial-gauge": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:rating": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:resource-timeline": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:result": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:ribbon": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:scroll-spy": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:service-health-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:service-map": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 26,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:severity": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:shape": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:side-nav": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:signal": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:sortable-list": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:span-detail": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:sparkline": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:splitter": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:stack-grid": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:statistic": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 20,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:status-dot": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:steps": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:switch-icon": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:text-shimmer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:theme-switcher": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:time-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:time-range-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:time-series-chart": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:timeline": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:tour": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:trace-waterfall": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:transfer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:tree": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:tree-select": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:trending": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 24,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "composite:uptime-bar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "date-field": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 45,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "date-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "date-range-picker": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "description": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "disclosure": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "disclosure-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "drawer": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "dropdown": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "error-message": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "field-error": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 21,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "fieldset": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "form": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 18,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "input": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "input-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 2,
@@ -4542,7 +4089,7 @@
     "label (1)",
     "label (1) [dark]"
    ],
-   "themeContrastNodes": 24,
+   "themeContrast": true,
    "details": [
     "label: #react-aria-id",
     "label: #react-aria-id"
@@ -4551,96 +4098,86 @@
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "input-otp": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "kbd": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "label": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "link": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "list-box": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 2,
@@ -4648,7 +4185,7 @@
     "aria-required-children (2)",
     "aria-required-children (2) [dark]"
    ],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": [
     "aria-required-children: #react-aria-id",
     "aria-required-children: #react-aria-id",
@@ -4659,76 +4196,68 @@
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "meter": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "modal": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "number-field": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "pagination": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 2,
@@ -4736,7 +4265,7 @@
     "button-name (2)",
     "button-name (2) [dark]"
    ],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": [
     "button-name: #react-aria-id",
     "button-name: #react-aria-id",
@@ -4747,548 +4276,493 @@
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "popover": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 17,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "progress-bar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "progress-circle": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "radio-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 19,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "range-calendar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 33,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "scroll-shadow": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "search-field": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "select": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 23,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "separator": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "sheet": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "skeleton": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "slider": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "spinner": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "surface": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "switch": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "table": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 66,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "tabs": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 24,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "tag-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "text-area": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "text-field": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 22,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "time-field": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 27,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "toast": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "toggle-button": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "toggle-button-group": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 14,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "toolbar": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 13,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "tooltip": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 15,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  },
  "typography": {
   "light": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   },
   "axe": {
    "violations": 0,
    "ids": [],
-   "themeContrastNodes": 16,
+   "themeContrast": true,
    "details": []
   },
   "dark": {
    "ok": true,
    "errors": [],
-   "upstream": [],
-   "network": 0
+   "upstream": []
   }
  }
 }

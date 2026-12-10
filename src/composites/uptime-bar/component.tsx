@@ -3,6 +3,7 @@
 import type { HTMLAttributes } from 'react'
 import { Tooltip } from '@heroui/react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 /**
  * A hover-only tooltip trigger: Tooltip.Trigger renders a focusable role="button"; inside a labelled image or a list
@@ -35,11 +36,13 @@ export interface UptimeBarProps extends DomProps {
  * A row of availability bars (Atlassian / Tabler status page): one bar per day coloured by status,
  * a tooltip per bar, and one spoken summary for the whole row.
  */
-export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, height = 32, showLegend = true, startLabel, endLabel = 'Today', className, ...rest }: UptimeBarProps) {
+export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, height = 32, showLegend = true, startLabel, endLabel: endLabelIn, className, ...rest }: UptimeBarProps) {
+  const { t } = useKitI18n()
+  const endLabel = endLabelIn ?? t('uptime.today')
   const avg = data.length ? data.reduce((a, v) => a + v, 0) / data.length : 1
   const pct = (avg * 100).toFixed(2)
   const bad = data.filter((v) => v < warn).length
-  const label = labelFor ?? ((i: number, v: number) => `${data.length - 1 - i === 0 ? 'Today' : `${data.length - 1 - i} days ago`}: ${(v * 100).toFixed(2)}% available`)
+  const label = labelFor ?? ((i: number, v: number) => t('uptime.day', { day: data.length - 1 - i === 0 ? t('uptime.today') : t('uptime.daysAgo', { days: data.length - 1 - i }), pct: `${(v * 100).toFixed(2)}%` }))
   return (
     <div {...rest} className={`flex flex-col gap-1 ${className ?? ''}`}>
       <div
@@ -60,7 +63,7 @@ export function UptimeBar({ data, name, labelFor, good = 0.999, warn = 0.95, hei
       </div>
       {showLegend && (
         <div className="flex justify-between text-xs text-muted">
-          <span>{startLabel ?? `${data.length} days ago`}</span>
+          <span>{startLabel ?? t('uptime.daysAgo', { days: data.length })}</span>
           <span>{pct}% uptime</span>
           <span>{endLabel}</span>
         </div>

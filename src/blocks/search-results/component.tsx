@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode } from 'react'
 import { Chip, Link, Skeleton, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface SearchResult {
   id: string
@@ -47,17 +48,19 @@ export function highlight(text: string, query: string): ReactNode {
 }
 
 /** A search results page: count for the query, filters by kind with counts, results with the matching words marked, loading and empty states (Tailwind Plus search results, Algolia-style). */
-export function SearchResults({ query, results, types, activeType = 'all', onTypeChange, isLoading, emptyText = 'Try fewer words, or check the spelling.', className, ...rest }: SearchResultsProps) {
+export function SearchResults({ query, results, types, activeType = 'all', onTypeChange, isLoading, emptyText: emptyTextIn, className, ...rest }: SearchResultsProps) {
+  const { t } = useKitI18n()
+  const emptyText = emptyTextIn ?? t('results.empty')
   const shown = activeType === 'all' ? results : results.filter((r) => r.type === activeType)
   const label = (id: string) => types?.find((t) => t.id === id)?.label ?? id
   return (
     <div {...rest} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
       <p className="text-sm text-muted" aria-live="polite">
-        {isLoading ? 'Searching…' : `${shown.length} result${shown.length === 1 ? '' : 's'} for “${query}”`}
+        {isLoading ? t('results.searching') : shown.length === 1 ? t('results.one', { query }) : t('results.count', { count: shown.length, query })}
       </p>
       {types && onTypeChange && (
         <ToggleButtonGroup
-          aria-label="Result type"
+          aria-label={t('results.type')}
           size="sm"
           selectionMode="single"
           disallowEmptySelection
@@ -68,11 +71,11 @@ export function SearchResults({ query, results, types, activeType = 'all', onTyp
           }}
           className="max-w-full justify-start self-start overflow-x-auto"
         >
-          {[{ id: 'all', label: 'All' }, ...types].map((t, i) => (
-            <ToggleButton key={t.id} id={t.id}>
+          {[{ id: 'all', label: t('results.all') }, ...types].map((ty, i) => (
+            <ToggleButton key={ty.id} id={ty.id}>
               {i > 0 && <ToggleButtonGroup.Separator />}
-              {t.label}
-              <span className="ms-1 text-muted tabular-nums">{t.id === 'all' ? results.length : results.filter((r) => r.type === t.id).length}</span>
+              {ty.label}
+              <span className="ms-1 text-muted tabular-nums">{ty.id === 'all' ? results.length : results.filter((r) => r.type === ty.id).length}</span>
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
@@ -88,11 +91,11 @@ export function SearchResults({ query, results, types, activeType = 'all', onTyp
         </ul>
       ) : shown.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-separator p-8 text-center">
-          <p className="font-medium">Nothing matches “{query}”</p>
+          <p className="font-medium">{t('results.noMatch', { query })}</p>
           <p className="text-sm text-muted">{emptyText}</p>
         </div>
       ) : (
-        <ol className="flex flex-col divide-y divide-separator" aria-label="Results">
+        <ol className="flex flex-col divide-y divide-separator" aria-label={t('results.label')}>
           {shown.map((r) => (
             <li key={r.id} className="flex flex-col gap-1 py-3">
               <div className="flex items-center gap-2">

@@ -4,6 +4,7 @@ import { useState, type ReactElement, type ReactNode } from 'react'
 import { Button, Popover } from '@heroui/react'
 import { CircleInfoFill, TriangleExclamationFill } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface PopconfirmProps extends DomProps {
   /** The trigger (usually a Button). */
@@ -21,7 +22,10 @@ export interface PopconfirmProps extends DomProps {
 }
 
 /** Inline confirmation next to the action (AntD Popconfirm). */
-export function Popconfirm({ children, title, description, confirmLabel = 'Confirm', cancelLabel = 'Cancel', tone = 'default', onConfirm, onCancel, placement = 'top', ...rest }: PopconfirmProps) {
+export function Popconfirm({ children, title, description, confirmLabel: confirmLabelIn, cancelLabel: cancelLabelIn, tone = 'default', onConfirm, onCancel, placement = 'top', ...rest }: PopconfirmProps) {
+  const { t } = useKitI18n()
+  const confirmLabel = confirmLabelIn ?? t('confirm.confirm')
+  const cancelLabel = cancelLabelIn ?? t('confirm.cancel')
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
   const Icon = tone === 'danger' ? TriangleExclamationFill : CircleInfoFill
@@ -29,7 +33,7 @@ export function Popconfirm({ children, title, description, confirmLabel = 'Confi
     <Popover isOpen={open} onOpenChange={setOpen}>
       {children}
       <Popover.Content placement={placement} className="max-w-72">
-        <Popover.Dialog {...rest} aria-label={typeof title === 'string' ? title : 'Confirm'}>
+        <Popover.Dialog {...rest} aria-label={typeof title === 'string' ? title : t('confirm.confirm')}>
           <div className="flex gap-2">
             <Icon className={`mt-0.5 size-4 shrink-0 ${tone === 'danger' ? 'text-danger' : 'text-accent'}`} aria-hidden />
             <div className="flex flex-col gap-1">

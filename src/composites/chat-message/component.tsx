@@ -43,7 +43,7 @@ const STATUS = {
  * as toggle buttons, and a reaction picker. Consecutive messages from one author can be grouped.
  */
 export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'], ...rest }: ChatMessageProps) {
-  const { time: fmt } = useKitI18n()
+  const { time: fmt, t } = useKitI18n()
   const S = status ? STATUS[status] : null
   return (
     <li {...rest} className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
@@ -58,27 +58,27 @@ export function ChatMessage({ author, mine, time, children, status, reactions = 
         {showName && !grouped && !mine && <span className="px-1 text-xs font-medium text-muted">{author.name}</span>}
         <div className={`flex items-center gap-1 ${mine ? 'flex-row-reverse' : ''}`}>
           <div className={`rounded-2xl px-3 py-2 text-sm ${mine ? 'rounded-ee-sm bg-accent text-accent-foreground' : 'rounded-es-sm bg-surface-secondary'}`}>
-            <span className="sr-only">{mine ? 'You' : author.name}: </span>
+            <span className="sr-only">{mine ? t('chat.you') : author.name}: </span>
             <div className="break-words">{children}</div>
             <p className={`mt-1 flex items-center gap-1 text-[11px] ${mine ? 'justify-end opacity-80' : 'text-muted'}`}>
               <time dateTime={time.toISOString()}>{fmt(time)}</time>
               {mine && S && (
                 <>
                   <S.icon className={`size-3.5 ${status === 'read' ? 'opacity-100' : 'opacity-70'}`} aria-hidden />
-                  <span className="sr-only">{S.text}</span>
+                  <span className="sr-only">{t(`chat.${status!}`)}</span>
                 </>
               )}
             </p>
           </div>
           {onReact && (
             <Popover>
-              <Button isIconOnly size="sm" variant="ghost" aria-label={`React to ${mine ? 'your' : `${author.name}’s`} message`} className="size-7 min-w-7 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 data-[pressed=true]:opacity-100">
+              <Button isIconOnly size="sm" variant="ghost" aria-label={mine ? t('chat.reactToMine') : t('chat.reactTo', { name: author.name })} className="size-7 min-w-7 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 data-[pressed=true]:opacity-100">
                 <FaceSmile className="size-4" />
               </Button>
               <Popover.Content placement="top">
-                <Popover.Dialog aria-label="Reactions" className="flex gap-1 p-1.5">
+                <Popover.Dialog aria-label={t('chat.reactions')} className="flex gap-1 p-1.5">
                   {quickReactions.map((e) => (
-                    <Button key={e} isIconOnly size="sm" variant="ghost" aria-label={`React ${e}`} onPress={() => onReact(e)} className="text-base">
+                    <Button key={e} isIconOnly size="sm" variant="ghost" aria-label={t('chat.react', { emoji: e })} onPress={() => onReact(e)} className="text-base">
                       {e}
                     </Button>
                   ))}

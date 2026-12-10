@@ -32,8 +32,9 @@ export interface MetricPickerProps extends DomProps {
  * Pick a metric by name, with what it is before you query it (Prometheus 3 metrics explorer): type, unit, help text,
  * how many series it has and which labels drive that, so an expensive query is visible before it runs.
  */
-export function MetricPicker({ metrics, value, onChange, highCardinality = 10_000, maxHeight = 360, 'aria-label': ariaLabel = 'Metrics', className, ...rest }: MetricPickerProps) {
-  const { locale } = useKitI18n()
+export function MetricPicker({ metrics, value, onChange, highCardinality = 10_000, maxHeight = 360, 'aria-label': ariaLabelIn, className, ...rest }: MetricPickerProps) {
+  const { locale, t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('metrics.label')
   const fmt = useMemo(() => new Intl.NumberFormat(locale, { notation: 'compact' }), [locale])
   const [q, setQ] = useState('')
   const list = useMemo(() => {
@@ -45,10 +46,10 @@ export function MetricPicker({ metrics, value, onChange, highCardinality = 10_00
 
   return (
     <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
-      <SearchField aria-label="Search metrics" value={q} onChange={setQ}>
+      <SearchField aria-label={t('metrics.search')} value={q} onChange={setQ}>
         <SearchField.Group>
           <SearchField.SearchIcon />
-          <SearchField.Input placeholder="Search by name or description" />
+          <SearchField.Input placeholder={t('metrics.placeholder')} />
           <SearchField.ClearButton />
         </SearchField.Group>
       </SearchField>
@@ -61,7 +62,7 @@ export function MetricPicker({ metrics, value, onChange, highCardinality = 10_00
             const v = [...(k as Set<string>)][0]
             if (v) onChange(String(v))
           }}
-          renderEmptyState={() => <p className="p-6 text-center text-sm text-muted">No metric matches “{q}”.</p>}
+          renderEmptyState={() => <p className="p-6 text-center text-sm text-muted">{t('metrics.noMatch', { query: q })}</p>}
         >
           {list.map((m) => (
             <ListBox.Item key={m.name} id={m.name} textValue={`${m.name}, ${m.type}, ${m.series} series`}>
@@ -79,7 +80,7 @@ export function MetricPicker({ metrics, value, onChange, highCardinality = 10_00
                     <span className={`block h-full ${m.series >= highCardinality ? 'bg-warning' : 'bg-accent'}`} style={{ width: `${Math.max(3, Math.sqrt(m.series / max) * 100)}%` }} />
                   </span>
                   <span className={`tabular-nums ${m.series >= highCardinality ? 'font-medium text-warning' : 'text-muted'}`}>
-                    {fmt.format(m.series)} series{m.series >= highCardinality ? ' · high cardinality' : ''}
+                    {t('metrics.series', { count: fmt.format(m.series) })}{m.series >= highCardinality ? t('metrics.highCard') : ''}
                   </span>
                 </span>
               </span>
@@ -90,8 +91,8 @@ export function MetricPicker({ metrics, value, onChange, highCardinality = 10_00
       </div>
       {selected?.labels?.length ? (
         <div className="flex flex-col gap-1.5 text-xs">
-          <span className="text-muted">Labels of {selected.name}, by number of values</span>
-          <ul className="flex flex-wrap gap-1.5" aria-label={`Labels of ${selected.name}`}>
+          <span className="text-muted">{t('metrics.labelsBy', { name: selected.name })}</span>
+          <ul className="flex flex-wrap gap-1.5" aria-label={t('metrics.labelsOf', { name: selected.name })}>
             {selected.labels.map((l) => (
               <li key={l.name}>
                 <Chip size="sm" variant="secondary">

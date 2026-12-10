@@ -137,7 +137,7 @@ export function Lightbox({ items, index, onIndexChange, showThumbnails = true, .
                   {item.download && (
                     <a href={item.src} download className="ms-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-accent hover:bg-default focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none">
                       <ArrowDownToLine className="size-4" aria-hidden />
-                      Download
+                      {say('image.download')}
                     </a>
                   )}
                 </div>

@@ -5,7 +5,7 @@ import { CalendarDate, endOfMonth, startOfMonth, startOfWeek, type DateValue } f
 import { Button, I18nProvider, ListBox, Popover, RangeCalendar, Separator } from '@heroui/react'
 import { Calendar as CalendarIcon, Xmark } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
-import { useKitI18n, type KitMessageKey } from '../_i18n/i18n'
+import { useKitI18n, weekStartOf, type KitMessageKey } from '../_i18n/i18n'
 
 export interface DateRange {
   start: CalendarDate
@@ -15,7 +15,8 @@ export interface DateRange {
 export interface RangePreset {
   id: string
   label: string
-  range: (today: CalendarDate) => DateRange
+  /** `locale` decides where a week starts ("This week"). */
+  range: (today: CalendarDate, locale: string) => DateRange
 }
 
 /** Common presets; `today` is injected so demos and tests can pin the date. */
@@ -25,7 +26,7 @@ export const DEFAULT_PRESETS: RangePreset[] = [
   { id: '7d', label: 'Last 7 days', range: (t) => ({ start: t.subtract({ days: 6 }), end: t }) },
   { id: '14d', label: 'Last 14 days', range: (t) => ({ start: t.subtract({ days: 13 }), end: t }) },
   { id: '30d', label: 'Last 30 days', range: (t) => ({ start: t.subtract({ days: 29 }), end: t }) },
-  { id: 'week', label: 'This week', range: (t) => ({ start: startOfWeek(t, 'en-GB'), end: t }) },
+  { id: 'week', label: 'This week', range: (t, locale) => ({ start: startOfWeek(t, locale), end: t }) },
   { id: 'month', label: 'This month', range: (t) => ({ start: startOfMonth(t), end: t }) },
   { id: 'last-month', label: 'Last month', range: (t) => ({ start: startOfMonth(t.subtract({ months: 1 })), end: endOfMonth(t.subtract({ months: 1 })) }) },
 ]
@@ -71,8 +72,10 @@ export function DateRangeFilter({
   size = 'sm',
   ...rest
 }: DateRangeFilterProps) {
-  const { t, locale: pageLocale } = useKitI18n()
+  const { t, locale: pageLocale, weekStart: pageWeekStart } = useKitI18n()
   const locale = localeProp ?? pageLocale
+  // A locale given here also decides the first day of the week.
+  const weekStart = localeProp ? weekStartOf(localeProp) : pageWeekStart
   const ariaLabel = ariaLabelProp ?? t('range.label')
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<DateRange | null>(value)
@@ -80,7 +83,7 @@ export function DateRangeFilter({
   const show = (r: DateRange) => (r.start.compare(r.end) === 0 ? fmt.format(r.start.toDate('UTC')) : `${fmt.format(r.start.toDate('UTC'))} – ${fmt.format(r.end.toDate('UTC'))}`)
   // The built-in presets speak the page's language; your own keep the label you gave them.
   const presetLabel = (p: RangePreset) => (DEFAULT_PRESETS.includes(p) ? t(`range.preset.${p.id}` as KitMessageKey) : p.label)
-  const activePreset = presets.find((p) => same(p.range(today), draft))
+  const activePreset = presets.find((p) => same(p.range(today, locale), draft))
   const days = draft ? draft.end.compare(draft.start) + 1 : 0
   const tooLong = maxDays !== undefined && days > maxDays
 
@@ -121,7 +124,7 @@ export function DateRangeFilter({
                   selectedKeys={activePreset ? [activePreset.id] : []}
                   onSelectionChange={(k) => {
                     const p = presets.find((x) => x.id === [...(k as Set<string>)][0])
-                    if (p) setDraft(p.range(today))
+                    if (p) setDraft(p.range(today, locale))
                   }}
                   className="flex flex-row flex-wrap gap-1 sm:flex-col"
                 >
@@ -146,7 +149,7 @@ export function DateRangeFilter({
                   value={draft}
                   onChange={(r) => r && setDraft({ start: toDate(r.start), end: toDate(r.end) })}
                   visibleDuration={{ months }}
-                  firstDayOfWeek="mon"
+                  firstDayOfWeek={weekStart}
                   minValue={minValue}
                   maxValue={maxValue ?? today}
                   className="@container-normal w-full max-w-none"

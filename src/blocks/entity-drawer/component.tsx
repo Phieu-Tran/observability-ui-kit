@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Drawer, Tabs } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface EntityTab {
   id: string
@@ -79,6 +80,7 @@ export function EntityDrawer({
   ...rest
 }: EntityDrawerProps) {
   const smUp = useSmUp()
+  const { t } = useKitI18n()
   const [width, setWidth] = useState(defaultWidth)
   const drag = useRef<{ x: number; w: number } | null>(null)
   const max = () => Math.round(window.innerWidth * 0.92)
@@ -115,7 +117,7 @@ export function EntityDrawer({
               <div
                 role="separator"
                 aria-orientation="vertical"
-                aria-label="Resize panel"
+                aria-label={t('drawer.resize')}
                 aria-valuemin={minWidth}
                 aria-valuemax={typeof window === 'undefined' ? undefined : max()}
                 aria-valuenow={width}

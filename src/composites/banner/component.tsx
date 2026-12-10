@@ -5,6 +5,7 @@ import { CloseButton } from '@heroui/react'
 import { CircleCheckFill, CircleInfoFill, Megaphone, TriangleExclamationFill } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 const banner = tv({
   slots: {
@@ -43,6 +44,7 @@ export interface BannerProps extends DomProps {
 
 /** Full-width announcement bar (Tabler banner, cookie / trial / maintenance notices). */
 export function Banner({ tone = 'accent', title, children, action, dismissible, onDismiss, icon, rounded, className, ...rest }: BannerProps) {
+  const { t } = useKitI18n()
   const [open, setOpen] = useState(true)
   if (!open) return null
   const s = banner({ tone, rounded })
@@ -57,7 +59,7 @@ export function Banner({ tone = 'accent', title, children, action, dismissible, 
       </div>
       {dismissible && (
         <CloseButton
-          aria-label="Dismiss"
+          aria-label={t('banner.dismiss')}
           className="text-current"
           onPress={() => {
             setOpen(false)

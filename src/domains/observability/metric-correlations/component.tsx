@@ -72,14 +72,14 @@ export interface MetricCorrelationsProps extends DomProps {
  * before it, with the window drawn on a sparkline. Colour is one hue (a score, not a status).
  */
 export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, threshold = 0.35, windowLabel, ...rest }: MetricCorrelationsProps) {
-  const { number } = useKitI18n()
+  const { number, t } = useKitI18n()
   const ranked = rankChanges(items, from, to, baseline)
   const top = ranked.filter((r) => r.score >= threshold).slice(0, limit)
   const unchanged = ranked.length - top.length
   return (
-    <section {...rest} className="flex flex-col gap-3" aria-label="Metrics that changed">
+    <section {...rest} className="flex flex-col gap-3" aria-label={t('correlations.label')}>
       <p className="text-sm text-muted">
-        {top.length} of {items.length} metrics changed{windowLabel ? <> in {windowLabel}</> : null}, compared with the {baseline}× longer stretch just before.
+        {t('correlations.summary', { changed: top.length, total: items.length, window: windowLabel ? t('correlations.in', { window: String(windowLabel) }) : '', baseline })}
       </p>
       <ol className="flex flex-col divide-y divide-separator">
         {top.map((r, i) => {
@@ -112,7 +112,7 @@ export function MetricCorrelations({ items, from, to, baseline = 4, limit = 8, t
           )
         })}
       </ol>
-      {unchanged > 0 && <p className="text-xs text-muted">{unchanged} more {unchanged === 1 ? 'metric' : 'metrics'} did not change much.</p>}
+      {unchanged > 0 && <p className="text-xs text-muted">{unchanged === 1 ? t('correlations.restOne') : t('correlations.rest', { count: unchanged })}</p>}
     </section>
   )
 }

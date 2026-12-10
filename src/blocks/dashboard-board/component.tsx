@@ -5,6 +5,7 @@ import { Button, Card, Disclosure, Switch, Tabs } from '@heroui/react'
 import { Display, Pause, PlayFill, Xmark } from '@gravity-ui/icons'
 import { Tree, type TreeNode } from '../../composites/tree/component'
 import { mergeRefs, type DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface BoardPanel {
   id: string
@@ -47,6 +48,7 @@ const SPAN = { 3: 'lg:col-span-3', 4: 'lg:col-span-4', 6: 'lg:col-span-6', 8: 'l
  * "Hide empty panels", and a TV mode that goes full screen and rotates the tabs (PRTG / NOC walls), with pause.
  */
 export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar, ...rest }: DashboardBoardProps) {
+  const { t: say } = useKitI18n()
   const [tab, setTab] = useState(tabs[0]?.id)
   const [open, setOpen] = useState<Set<string>>(() => new Set(tabs.flatMap((t) => t.rows.filter((r) => !r.collapsed).map((r) => r.id))))
   const [hideEmpty, setHideEmpty] = useState(false)
@@ -102,24 +104,24 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
             <Switch.Control>
               <Switch.Thumb />
             </Switch.Control>
-            Hide empty panels
+            {say('dash.hideEmpty')}
           </Switch.Content>
         </Switch>
         {tv ? (
           <>
             <Button size="sm" variant="secondary" onPress={() => setPlaying((p) => !p)}>
               {playing ? <Pause /> : <PlayFill />}
-              {playing ? 'Pause rotation' : 'Resume rotation'}
+              {playing ? say('dash.pause') : say('dash.resume')}
             </Button>
             <Button size="sm" variant="secondary" onPress={exitTv}>
               <Xmark />
-              Exit TV mode
+              {say('dash.exitTv')}
             </Button>
           </>
         ) : (
           <Button size="sm" variant="secondary" onPress={enterTv}>
             <Display />
-            TV mode
+            {say('dash.tv')}
           </Button>
         )}
       </div>
@@ -127,16 +129,16 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
         {outline && !tv && (
           <Card className="hidden lg:block lg:sticky lg:top-20">
             <Card.Header>
-              <Card.Title>Outline</Card.Title>
+              <Card.Title>{say('dash.outline')}</Card.Title>
             </Card.Header>
             <Card.Content>
-              <Tree aria-label="Dashboard outline" items={tree} defaultExpandedKeys={tree.map((t) => t.id)} selectionMode="none" onAction={(n) => jump(n.id)} />
+              <Tree aria-label={say('dash.outlineLabel')} items={tree} defaultExpandedKeys={tree.map((t) => t.id)} selectionMode="none" onAction={(n) => jump(n.id)} />
             </Card.Content>
           </Card>
         )}
         <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(String(k))} className="min-w-0">
           <Tabs.ListContainer>
-            <Tabs.List aria-label="Dashboard tabs">
+            <Tabs.List aria-label={say('dash.tabs')}>
               {tabs.map((t) => (
                 <Tabs.Tab key={t.id} id={t.id}>
                   {t.label}
@@ -147,7 +149,7 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
           </Tabs.ListContainer>
           {tabs.map((t) => (
             <Tabs.Panel key={t.id} id={t.id} className="flex flex-col gap-4 px-0 pt-4">
-              {tv && <p className="sr-only" aria-live="polite">{`Showing ${t.label}`}</p>}
+              {tv && <p className="sr-only" aria-live="polite">{say('dash.showing', { name: t.label })}</p>}
               {t.rows.map((r) => {
                 const panels = r.panels.filter((p) => !(hideEmpty && p.empty))
                 return (
@@ -180,7 +182,7 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
                             <Card.Header>
                               <Card.Title>{p.title}</Card.Title>
                             </Card.Header>
-                            <Card.Content>{p.empty ? <p className="py-8 text-center text-sm text-muted">No data in this time range.</p> : p.content}</Card.Content>
+                            <Card.Content>{p.empty ? <p className="py-8 text-center text-sm text-muted">{say('dash.noData')}</p> : p.content}</Card.Content>
                           </Card>
                         ))}
                       </Disclosure.Body>

@@ -62,18 +62,20 @@ export function PricingTable({
   yearlyDiscount = 0.2,
   currentPlanId,
   onChoose,
-  ctaLabel = (p, current) => (current ? 'Current plan' : p.monthly === 0 ? 'Start free' : `Choose ${p.name}`),
-  unit = '/ seat / month',
+  ctaLabel,
+  unit,
   currency = 'USD',
   locale: localeProp,
   compare,
-  compareTitle = 'Compare plans',
+  compareTitle: compareTitleProp,
   heading,
-  popularLabel = 'Most popular',
+  popularLabel,
   className,
   ...rest
 }: PricingTableProps) {
-  const pageLocale = useKitI18n().locale
+  const { locale: pageLocale, t } = useKitI18n()
+  const compareTitle = compareTitleProp === undefined ? t('pricing.compare') : compareTitleProp
+  const cta = ctaLabel ?? ((p: PricingPlan, current: boolean) => (current ? t('pricing.current') : p.monthly === 0 ? t('pricing.startFree') : t('pricing.choose', { name: p.name })))
   const locale = localeProp ?? pageLocale
   const fmt = (v: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: v % 1 ? 2 : 0 }).format(v)
   const cols = plans.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : plans.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
@@ -88,10 +90,10 @@ export function PricingTable({
                 <Switch.Control>
                   <Switch.Thumb />
                 </Switch.Control>
-                Bill yearly
+                {t('pricing.billYearly')}
                 {yearlyDiscount > 0 && (
                   <Chip size="sm" variant="soft" color="success">
-                    save {Math.round(yearlyDiscount * 100)}%
+                    {t('pricing.save', { pct: Math.round(yearlyDiscount * 100) })}
                   </Chip>
                 )}
               </Switch.Content>
@@ -99,12 +101,12 @@ export function PricingTable({
           )}
         </div>
       )}
-      <section aria-label="Plans" className={`grid gap-6 ${cols}`}>
+      <section aria-label={t('pricing.plans')} className={`grid gap-6 ${cols}`}>
         {plans.map((p) => {
           const price = planPrice(p, billing, yearlyDiscount)
           const current = p.id === currentPlanId
           return (
-            <Ribbon key={p.id} text={p.popular ? popularLabel : undefined} className="flex">
+            <Ribbon key={p.id} text={p.popular ? (popularLabel ?? t('pricing.popular')) : undefined} className="flex">
               <Card className={`flex-1 ${p.popular ? 'ring-2 ring-accent' : ''}`}>
                 <Card.Header>
                   <Card.Title>{p.name}</Card.Title>
@@ -115,11 +117,11 @@ export function PricingTable({
                     <span className="text-4xl font-semibold tabular-nums">{fmt(price)}</span>
                     <span className="text-sm text-muted">
                       {' '}
-                      {unit}
-                      {billing === 'yearly' && p.monthly ? ', billed yearly' : ''}
+                      {unit ?? t('pricing.unit')}
+                      {billing === 'yearly' && p.monthly ? t('pricing.billedYearly') : ''}
                     </span>
                   </p>
-                  <ul className="flex flex-col gap-2 text-sm" aria-label={`${p.name} includes`}>
+                  <ul className="flex flex-col gap-2 text-sm" aria-label={t('pricing.includes', { name: p.name })}>
                     {p.features.map((f) => (
                       <li key={f} className="flex items-center gap-2">
                         <Check className="size-4 shrink-0 text-success" aria-hidden />
@@ -130,7 +132,7 @@ export function PricingTable({
                 </Card.Content>
                 <Card.Footer>
                   <Button fullWidth variant={current ? 'secondary' : p.popular ? 'primary' : 'secondary'} isDisabled={current} onPress={() => onChoose(p.id)}>
-                    {ctaLabel(p, current)}
+                    {cta(p, current)}
                   </Button>
                 </Card.Footer>
               </Card>
@@ -139,13 +141,13 @@ export function PricingTable({
         })}
       </section>
       {compare && compare.length > 0 && (
-        <section aria-label="Plan comparison" className="mt-6 flex flex-col gap-4">
+        <section aria-label={t('pricing.comparison')} className="mt-6 flex flex-col gap-4">
         {compareTitle && <h2 className="text-2xl font-semibold">{compareTitle}</h2>}
         <Table variant="secondary">
           <Table.ScrollContainer>
-            <Table.Content aria-label="Plan comparison" className="min-w-[640px]">
+            <Table.Content aria-label={t('pricing.comparison')} className="min-w-[640px]">
               <Table.Header>
-                <Table.Column isRowHeader>Feature</Table.Column>
+                <Table.Column isRowHeader>{t('pricing.feature')}</Table.Column>
                 {plans.map((p) => (
                   <Table.Column key={p.id} className="text-center">
                     {p.name}
@@ -163,11 +165,11 @@ export function PricingTable({
                           {v === true ? (
                             <>
                               <CircleCheck className="inline size-4 text-success" aria-hidden />
-                              <span className="sr-only">Included</span>
+                              <span className="sr-only">{t('pricing.included')}</span>
                             </>
                           ) : v === false || v === undefined ? (
                             <span className="text-muted">
-                              —<span className="sr-only">Not included</span>
+                              —<span className="sr-only">{t('pricing.notIncluded')}</span>
                             </span>
                           ) : (
                             v

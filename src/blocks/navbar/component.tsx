@@ -31,15 +31,16 @@ export interface NavbarProps extends DomProps {
 const linkClass = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm no-underline hover:bg-default ${on ? 'font-medium text-foreground' : 'text-muted'}`
 
 /** Top bar for public pages: brand, links, actions; the links fold into a menu on phones (Tailwind Plus navbar). */
-export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo, sticky = true, 'aria-label': ariaLabel = 'Main', className, ...rest }: NavbarProps) {
+export function Navbar({ brand, brandHref = '/', links, current, actions, skipTo, sticky = true, 'aria-label': ariaLabelIn, className, ...rest }: NavbarProps) {
   const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('nav.main')
   const [open, setOpen] = useState(false)
   const menuId = useId()
   return (
     <header {...rest} className={['z-30 w-full border-b border-separator bg-background/85 backdrop-blur', sticky && 'sticky top-0', className].filter(Boolean).join(' ')}>
       {skipTo && (
         <a href={`#${skipTo}`} className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-3 focus:py-2">
-          Skip to content
+          {t('nav.skip')}
         </a>
       )}
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">

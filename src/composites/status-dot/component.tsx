@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export type StatusKind = 'online' | 'offline' | 'busy' | 'away' | 'running' | 'stopped' | 'pending' | 'error' | 'success' | 'warning' | 'info'
 
@@ -50,11 +51,13 @@ export interface StatusDotProps extends DomProps {
 
 /** Colored dot with a label for live states (Tabler status, AntD Badge status). */
 export function StatusDot({ status, label, pulse, size, variant, className, ...rest }: StatusDotProps) {
+  const { t } = useKitI18n()
   const k = KIND[status]
+  const name = t(`status.${status}`)
   const s = dot({ color: k.color, size, variant })
-  const text = label === undefined ? k.label : label
+  const text = label === undefined ? name : label
   return (
-    <span {...rest} className={s.root({ className })} role="status" aria-label={label === null ? k.label : undefined}>
+    <span {...rest} className={s.root({ className })} role="status" aria-label={label === null ? name : undefined}>
       <span className={s.dot()} aria-hidden>
         {(pulse ?? k.pulse) && <span className={s.ping()} />}
       </span>

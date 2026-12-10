@@ -7,13 +7,12 @@ interface SchemeResult {
   ok: boolean
   errors: string[]
   upstream?: string[]
-  network?: number
 }
 
 interface QualityEntry {
   light?: SchemeResult
   dark?: SchemeResult
-  axe?: { violations: number; ids: string[]; themeContrastNodes?: number }
+  axe?: { violations: number; ids: string[]; themeContrast?: boolean }
   checkedAt?: string
 }
 
@@ -77,13 +76,13 @@ export function QualityPanel({ qualityKey, examples, hasTests }: { qualityKey: s
           </Alert.Content>
         </Alert>
       )}
-      {Boolean(q?.axe?.themeContrastNodes) && (
+      {q?.axe?.themeContrast && (
         <Alert>
           <Alert.Indicator />
           <Alert.Content>
             <Alert.Title>Default theme contrast</Alert.Title>
             <Alert.Description>
-              {q!.axe!.themeContrastNodes} elements use HeroUI’s default muted / soft tokens, which measure 4.0–4.46:1, just under WCAG AA 4.5:1.
+              Some elements use HeroUI’s default muted / soft tokens, which measure 4.0–4.46:1, just under WCAG AA 4.5:1.
               The kit keeps the default theme as required; see Getting started.
             </Alert.Description>
           </Alert.Content>

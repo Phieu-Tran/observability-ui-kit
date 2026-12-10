@@ -4,6 +4,7 @@ import { useMemo, type HTMLAttributes } from 'react'
 import { ListBox, Tooltip } from '@heroui/react'
 import { CircleExclamation } from '@gravity-ui/icons'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 /**
  * A hover-only tooltip trigger: Tooltip.Trigger renders a focusable role="button"; inside a labelled image or a list
@@ -66,7 +67,9 @@ export function treeOrder(spans: WaterfallSpan[]) {
  * A distributed trace as a waterfall (Jaeger / Tempo / Datadog APM): spans in tree order on one time axis,
  * coloured by service, errors in red with an icon, durations beside the bars, and keyboard selection.
  */
-export function TraceWaterfall({ spans, selectedId, onSelect, serviceSlot, 'aria-label': ariaLabel = 'Spans', ...rest }: TraceWaterfallProps) {
+export function TraceWaterfall({ spans, selectedId, onSelect, serviceSlot, 'aria-label': ariaLabelIn, ...rest }: TraceWaterfallProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('trace.spans')
   const rows = useMemo(() => treeOrder(spans), [spans])
   const total = Math.max(1, ...spans.map((s) => s.start + s.duration))
   const services = [...new Set(rows.map((r) => r.s.service))]
@@ -75,7 +78,7 @@ export function TraceWaterfall({ spans, selectedId, onSelect, serviceSlot, 'aria
 
   return (
     <div {...rest} className="flex flex-col gap-2">
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label="Services">
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted" aria-label={t('services.label')}>
         {services.map((s) => (
           <li key={s} className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm" style={{ background: `var(--chart-${(slot(s) % 8) + 1})` }} aria-hidden />
@@ -85,7 +88,7 @@ export function TraceWaterfall({ spans, selectedId, onSelect, serviceSlot, 'aria
       </ul>
       {/* Phones show only the start and end of the axis; the middle ticks would overlap. */}
       <div className="grid grid-cols-[minmax(10rem,14rem)_1fr] gap-3 text-xs text-muted" aria-hidden>
-        <span>Span</span>
+        <span>{t('trace.span')}</span>
         <div className="relative h-4">
           {ticks.map((v, i) => (
             <span key={i} className={`absolute whitespace-nowrap tabular-nums ${i === 0 ? '' : i === 4 ? '-translate-x-full' : 'hidden -translate-x-1/2 sm:inline'}`} style={{ left: `${i * 25}%` }}>

@@ -183,7 +183,7 @@ export const doc: BlockDoc = {
         { name: 'columns', type: 'DataTableColumn<T>[]', description: '`{ id, header, cell(row), sortValue?(row), isRowHeader?, align?, hideHeader? }`. A column sorts only when it has `sortValue`.' },
         { name: 'rows / getRowId / getRowLabel', type: 'T[] / (row) => string', description: 'Already filtered rows; ids must be stable. The label names each row checkbox.' },
         { name: 'defaultSort', type: 'SortDescriptor', description: '`{ column, direction }` on first render.' },
-        { name: 'selectable / bulkActions', type: 'boolean / (ids, clear) => ReactNode', description: 'Checkbox column; the bulk toolbar shows while something is selected.' },
+        { name: 'selectable / bulkActions', type: 'boolean / (ids, clear) => ReactNode', description: 'Checkbox column; the bulk toolbar shows while something is selected. With `manual`, "select all" picks the rows of the current page and ids chosen on other pages stay selected.' },
         { name: 'pageSize / page / onPageChange', type: 'number', default: '10', description: '0 shows all. Control `page` to send users back to page 1 when filters change.' },
         { name: 'sortDescriptor / onSortChange', type: 'SortDescriptor / (sort) => void', description: 'Controlled sort, e.g. to send it to an API.' },
         { name: 'manual / totalRows / loading', type: 'boolean / number / boolean', description: 'Server-side data: `rows` is the current page, sorted by the server; the table neither sorts nor slices, pages from `totalRows`, and dims with aria-busy while `loading`. A new sort goes back to page 1.' },

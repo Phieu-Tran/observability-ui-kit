@@ -8,6 +8,7 @@ import { ChartLegend } from '../../../composites/chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface TimeSeries {
   id: string
@@ -72,6 +73,7 @@ const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <Tr
  */
 export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls, ...rest }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
+  const { t } = useKitI18n()
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [zoom, setZoom] = useState<[number, number] | null>(null)
   const [drag, setDrag] = useState<{ a: number; b: number } | null>(null)
@@ -104,7 +106,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
     <ChartFrame {...rest}
       title={title}
       description={description}
-      table={{ columns: ['Time', ...series.map((s) => s.name)], rows: labels.slice(lo, hi + 1).map((l, i) => [l, ...series.map((s) => fmt(s.data[lo + i]))]) }}
+      table={{ columns: [t('ts.time'), ...series.map((s) => s.name)], rows: labels.slice(lo, hi + 1).map((l, i) => [l, ...series.map((s) => fmt(s.data[lo + i]))]) }}
       actions={
         zoom || controls ? (
           <span className="flex flex-wrap items-center gap-2">
@@ -112,7 +114,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
             {zoom && (
               <Button size="sm" variant="ghost" onPress={() => setZoom(null)}>
                 <ArrowRotateLeft />
-                Reset zoom
+                {t('ts.resetZoom')}
               </Button>
             )}
           </span>
@@ -124,7 +126,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
       )}
       <div
         role="img"
-        aria-label={`${typeof title === 'string' ? title : 'Time series'}: ${visible.map((s) => s.name).join(', ')}, ${labels[lo]} to ${labels[hi]}${zoom ? ' (zoomed)' : ''}`}
+        aria-label={t('ts.summary', { title: typeof title === 'string' ? title : t('ts.series'), series: visible.map((s) => s.name).join(', '), from: labels[lo], to: labels[hi] }) + (zoom ? t('ts.zoomed') : '')}
         className="w-full cursor-crosshair select-none"
         style={{ height }}
       >
@@ -210,7 +212,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
         </ResponsiveContainer>
       </div>
       {(markers.length > 0 || exemplars.length > 0) && (
-        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-label="Events on this chart">
+        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-label={t('ts.events')}>
           {markers.map((m) => (
             <li key={`${m.at}-${m.label}`} className={`flex items-center gap-1 [&>svg]:size-3.5 ${m.kind === 'incident' ? 'text-danger' : ''}`}>
               {MARK_ICON[m.kind ?? 'deploy']}
@@ -248,6 +250,7 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
 
 /** Thin strip of cells over the plot; the spoken text names the windows above 0.5. */
 function AnomalyRibbon({ scores, labels }: { scores: number[]; labels: string[] }) {
+  const { t } = useKitI18n()
   const windows: string[] = []
   let start = -1
   scores.forEach((v, i) => {
@@ -265,7 +268,7 @@ function AnomalyRibbon({ scores, labels }: { scores: number[]; labels: string[] 
           <span key={i} className="flex-1" style={{ background: v < 0.05 ? 'var(--default)' : `color-mix(in srgb, var(--warning) ${Math.round(25 + v * 75)}%, var(--default))` }} />
         ))}
       </div>
-      <span className="text-[11px] text-muted">{windows.length ? `Anomalies: ${windows.join(', ')}` : 'No anomalies'}</span>
+      <span className="text-[11px] text-muted">{windows.length ? t('ts.anomalies', { windows: windows.join(', ') }) : t('ts.noAnomalies')}</span>
     </div>
   )
 }

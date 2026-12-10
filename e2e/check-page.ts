@@ -47,7 +47,9 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
     const failed = await page.getByTestId('example-error').count()
     if (failed) errors.push(`${failed} example(s) failed to render`)
     await page.screenshot({ path: `e2e/.screenshots/${key.replace(/[:/?]/g, '_')}-${scheme}.png`, fullPage: false })
-    result[scheme] = { ok: errors.length === 0, errors, upstream: [...new Set(upstream)], network: network.length }
+    // Failed external loads depend on the network of the machine, so they are logged, not stored.
+    if (network.length) console.log(`${key} [${scheme}]: ${network.length} external resource(s) failed to load`)
+    result[scheme] = { ok: errors.length === 0, errors, upstream: [...new Set(upstream)] }
 
     {
       // axe in both schemes: dark mode has its own tokens and can break where light does not.
@@ -58,13 +60,14 @@ export async function checkPage(page: Page, { url, key, examples, upstreamKey }:
       const contrast = serious.find((v) => v.id === 'color-contrast')
       const other = serious.filter((v) => v.id !== 'color-contrast')
       const stable = (t: string) => t.replace(/react-aria\d+-_r_\w+?_/g, 'react-aria-id').replace(/_r_\w+?_/g, 'r-id')
-      const prev = result.axe as { violations: number; ids: string[]; themeContrastNodes: number; details: string[] } | undefined
+      const prev = result.axe as { violations: number; ids: string[]; themeContrast: boolean; details: string[] } | undefined
       const ids = other.map((v) => `${v.id} (${v.nodes.length})${scheme === 'dark' ? ' [dark]' : ''}`)
       const details = other.flatMap((v) => v.nodes.slice(0, 3).map((n) => stable(`${v.id}: ${n.target.join(' ')}`)))
       result.axe = {
         violations: (prev?.violations ?? 0) + other.length,
         ids: [...(prev?.ids ?? []), ...ids],
-        themeContrastNodes: (prev?.themeContrastNodes ?? 0) + (contrast?.nodes.length ?? 0),
+        // Whether, not how many: the node count moves with timing (animations, lazy content) from run to run.
+        themeContrast: Boolean(prev?.themeContrast || contrast),
         details: [...(prev?.details ?? []), ...details],
       }
     }

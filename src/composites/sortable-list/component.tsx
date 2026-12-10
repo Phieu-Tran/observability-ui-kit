@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Grip } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface SortableListProps<T> extends DomProps {
   items: T[]
@@ -30,6 +31,7 @@ const move = <T,>(list: T[], from: number, to: number) => {
 export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'aria-label': ariaLabel, className, ...rest }: SortableListProps<T>) {
   const [picked, setPicked] = useState<string | null>(null)
   const [dragging, setDragging] = useState<string | null>(null)
+  const { t } = useKitI18n()
   const [message, setMessage] = useState('')
   const snapshot = useRef<T[] | null>(null)
   const handles = useRef(new Map<string, HTMLButtonElement>())
@@ -51,25 +53,25 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
       if (picked === key) {
         setPicked(null)
         snapshot.current = null
-        setMessage(`${label} dropped at position ${index + 1} of ${n}.`)
+        setMessage(t('sortable.dropped', { name: label, pos: index + 1, total: n }))
       } else {
         setPicked(key)
         snapshot.current = items
-        setMessage(`${label} picked up, position ${index + 1} of ${n}. Use the up and down arrows to move, Space to drop, Escape to cancel.`)
+        setMessage(t('sortable.picked', { name: label, pos: index + 1, total: n }))
       }
     } else if (picked === key && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault()
       const to = index + (e.key === 'ArrowUp' ? -1 : 1)
       if (to < 0 || to >= n) return
       onReorder(move(items, index, to))
-      setMessage(`${label} moved to position ${to + 1} of ${n}.`)
+      setMessage(t('sortable.moved', { name: label, pos: to + 1, total: n }))
       refocus(key)
     } else if (picked === key && (e.key === 'Escape' || e.key === 'Tab')) {
       if (e.key === 'Escape') e.preventDefault()
       if (snapshot.current && e.key === 'Escape') {
         onReorder(snapshot.current)
         const back = snapshot.current.findIndex((x) => getKey(x) === key)
-        setMessage(`Cancelled. ${label} returned to position ${back + 1} of ${n}.`)
+        setMessage(t('sortable.cancelled', { name: label, pos: back + 1, total: n }))
         refocus(key)
       }
       snapshot.current = null
@@ -95,7 +97,7 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
       const { items: list } = latest.current
       const at = list.findIndex((x) => getKey(x) === dragging)
       const item = list[at]
-      if (item) setMessage(`${getLabel(item)} dropped at position ${at + 1} of ${list.length}.`)
+      if (item) setMessage(t('sortable.dropped', { name: getLabel(item), pos: at + 1, total: list.length }))
       setDragging(null)
     }
     window.addEventListener('pointermove', onMove)
@@ -106,12 +108,12 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
     }
-  }, [dragging, getKey, getLabel])
+  }, [dragging, getKey, getLabel, t])
 
   return (
     <>
       <p id={`${id}-help`} className="sr-only">
-        Press Space to pick up an item, the up and down arrows to move it, Space to drop it, Escape to cancel.
+        {t('sortable.help')}
       </p>
       <ul {...rest} aria-label={ariaLabel} className={`flex flex-col gap-1.5 ${className ?? ''}`}>
         {items.map((item, index) => {
@@ -132,7 +134,7 @@ export function SortableList<T>({ items, getKey, getLabel, render, onReorder, 'a
                   else handles.current.delete(key)
                 }}
                 type="button"
-                aria-label={`Reorder ${getLabel(item)}, position ${index + 1} of ${n}`}
+                aria-label={t('sortable.handle', { name: getLabel(item), pos: index + 1, total: n })}
                 aria-describedby={`${id}-help`}
                 aria-pressed={picked === key}
                 onKeyDown={(e) => onKeyDown(e, item, index)}

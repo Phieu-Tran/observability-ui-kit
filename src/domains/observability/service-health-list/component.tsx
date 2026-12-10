@@ -4,6 +4,7 @@ import { ListBox } from '@heroui/react'
 import { Sparkline } from '../../../composites/sparkline/component'
 import { StatusDot } from '../../../composites/status-dot/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface ServiceHealth {
   id: string
@@ -33,7 +34,9 @@ const RANK = { outage: 0, degraded: 1, operational: 2 }
  * Services at a glance (Datadog service list / Statuspage components): worst first, with status, uptime,
  * p95 and error rate, and a small trend. Rows are options in a HeroUI ListBox, so they are keyboard-selectable.
  */
-export function ServiceHealthList({ services, onOpen, compact, 'aria-label': ariaLabel = 'Services', ...rest }: ServiceHealthListProps) {
+export function ServiceHealthList({ services, onOpen, compact, 'aria-label': ariaLabelIn, ...rest }: ServiceHealthListProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('services.label')
   const sorted = [...services].sort((a, b) => RANK[a.status] - RANK[b.status] || b.errorRate - a.errorRate)
   return (
     <ListBox {...rest} aria-label={ariaLabel} selectionMode="none" onAction={(k) => onOpen?.(String(k))} className="flex flex-col gap-1 p-0">

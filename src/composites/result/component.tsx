@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { CircleCheckFill, CircleInfoFill, CircleXmarkFill, FaceSad, Lock, TriangleExclamationFill, Wrench } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export type ResultStatus = 'success' | 'error' | 'warning' | 'info' | '403' | '404' | '500'
 
@@ -51,6 +52,7 @@ export interface ResultProps extends DomProps {
 
 /** Outcome of an operation or an error page (AntD Result, Tabler 404/500/maintenance). */
 export function Result({ status, title, description, actions, children, icon, className, ...rest }: ResultProps) {
+  const { t } = useKitI18n()
   const p = PRESET[status]
   const s = result({ tone: p.tone })
   const role = status === 'error' || status === '500' ? 'alert' : 'status'
@@ -65,7 +67,7 @@ export function Result({ status, title, description, actions, children, icon, cl
           {icon ?? <p.Icon />}
         </span>
       )}
-      <h2 className={s.title()}>{title ?? p.title}</h2>
+      <h2 className={s.title()}>{title ?? t(`result.${status}`)}</h2>
       {description && <p className={s.desc()}>{description}</p>}
       {actions && <div className={s.actions()}>{actions}</div>}
       {children && <div className="mt-4 w-full max-w-lg text-start">{children}</div>}

@@ -5,6 +5,7 @@ import { Time } from '@internationalized/date'
 import { Button, Description, FieldError, Label, ListBox, Popover, TimeField } from '@heroui/react'
 import { Clock } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface TimePreset {
   label: string
@@ -58,6 +59,7 @@ export function TimePicker({
   className,
   ...rest
 }: TimePickerProps) {
+  const { t } = useKitI18n()
   const [inner, setInner] = useState<Time | null>(defaultValue)
   const v = value !== undefined ? value : inner
   const [open, setOpen] = useState(false)
@@ -69,7 +71,7 @@ export function TimePicker({
   }
 
   const outside = (t: Time) => (minValue && toMinutes(t) < toMinutes(minValue)) || (maxValue && toMinutes(t) > toMinutes(maxValue))
-  const name = typeof label === 'string' ? label : ariaLabel ?? 'Time'
+  const name = typeof label === 'string' ? label : ariaLabel ?? t('time.time')
 
   const h12 = hourCycle === 12
   const hours = h12 ? Array.from({ length: 12 }, (_, i) => (i === 0 ? 12 : i)) : Array.from({ length: 24 }, (_, i) => i)
@@ -149,7 +151,7 @@ export function TimePicker({
               if (o) scrollSelected()
             }}
           >
-            <Button isIconOnly size="sm" variant="ghost" aria-label={`Choose ${name.toLowerCase()}`} isDisabled={isDisabled} className="-me-1 size-7 min-w-7">
+            <Button isIconOnly size="sm" variant="ghost" aria-label={t('time.choose', { name: name.toLowerCase() })} isDisabled={isDisabled} className="-me-1 size-7 min-w-7">
               <Clock className="size-4" />
             </Button>
             <Popover.Content placement="bottom end">
@@ -175,20 +177,20 @@ export function TimePicker({
                   ) : null}
                   <div className="flex">
                     {column(
-                      'Hour',
+                      t('time.hour'),
                       hours.map((h) => ({ id: String(h), text: pad(h), disabled: hourDisabled(h) })),
                       shownHour === null ? null : String(shownHour),
                       (id) => pickHour(Number(id)),
                     )}
                     {column(
-                      'Minute',
+                      t('time.minute'),
                       minutes.map((m) => ({ id: String(m), text: pad(m), disabled: minuteDisabled(m) })),
                       v && v.minute % minuteStep === 0 ? String(v.minute) : null,
                       (id) => pickMinute(Number(id)),
                     )}
                     {h12 &&
                       column(
-                        'AM or PM',
+                        t('time.period'),
                         [
                           { id: 'AM', text: 'AM' },
                           { id: 'PM', text: 'PM' },
@@ -207,10 +209,10 @@ export function TimePicker({
                         if (!outside(now)) set(now)
                       }}
                     >
-                      Now
+                      {t('time.now')}
                     </Button>
                     <Button size="sm" onPress={() => setOpen(false)}>
-                      Done
+                      {t('common.done')}
                     </Button>
                   </div>
                 </div>

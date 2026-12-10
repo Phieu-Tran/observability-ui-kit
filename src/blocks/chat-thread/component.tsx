@@ -8,6 +8,7 @@ import type { MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { CommentBox } from '../comment-box/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface Conversation {
   id: string
@@ -30,10 +31,11 @@ export interface ConversationListProps extends DomProps {
 }
 
 /** The list of conversations beside a thread: avatar with presence, name, last message, time and unread count. */
-export function ConversationList({ items, activeId, onSelect, 'aria-label': ariaLabel = 'Conversations', className, ...rest }: ConversationListProps) {
+export function ConversationList({ items, activeId, onSelect, 'aria-label': ariaLabel, className, ...rest }: ConversationListProps) {
+  const { t } = useKitI18n()
   return (
     <ListBox {...rest}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? t('chat.conversations')}
       selectionMode="single"
       disallowEmptySelection
       selectedKeys={[activeId]}
@@ -105,13 +107,14 @@ export interface ChatThreadProps extends DomProps {
 }
 
 /** One conversation: header with presence, messages grouped by author with reactions and delivery state, typing indicator, and a composer that sends on Enter (Tabler chat, Slack-style thread). */
-export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel = 'Today', showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className, ...rest }: ChatThreadProps) {
+export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel, showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className, ...rest }: ChatThreadProps) {
+  const { t } = useKitI18n()
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [title, messages.length])
   return (
-    <section {...rest} className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={`Conversation with ${title}`}>
+    <section {...rest} className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={t('chat.with', { name: title })}>
       <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
         <Avatar size="sm" aria-hidden>
           <Avatar.Fallback>{initials}</Avatar.Fallback>
@@ -123,9 +126,9 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
         {actions}
       </header>
       {/* Focusable so keyboard users can scroll the history (axe scrollable-region-focusable). */}
-      <ScrollShadow className="flex-1 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset" tabIndex={0} role="region" aria-label={`Conversation with ${title}`}>
-        <ol className="flex flex-col gap-3" aria-live="polite" aria-label={`Messages with ${title}`}>
-          {dayLabel && <ChatDivider>{dayLabel}</ChatDivider>}
+      <ScrollShadow className="flex-1 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset" tabIndex={0} role="region" aria-label={t('chat.with', { name: title })}>
+        <ol className="flex flex-col gap-3" aria-live="polite" aria-label={t('chat.messagesWith', { name: title })}>
+          {dayLabel !== '' && <ChatDivider>{dayLabel ?? t('chat.today')}</ChatDivider>}
           {messages.map((m, i) => {
             const prev = messages[i - 1]
             const author = m.mine ? me : (m.author ?? { name: title, initials })
@@ -146,13 +149,13 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
       </ScrollShadow>
       <CommentBox
         className="border-t border-separator p-3"
-        aria-label={`Message ${title}`}
+        aria-label={t('chat.message', { name: title })}
         mentionOptions={mentionOptions}
         value={draft}
         onChange={onDraftChange}
         rows={1}
         placement="top"
-        placeholder={placeholder ?? `Message ${title}…`}
+        placeholder={placeholder ?? t('chat.messagePlaceholder', { name: title })}
         hint="@ to mention · Enter to send · Shift+Enter for a new line"
         submitOnEnter
         submitLabel="Send"

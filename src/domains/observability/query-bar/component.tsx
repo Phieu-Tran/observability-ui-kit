@@ -4,6 +4,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Button, Tag, TagGroup } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface QueryField {
   key: string
@@ -56,7 +57,8 @@ export interface QueryBarProps extends DomProps {
  * A search bar that understands filters (Datadog / Kibana / GitHub search): type "service:" to get values,
  * committed filters become removable tags, "-key:value" excludes, free text stays free text.
  */
-export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange, placeholder = 'Search or filter, e.g. service:checkout level:error', 'aria-label': ariaLabel = 'Query', className, ...rest }: QueryBarProps) {
+export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange, placeholder, 'aria-label': ariaLabel, className, ...rest }: QueryBarProps) {
+  const { t } = useKitI18n()
   const [inner, setInner] = useState(defaultValue)
   const query = value ?? inner
   const parsed = useMemo(() => parseQuery(query, fields), [query, fields])
@@ -129,13 +131,13 @@ export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange,
       <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-field border border-[var(--field-border)] bg-field px-2 py-1 shadow-field focus-within:border-[var(--field-border-focus)] focus-within:ring-2 focus-within:ring-focus">
         <Magnifier className="ms-1 size-4 shrink-0 text-muted" aria-hidden />
         {parsed.filters.length > 0 && (
-          <TagGroup aria-label="Filters" onRemove={(keys) => set({ ...parsed, filters: parsed.filters.filter((_, i) => !keys.has(String(i))) })}>
+          <TagGroup aria-label={t('query.filters')} onRemove={(keys) => set({ ...parsed, filters: parsed.filters.filter((_, i) => !keys.has(String(i))) })}>
             <TagGroup.List className="flex flex-wrap gap-1">
               {parsed.filters.map((f, i) => (
                 <Tag key={i} id={String(i)} textValue={`${f.negate ? 'not ' : ''}${f.key} ${f.value}`} className={f.negate ? 'line-through decoration-danger' : ''}>
                   <span className="text-muted">{f.negate ? '-' : ''}{f.key}:</span>
                   <span className="font-medium">{f.value}</span>
-                  <Tag.RemoveButton aria-label={`Remove ${f.key} ${f.value}`} />
+                  <Tag.RemoveButton aria-label={t('query.remove', { filter: `${f.key} ${f.value}` })} />
                 </Tag>
               ))}
             </TagGroup.List>
@@ -144,13 +146,13 @@ export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange,
         <input
           ref={input}
           role="combobox"
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? t('query.label')}
           aria-expanded={show}
           aria-controls={show ? `${id}-list` : undefined}
           aria-activedescendant={show ? `${id}-opt-${active}` : undefined}
           aria-autocomplete="list"
           value={draft}
-          placeholder={parsed.filters.length ? '' : placeholder}
+          placeholder={parsed.filters.length ? '' : (placeholder ?? t('query.placeholder'))}
           onChange={(e) => {
             setDraft(e.target.value)
             setOpen(true)
@@ -162,11 +164,11 @@ export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange,
           className="min-w-40 flex-1 bg-transparent py-1 text-sm outline-none placeholder:text-field-placeholder"
         />
         <Button size="sm" onPress={submit}>
-          Search
+          {t('query.search')}
         </Button>
       </div>
       {show && (
-        <ul id={`${id}-list`} role="listbox" aria-label="Suggestions" className="absolute inset-x-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-separator bg-overlay p-1 text-overlay-foreground shadow-overlay">
+        <ul id={`${id}-list`} role="listbox" aria-label={t('query.suggestions')} className="absolute inset-x-0 top-full z-50 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-separator bg-overlay p-1 text-overlay-foreground shadow-overlay">
           {suggestions.map((s, i) => (
             <li
               key={s.id}

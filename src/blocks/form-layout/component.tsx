@@ -3,6 +3,7 @@
 import { Children, Fragment, type FormEvent, type ReactNode } from 'react'
 import { Alert, Button, Card, Form, Separator, Spinner } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface FormSectionProps extends DomProps {
   title: string
@@ -51,7 +52,10 @@ export interface FormLayoutProps extends DomProps {
 }
 
 /** A form page or panel: title, sections of fields, a form-level error, and Cancel / Save at the end (Tailwind Plus form layouts, Tabler forms). */
-export function FormLayout({ title, description, children, onSubmit, submitLabel = 'Save', onCancel, cancelLabel = 'Cancel', isSubmitting, error, id, hideActions, note, card = true, className, ...rest }: FormLayoutProps) {
+export function FormLayout({ title, description, children, onSubmit, submitLabel: submitLabelIn, onCancel, cancelLabel: cancelLabelIn, isSubmitting, error, id, hideActions, note, card = true, className, ...rest }: FormLayoutProps) {
+  const { t } = useKitI18n()
+  const submitLabel = submitLabelIn ?? t('form.save')
+  const cancelLabel = cancelLabelIn ?? t('form.cancel')
   const parts = Children.toArray(children)
   const body = (
     <Form

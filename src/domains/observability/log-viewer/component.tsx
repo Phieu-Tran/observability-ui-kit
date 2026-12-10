@@ -82,10 +82,11 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
   const box = useRef<HTMLDivElement>(null)
   // Windowing: measured heights per line id (expanded or wrapped lines are taller), the scroll position and the
   // viewport height decide which lines are drawn; spacers above and below keep the scrollbar true to the whole log.
-  const heights = useRef(new Map<string, number>())
+  // Only heights that differ from ROW are kept, and ids that left the log are dropped, so a long live tail with
+  // wrapping on does not grow the map without end.
+  const [heights, setHeights] = useState<ReadonlyMap<string, number>>(() => new Map())
   const [scrollTop, setScrollTop] = useState(0)
   const [viewport, setViewport] = useState(maxHeight)
-  const [, remeasured] = useState(0)
   const windowed = virtualize !== false && lines.length > virtualize
 
   const offsets: number[] = []
@@ -93,14 +94,14 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
   if (windowed) {
     for (const l of lines) {
       offsets.push(total)
-      total += heights.current.get(l.id) ?? ROW
+      total += heights.get(l.id) ?? ROW
     }
   }
   const first = windowed ? indexAt(offsets, Math.max(0, scrollTop - OVERSCAN)) : 0
   const last = windowed ? indexAt(offsets, scrollTop + viewport + OVERSCAN) : lines.length - 1
   const shown = windowed ? lines.slice(first, last + 1) : lines
   const before = windowed ? offsets[first] ?? 0 : 0
-  const after = windowed ? total - (offsets[last] ?? 0) - (heights.current.get(lines[last]?.id) ?? ROW) : 0
+  const after = windowed ? total - (offsets[last] ?? 0) - (heights.get(lines[last]?.id) ?? ROW) : 0
 
   useEffect(() => {
     const el = box.current
@@ -110,20 +111,30 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
     return () => ro.disconnect()
   }, [maxHeight])
 
-  // Measure the drawn lines; draw again only when a height really changed.
+  // Measure the drawn lines after each draw of a new window or content; store only real changes.
   useLayoutEffect(() => {
     if (!windowed || !box.current) return
-    let changed = false
-    box.current.querySelectorAll<HTMLElement>('[data-line]').forEach((el) => {
-      const id = el.dataset.line!
-      const h = el.offsetHeight
-      if (h && Math.abs((heights.current.get(id) ?? ROW) - h) > 0.5) {
-        heights.current.set(id, h)
-        changed = true
+    const found = new Map<string, number>()
+    box.current.querySelectorAll<HTMLElement>('[data-line]').forEach((el) => found.set(el.dataset.line!, el.offsetHeight))
+    // Reading the DOM after layout and storing it is what this effect is for.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHeights((prev) => {
+      let next: Map<string, number> | null = null
+      const edit = () => (next ??= new Map(prev))
+      for (const [id, h] of found) {
+        const known = prev.get(id) ?? ROW
+        if (!h || Math.abs(known - h) <= 0.5) continue
+        if (Math.abs(h - ROW) <= 0.5) edit().delete(id)
+        else edit().set(id, h)
       }
+      // Forget lines that have left the log, so the map never holds more entries than the log has lines.
+      if ((next ?? prev).size > lines.length) {
+        const live = new Set(lines.map((l) => l.id))
+        for (const id of (next ?? prev).keys()) if (!live.has(id)) edit().delete(id)
+      }
+      return next ?? prev
     })
-    if (changed) remeasured((n) => n + 1)
-  })
+  }, [windowed, lines, first, last, wrap, open])
 
   useEffect(() => {
     if (follow && !away && box.current) box.current.scrollTop = box.current.scrollHeight
@@ -145,7 +156,7 @@ export function LogViewer({ lines, highlight, follow, onOpenTrace, maxHeight = 4
           isSelected={wrap}
           onChange={(v) => {
             // Wrapping changes every height: measure again from scratch.
-            heights.current.clear()
+            setHeights(new Map())
             setWrap(v)
           }}
           size="sm"

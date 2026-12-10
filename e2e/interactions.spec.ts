@@ -91,3 +91,14 @@ test('kit preview switches language: words, numbers and dates follow', async ({ 
   await expect(page.getByRole('button', { name: 'Trang sau' }).first()).toBeVisible()
   await expect(page.getByText(/^Showing 1–/)).toHaveCount(0)
 })
+
+test('kit search box: type, arrow down and Enter opens the result', async ({ page }) => {
+  await page.goto('/kit')
+  await page.waitForLoadState('networkidle')
+  await page.keyboard.press('Control+k')
+  const field = page.getByRole('searchbox', { name: 'Search components and examples' })
+  await field.fill('data table')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/kit\/(blocks|composites|primitives)\//)
+})

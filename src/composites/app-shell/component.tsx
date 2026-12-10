@@ -5,6 +5,7 @@ import { Button, Drawer, ScrollShadow } from '@heroui/react'
 import { Bars, LayoutSideContentLeft } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 const shell = tv({
   slots: {
@@ -56,6 +57,7 @@ export function AppShell({
   className,
   ...rest
 }: AppShellProps) {
+  const { t } = useKitI18n()
   const [collapsed, setCollapsed] = useState(defaultCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
   const s = shell({ sidebarPosition, collapsed, stickyHeader, headerTone })
@@ -64,7 +66,7 @@ export function AppShell({
     <div {...rest} className={s.root({ className })}>
       <div className="flex min-h-full">
         {sidebar && (
-          <aside className={s.aside()} aria-label="Sidebar">
+          <aside className={s.aside()} aria-label={t('shell.sidebar')}>
             {brand && <div className="flex h-14 items-center px-4">{brand({ collapsed })}</div>}
             <ScrollShadow className="flex-1 overflow-y-auto px-2 py-2">{sidebar({ collapsed })}</ScrollShadow>
           </aside>
@@ -72,7 +74,7 @@ export function AppShell({
         <div className="flex min-w-0 flex-1 flex-col">
           <header className={s.header()}>
             {sidebar && (
-              <Button isIconOnly size="sm" variant="ghost" aria-label="Open navigation" className="@5xl:hidden" onPress={() => setMobileOpen(true)}>
+              <Button isIconOnly size="sm" variant="ghost" aria-label={t('shell.openNav')} className="@5xl:hidden" onPress={() => setMobileOpen(true)}>
                 <Bars />
               </Button>
             )}
@@ -81,7 +83,7 @@ export function AppShell({
                 isIconOnly
                 size="sm"
                 variant="ghost"
-                aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                aria-label={collapsed ? t('shell.expand') : t('shell.collapse')}
                 aria-pressed={collapsed}
                 className="hidden @5xl:inline-flex"
                 onPress={() => setCollapsed((c) => !c)}
@@ -103,7 +105,7 @@ export function AppShell({
               <Drawer.Dialog className="w-72">
                 <Drawer.CloseTrigger />
                 <Drawer.Header>
-                  <Drawer.Heading>{brand ? brand({ collapsed: false }) : 'Navigation'}</Drawer.Heading>
+                  <Drawer.Heading>{brand ? brand({ collapsed: false }) : t('shell.navigation')}</Drawer.Heading>
                 </Drawer.Header>
                 <Drawer.Body onClick={(e) => (e.target as HTMLElement).closest('a') && setMobileOpen(false)}>
                   {sidebar({ collapsed: false })}

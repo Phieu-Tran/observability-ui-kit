@@ -34,11 +34,11 @@ const pick = (d: number[], s: BreakdownGridProps['summary']) => (s === 'max' ? M
  * "queryless"): see which service or region moves without writing a query, then filter to it.
  */
 export function BreakdownGrid({ label, items, formatValue: formatProp, summary = 'latest', onFilter, className, ...rest }: BreakdownGridProps) {
-  const { number } = useKitI18n()
+  const { number, t } = useKitI18n()
   const formatValue = formatProp ?? ((v: number) => number(v, { maximumFractionDigits: 1 }))
   const sorted = [...items].sort((a, b) => pick(b.data, summary) - pick(a.data, summary))
   return (
-    <ul {...rest} className={['grid gap-3 sm:grid-cols-2 xl:grid-cols-4', className].filter(Boolean).join(' ')} aria-label={`Broken down by ${label}`}>
+    <ul {...rest} className={['grid gap-3 sm:grid-cols-2 xl:grid-cols-4', className].filter(Boolean).join(' ')} aria-label={t('breakdown.by', { name: label })}>
       {sorted.map((it, i) => {
         const v = pick(it.data, summary)
         return (
@@ -49,7 +49,7 @@ export function BreakdownGrid({ label, items, formatValue: formatProp, summary =
                 <span className="text-lg font-semibold tabular-nums">{formatValue(v)}</span>
               </span>
               {onFilter && (
-                <Button isIconOnly size="sm" variant="ghost" aria-label={`Filter by ${label} ${it.value}`} onPress={() => onFilter(it.value)}>
+                <Button isIconOnly size="sm" variant="ghost" aria-label={t('breakdown.filter', { name: label, value: it.value })} onPress={() => onFilter(it.value)}>
                   <Funnel />
                 </Button>
               )}

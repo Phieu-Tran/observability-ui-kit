@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { mergeRefs, type DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface SplitterProps extends DomProps {
   /** Exactly two panes. */
@@ -37,10 +38,12 @@ export function Splitter({
   max = 85,
   step = 5,
   collapsible,
-  'aria-label': ariaLabel = 'Resize panes',
+  'aria-label': ariaLabelIn,
   className,
   ...rest
 }: SplitterProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('splitter.label')
   const [inner, setInner] = useState(defaultSize)
   const value = size ?? inner
   const restore = useRef(value)

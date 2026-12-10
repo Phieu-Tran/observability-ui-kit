@@ -3,6 +3,7 @@
 import { Fragment, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Description, Label, TextArea, TextField } from '@heroui/react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface MentionOption {
   id: string
@@ -85,6 +86,7 @@ export function Mentions({
   textAreaClassName,
   ...rest
 }: MentionsProps) {
+  const { t } = useKitI18n()
   const [inner, setInner] = useState(defaultValue)
   const text = value ?? inner
   const ref = useRef<HTMLTextAreaElement>(null)
@@ -180,7 +182,7 @@ export function Mentions({
         <ul
           id={listId}
           role="listbox"
-          aria-label="Suggestions"
+          aria-label={t('common.suggestions')}
           className={`absolute inset-x-0 z-50 max-h-64 overflow-y-auto rounded-2xl border border-separator bg-overlay p-1 text-overlay-foreground shadow-overlay ${placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'}`}
         >
           {matches.map((o, i) => (

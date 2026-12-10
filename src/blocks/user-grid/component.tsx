@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Avatar, Card, Chip, Link } from '@heroui/react'
 import { StatusDot } from '../../composites/status-dot/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface UserCardData {
   id: string
@@ -93,7 +94,9 @@ export interface UserGridProps extends DomProps {
 const COLS = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4' }
 
 /** A grid of people: team pages, member directories, "who is on call" (Tailwind Plus grid lists, Tabler user cards). */
-export function UserGrid({ users, actions, compact, columns = 4, 'aria-label': ariaLabel, emptyText = 'Nobody here yet.', className, ...rest }: UserGridProps) {
+export function UserGrid({ users, actions, compact, columns = 4, 'aria-label': ariaLabel, emptyText: emptyTextIn, className, ...rest }: UserGridProps) {
+  const { t } = useKitI18n()
+  const emptyText = emptyTextIn ?? t('users.empty')
   if (!users.length) return <p className="text-sm text-muted">{emptyText}</p>
   return (
     <ul {...rest} aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>

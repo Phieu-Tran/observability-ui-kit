@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { Avatar, Button, Card } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface ActivityActor {
   name: string
@@ -63,7 +64,10 @@ function Entry({ e, last }: { e: ActivityEntry; last: boolean }) {
 }
 
 /** Who did what, when: avatars, verb and target, an optional quote, grouped by day (Tailwind Plus feeds, Tabler activity). */
-export function ActivityFeed({ items, title, action, onLoadMore, emptyText = 'No activity yet.', 'aria-label': ariaLabel = 'Activity', className, ...rest }: ActivityFeedProps) {
+export function ActivityFeed({ items, title, action, onLoadMore, emptyText: emptyTextIn, 'aria-label': ariaLabelIn, className, ...rest }: ActivityFeedProps) {
+  const { t } = useKitI18n()
+  const emptyText = emptyTextIn ?? t('activity.empty')
+  const ariaLabel = ariaLabelIn ?? t('activity.label')
   // Keep the order given; start a new group whenever the day changes.
   const groups: { day?: string; items: ActivityEntry[] }[] = []
   for (const e of items) {
@@ -85,7 +89,7 @@ export function ActivityFeed({ items, title, action, onLoadMore, emptyText = 'No
       ))}
       {onLoadMore && (
         <Button size="sm" variant="secondary" className="self-center" onPress={onLoadMore}>
-          Load more
+          {t('activity.loadMore')}
         </Button>
       )}
     </div>

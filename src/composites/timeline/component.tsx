@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Spinner } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface TimelineItem {
   id: string
@@ -39,7 +40,9 @@ const dot = tv({
 })
 
 /** Vertical sequence of events (AntD Timeline, Tabler timeline / activity). */
-export function Timeline({ items, mode = 'left', pending, reverse, 'aria-label': ariaLabel = 'Timeline', className, ...rest }: TimelineProps) {
+export function Timeline({ items, mode = 'left', pending, reverse, 'aria-label': ariaLabelIn, className, ...rest }: TimelineProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('timeline.label')
   const list = reverse ? [...items].reverse() : items
   const alt = mode === 'alternate'
   return (

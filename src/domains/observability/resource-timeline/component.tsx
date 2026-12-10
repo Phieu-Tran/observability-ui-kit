@@ -4,6 +4,7 @@ import type { HTMLAttributes } from 'react'
 import { Tooltip } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 /**
  * A hover-only tooltip trigger: Tooltip.Trigger renders a focusable role="button"; inside a labelled image or a list
@@ -74,6 +75,7 @@ const bar = tv({
  * deploys and config changes as lines across all lanes, hover synced with a table next to it. Each lane also reads as a sentence.
  */
 export function ResourceTimeline({ lanes, range, formatTime, markers = [], ticks = 5, highlightId, onHover, onSelect, 'aria-label': ariaLabel, className, ...rest }: ResourceTimelineProps) {
+  const { t: say } = useKitI18n()
   const [a, b] = range
   const pct = (t: number) => `${(Math.min(Math.max(t, a), b) - a) / (b - a) * 100}%`
   const tickAt = Array.from({ length: ticks }, (_, i) => a + ((b - a) * i) / (ticks - 1))
@@ -131,7 +133,7 @@ export function ResourceTimeline({ lanes, range, formatTime, markers = [], ticks
         })}
       </ul>
       {markers.length > 0 && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 px-1 text-xs text-muted" aria-label="Changes">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 px-1 text-xs text-muted" aria-label={say('timeline.changes')}>
           {markers.map((m) => (
             <li key={`${m.at}-${m.label}`} className="flex items-center gap-1.5">
               <span className={`h-3 w-px ${m.kind === 'incident' ? 'bg-danger' : 'bg-foreground/40'}`} aria-hidden />

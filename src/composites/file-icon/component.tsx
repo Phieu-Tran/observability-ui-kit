@@ -3,6 +3,7 @@
 import type { ComponentType } from 'react'
 import { File, FileCode, FileText, FileZipper, Folder, Picture, Video, MusicNote, FileLetterX, FileLetterW, FileLetterP } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 type Kind = 'folder' | 'pdf' | 'sheet' | 'doc' | 'slides' | 'image' | 'video' | 'audio' | 'archive' | 'code' | 'text' | 'file'
 
@@ -59,7 +60,9 @@ const SIZES = { sm: 'size-8 rounded-lg [&>svg]:size-4', md: 'size-10 rounded-xl 
 /** An icon tile for a file type (Tabler file icons): icon and tint from the extension, optional extension badge. */
 export function FileIcon({ name, isFolder, size = 'md', showExtension = true, labelled, className, ...rest }: FileIconProps) {
   const kind = fileKind(name, isFolder)
-  const { icon: Icon, color, label } = LOOK[kind]
+  const { t } = useKitI18n()
+  const { icon: Icon, color } = LOOK[kind]
+  const label = t(`file.${kind}`)
   const ext = !isFolder && name.includes('.') ? name.split('.').pop()!.toUpperCase() : ''
   return (
     <span {...rest}

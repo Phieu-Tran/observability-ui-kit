@@ -6,6 +6,7 @@ import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { useChartMotion } from '../_chart/recharts'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface DonutSegment {
   id: string
@@ -29,13 +30,15 @@ export interface DonutChartProps extends DomProps {
 }
 
 /** Parts of a whole as a rounded ring (Recharts Pie) with a center total that follows hover, legend with shares, table view. */
-export function DonutChart({ segments, title, description, size = 180, thickness = 22, centerLabel, centerCaption = 'Total', formatValue = defaultFormat, actions, ...rest }: DonutChartProps) {
+export function DonutChart({ segments, title, description, size = 180, thickness = 22, centerLabel, centerCaption: centerCaptionIn, formatValue = defaultFormat, actions, ...rest }: DonutChartProps) {
+  const { t } = useKitI18n()
+  const centerCaption = centerCaptionIn ?? t('chart.total')
   const [hover, setHover] = useState<number | null>(null)
   const motion = useChartMotion()
   const total = segments.reduce((a, s) => a + s.value, 0) || 1
   const pct = (v: number) => `${((v / total) * 100).toFixed(1)}%`
   const slotOf = (s: DonutSegment, i: number) => s.slot ?? i
-  const table = { columns: ['Segment', 'Value', 'Share'], rows: segments.map((s) => [s.label, formatValue(s.value), pct(s.value)]) }
+  const table = { columns: [t('chart.segment'), t('chart.value'), t('chart.share')], rows: segments.map((s) => [s.label, formatValue(s.value), pct(s.value)]) }
 
   return (
     <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
@@ -44,7 +47,7 @@ export function DonutChart({ segments, title, description, size = 180, thickness
           className="relative shrink-0"
           style={{ width: size, height: size }}
           role="img"
-          aria-label={`${typeof title === 'string' ? title : 'Donut chart'}: ${segments.map((s) => `${s.label} ${pct(s.value)}`).join(', ')}`}
+          aria-label={`${typeof title === 'string' ? title : t('chart.donut')}: ${segments.map((s) => `${s.label} ${pct(s.value)}`).join(', ')}`}
         >
           <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: size, height: size }}>
             <PieChart accessibilityLayer={false}>

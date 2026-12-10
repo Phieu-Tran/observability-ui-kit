@@ -2,6 +2,7 @@
 
 import { Button } from '@heroui/react'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface CompareValue {
   value: string
@@ -46,7 +47,10 @@ export const difference = (d: CompareDimension) => {
  * Compares the events you selected (a box on a heatmap) with everything else, attribute by attribute, and puts the
  * attributes that differ most first (Honeycomb BubbleUp). Fixed colours for the two groups; numbers are written out.
  */
-export function CompareSelection({ dimensions, onFilter, maxValues = 5, selectionLabel = 'Selection', baselineLabel = 'Baseline', className, ...rest }: CompareSelectionProps) {
+export function CompareSelection({ dimensions, onFilter, maxValues = 5, selectionLabel: selectionLabelIn, baselineLabel: baselineLabelIn, className, ...rest }: CompareSelectionProps) {
+  const { t } = useKitI18n()
+  const selectionLabel = selectionLabelIn ?? t('compare.selection')
+  const baselineLabel = baselineLabelIn ?? t('compare.baseline')
   const ranked = [...dimensions].map((d) => ({ d, diff: difference(d) })).sort((a, b) => b.diff - a.diff)
   const pct = (n: number) => `${Math.round(n * 100)}%`
   return (
@@ -61,7 +65,7 @@ export function CompareSelection({ dimensions, onFilter, maxValues = 5, selectio
           {baselineLabel}
         </span>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="Attributes, most different first">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label={t('compare.attributes')}>
         {ranked.map(({ d, diff }) => {
           const s = share(d.values, 'selected')
           const b = share(d.values, 'baseline')

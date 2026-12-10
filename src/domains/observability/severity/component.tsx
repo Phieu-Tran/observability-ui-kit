@@ -5,6 +5,7 @@ import { ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { ArrowDown, CircleExclamation, CircleInfo, OctagonXmark, TriangleExclamation } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 /** One severity scale for alerts, incidents, problems and issues (Dynatrace's 5 levels). */
 export type Severity = 'critical' | 'high' | 'medium' | 'low' | 'info'
@@ -45,13 +46,15 @@ export interface SeverityBadgeProps extends DomProps {
 
 /** A severity as an icon, a word and (optionally) its level: never colour alone. */
 export function SeverityBadge({ severity, showLevel, size, className, ...rest }: SeverityBadgeProps) {
+  const { t } = useKitI18n()
   const s = SEVERITY[severity]
+  const label = t(`severity.level.${severity}`)
   return (
     <span {...rest} className={badge({ severity, size, className })}>
       <span className="flex" aria-hidden>
         {s.icon}
       </span>
-      {showLevel ? `S${s.level} ${s.label}` : s.label}
+      {showLevel ? `S${s.level} ${label}` : label}
     </span>
   )
 }
@@ -66,16 +69,17 @@ export interface SeverityFilterProps extends DomProps {
 }
 
 /** "Problems by severity" as a filter: one toggle per level with its count (Zabbix widget, Dynatrace filter). */
-export function SeverityFilter({ counts, value, onChange, 'aria-label': ariaLabel = 'Severity', ...rest }: SeverityFilterProps) {
+export function SeverityFilter({ counts, value, onChange, 'aria-label': ariaLabel, ...rest }: SeverityFilterProps) {
+  const { t } = useKitI18n()
   return (
-    <ToggleButtonGroup {...rest} aria-label={ariaLabel} size="sm" selectionMode="multiple" selectedKeys={value} onSelectionChange={(k) => onChange(SEVERITY_ORDER.filter((s) => k.has(s)))} className="max-w-full justify-start self-start overflow-x-auto">
+    <ToggleButtonGroup {...rest} aria-label={ariaLabel ?? t('severity.label')} size="sm" selectionMode="multiple" selectedKeys={value} onSelectionChange={(k) => onChange(SEVERITY_ORDER.filter((s) => k.has(s)))} className="max-w-full justify-start self-start overflow-x-auto">
       {SEVERITY_ORDER.map((s, i) => (
         <ToggleButton key={s} id={s}>
           {i > 0 && <ToggleButtonGroup.Separator />}
           <span className={badge({ severity: s, className: 'h-auto bg-transparent p-0 text-current [&>svg]:size-3.5' })} aria-hidden>
             {SEVERITY[s].icon}
           </span>
-          {SEVERITY[s].label}
+          {t(`severity.level.${s}`)}
           <span className="ms-1 text-muted tabular-nums">{counts[s] ?? 0}</span>
         </ToggleButton>
       ))}

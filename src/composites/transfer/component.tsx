@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Button, Checkbox, Description, Label, ListBox, SearchField } from '@heroui/react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface TransferItem {
   key: string
@@ -40,6 +41,7 @@ interface PaneProps {
 }
 
 function Pane({ name, title, items, checked, onChecked, showSearch, height, renderItem }: PaneProps) {
+  const { t } = useKitI18n()
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const shown = q ? items.filter((i) => `${i.title} ${i.description ?? ''}`.toLowerCase().includes(q)) : items
@@ -50,7 +52,7 @@ function Pane({ name, title, items, checked, onChecked, showSearch, height, rend
     <section aria-label={name} className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-separator bg-surface">
       <header className="flex items-center gap-2 border-b border-separator px-3 py-2.5">
         <Checkbox
-          aria-label={`Select all in ${name}`}
+          aria-label={t('transfer.selectAllIn', { name })}
           isSelected={enabled.length > 0 && on === enabled.length}
           isIndeterminate={on > 0 && on < enabled.length}
           isDisabled={!enabled.length}
@@ -68,15 +70,15 @@ function Pane({ name, title, items, checked, onChecked, showSearch, height, rend
         </Checkbox>
         <span className="text-sm font-medium">{title}</span>
         <span className="ms-auto text-xs text-muted tabular-nums" aria-live="polite">
-          {checked.size ? `${checked.size}/${items.length}` : items.length} item{items.length === 1 ? '' : 's'}
+          {t(items.length === 1 ? 'transfer.item' : 'transfer.items', { count: checked.size ? `${checked.size}/${items.length}` : items.length })}
         </span>
       </header>
       {showSearch && (
         <div className="px-2 pt-2">
-          <SearchField aria-label={`Search ${name}`} value={query} onChange={setQuery}>
+          <SearchField aria-label={t('transfer.searchIn', { name })} value={query} onChange={setQuery}>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search…" />
+              <SearchField.Input placeholder={t('transfer.search')} />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -115,7 +117,7 @@ function Pane({ name, title, items, checked, onChecked, showSearch, height, rend
             ))}
           </ListBox>
         ) : (
-          <p className="flex h-full items-center justify-center text-sm text-muted">{q ? 'No matches' : 'Empty'}</p>
+          <p className="flex h-full items-center justify-center text-sm text-muted">{q ? t('transfer.noMatch') : t('transfer.empty')}</p>
         )}
       </div>
     </section>
@@ -131,7 +133,7 @@ export function Transfer({
   targetKeys,
   defaultTargetKeys = [],
   onChange,
-  titles = ['Available', 'Selected'],
+  titles: titlesProp,
   listNames,
   showSearch,
   listHeight = 240,
@@ -139,12 +141,14 @@ export function Transfer({
   className,
   ...rest
 }: TransferProps) {
+  const { t } = useKitI18n()
+  const titles = titlesProp ?? [t('transfer.available'), t('transfer.selected')]
   const [inner, setInner] = useState<string[]>(defaultTargetKeys)
   const target = targetKeys ?? inner
   const targetSet = useMemo(() => new Set(target), [target])
   const [leftChecked, setLeftChecked] = useState<Set<string>>(new Set())
   const [rightChecked, setRightChecked] = useState<Set<string>>(new Set())
-  const names: [string, string] = listNames ?? [typeof titles[0] === 'string' ? titles[0] : 'Source', typeof titles[1] === 'string' ? titles[1] : 'Target']
+  const names: [string, string] = listNames ?? [typeof titles[0] === 'string' ? titles[0] : t('transfer.source'), typeof titles[1] === 'string' ? titles[1] : t('transfer.target')]
 
   const left = dataSource.filter((i) => !targetSet.has(i.key))
   // The right list keeps the order in which keys were added.
@@ -163,11 +167,11 @@ export function Transfer({
     <div {...rest} className={`flex flex-col items-stretch gap-3 sm:flex-row sm:items-center ${className ?? ''}`}>
       <Pane name={names[0]} title={titles[0]} items={left} checked={leftChecked} onChecked={setLeftChecked} showSearch={showSearch} height={listHeight} renderItem={renderItem} />
       <div className="flex justify-center gap-2 sm:flex-col">
-        <Button isIconOnly size="sm" variant="secondary" aria-label={`Move to ${names[1]}`} isDisabled={!leftChecked.size} onPress={() => move('right')}>
+        <Button isIconOnly size="sm" variant="secondary" aria-label={t('transfer.moveTo', { name: names[1] })} isDisabled={!leftChecked.size} onPress={() => move('right')}>
           <ChevronDown className="sm:hidden" />
           <ChevronRight className="hidden sm:block rtl:-scale-x-100" />
         </Button>
-        <Button isIconOnly size="sm" variant="secondary" aria-label={`Move to ${names[0]}`} isDisabled={!rightChecked.size} onPress={() => move('left')}>
+        <Button isIconOnly size="sm" variant="secondary" aria-label={t('transfer.moveTo', { name: names[0] })} isDisabled={!rightChecked.size} onPress={() => move('left')}>
           <ChevronUp className="sm:hidden" />
           <ChevronLeft className="hidden sm:block rtl:-scale-x-100" />
         </Button>

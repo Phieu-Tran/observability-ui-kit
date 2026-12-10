@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react'
 import { Avatar, Button, Form } from '@heroui/react'
 import { Mentions, type MentionOption } from '../../composites/mentions/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface CommentBoxProps extends DomProps {
   /** People (or anything) that can be @mentioned. */
@@ -43,7 +44,7 @@ export function CommentBox({
   'aria-label': ariaLabel,
   placeholder,
   hint,
-  submitLabel = 'Comment',
+  submitLabel: submitLabelIn,
   submitIcon,
   submitOnEnter,
   author,
@@ -54,6 +55,8 @@ export function CommentBox({
   className,
   ...rest
 }: CommentBoxProps) {
+  const { t } = useKitI18n()
+  const submitLabel = submitLabelIn ?? t('comment.submit')
   const [own, setOwn] = useState('')
   const [mentioned, setMentioned] = useState<string[]>([])
   const text = value ?? own

@@ -31,8 +31,10 @@ export interface CartSummaryProps extends DomProps {
 }
 
 /** The order summary of a cart or checkout: lines, discounts, tax, total, and a promo code field (Tailwind Plus order summaries). */
-export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', onApplyPromo, note, heading = 'Order summary', currency = 'USD', locale: localeProp, className, ...rest }: CartSummaryProps) {
-  const pageLocale = useKitI18n().locale
+export function CartSummary({ lines, discounts = [], tax, totalLabel: totalProp, onApplyPromo, note, heading: headingProp, currency = 'USD', locale: localeProp, className, ...rest }: CartSummaryProps) {
+  const { locale: pageLocale, t } = useKitI18n()
+  const heading = headingProp ?? t('cart.heading')
+  const totalLabel = totalProp ?? t('cart.total')
   const locale = localeProp ?? pageLocale
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | undefined>()
@@ -76,12 +78,12 @@ export function CartSummary({ lines, discounts = [], tax, totalLabel = 'Total', 
           }}
         >
           <TextField value={code} onChange={(v) => { setCode(v); setError(undefined) }} isInvalid={Boolean(error)} className="min-w-0 flex-1">
-            <Label className="sr-only">Promo code</Label>
-            <Input placeholder="Promo code" />
+            <Label className="sr-only">{t('cart.promo')}</Label>
+            <Input placeholder={t('cart.promo')} />
             <FieldError>{error}</FieldError>
           </TextField>
           <Button type="submit" variant="secondary" isDisabled={!code.trim()}>
-            Apply
+            {t('cart.apply')}
           </Button>
         </Form>
       )}
@@ -118,10 +120,11 @@ export interface PaymentMethodProps extends DomProps {
 }
 
 /** Pick a saved card, invoice or another method as cards with a radio; new cards are added through the provider's own form, never typed here. */
-export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': ariaLabel = 'Payment method', note, className, ...rest }: PaymentMethodProps) {
+export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': ariaLabel, note, className, ...rest }: PaymentMethodProps) {
+  const { t } = useKitI18n()
   return (
     <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
-      <RadioGroup value={value} onChange={onChange} aria-label={ariaLabel}>
+      <RadioGroup value={value} onChange={onChange} aria-label={ariaLabel ?? t('cart.payment')}>
         {options.map((o) => (
           <Radio key={o.id} value={o.id} isDisabled={o.isDisabled} className="rounded-2xl border border-separator p-3 data-[selected=true]:border-accent">
             <Radio.Content>
@@ -143,7 +146,7 @@ export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': a
       </RadioGroup>
       {onAdd && (
         <Button size="sm" variant="secondary" className="self-start" onPress={onAdd}>
-          Add a payment method
+          {t('cart.addPayment')}
         </Button>
       )}
       {note && <p className="text-xs text-muted">{note}</p>}

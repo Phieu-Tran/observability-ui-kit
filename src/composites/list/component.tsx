@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { EmptyState, Separator, Skeleton } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface ListItemData {
   id: string
@@ -48,7 +49,9 @@ const list = tv({
 })
 
 /** Generic list of rows with avatar, text, meta and actions (AntD List, Tabler list group). */
-export function List({ items, header, footer, bordered, size, loading, loadingRows = 3, emptyContent = 'No items', 'aria-label': ariaLabel, className, ...rest }: ListProps) {
+export function List({ items, header, footer, bordered, size, loading, loadingRows = 3, emptyContent: emptyContentIn, 'aria-label': ariaLabel, className, ...rest }: ListProps) {
+  const { t } = useKitI18n()
+  const emptyContent = emptyContentIn ?? t('list.empty')
   const s = list({ bordered, size })
   return (
     <section {...rest} className={s.root({ className })} aria-label={ariaLabel} aria-busy={loading || undefined}>

@@ -35,15 +35,15 @@ export interface PlanUsageProps extends DomProps {
 const STATUS_TONE = { active: 'success', trial: 'accent', 'past due': 'danger', cancelled: 'default' } as const
 
 /** The current plan with its next invoice, and usage against each limit, warning near the limit (Tailwind Plus billing, Stripe-style usage). */
-export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, onManage, upgradeLabel = 'Upgrade', className, ...rest }: PlanUsageProps) {
-  const { number } = useKitI18n()
+export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, onManage, upgradeLabel, className, ...rest }: PlanUsageProps) {
+  const { number, t } = useKitI18n()
   const near = usage.filter((u) => u.value / u.max >= warnAt)
   return (
     <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       <Card.Content className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-muted">Current plan</span>
+            <span className="text-sm text-muted">{t('plan.current')}</span>
             {plan.status && (
               <Chip size="sm" variant="soft" color={STATUS_TONE[plan.status]}>
                 {plan.status}
@@ -54,7 +54,7 @@ export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, o
           {plan.price && <p className="text-sm text-muted">{plan.price}</p>}
           {nextInvoice && (
             <p className="text-sm">
-              <span className="text-muted">Next invoice: </span>
+              <span className="text-muted">{t('plan.nextInvoice')}</span>
               {nextInvoice}
             </p>
           )}
@@ -62,12 +62,12 @@ export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, o
             <div className="mt-1 flex flex-wrap gap-2">
               {onUpgrade && (
                 <Button size="sm" onPress={onUpgrade}>
-                  {upgradeLabel}
+                  {upgradeLabel ?? t('plan.upgrade')}
                 </Button>
               )}
               {onManage && (
                 <Button size="sm" variant="secondary" onPress={onManage}>
-                  Manage
+                  {t('plan.manage')}
                 </Button>
               )}
             </div>
@@ -79,7 +79,7 @@ export function PlanUsage({ plan, nextInvoice, usage, warnAt = 0.8, onUpgrade, o
               const warn = u.value / u.max >= warnAt
               const unit = u.unit ? ` ${u.unit}` : ''
               return (
-                <Meter key={u.id} value={u.value} maxValue={u.max} color={u.value >= u.max ? 'danger' : warn ? 'warning' : 'accent'} valueLabel={`${number(u.value)}${unit} of ${number(u.max)}${unit}`}>
+                <Meter key={u.id} value={u.value} maxValue={u.max} color={u.value >= u.max ? 'danger' : warn ? 'warning' : 'accent'} valueLabel={t('plan.of', { value: `${number(u.value)}${unit}`, max: `${number(u.max)}${unit}` })}>
                   <Label>{u.label}</Label>
                   <Meter.Output />
                   <Meter.Track>

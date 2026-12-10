@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Button, Card, Checkbox, Label, ProgressBar } from '@heroui/react'
 import { Xmark } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface ChecklistStep {
   id: string
@@ -30,7 +31,10 @@ export interface OnboardingChecklistProps extends DomProps {
 }
 
 /** First-run checklist on a dashboard: progress, steps with the button that does each one, and a way to hide it when done (Linear / Vercel-style getting started). */
-export function OnboardingChecklist({ title = 'Get started', steps, onToggle, headerAction, onDismiss, alwaysDismissible, doneText = 'All set. You can hide this card.', className, ...rest }: OnboardingChecklistProps) {
+export function OnboardingChecklist({ title: titleIn, steps, onToggle, headerAction, onDismiss, alwaysDismissible, doneText: doneTextIn, className, ...rest }: OnboardingChecklistProps) {
+  const { t } = useKitI18n()
+  const title = titleIn ?? t('onboarding.title')
+  const doneText = doneTextIn ?? t('onboarding.done')
   const done = steps.filter((s) => s.done).length
   const complete = done === steps.length
   return (
@@ -43,7 +47,7 @@ export function OnboardingChecklist({ title = 'Get started', steps, onToggle, he
         <div className="flex items-center gap-1">
           {headerAction}
           {onDismiss && (complete || alwaysDismissible) && (
-            <Button isIconOnly size="sm" variant="ghost" aria-label={`Hide ${title}`} onPress={onDismiss}>
+            <Button isIconOnly size="sm" variant="ghost" aria-label={t('onboarding.hide', { title: String(title) })} onPress={onDismiss}>
               <Xmark />
             </Button>
           )}

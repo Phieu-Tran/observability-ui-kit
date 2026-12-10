@@ -35,6 +35,19 @@ export function KitI18nProvider({ locale, messages, children }: KitI18nProviderP
   return locale ? <I18nProvider locale={locale}>{inner}</I18nProvider> : inner
 }
 
+/**
+ * First day of the week for a locale: Sunday where the locale says so (US and a few others, from Intl.Locale week
+ * info), Monday everywhere else and when the browser cannot tell.
+ */
+export function weekStartOf(locale: string): 'mon' | 'sun' {
+  try {
+    const info = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } }
+    return (info.getWeekInfo?.().firstDay ?? info.weekInfo?.firstDay ?? 1) === 7 ? 'sun' : 'mon'
+  } catch {
+    return 'mon'
+  }
+}
+
 /** Replaces {name} with vars.name. */
 const fill = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s)
 
@@ -52,6 +65,13 @@ export function useKitI18n() {
     const number = (v: number, opts?: Intl.NumberFormatOptions) => new Intl.NumberFormat(locale, opts).format(v)
     const time = (d: Date, opts: Intl.DateTimeFormatOptions = { hour: '2-digit', minute: '2-digit' }) => d.toLocaleTimeString(locale, { hourCycle: 'h23', ...opts })
     const date = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(locale, opts)
-    return { locale, direction, t, number, time, date }
+    // "5 min ago", "3 hr ago", "2 days ago" (in the locale's words), from a date and "now".
+    const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'always', style: 'short' })
+    const ago = (d: Date | number, now = Date.now()) => {
+      const m = Math.round((now - (typeof d === 'number' ? d : d.getTime())) / 60000)
+      return m < 60 ? rtf.format(-m, 'minute') : m < 1440 ? rtf.format(-Math.round(m / 60), 'hour') : rtf.format(-Math.round(m / 1440), 'day')
+    }
+    const weekStart = weekStartOf(locale)
+    return { locale, direction, t, number, time, date, ago, weekStart }
   }, [locale, direction, ctx])
 }

@@ -5,6 +5,7 @@ import { ListBox, SearchField } from '@heroui/react'
 import { ChevronRight } from '@gravity-ui/icons'
 import { PickerField } from '../_field/picker-field'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface CascaderOption {
   value: string
@@ -68,7 +69,7 @@ export function Cascader({
   options,
   label,
   'aria-label': ariaLabel,
-  placeholder = 'Select…',
+  placeholder,
   value,
   defaultValue,
   onChange,
@@ -82,6 +83,7 @@ export function Cascader({
   className,
   ...rest
 }: CascaderProps) {
+  const { t } = useKitI18n()
   const [inner, setInner] = useState<string[]>(defaultValue ?? [])
   const committed = value ?? inner
   const [open, setOpen] = useState(false)
@@ -149,10 +151,10 @@ export function Cascader({
     <div className="flex flex-col">
       {showSearch && (
         <div className="border-b border-separator p-2">
-          <SearchField aria-label="Search options" value={query} onChange={setQuery}>
+          <SearchField aria-label={t('cascader.search')} value={query} onChange={setQuery}>
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search…" />
+              <SearchField.Input placeholder={t('common.searchEllipsis')} />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
@@ -161,7 +163,7 @@ export function Cascader({
       {query.trim() ? (
         results.length ? (
           <ListBox
-            aria-label="Matching options"
+            aria-label={t('cascader.matching')}
             className="max-h-72 min-w-64 overflow-y-auto p-1"
             onAction={(k) => {
               const p = results.find((r) => r.map((o) => o.value).join('\u0000') === String(k))
@@ -182,7 +184,7 @@ export function Cascader({
             })}
           </ListBox>
         ) : (
-          <p className="min-w-64 px-4 py-6 text-center text-sm text-muted">No matches</p>
+          <p className="min-w-64 px-4 py-6 text-center text-sm text-muted">{t('common.noMatches')}</p>
         )
       ) : (
         <div className="flex max-w-[calc(100vw-2rem)] overflow-x-auto">
@@ -196,7 +198,7 @@ export function Cascader({
               onKeyDown={(e) => onColumnKey(e, level)}
             >
               <ListBox
-                aria-label={level === 0 ? 'Level 1' : `${activeOpts[level - 1]?.label ?? 'Level'} options`}
+                aria-label={level === 0 ? t('cascader.level1') : t('cascader.levelOf', { name: activeOpts[level - 1]?.label ?? '' })}
                 selectionMode="single"
                 disallowEmptySelection
                 selectedKeys={activeOpts[level] ? [activeOpts[level].value] : []}
@@ -233,7 +235,7 @@ export function Cascader({
     <PickerField {...rest}
       label={label}
       aria-label={ariaLabel}
-      placeholder={placeholder}
+      placeholder={placeholder ?? t('common.select')}
       valueText={text}
       isOpen={open}
       onOpenChange={(o) => {

@@ -5,6 +5,7 @@ import { Button, Chip, Disclosure, Link, Tooltip } from '@heroui/react'
 import { ChevronDown } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface SideNavItem {
   id: string
@@ -104,7 +105,9 @@ function NavRow({ item, depth, activeId, collapsed, onNavigate }: { item: SideNa
 }
 
 /** Multi-level sidebar menu (AntD Menu inline mode, Tabler vertical / folded navbar). */
-export function SideNav({ sections, activeId, collapsed, onNavigate, 'aria-label': ariaLabel = 'Main', ...rest }: SideNavProps) {
+export function SideNav({ sections, activeId, collapsed, onNavigate, 'aria-label': ariaLabelIn, ...rest }: SideNavProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('sidenav.label')
   return (
     <nav {...rest} aria-label={ariaLabel} className="flex flex-col gap-4">
       {sections.map((s, i) => (

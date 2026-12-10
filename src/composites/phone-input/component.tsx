@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Description, FieldError, InputGroup, Label, ListBox, Select, TextField } from '@heroui/react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface Country {
   code: string
@@ -40,7 +41,11 @@ export interface PhoneInputProps extends DomProps {
 }
 
 /** Phone number with a country / dial-code picker and length validation (Tabler phone input). */
-export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }, onChange, countries = COUNTRIES, label = 'Phone number', description, isRequired, className, ...rest }: PhoneInputProps) {
+export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }, onChange, countries = COUNTRIES, label, description, isRequired, className, ...rest }: PhoneInputProps) {
+  const { t, locale } = useKitI18n()
+  // Country names in the page's language (Intl), your own name when the browser has none.
+  const regions = useMemo(() => new Intl.DisplayNames([locale], { type: 'region' }), [locale])
+  const nameOf = (c: Country) => regions.of(c.code) ?? c.name
   const [inner, setInner] = useState(defaultValue)
   const v = value ?? inner
   const country = countries.find((c) => c.code === v.country) ?? countries[0]
@@ -63,14 +68,14 @@ export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }
           const digits = n.replace(/\D/g, '').replace(/^0/, '')
           if (!digits || !country.length) return null
           const [min, max] = country.length
-          return digits.length < min || digits.length > max ? `${country.name} numbers have ${min === max ? min : `${min}–${max}`} digits` : null
+          return digits.length < min || digits.length > max ? t('phone.digits', { country: nameOf(country), digits: min === max ? min : `${min}–${max}` }) : null
         }}
       >
-        <Label>{label}</Label>
+        <Label>{label ?? t('phone.label')}</Label>
         <InputGroup>
           <InputGroup.Prefix className="p-0">
             <Select
-              aria-label="Country code"
+              aria-label={t('phone.country')}
               className="w-28"
               value={v.country}
               onChange={(k) => k && update({ ...v, country: String(k) })}
@@ -90,9 +95,9 @@ export function PhoneInput({ value, defaultValue = { country: 'VN', number: '' }
               <Select.Popover className="min-w-64">
                 <ListBox>
                   {countries.map((c) => (
-                    <ListBox.Item key={c.code} id={c.code} textValue={`${c.name} ${c.dial}`}>
+                    <ListBox.Item key={c.code} id={c.code} textValue={`${nameOf(c)} ${c.dial}`}>
                       <span className="w-6 text-xs font-medium text-muted">{c.code}</span>
-                      <span className="flex-1">{c.name}</span>
+                      <span className="flex-1">{nameOf(c)}</span>
                       <span className="text-muted tabular-nums">{c.dial}</span>
                       <ListBox.ItemIndicator />
                     </ListBox.Item>

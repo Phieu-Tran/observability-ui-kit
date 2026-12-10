@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Button, ListBox, SearchField, Select, ToggleButton, ToggleButtonGroup } from '@heroui/react'
 import { Xmark } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface FilterOption {
   id: string
@@ -42,6 +43,7 @@ const ANY = '__any'
 
 /** Search, a status switch with counts and dropdown filters above a list or table, with one "Clear filters" (Tailwind Plus filters, Tabler table toolbar). */
 export function FilterBar({ search, segments, filters, onClear, isFiltered, end, className, ...rest }: FilterBarProps) {
+  const { t } = useKitI18n()
   return (
     <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
       {segments && (
@@ -85,7 +87,7 @@ export function FilterBar({ search, segments, filters, onClear, isFiltered, end,
               </Select.Trigger>
               <Select.Popover>
                 <ListBox>
-                  {[{ id: ANY, label: f.anyLabel ?? `Any ${f.label.toLowerCase()}` }, ...f.options].map((o) => (
+                  {[{ id: ANY, label: f.anyLabel ?? t('filter.any', { name: f.label.toLowerCase() }) }, ...f.options].map((o) => (
                     <ListBox.Item key={o.id} id={o.id} textValue={o.label}>
                       {o.label}
                       <ListBox.ItemIndicator />
@@ -98,7 +100,7 @@ export function FilterBar({ search, segments, filters, onClear, isFiltered, end,
           {onClear && isFiltered && (
             <Button size="sm" variant="ghost" onPress={onClear}>
               <Xmark />
-              Clear filters
+              {t('filter.clear')}
             </Button>
           )}
           {end && <div className="ms-auto flex flex-wrap items-center gap-2">{end}</div>}

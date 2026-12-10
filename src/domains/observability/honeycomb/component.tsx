@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { Tooltip } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 /** Health of one monitored thing (host, pod, device, database). Shared with HostNavigator. */
 export type HealthStatus = 'critical' | 'warning' | 'ok' | 'maintenance' | 'unknown'
@@ -80,6 +81,7 @@ const GLYPH: Partial<Record<HealthStatus, ReactNode>> = { critical: '!', warning
  */
 export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId, size = 'md', sort = 'status', okTone = 'accent', tint = 'solid', showLegend = true, className, ...rest }: HoneycombProps) {
   const box = useRef<HTMLDivElement>(null)
+  const { t } = useKitI18n()
   const [width, setWidth] = useState(0)
   const [focus, setFocus] = useState(0)
 
@@ -119,7 +121,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
         {list.map((it, i) => {
             const r = Math.floor(i / cols)
             const c = i % cols
-            const name = `${it.label}: ${HEALTH_LABEL[it.status]}${it.detail ? `, ${it.detail}` : ''}`
+            const name = `${it.label}: ${t(`health.${it.status}`)}${it.detail ? `, ${it.detail}` : ''}`
             const btn = (
               <button
                 ref={(el) => {
@@ -144,7 +146,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
                 <Tooltip.Content>
                   <p className="font-medium">{it.label}</p>
                   <p className="text-xs">
-                    {HEALTH_LABEL[it.status]}
+                    {t(`health.${it.status}`)}
                     {it.detail ? ` · ${it.detail}` : ''}
                   </p>
                 </Tooltip.Content>
@@ -153,11 +155,11 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
           })}
       </div>
       {showLegend && counts.length > 0 && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Count by status">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label={t('health.countBy')}>
           {counts.map(([s, n]) => (
             <li key={s} className="flex items-center gap-1.5">
               <span className={cell({ status: s, okTone, tint, className: 'relative size-3 text-[0px]' })} aria-hidden />
-              <span>{HEALTH_LABEL[s]}</span>
+              <span>{t(`health.${s}`)}</span>
               <span className="font-medium tabular-nums">{n}</span>
             </li>
           ))}

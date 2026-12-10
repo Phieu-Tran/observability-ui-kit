@@ -45,16 +45,20 @@ export function duration(ms: number) {
  * An incident's story from detection to resolution (PagerDuty / incident.io timeline): typed events with
  * icons, who did what and when, the gap since the previous event, and MTTA / MTTM / MTTR on top.
  */
-export function IncidentTimeline({ events, showSummary = true, 'aria-label': ariaLabel = 'Incident timeline', ...rest }: IncidentTimelineProps) {
-  const { time: fmt } = useKitI18n()
+export function IncidentTimeline({ events, showSummary = true, 'aria-label': ariaLabel, ...rest }: IncidentTimelineProps) {
+  const { time: fmt, t } = useKitI18n()
+  const dur = (ms: number) => {
+    const m = Math.round(ms / 60000)
+    return m < 60 ? t('duration.min', { m }) : t('duration.hmin', { h: Math.floor(m / 60), m: m % 60 })
+  }
   const list = [...events].sort((a, b) => a.time.getTime() - b.time.getTime())
   const start = list.find((e) => e.kind === 'detected')?.time ?? list[0]?.time
   const at = (k: IncidentEventKind) => list.find((e) => e.kind === k)?.time
-  const since = (d?: Date) => (start && d ? duration(d.getTime() - start.getTime()) : '—')
+  const since = (d?: Date) => (start && d ? dur(d.getTime() - start.getTime()) : '—')
   const stats = [
-    { label: 'Time to acknowledge', value: since(at('acknowledged')) },
-    { label: 'Time to mitigate', value: since(at('mitigated')) },
-    { label: 'Time to resolve', value: since(at('resolved')) },
+    { label: t('incident.tta'), value: since(at('acknowledged')) },
+    { label: t('incident.ttm'), value: since(at('mitigated')) },
+    { label: t('incident.ttr'), value: since(at('resolved')) },
   ]
 
   return (
@@ -69,7 +73,7 @@ export function IncidentTimeline({ events, showSummary = true, 'aria-label': ari
           ))}
         </dl>
       )}
-      <ol aria-label={ariaLabel} className="flex flex-col">
+      <ol aria-label={ariaLabel ?? t('incident.timeline')} className="flex flex-col">
         {list.map((e, i) => {
           const k = KIND[e.kind]
           const prev = list[i - 1]
@@ -82,13 +86,13 @@ export function IncidentTimeline({ events, showSummary = true, 'aria-label': ari
               <div className="flex min-w-0 flex-1 flex-col gap-1 pt-1">
                 <div className="flex flex-wrap items-baseline gap-x-2">
                   <span className="text-sm font-medium">
-                    <span className="sr-only">{k.label}: </span>
+                    <span className="sr-only">{t(`incident.kind.${e.kind}`)}: </span>
                     {e.title}
                   </span>
                   <time dateTime={e.time.toISOString()} className="text-xs text-muted tabular-nums">
                     {fmt(e.time)}
                   </time>
-                  {prev && <span className="text-xs text-muted">+{duration(e.time.getTime() - prev.time.getTime())}</span>}
+                  {prev && <span className="text-xs text-muted">+{dur(e.time.getTime() - prev.time.getTime())}</span>}
                 </div>
                 {e.actor && (
                   <span className="flex items-center gap-1.5 text-xs text-muted">

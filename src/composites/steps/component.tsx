@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { Check, Xmark } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export type StepStatus = 'wait' | 'process' | 'finish' | 'error'
 
@@ -63,7 +64,9 @@ const steps = tv({
 })
 
 /** Progress through a sequence of steps (AntD Steps, Tabler steps / progress step). */
-export function Steps({ items, current, orientation = 'horizontal', variant = 'default', size = 'md', onChange, 'aria-label': ariaLabel = 'Progress', className, ...rest }: StepsProps) {
+export function Steps({ items, current, orientation = 'horizontal', variant = 'default', size = 'md', onChange, 'aria-label': ariaLabelIn, className, ...rest }: StepsProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('steps.label')
   if (variant === 'progress') {
     // Tabler "progress steps": a segmented bar with the active label.
     return (

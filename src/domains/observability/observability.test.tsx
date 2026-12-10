@@ -186,7 +186,7 @@ describe('ServiceHealthList and AlertList', () => {
         <AlertRuleForm value={{ metric: 'cpu_used', op: '>', threshold: 90, window: '5m', severity: 'critical', channels: [] }} onChange={() => {}} />
       </>,
     )
-    expect(screen.getByText(/fired 10 min ago/)).toBeInTheDocument()
+    expect(screen.getByText(/fired 10 min\.? ago/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Acknowledge' }))
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ id: 'a', state: 'acknowledged' }))
     expect(screen.getByText('cpu_used > 90 for 5m → critical · nobody notified')).toBeInTheDocument()

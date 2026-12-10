@@ -6,6 +6,7 @@ import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../_chart/recharts'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface LineSeries {
   id: string
@@ -63,6 +64,7 @@ export function LineChart({
   actions,
   ...rest
 }: LineChartProps) {
+  const { t } = useKitI18n()
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const gid = useId().replace(/:/g, '')
   const motion = useChartMotion()
@@ -72,13 +74,13 @@ export function LineChart({
   const type = curve === 'smooth' ? 'monotone' : 'linear'
 
   const table = {
-    columns: ['Time', ...series.map((s) => s.name)],
+    columns: [t('chart.time'), ...series.map((s) => s.name)],
     rows: labels.map((l, i) => [l, ...series.map((s) => formatValue(s.data[i]))]),
   }
 
   return (
     <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
-      <div role="img" aria-label={`${typeof title === 'string' ? title : 'Line chart'}: ${visible.map((s) => s.name).join(', ')}`} className="w-full" style={{ height }}>
+      <div role="img" aria-label={`${typeof title === 'string' ? title : t('chart.line')}: ${visible.map((s) => s.name).join(', ')}`} className="w-full" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
           <ComposedChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <defs>

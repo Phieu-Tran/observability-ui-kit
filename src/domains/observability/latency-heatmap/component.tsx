@@ -43,7 +43,7 @@ const shade = (n: number, max: number) => (n <= 0 ? 'var(--default)' : `color-mi
  * the table view lists every number.
  */
 export function LatencyHeatmap({ columns, buckets, counts, title, description, cellHeight = 18, labelEvery = 4, formatCount: formatProp, selection, onSelectionChange, ...rest }: LatencyHeatmapProps) {
-  const { number } = useKitI18n()
+  const { number, t } = useKitI18n()
   const formatCount = formatProp ?? ((n: number) => number(n))
   const [hover, setHover] = useState<{ c: number; b: number } | null>(null)
   const [anchor, setAnchor] = useState<{ c: number; b: number } | null>(null)
@@ -61,12 +61,12 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
     <ChartFrame {...rest}
       title={title}
       description={description}
-      table={{ columns: ['Time', ...buckets], rows: columns.map((t, c) => [t, ...buckets.map((_, b) => formatCount(counts[c]?.[b] ?? 0))]) }}
+      table={{ columns: [t('chart.time'), ...buckets], rows: columns.map((col, c) => [col, ...buckets.map((_, b) => formatCount(counts[c]?.[b] ?? 0))]) }}
     >
       <div className="flex w-full flex-col gap-2">
         <div
           role="img"
-          aria-label={`${typeof title === 'string' ? title : 'Latency heatmap'}: ${formatCount(total)} requests over ${columns.length} intervals, ${total ? ((slow / total) * 100).toFixed(1) : 0}% slower than ${buckets[slowFrom - 1] ?? ''}`}
+          aria-label={t('heatmap.summary', { title: typeof title === 'string' ? title : t('heatmap.label'), total: formatCount(total), intervals: columns.length, pct: total ? number((slow / total) * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : 0, bucket: buckets[slowFrom - 1] ?? '' })}
           className="relative flex w-full gap-2"
           onMouseLeave={() => {
             setHover(null)
@@ -145,7 +145,7 @@ export function LatencyHeatmap({ columns, buckets, counts, title, description, c
         </div>
         {selectable && (
           <p className="sr-only" aria-live="polite">
-            {selection ? `Selected ${columns[selection.from]} to ${columns[selection.to]}, ${buckets[selection.minBucket]} to ${buckets[selection.maxBucket]}` : 'No selection'}
+            {selection ? t('heatmap.selected', { from: columns[selection.from], to: columns[selection.to], min: buckets[selection.minBucket], max: buckets[selection.maxBucket] }) : t('heatmap.noSelection')}
           </p>
         )}
         <div className="flex items-center justify-end gap-2 text-[11px] text-muted" aria-hidden>

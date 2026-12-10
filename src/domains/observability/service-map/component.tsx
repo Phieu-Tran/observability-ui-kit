@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export type MapStatus = 'ok' | 'warning' | 'critical' | 'unknown'
 
@@ -50,7 +51,6 @@ const card = tv({
   },
 })
 const BAR: Record<MapStatus, string> = { ok: 'bg-accent/45', warning: 'bg-warning', critical: 'bg-danger', unknown: 'bg-default' }
-const WORD: Record<MapStatus, string> = { ok: 'OK', warning: 'Warning', critical: 'Critical', unknown: 'No data' }
 const EDGE: Record<MapStatus, string> = { ok: 'var(--muted)', warning: 'var(--warning)', critical: 'var(--danger)', unknown: 'var(--muted)' }
 const RANK: Record<MapStatus, number> = { critical: 0, warning: 1, unknown: 2, ok: 3 }
 
@@ -81,6 +81,7 @@ function layers(nodes: MapNode[], edges: MapEdge[]) {
  * folded into "+N". Nodes are buttons whose names say what they call, so the map also works without seeing the lines.
  */
 export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6, ...rest }: ServiceMapProps) {
+  const { t } = useKitI18n()
   const [expanded, setExpanded] = useState<Set<number>>(new Set())
   const cols = useMemo(() => layers(nodes, edges), [nodes, edges])
 
@@ -153,7 +154,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
             {list.map((n) => {
               const p = pos.get(n.id)!
               const out = calls(n.id)
-              const name = `${n.label}: ${WORD[n.status]}${n.metric ? `, ${n.metric}` : ''}${n.instrumented === false ? ', not instrumented' : ''}${out.length ? `, calls ${out.join(', ')}` : ''}`
+              const name = `${n.label}: ${t(`health.${n.status}`)}${n.metric ? `, ${n.metric}` : ''}${n.instrumented === false ? `, ${t('map.notInstrumented')}` : ''}${out.length ? `, ${t('map.calls', { names: out.join(', ') })}` : ''}`
               return (
                 <button
                   key={n.id}
@@ -169,7 +170,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate font-mono text-[13px]">{n.label}</span>
                     <span className={`truncate text-xs ${n.status === 'critical' ? 'text-danger' : n.status === 'warning' ? 'text-warning' : 'text-muted'}`}>
-                      {n.instrumented === false ? 'not instrumented' : (n.metric ?? WORD[n.status])}
+                      {n.instrumented === false ? t('map.notInstrumented') : (n.metric ?? t(`health.${n.status}`))}
                     </span>
                   </span>
                 </button>

@@ -147,6 +147,16 @@ export function DataTable<T>({
   // loaded, so every selected id is kept).
   const selectedIds = selected === 'all' ? [...rowIds] : [...selected].map(String).filter((id) => manual || rowIds.has(id))
   const clear = () => setSelected(new Set())
+  // On the server only this page is loaded: "select all" means the rows on this page, and a change on this page
+  // leaves the ids chosen on other pages alone.
+  const onSelect = (keys: Selection) => {
+    if (!manual) return setSelected(keys)
+    const here = new Set(visible.map(getRowId))
+    const prev = selected === 'all' ? new Set<string>() : new Set([...selected].map(String))
+    for (const id of here) prev.delete(id)
+    for (const id of keys === 'all' ? here : [...keys].map(String)) prev.add(id)
+    setSelected(prev)
+  }
   const rowHeader = columns.find((c) => c.isRowHeader)?.id ?? columns[0]?.id
   const from = visible.length ? (current - 1) * (pageSize || total) + 1 : 0
   const to = visible.length ? from + visible.length - 1 : 0
@@ -171,7 +181,7 @@ export function DataTable<T>({
             style={{ minWidth }}
             selectionMode={selectable ? 'multiple' : 'none'}
             selectedKeys={selectable ? selected : undefined}
-            onSelectionChange={selectable ? setSelected : undefined}
+            onSelectionChange={selectable ? onSelect : undefined}
             sortDescriptor={sort}
             onSortChange={setSort}
             onRowAction={onRowAction ? (k) => {

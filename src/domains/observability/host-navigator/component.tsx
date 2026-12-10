@@ -2,8 +2,9 @@
 
 import { useMemo, type ReactNode } from 'react'
 import { Tree, type TreeNode } from '../../../composites/tree/component'
-import { HEALTH_LABEL, worstHealth, type HealthStatus } from '../honeycomb/component'
+import { worstHealth, type HealthStatus } from '../honeycomb/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface HostNavNode {
   id: string
@@ -46,6 +47,7 @@ const isProblem = (s: HealthStatus) => s === 'critical' || s === 'warning' || s 
  * below it and how many hosts have problems, so a collapsed tree still says where to look.
  */
 export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSelect, problemsOnly, defaultExpandedKeys, okTone = 'accent', className, ...rest }: HostNavigatorProps) {
+  const { t } = useKitI18n()
   const tree = useMemo(() => {
     const build = (n: HostNavNode): TreeNode | null => {
       const hosts = leaves(n)
@@ -56,7 +58,7 @@ export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSe
       const group = Boolean(n.children?.length)
       return {
         id: n.id,
-        textValue: `${n.label}, ${HEALTH_LABEL[status]}${group ? `, ${problems} of ${hosts.length} with problems` : ''}`,
+        textValue: `${n.label}, ${t(`health.${status}`)}${group ? `, ${t('hosts.problems', { problems, total: hosts.length })}` : ''}`,
         icon: n.icon,
         label: (
           <span className="flex min-w-0 flex-1 items-center gap-2">
@@ -73,7 +75,7 @@ export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSe
       }
     }
     return items.map(build).filter((n): n is TreeNode => n !== null)
-  }, [items, problemsOnly, okTone])
+  }, [items, problemsOnly, okTone, t])
 
   return (
     <Tree {...rest}

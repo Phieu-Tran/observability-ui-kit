@@ -7,7 +7,7 @@ Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) sty
 First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>#v0.1.1` pins it.
 
 ### Added
-- i18n: `KitI18nProvider` and `useKitI18n()` (`src/composites/_i18n`, registry item `i18n`). The words of 20 components and blocks (DataTable, charts, LogViewer, CommandPalette, Wizard, Tour, KanbanBoard, DateRangeFilter, TimeRangePicker, Carousel, Dropzone, Image, Navbar, header menus, BackTop…) come from a dictionary, English by default with Vietnamese included; `messages` overrides any of them or adds a language. Dates and numbers follow the locale instead of a fixed `en-US` / `en-GB`; times stay on a 24-hour clock. The kit pages have an EN / VI switch in the preview bar.
+- i18n: `KitI18nProvider` and `useKitI18n()` (`src/composites/_i18n`, registry item `i18n`). Every word a kit component shows or speaks (labels, empty states, screen-reader announcements, status names) comes from a dictionary, English by default with Vietnamese included; `messages` overrides any of them or adds a language. Dates, numbers and relative times follow the locale instead of a fixed `en-US` / `en-GB` (times stay on a 24-hour clock); the first day of the week follows the locale in DateRangeFilter and EventCalendar; PhoneInput names countries in the page's language. The kit pages have an EN / VI switch in the preview bar.
 - Drag on touch screens: KanbanBoard and SortableList drag with pointer events (mouse, finger, pen) instead of HTML5 drag and drop, which phones barely support. KanbanBoard also reorders inside a column (an insertion line shows where the card lands; `onMove` gets an `index`, `moveCard()` applies it) and its menu adds Move up / Move down for the keyboard. Touch drags start from a grip, so swiping still scrolls.
 - LogViewer virtualizes long logs (`virtualize`, default above 300 lines): only the lines in view are drawn, heights of expanded and wrapped lines are measured, follow mode still sticks to the newest line. A 20 000-line live demo keeps about 40 lines in the page.
 - DataTable server-side mode: `manual` (rows are the server's page, not sorted or sliced), `totalRows`, controlled `sortDescriptor` / `onSortChange` (a new sort goes back to page 1), and `loading` (aria-busy, dimmed rows, a spinner while the first page loads).
@@ -31,8 +31,8 @@ First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/
 - Usage guide as a Claude skill (`.claude/skills/ui-kit`): when to use and not use each component, recipes by feature, adopting in another project, extending, upgrading. `components.md` and `llms.txt` are generated from the code (`npm run usage:build`); a test fails when they are stale.
 
 ### Changed
-- Pages load as separate chunks (`React.lazy` per route): the main bundle shrinks from 3.3 MB to 2.2 MB.
-- `src/showcase/quality.json` no longer changes on every e2e run (no timestamps, stable ids, sorted keys).
+- Pages load as separate chunks (`React.lazy` per route), and so does the `/kit` catalog that loads every demo: the main bundle shrinks from 3.3 MB to 454 kB.
+- `src/showcase/quality.json` no longer changes on every e2e run: no timestamps, stable ids, sorted keys; theme contrast is stored as yes / no instead of a node count that moves with timing, and failed external image loads (a property of the network) are logged instead of stored.
 - Lint: `only-export-components` is off for kit folders (they export helpers next to components by design), so the real warnings show; missing keys fixed.
 - README and CLAUDE.md describe the current layers (75 components, 36 blocks, 59 pages).
 - The kit is named **Observability UI Kit** (repo `Phieu-Tran/observability-ui-kit`, plugin `observability-ui-kit`, command `/observability-ui-kit:kit-add`), so a public repo is not mistaken for an official HeroUI product. It is still built only from HeroUI v3.
@@ -44,7 +44,10 @@ First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/
 
 ### Fixed
 - Tooltips never opened on UptimeBar days, TraceWaterfall spans and ResourceTimeline segments (bare spans as triggers): they use `Tooltip.Trigger` now, kept out of the tab order.
-- CommandPalette works from the search field: ↑/↓ move through results while typing and Enter opens one (HeroUI `Autocomplete.Filter`).
+- CommandPalette, and the `/kit` search box, work from the search field: ↑/↓ move through results while typing and Enter opens one (HeroUI `Autocomplete.Filter`).
+- DataTable in server mode: "select all" picks the rows of the current page and keeps ids chosen on other pages (before, the selection followed whichever page was shown).
+- LogViewer keeps at most one measured height per line still in the log, so a long live tail with wrapping on no longer grows memory.
+- ChartCard and CookieBanner pass DOM props (`id`, `style`, `aria-*`, `data-*`, `ref`) to their root like every other component.
 - CommandPalette search: "da nang" finds "Đà Nẵng" (đ is mapped, any accent folded), and letters of every script are kept ("東京", "Москва") instead of being dropped.
 - TraceWaterfall drew nothing for spans whose parent is missing from the trace; they are now roots marked "parent missing", and parent cycles cannot hide spans.
 - StatsRow highlight card used a hard-coded white; it uses the accent foreground token.
@@ -54,34 +57,20 @@ First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/
 - ChatThread's message history is a focusable, named region, so it can be scrolled from the keyboard.
 - 375 px review of every page: AlertItem actions wrap under the text; FilterBar and SearchResults segments scroll from the start instead of being cut on the left; PageHeader actions no longer widen the page; SettingsSection grid no longer overflows; UptimeBar fits 90 days on a phone; TaskList meta wraps under the title; Steps shows only the current title on phones; TraceWaterfall drops the middle axis ticks on phones; Carousel keeps arrows in the controls row when a multi-slide carousel collapses to one slide; SocialSignIn buttons fill their cells; Settings tabs go horizontal on phones; Hosts table and zone switch scroll inside their cards.
 
-## 0.4.0 · 2026-12-10
+## Before the first release · 2026-12-09 – 12-10
 
-### Added
-- Dashboards: Analytics, CRM, Finance. Public site: Landing, Pricing, FAQ, Checkout, Onboarding (`SiteLayout`).
-- Observability pack (`src/domains/observability`, 12 components): TimeRangePicker, MetricCard, TimeSeriesChart, LatencyHeatmap, LogViewer, QueryBar, TraceWaterfall, SpanDetail, ServiceHealthList, AlertList / AlertRuleForm, IncidentTimeline, plus Incidents pages.
-- 22 composites: TimePicker, Cascader, TreeSelect, Transfer, Mentions, Image + Lightbox, Carousel, Masonry, Splitter, ScrollSpy, Tour, ChatMessage, EventCalendar, SortableList, FileIcon, Shape, Signal, SwitchIcon, TextShimmer, Ribbon, UptimeBar, MockupBrowser / Affix.
-
-### Changed
-- `/kit` overview: templates link to the app pages that implement them.
-
-### Fixed
-- Steps: the horizontal connector no longer runs through titles.
-- Checkboxes in Tree and the Alerts table rendered no input without `Checkbox.Content` (HeroUI 3.2).
-- Header buttons now meet WCAG 2.5.3 (label in name); chat list layout.
-
-## 0.3.0 · 2026-12-09
-
-### Changed
-- **Breaking (internal):** charts moved from hand-made SVG to Recharts, styled like HeroUI Pro. Props of LineChart / BarChart / DonutChart / Sparkline kept; LineChart gains `stacked` and series `dashed`. New RadialGauge.
-- Design pass: Inter and JetBrains Mono, softer dashboard, date ranges, HeroUI v3 controls everywhere.
-
-## 0.2.0 · 2026-12-09
-
-### Added
-- Acme Console demo app (28 routes) using every composite in real features; component library moved to `/kit`.
-- 26 priority-1 composites with showcase pages, unit tests and strict axe e2e.
-
-## 0.1.0 · 2026-12-09
+Built in working steps that were numbered 0.1.0 to 0.4.0 locally and never published; 0.1.1 is the first published version.
 
 ### Added
 - HeroUI v3 foundation (Vite, React 19, Tailwind v4) and a showcase of all 73 primitives with 699 official examples (`npm run docs:sync`).
+- Acme Console demo app using every composite in real features; component library under `/kit`.
+- Composites: 26 priority-1 (Stack, AppShell, Statistic, Steps, Timeline, Dropzone, charts, CodeBlock, DateRangeFilter…) and 22 priority-2 (TimePicker, Cascader, TreeSelect, Transfer, Mentions, Image + Lightbox, Carousel, Masonry, Splitter, ScrollSpy, Tour, ChatMessage, EventCalendar, SortableList, FileIcon, Shape, Signal, SwitchIcon, TextShimmer, Ribbon, UptimeBar, MockupBrowser / Affix), each with a showcase page, unit tests and strict axe e2e.
+- Observability pack (`src/domains/observability`): TimeRangePicker, MetricCard, TimeSeriesChart, LatencyHeatmap, LogViewer, QueryBar, TraceWaterfall, SpanDetail, ServiceHealthList, AlertList / AlertRuleForm, IncidentTimeline, plus Incidents pages.
+- Dashboards (Analytics, CRM, Finance) and a public site (Landing, Pricing, FAQ, Checkout, Onboarding with `SiteLayout`).
+
+### Changed
+- Charts moved from hand-made SVG to Recharts, styled like HeroUI Pro (LineChart gains `stacked` and dashed series; new RadialGauge).
+- Design pass: Inter and JetBrains Mono, softer dashboard, HeroUI v3 controls everywhere; `/kit` templates link to the app pages that implement them.
+
+### Fixed
+- Steps connector no longer runs through titles; Tree and Alerts checkboxes render their input (`Checkbox.Content`, HeroUI 3.2); header buttons meet WCAG 2.5.3.

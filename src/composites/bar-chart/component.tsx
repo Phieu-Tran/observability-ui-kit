@@ -6,6 +6,7 @@ import { ChartLegend } from '../chart-legend/component'
 import { ChartFrame, defaultFormat, seriesColor } from '../_chart/core'
 import { barCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../_chart/recharts'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface BarSeries {
   id: string
@@ -48,11 +49,12 @@ export function BarChart({ categories, series, title, description, orientation =
   }
   // Category labels sit left of horizontal bars: size the gutter to the longest one (12px text ≈ 7.2px a character, plus the tick margin).
   const labelWidth = Math.min(180, Math.max(48, ...categories.map((c) => Math.ceil(c.length * 7.2) + 20)))
-  const table = { columns: ['Category', ...series.map((s) => s.name)], rows: categories.map((c, ci) => [c, ...series.map((s) => formatValue(s.data[ci]))]) }
+  const { t } = useKitI18n()
+  const table = { columns: [t('chart.category'), ...series.map((s) => s.name)], rows: categories.map((c, ci) => [c, ...series.map((s) => formatValue(s.data[ci]))]) }
 
   return (
     <ChartFrame {...rest} title={title} description={description} table={table} actions={actions}>
-      <div role="img" aria-label={`${typeof title === 'string' ? title : 'Bar chart'}: ${categories.length} categories`} className="w-full" style={{ height: H }}>
+      <div role="img" aria-label={t('chart.barSummary', { title: typeof title === 'string' ? title : t('chart.bar'), count: categories.length })} className="w-full" style={{ height: H }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: H }}>
           <RBarChart
             data={rows}

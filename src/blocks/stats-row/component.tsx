@@ -118,8 +118,9 @@ function StatCard({ s, locale }: { s: StatItem; locale?: string }) {
 }
 
 /** A row of KPI cards: label, value, trend against a period, optional icon tile, sparkline and one highlighted card (Tailwind Plus stats, Tabler cards). */
-export function StatsRow({ items, columns = 4, leading, trailing, locale, 'aria-label': ariaLabel = 'Key figures', className, ...rest }: StatsRowProps) {
-  const pageLocale = useKitI18n().locale
+export function StatsRow({ items, columns = 4, leading, trailing, locale, 'aria-label': ariaLabelIn, className, ...rest }: StatsRowProps) {
+  const { locale: pageLocale, t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('stats.label')
   locale ??= pageLocale
   return (
     <section {...rest} aria-label={ariaLabel} className={['grid w-full gap-4', COLS[columns], className].filter(Boolean).join(' ')}>

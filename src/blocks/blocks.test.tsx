@@ -326,6 +326,42 @@ describe('DataTable server-side', () => {
     expect(onSortChange).toHaveBeenCalledWith(expect.objectContaining({ column: 'name', direction: 'descending' }))
   })
 
+  it('select all keeps the ids chosen on other pages', async () => {
+    const user = userEvent.setup()
+    const pages = [
+      [{ id: 'a' }, { id: 'b' }],
+      [{ id: 'c' }, { id: 'd' }],
+    ]
+    function Harness() {
+      const [page, setPage] = useState(1)
+      return (
+        <DataTable
+          aria-label="Remote"
+          manual
+          selectable
+          totalRows={4}
+          pageSize={2}
+          page={page}
+          onPageChange={setPage}
+          rows={pages[page - 1]}
+          getRowId={(r) => r.id}
+          bulkActions={(ids) => <span data-testid="ids">{ids.join(',')}</span>}
+          columns={[{ id: 'id', header: 'Id', isRowHeader: true, cell: (r) => r.id }]}
+        />
+      )
+    }
+    render(<Harness />)
+    await user.click(screen.getByRole('checkbox', { name: 'Select all rows' }))
+    expect(screen.getByTestId('ids')).toHaveTextContent('a,b')
+    await user.click(screen.getByRole('button', { name: 'Next page' }))
+    await user.click(screen.getByRole('checkbox', { name: /^Select c/ }))
+    expect(screen.getByTestId('ids')).toHaveTextContent('a,b,c')
+    await user.click(screen.getByRole('checkbox', { name: 'Select all rows' }))
+    expect(screen.getByTestId('ids')).toHaveTextContent('a,b,c,d')
+    await user.click(screen.getByRole('checkbox', { name: 'Select all rows' }))
+    expect(screen.getByTestId('ids')).toHaveTextContent('a,b')
+  })
+
   it('is busy and shows a spinner while the first page loads', () => {
     render(<DataTable aria-label="Remote" manual loading rows={[]} getRowId={(r: { id: string }) => r.id} columns={[{ id: 'id', header: 'Id', isRowHeader: true, cell: (r) => r.id }]} />)
     expect(screen.getByRole('grid', { name: 'Remote' }).closest('[aria-busy]')).toHaveAttribute('aria-busy', 'true')

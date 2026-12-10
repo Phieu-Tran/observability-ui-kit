@@ -5,6 +5,7 @@ import { Area, CartesianGrid, ComposedChart, Line, ReferenceArea, ReferenceDot, 
 import { ChartFrame, defaultFormat, seriesColor } from '../../../composites/_chart/core'
 import { activeDot, areaCursor, gridProps, TooltipCard, useChartMotion, xAxisProps, yAxisProps } from '../../../composites/_chart/recharts'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 /** Least squares line through the points, and how far the points sit from it. */
 export function fitLinear(values: number[]) {
@@ -62,7 +63,9 @@ export interface ForecastChartProps extends DomProps {
  * A measured series and its forecast (Checkmk forecast graphs): solid history, a dashed trend with a band that
  * widens with distance, a "now" divider, the capacity line and the point where the trend meets it.
  */
-export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel = 'capacity', formatValue = defaultFormat, height = 220, actions, verdict, ...rest }: ForecastChartProps) {
+export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel: capacityLabelIn, formatValue = defaultFormat, height = 220, actions, verdict, ...rest }: ForecastChartProps) {
+  const { t } = useKitI18n()
+  const capacityLabel = capacityLabelIn ?? t('forecast.capacity')
   const motion = useChartMotion()
   const gid = useId().replace(/:/g, '')
   const f = useMemo(() => forecast(values, futureLabels.length, capacity), [values, futureLabels.length, capacity])
@@ -72,16 +75,16 @@ export function ForecastChart({ title, description, labels, values, futureLabels
     ...futureLabels.map((l, i) => ({ label: l, value: undefined, trend: f.center[i], band: [f.lower[i], f.upper[i]] as [number, number] })),
   ]
   const hitLabel = f.reachesAt !== undefined ? futureLabels[f.reachesAt] : undefined
-  const said = verdict?.(hitLabel, f.reachesAt) ?? (hitLabel ? `Reaches ${capacityLabel} around ${hitLabel}` : `Does not reach ${capacityLabel} before ${futureLabels.at(-1)}`)
+  const said = verdict?.(hitLabel, f.reachesAt) ?? (hitLabel ? t('forecast.reaches', { what: capacityLabel, when: hitLabel }) : t('forecast.notReach', { what: capacityLabel, when: futureLabels.at(-1) ?? '' }))
   return (
     <ChartFrame {...rest}
       title={title}
       description={description}
       actions={actions}
-      table={{ columns: ['Time', 'Measured', 'Forecast', 'Low', 'High'], rows: rows.map((r) => [r.label, r.value === undefined ? '' : formatValue(r.value), r.trend === undefined ? '' : formatValue(r.trend), r.band ? formatValue(r.band[0]) : '', r.band ? formatValue(r.band[1]) : '']) }}
+      table={{ columns: [t('chart.time'), t('forecast.measured'), t('forecast.label'), t('forecast.low'), t('forecast.high')], rows: rows.map((r) => [r.label, r.value === undefined ? '' : formatValue(r.value), r.trend === undefined ? '' : formatValue(r.trend), r.band ? formatValue(r.band[0]) : '', r.band ? formatValue(r.band[1]) : '']) }}
     >
       <p className={`text-sm ${hitLabel ? 'font-medium text-danger' : 'text-muted'}`}>{said}</p>
-      <div role="img" aria-label={`${typeof title === 'string' ? title : 'Forecast'}: ${said}`} className="w-full" style={{ height }}>
+      <div role="img" aria-label={`${typeof title === 'string' ? title : t('forecast.label')}: ${said}`} className="w-full" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
           <ComposedChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>
             <defs>

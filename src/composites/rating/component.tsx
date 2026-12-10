@@ -5,6 +5,7 @@ import { Label } from '@heroui/react'
 import { Star, StarFill } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 const rating = tv({
   slots: { star: 'transition-colors', button: 'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-default' },
@@ -27,7 +28,9 @@ export interface RatingProps extends DomProps {
 }
 
 /** Star rating input / display (AntD Rate, Tabler star rating). Implemented as a radio group. */
-export function Rating({ value, defaultValue = 0, onChange, max = 5, label = 'Rating', readOnly, isDisabled, size, showValue, className, ...rest }: RatingProps) {
+export function Rating({ value, defaultValue = 0, onChange, max = 5, label: labelIn, readOnly, isDisabled, size, showValue, className, ...rest }: RatingProps) {
+  const { t } = useKitI18n()
+  const label = labelIn ?? t('rating.label')
   const [inner, setInner] = useState(defaultValue)
   const [hover, setHover] = useState<number | null>(null)
   const current = value ?? inner

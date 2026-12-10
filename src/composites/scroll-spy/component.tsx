@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface ScrollSpyItem {
   /** Id of the section element on the page. */
@@ -26,7 +27,9 @@ const reduceMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion:
  * "On this page" navigation that follows the reader (AntD Anchor, Tabler docs nav): the section at the top
  * of the viewport is marked aria-current="location"; links scroll smoothly and move focus to the section.
  */
-export function ScrollSpy({ items, 'aria-label': ariaLabel = 'On this page', offset = 96, onActiveChange, className, ...rest }: ScrollSpyProps) {
+export function ScrollSpy({ items, 'aria-label': ariaLabelIn, offset = 96, onActiveChange, className, ...rest }: ScrollSpyProps) {
+  const { t } = useKitI18n()
+  const ariaLabel = ariaLabelIn ?? t('scrollspy.label')
   const [active, setActive] = useState(items[0]?.id)
   // After a click, the chosen link stays current until the smooth scroll settles
   // (otherwise a short last section near the page bottom would steal it).

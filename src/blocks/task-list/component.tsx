@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Avatar, Checkbox, Chip, Form, Input, Label, TextField } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent'
 
@@ -37,6 +38,7 @@ export interface TaskListProps extends DomProps {
 const TONE = { low: 'default', medium: 'accent', high: 'warning', urgent: 'danger' } as const
 
 function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProps['onToggle']; actions?: TaskListProps['actions'] }) {
+  const { t: say } = useKitI18n()
   return (
     <li className="flex flex-wrap items-start gap-x-3 gap-y-1 border-b border-separator py-2.5 last:border-b-0">
       <Checkbox isSelected={Boolean(t.done)} onChange={(v) => onToggle(t.id, v)} className="mt-0.5 min-w-0 flex-1 basis-52">
@@ -58,9 +60,9 @@ function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProp
             {t.priority}
           </Chip>
         )}
-        {t.due && <span className={`text-xs tabular-nums ${t.overdue && !t.done ? 'font-medium text-danger' : 'text-muted'}`}>{t.overdue && !t.done ? `Overdue · ${t.due}` : t.due}</span>}
+        {t.due && <span className={`text-xs tabular-nums ${t.overdue && !t.done ? 'font-medium text-danger' : 'text-muted'}`}>{t.overdue && !t.done ? say('task.overdue', { due: t.due }) : t.due}</span>}
         {t.assignee && (
-          <Avatar size="sm" className="size-6" aria-label={`Assigned to ${t.assignee.name}`}>
+          <Avatar size="sm" className="size-6" aria-label={say('task.assigned', { name: t.assignee.name })}>
             <Avatar.Fallback className="text-[10px]">{t.assignee.initials}</Avatar.Fallback>
           </Avatar>
         )}
@@ -71,7 +73,8 @@ function Row({ t, onToggle, actions }: { t: TaskListItem; onToggle: TaskListProp
 }
 
 /** A checklist of tasks with priority, due date, assignee and tags, grouped, with a quick-add field (Tailwind Plus stacked lists, Todoist-style list view). */
-export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emptyText = 'No tasks.', 'aria-label': ariaLabel = 'Tasks', className, ...rest }: TaskListProps) {
+export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emptyText, 'aria-label': ariaLabel, className, ...rest }: TaskListProps) {
+  const { t: say } = useKitI18n()
   const [draft, setDraft] = useState('')
   const groups: { name?: string; items: TaskListItem[] }[] = []
   for (const t of items) {
@@ -82,8 +85,8 @@ export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emp
   if (doneLast) for (const g of groups) g.items.sort((a, b) => Number(Boolean(a.done)) - Number(Boolean(b.done)))
   const open = items.filter((t) => !t.done).length
   return (
-    <section {...rest} aria-label={ariaLabel} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
-      {items.length === 0 && <p className="text-sm text-muted">{emptyText}</p>}
+    <section {...rest} aria-label={ariaLabel ?? say('task.list')} className={['flex w-full flex-col gap-4', className].filter(Boolean).join(' ')}>
+      {items.length === 0 && <p className="text-sm text-muted">{emptyText ?? say('task.empty')}</p>}
       {groups.map((g, gi) => (
         <div key={(g.name ?? '') + gi} className="flex flex-col">
           {g.name && (
@@ -109,8 +112,8 @@ export function TaskList({ items, onToggle, onAdd, actions, doneLast = true, emp
             setDraft('')
           }}
         >
-          <TextField aria-label="Add a task" value={draft} onChange={setDraft} className="w-full">
-            <Input placeholder="Add a task and press Enter" />
+          <TextField aria-label={say('task.add')} value={draft} onChange={setDraft} className="w-full">
+            <Input placeholder={say('task.addHint')} />
           </TextField>
         </Form>
       )}

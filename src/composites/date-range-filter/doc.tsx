@@ -29,7 +29,7 @@ export const doc: CompositeDoc = {
         { name: 'value / onChange', type: '{ start, end } | null', description: 'Committed range (CalendarDate). Changes only on Apply.' },
         { name: 'today', type: 'CalendarDate', description: 'Reference date for presets and the max date.' },
         { name: 'presets', type: '{ id, label, range(today) }[]', default: '8 presets', description: 'Today, Yesterday, Last 7/14/30 days, This week, This month, Last month.' },
-        { name: 'locale', type: 'string', default: 'page locale', description: 'Month and day names, e.g. "vi-VN" (default: KitI18nProvider, else the browser). Weeks start on Monday.' },
+        { name: 'locale', type: 'string', default: 'page locale', description: 'Month and day names, e.g. "vi-VN" (default: KitI18nProvider, else the browser). The locale also sets the first day of the week (Sunday for en-US, Monday for most others).' },
         { name: 'months', type: '1 | 2', default: '2', description: 'Months shown side by side (second hidden below 768px).' },
         { name: 'maxDays', type: 'number', description: 'Longest allowed range; Apply is disabled beyond it.' },
         { name: 'minValue / maxValue', type: 'CalendarDate', default: 'maxValue = today', description: 'Selectable bounds.' },

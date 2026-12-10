@@ -1,6 +1,7 @@
 'use client'
 
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 export interface SignalProps extends DomProps {
   /** Number of lit bars, 0 to max. */
   value: number
@@ -17,14 +18,15 @@ export interface SignalProps extends DomProps {
 
 const H = { sm: 12, md: 16, lg: 22 }
 const W = { sm: 3, md: 4, lg: 5 }
-const WORD = ['none', 'weak', 'fair', 'good', 'excellent']
 
 /** Signal-strength bars (Tabler signal / connection quality): rising bars, lit by level and coloured by meaning. */
-export function Signal({ value, max = 4, tone = 'auto', size = 'md', label = 'Signal', showLabel, className, ...rest }: SignalProps) {
+export function Signal({ value, max = 4, tone = 'auto', size = 'md', label: labelIn, showLabel, className, ...rest }: SignalProps) {
+  const { t: say } = useKitI18n()
+  const label = labelIn ?? say('signal.label')
   const v = Math.max(0, Math.min(max, Math.round(value)))
   const ratio = max ? v / max : 0
   const t = tone === 'auto' ? (ratio >= 0.75 ? 'success' : ratio >= 0.4 ? 'warning' : 'danger') : tone
-  const word = max === 4 ? WORD[v] : `${v} of ${max}`
+  const word = max === 4 ? say(`signal.${v as 0 | 1 | 2 | 3 | 4}`) : say('signal.of', { v, max })
   const h = H[size]
   return (
     <span {...rest} className={`inline-flex items-center gap-2 ${className ?? ''}`}>

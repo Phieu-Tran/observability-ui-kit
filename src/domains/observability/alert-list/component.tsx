@@ -5,6 +5,7 @@ import { Alert, Button, Checkbox, CheckboxGroup, Chip, Dropdown, Label, Link, Li
 import { BellSlash } from '@gravity-ui/icons'
 import { Popconfirm } from '../../../composites/popconfirm/component'
 import type { DomProps } from '../../../composites/_dom/dom'
+import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export type AlertSeverity = 'critical' | 'warning' | 'info'
 
@@ -22,13 +23,10 @@ export interface AlertItemData {
 }
 
 const STATUS = { critical: 'danger', warning: 'warning', info: 'accent' } as const
-const ago = (d: Date, now = Date.now()) => {
-  const m = Math.round((now - d.getTime()) / 60000)
-  return m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`
-}
 
 /** One alert as a HeroUI Alert with acknowledge, silence (for a duration) and resolve (with a confirm). */
 export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; onChange: (a: AlertItemData) => void; now?: number }) {
+  const { t, ago } = useKitI18n()
   return (
     <Alert status={a.state === 'resolved' ? 'success' : STATUS[a.severity]} className="flex-wrap">
       <Alert.Indicator />
@@ -41,18 +39,18 @@ export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; o
           </Chip>
           {a.state === 'acknowledged' && (
             <Chip size="sm" variant="soft" color="accent">
-              acknowledged
+              {t('alert.acknowledged')}
             </Chip>
           )}
         </Alert.Title>
         <Alert.Description>
           {a.description}
           <span className="mt-1 block font-mono text-xs text-muted">
-            {a.rule} · fired {ago(a.firedAt, now)}
+            {a.rule} · {t('alert.fired', { ago: ago(a.firedAt, now) })}
           </span>
           {a.incidentHref && (
             <Link href={a.incidentHref} className="mt-1 text-sm">
-              Open incident
+              {t('alert.openIncident')}
             </Link>
           )}
         </Alert.Description>
@@ -61,27 +59,27 @@ export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; o
         <div className="ms-auto flex shrink-0 flex-wrap gap-2">
           {a.state === 'firing' && (
             <Button size="sm" variant="tertiary" onPress={() => onChange({ ...a, state: 'acknowledged' })}>
-              Acknowledge
+              {t('alert.acknowledge')}
             </Button>
           )}
           <Dropdown>
-            <Button size="sm" variant="ghost" aria-label={`Silence ${a.title}`}>
+            <Button size="sm" variant="ghost" aria-label={t('alert.silenceTitle', { title: a.title })}>
               <BellSlash />
-              Silence
+              {t('alert.silence')}
             </Button>
             <Dropdown.Popover>
-              <Dropdown.Menu aria-label="Silence for" onAction={() => onChange({ ...a, state: 'acknowledged' })}>
-                {['15 minutes', '1 hour', '4 hours', '1 day'].map((d) => (
-                  <Dropdown.Item key={d} id={d} textValue={d}>
-                    <Label>{d}</Label>
+              <Dropdown.Menu aria-label={t('alert.silenceFor')} onAction={() => onChange({ ...a, state: 'acknowledged' })}>
+                {(['15m', '1h', '4h', '1d'] as const).map((d) => (
+                  <Dropdown.Item key={d} id={d} textValue={t(`duration.${d}`)}>
+                    <Label>{t(`duration.${d}`)}</Label>
                   </Dropdown.Item>
                 ))}
               </Dropdown.Menu>
             </Dropdown.Popover>
           </Dropdown>
-          <Popconfirm title="Resolve this alert?" description="It reopens if the condition is still true." confirmLabel="Resolve" onConfirm={() => onChange({ ...a, state: 'resolved' })}>
+          <Popconfirm title={t('alert.resolveConfirm')} description={t('alert.resolveHint')} confirmLabel={t('alert.resolve')} onConfirm={() => onChange({ ...a, state: 'resolved' })}>
             <Button size="sm" variant="ghost">
-              Resolve
+              {t('alert.resolve')}
             </Button>
           </Popconfirm>
         </div>
@@ -94,13 +92,14 @@ export function AlertItem({ alert: a, onChange, now }: { alert: AlertItemData; o
  * Alert triage (Grafana / PagerDuty alert list): firing first, then acknowledged, then resolved; each with
  * actions. Pair it with Tabs for the three states, and AlertRuleForm to create rules.
  */
-export function AlertList({ alerts, onChange, empty = 'Nothing here. Quiet pagers.', now }: { alerts: AlertItemData[]; onChange: (a: AlertItemData) => void; empty?: ReactNode; now?: number }) {
+export function AlertList({ alerts, onChange, empty, now }: { alerts: AlertItemData[]; onChange: (a: AlertItemData) => void; empty?: ReactNode; now?: number }) {
+  const { t } = useKitI18n()
   const rank = { firing: 0, acknowledged: 1, resolved: 2 }
   const sev = { critical: 0, warning: 1, info: 2 }
   const sorted = [...alerts].sort((a, b) => rank[a.state] - rank[b.state] || sev[a.severity] - sev[b.severity] || b.firedAt.getTime() - a.firedAt.getTime())
-  if (!sorted.length) return <p className="py-8 text-center text-sm text-muted">{empty}</p>
+  if (!sorted.length) return <p className="py-8 text-center text-sm text-muted">{empty ?? t('alert.empty')}</p>
   return (
-    <ul className="flex flex-col gap-3" aria-label="Alerts">
+    <ul className="flex flex-col gap-3" aria-label={t('alert.list')}>
       {sorted.map((a) => (
         <li key={a.id}>
           <AlertItem alert={a} onChange={onChange} now={now} />
@@ -143,6 +142,7 @@ export function AlertRuleForm({
   ],
   ...rest
 }: AlertRuleFormProps) {
+  const { t } = useKitI18n()
   const set = (p: Partial<AlertRule>) => onChange({ ...value, ...p })
   const sel = (label: string, v: string, opts: string[], on: (x: string) => void) => (
     <Select value={v} onChange={(k) => k && on(String(k))} fullWidth>
@@ -166,35 +166,35 @@ export function AlertRuleForm({
   return (
     <div {...rest} className="flex flex-col gap-4">
       <div className="grid grid-cols-[2fr_1fr] gap-3">
-        {sel('Metric', value.metric, metrics, (metric) => set({ metric }))}
-        {sel('Condition', value.op, ['>', '>=', '<', '<='], (op) => set({ op: op as AlertRule['op'] }))}
+        {sel(t('alert.rule.metric'), value.metric, metrics, (metric) => set({ metric }))}
+        {sel(t('alert.rule.condition'), value.op, ['>', '>=', '<', '<='], (op) => set({ op: op as AlertRule['op'] }))}
       </div>
       <div className="grid grid-cols-2 gap-3">
         <NumberField value={value.threshold} onChange={(threshold) => set({ threshold })} minValue={0}>
-          <Label>Threshold</Label>
+          <Label>{t('alert.rule.threshold')}</Label>
           <NumberField.Group>
             <NumberField.DecrementButton />
             <NumberField.Input />
             <NumberField.IncrementButton />
           </NumberField.Group>
         </NumberField>
-        {sel('For at least', value.window, windows, (window) => set({ window }))}
+        {sel(t('alert.rule.window'), value.window, windows, (window) => set({ window }))}
       </div>
       <RadioGroup value={value.severity} onChange={(v) => set({ severity: v as AlertSeverity })} orientation="horizontal">
-        <Label>Severity</Label>
+        <Label>{t('alert.rule.severity')}</Label>
         {(['critical', 'warning', 'info'] as const).map((s) => (
           <Radio key={s} value={s}>
             <Radio.Content>
               <Radio.Control>
                 <Radio.Indicator />
               </Radio.Control>
-              <span className="capitalize">{s}</span>
+              <span className="capitalize">{t(`severity.${s}`)}</span>
             </Radio.Content>
           </Radio>
         ))}
       </RadioGroup>
       <CheckboxGroup value={value.channels} onChange={(c) => set({ channels: c })}>
-        <Label>Notify</Label>
+        <Label>{t('alert.rule.notify')}</Label>
         {channels.map(([v, l]) => (
           <Checkbox key={v} value={v}>
             <Checkbox.Content>
@@ -207,7 +207,7 @@ export function AlertRuleForm({
         ))}
       </CheckboxGroup>
       <p className="rounded-lg bg-surface-secondary px-3 py-2 font-mono text-xs" aria-live="polite">
-        {value.metric} {value.op} {value.threshold} for {value.window} → {value.severity}
+        {value.metric} {value.op} {value.threshold} {t('alert.rule.for')} {value.window} → {value.severity}
         {value.channels.length ? ` · ${value.channels.join(', ')}` : ' · nobody notified'}
       </p>
     </div>

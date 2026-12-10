@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Button, ScrollShadow, Tooltip } from '@heroui/react'
 import { Check, Copy } from '@gravity-ui/icons'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface CodeBlockProps extends DomProps {
   code: string
@@ -19,6 +20,7 @@ export interface CodeBlockProps extends DomProps {
 
 /** Read-only code with copy button, optional header, line numbers and highlighted lines (Tabler code block). */
 export function CodeBlock({ code, language, title, showLineNumbers, highlight = [], maxHeight = 480, className, ...rest }: CodeBlockProps) {
+  const { t } = useKitI18n()
   const [copied, setCopied] = useState(false)
   const lines = code.replace(/\n$/, '').split('\n')
   const copy = (
@@ -27,7 +29,7 @@ export function CodeBlock({ code, language, title, showLineNumbers, highlight = 
         isIconOnly
         size="sm"
         variant="ghost"
-        aria-label={copied ? 'Copied' : 'Copy code'}
+        aria-label={copied ? t('code.copied') : t('code.copyCode')}
         onPress={() => {
           void navigator.clipboard?.writeText(code)
           setCopied(true)
@@ -37,7 +39,7 @@ export function CodeBlock({ code, language, title, showLineNumbers, highlight = 
         {copied ? <Check /> : <Copy />}
       </Button>
       <Tooltip.Content>
-        <p>{copied ? 'Copied' : 'Copy'}</p>
+        <p>{copied ? t('code.copied') : t('code.copy')}</p>
       </Tooltip.Content>
     </Tooltip>
   )

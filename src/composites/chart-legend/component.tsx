@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { ToggleButton } from '@heroui/react'
 import type { DomProps } from '../_dom/dom'
+import { useKitI18n } from '../_i18n/i18n'
 
 export interface LegendItem {
   id: string
@@ -30,8 +31,9 @@ function Swatch({ color, shape }: { color: string; shape: ChartLegendProps['shap
 
 /** Series key for charts; optionally toggles series (Tabler legend). Text stays in text tokens. */
 export function ChartLegend({ items, hidden, onToggle, orientation = 'horizontal', shape = 'dot', className, ...rest }: ChartLegendProps) {
+  const { t } = useKitI18n()
   return (
-    <ul {...rest} className={`flex ${orientation === 'vertical' ? 'flex-col gap-2' : 'flex-wrap gap-x-4 gap-y-1'} text-xs ${className ?? ''}`} aria-label="Legend">
+    <ul {...rest} className={`flex ${orientation === 'vertical' ? 'flex-col gap-2' : 'flex-wrap gap-x-4 gap-y-1'} text-xs ${className ?? ''}`} aria-label={t('chart.legend')}>
       {items.map((it) => {
         const off = hidden?.has(it.id)
         const content = (

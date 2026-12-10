@@ -89,7 +89,7 @@ export function HourStrip({ counts, label }: { counts: number[]; label: string }
  * differs; one click acknowledges the whole group with a short silence. Silenced and inhibited alerts stay visible.
  */
 export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [], history, onAck, onSilence, maxShown = 5, now: nowProp, className, ...rest }: AlertGroupProps) {
-  const { locale } = useKitI18n()
+  const { locale, t } = useKitI18n()
   const [all, setAll] = useState(false)
   // Read the clock once per mount, not on every render.
   const [mountedAt] = useState(() => Date.now())
@@ -99,7 +99,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
   const hidden = new Set([...hideLabels, ...Object.keys(shared)])
   const active = alerts.filter((a) => (a.state ?? 'active') === 'active').length
   const shown = all ? alerts : alerts.slice(0, maxShown)
-  const name = typeof title === 'string' ? title : 'Alert group'
+  const name = typeof title === 'string' ? title : t('alertGroup.name')
   return (
     <Card {...rest} className={className}>
       <Card.Header className="flex flex-col gap-1.5">
@@ -107,24 +107,24 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
         <div className="flex flex-wrap items-center gap-2">
           <StatusDot status={active ? SEV_DOT[severity] : 'offline'} label={null} size="sm" pulse={false} />
           <Card.Title className="max-w-[calc(100%-5rem)] truncate font-mono text-sm">{title}</Card.Title>
-          <Chip size="sm" variant="soft" aria-label={`${alerts.length} alerts, ${active} active`}>
-            {active < alerts.length ? `${active} of ${alerts.length}` : alerts.length}
+          <Chip size="sm" variant="soft" aria-label={t('alertGroup.count', { total: alerts.length, active })}>
+            {active < alerts.length ? t('alertGroup.of', { active, total: alerts.length }) : alerts.length}
           </Chip>
         {(onAck || onSilence) && active > 0 && (
           <div className="ms-auto flex shrink-0 items-center gap-1">
             {onAck && (
               <Tooltip delay={300}>
-                <Button size="sm" variant="secondary" onPress={onAck} aria-label={`Acknowledge ${name} for 1 hour`}>
+                <Button size="sm" variant="secondary" onPress={onAck} aria-label={t('alertGroup.ackLabel', { name })}>
                   <Check />
-                  Ack
+                  {t('alertGroup.ack')}
                 </Button>
-                <Tooltip.Content>Silences these alerts for 1 hour, in your name</Tooltip.Content>
+                <Tooltip.Content>{t('alertGroup.ackHint')}</Tooltip.Content>
               </Tooltip>
             )}
             {onSilence && (
-              <Button size="sm" variant="ghost" onPress={onSilence} aria-label={`Silence ${name}`}>
+              <Button size="sm" variant="ghost" onPress={onSilence} aria-label={t('alert.silenceTitle', { title: name })}>
                 <BellSlash />
-                Silence
+                {t('alert.silence')}
               </Button>
             )}
           </div>
@@ -133,7 +133,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
         {history && <HourStrip counts={history} label={name} />}
       </Card.Header>
       <Card.Content className="flex flex-col gap-0">
-        <ul className="flex flex-col divide-y divide-separator" aria-label={`${name} alerts`}>
+        <ul className="flex flex-col divide-y divide-separator" aria-label={t('alertGroup.alerts', { name })}>
           {shown.map((a) => {
             const st = a.state ?? 'active'
             const own = Object.entries(a.labels).filter(([k]) => !hidden.has(k))
@@ -152,7 +152,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
                 {a.summary && <p className="text-sm">{a.href ? <Link href={a.href}>{a.summary}</Link> : a.summary}</p>}
                 {st !== 'active' && (
                   <p className="flex items-center gap-1.5 text-xs text-muted">
-                    <StatusDot status="offline" label={st === 'silenced' ? 'Silenced' : 'Inhibited'} size="sm" pulse={false} />
+                    <StatusDot status="offline" label={st === 'silenced' ? t('alertGroup.silenced') : t('alertGroup.inhibited')} size="sm" pulse={false} />
                     {a.reason && <span className="min-w-0">{a.reason}</span>}
                   </p>
                 )}
@@ -162,7 +162,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
         </ul>
         {alerts.length > maxShown && (
           <Button size="sm" variant="ghost" className="mt-2 self-start" onPress={() => setAll((v) => !v)}>
-            {all ? 'Show fewer' : `Show all ${alerts.length}`}
+            {all ? t('alertGroup.showFewer') : t('alertGroup.showAll', { count: alerts.length })}
           </Button>
         )}
       </Card.Content>

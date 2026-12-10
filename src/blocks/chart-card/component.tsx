@@ -2,6 +2,7 @@
 
 import type { ComponentProps, ReactNode } from 'react'
 import { Card, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface ChartCardMetrics {
   options: { id: string; label: string }[]
@@ -10,6 +11,7 @@ export interface ChartCardMetrics {
   'aria-label'?: string
 }
 
+/** Every Card prop (id, style, aria-*, data-*, ref…) goes to the card root, like DomProps elsewhere in the kit. */
 export interface ChartCardProps extends Omit<ComponentProps<typeof Card>, 'title' | 'children'> {
   title: ReactNode
   description?: ReactNode
@@ -24,9 +26,10 @@ export interface ChartCardProps extends Omit<ComponentProps<typeof Card>, 'title
 }
 
 /** A card that frames one chart: title and description, a metric switch or other controls, the chart, a takeaway line (Tabler chart cards, HeroUI Pro chart cards). */
-export function ChartCard({ title, description, actions, metrics, footer, children, className, ...card }: ChartCardProps) {
+export function ChartCard({ title, description, actions, metrics, footer, children, className, ...rest }: ChartCardProps) {
+  const { t } = useKitI18n()
   return (
-    <Card className={['w-full', className].filter(Boolean).join(' ')} {...card}>
+    <Card {...rest} className={['w-full', className].filter(Boolean).join(' ')}>
       <Card.Header className="flex-row flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <Card.Title>{title}</Card.Title>
@@ -36,7 +39,7 @@ export function ChartCard({ title, description, actions, metrics, footer, childr
           <div className="flex flex-wrap items-center gap-2">
             {metrics && (
               <ToggleButtonGroup
-                aria-label={metrics['aria-label'] ?? 'Metric'}
+                aria-label={metrics['aria-label'] ?? t('chart.metric')}
                 size="sm"
                 selectionMode="single"
                 disallowEmptySelection

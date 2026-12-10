@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
 import { RouterProvider, Spinner, Toast } from '@heroui/react'
 import { lazy, Suspense, type ReactNode } from 'react'
-import { blocks, composites, observability, templates } from './showcase/catalog'
 
 // Every page is its own chunk, loaded when its route is opened (the first load only fetches the page you open).
 const ForgotPassword = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.ForgotPassword })))
@@ -61,7 +60,9 @@ const Settings = lazy(() => import('./app/pages/Settings').then((m) => ({ defaul
 const Users = lazy(() => import('./app/pages/Users').then((m) => ({ default: m.Users })))
 const CompositePage = lazy(() => import('./showcase/pages/CompositePage').then((m) => ({ default: m.CompositePage })))
 const GettingStarted = lazy(() => import('./showcase/pages/GettingStarted').then((m) => ({ default: m.GettingStarted })))
-const LayerList = lazy(() => import('./showcase/pages/LayerList').then((m) => ({ default: m.LayerList })))
+const CompositesList = lazy(() => import('./showcase/pages/LayerPages').then((m) => ({ default: m.CompositesList })))
+const BlocksList = lazy(() => import('./showcase/pages/LayerPages').then((m) => ({ default: m.BlocksList })))
+const TemplatesList = lazy(() => import('./showcase/pages/LayerPages').then((m) => ({ default: m.TemplatesList })))
 const NotFound = lazy(() => import('./showcase/pages/NotFound').then((m) => ({ default: m.NotFound })))
 const Overview = lazy(() => import('./showcase/pages/Overview').then((m) => ({ default: m.Overview })))
 const PrimitivePage = lazy(() => import('./showcase/pages/PrimitivePage').then((m) => ({ default: m.PrimitivePage })))
@@ -161,11 +162,11 @@ export function AppRoutes() {
       <Route path="/kit/composites/:slug" element={<CompositePage />} />
       <Route
         path="/kit/composites"
-        element={<LayerList title="Layer 2 · Composites" intro="Components HeroUI does not ship, built from HeroUI primitives to cover Ant Design and Tabler." items={[...composites, ...observability]} />}
+        element={<CompositesList />}
       />
       <Route path="/kit/blocks/:slug" element={<CompositePage kind="block" />} />
-      <Route path="/kit/blocks" element={<LayerList title="Layer 3 · Blocks" intro="Reusable page sections. Data comes in through props and actions go out through callbacks, so a block can be copied into another project as is." items={blocks} />} />
-      <Route path="/kit/templates" element={<LayerList title="Layer 4 · Templates" intro="Complete pages in 9 packs, including observability." items={templates} />} />
+      <Route path="/kit/blocks" element={<BlocksList />} />
+      <Route path="/kit/templates" element={<TemplatesList />} />
       <Route path="/kit/*" element={<NotFound />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

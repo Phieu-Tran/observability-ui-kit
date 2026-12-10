@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { Accordion, SearchField } from '@heroui/react'
 import { ScrollSpy } from '../../composites/scroll-spy/component'
 import type { DomProps } from '../../composites/_dom/dom'
+import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface FaqItem {
   question: string
@@ -35,6 +36,7 @@ const text = (i: FaqItem) => `${i.question} ${typeof i.answer === 'string' ? i.a
 
 /** Questions and answers in sections: search across them, expand one at a time, jump with an "On this page" rail (Tailwind Plus FAQ sections, Tabler FAQ). */
 export function Faq({ sections, searchable, rail, headingLevel = 2, variant = 'surface', className, ...rest }: FaqProps) {
+  const { t } = useKitI18n()
   const [q, setQ] = useState('')
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase()
@@ -68,17 +70,17 @@ export function Faq({ sections, searchable, rail, headingLevel = 2, variant = 's
           </Accordion>
         </section>
       ))}
-      {!shown.length && <p className="text-center text-muted">No questions match “{q}”.</p>}
+      {!shown.length && <p className="text-center text-muted">{t('faq.noMatch', { query: q })}</p>}
     </div>
   )
   return (
     <div {...rest} className={['flex w-full flex-col gap-8', className].filter(Boolean).join(' ')}>
       {searchable && (
         <div className="flex flex-col items-center gap-2">
-          <SearchField aria-label="Search questions" value={q} onChange={setQ} className="w-full max-w-md">
+          <SearchField aria-label={t('faq.search')} value={q} onChange={setQ} className="w-full max-w-md">
             <SearchField.Group>
               <SearchField.SearchIcon />
-              <SearchField.Input placeholder="Search, e.g. retention" />
+              <SearchField.Input placeholder={t('faq.placeholder')} />
               <SearchField.ClearButton />
             </SearchField.Group>
           </SearchField>
