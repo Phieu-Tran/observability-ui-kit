@@ -15,7 +15,7 @@ Gaps found while adopting the kit in a planner app: a time grid, an editable mon
 - ui-kit skill: a "Calendars, tasks and planning" section and recipes for time blocking, planning tasks onto a calendar and editing a task beside its list.
 
 ### Changed
-- `TaskList` renders `TaskRow` and takes `onOpen`, `selectedId` and `draggable`; `TaskListItem` gains `project`, `subtasks` and `duration`. With `onOpen`, the checkbox is named by the title and the title is its own button (before, clicking the title toggled the task).
+- `TaskList` renders `TaskRow` and takes `onOpen`, `selectedId`, `draggable` and `undoable`; `TaskListItem` gains `project`, `subtasks` and `duration`. With `onOpen`, the list works like Todoist, Linear and Asana: only the checkbox ticks (Space), clicking the row or its title opens the task (Enter on the title), and `undoable` shows a 6-second toast with Undo after a tick. Without `onOpen` the whole label still ticks, as in a checklist. The checkbox target is 24 × 24 px (WCAG 2.5.8).
 - `NewEventModal` (demo app) takes `defaultStart`, `defaultEnd` and `defaultAllDay`; calendar events have end times and a "Planned task" kind.
 
 ## 0.1.1 · 2026-12-10

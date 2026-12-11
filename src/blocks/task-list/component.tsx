@@ -24,6 +24,8 @@ export interface TaskListProps extends DomProps {
   onOpen?: (id: string) => void
   /** The task that is open, highlighted. */
   selectedId?: string | null
+  /** Toast with Undo after checking a task off (needs HeroUI `<Toast.Provider />`). */
+  undoable?: boolean
   /** Rows can be dragged onto TimeGrid or EventCalendar. */
   draggable?: boolean
   /** Done tasks move to the end of their group. */
@@ -34,7 +36,7 @@ export interface TaskListProps extends DomProps {
 }
 
 /** A checklist of tasks (TaskRow) with priority, due date, assignee and tags, grouped, with a quick-add field (Tailwind Plus stacked lists, Todoist-style list view). */
-export function TaskList({ items, onToggle, onAdd, actions, onOpen, selectedId, draggable, doneLast = true, emptyText, 'aria-label': ariaLabel, className, ...rest }: TaskListProps) {
+export function TaskList({ items, onToggle, onAdd, actions, onOpen, selectedId, draggable, undoable, doneLast = true, emptyText, 'aria-label': ariaLabel, className, ...rest }: TaskListProps) {
   const { t: say } = useKitI18n()
   const [draft, setDraft] = useState('')
   const groups: { name?: string; items: TaskListItem[] }[] = []
@@ -58,7 +60,7 @@ export function TaskList({ items, onToggle, onAdd, actions, onOpen, selectedId, 
           )}
           <ul aria-label={g.name}>
             {g.items.map((t) => (
-              <TaskRow key={t.id} task={t} onToggle={onToggle} onOpen={onOpen} selected={selectedId === t.id} draggable={draggable} actions={actions?.(t)} />
+              <TaskRow key={t.id} task={t} onToggle={onToggle} onOpen={onOpen} selected={selectedId === t.id} draggable={draggable} undoable={undoable} actions={actions?.(t)} />
             ))}
           </ul>
         </div>

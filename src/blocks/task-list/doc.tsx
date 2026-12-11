@@ -64,6 +64,8 @@ export const doc: BlockDoc = {
         { name: 'onToggle', type: '(id, done) => void', description: 'The parent updates the item.' },
         { name: 'onAdd', type: '(title) => void', description: 'Shows the quick-add field.' },
         { name: 'actions', type: '(task) => ReactNode', description: 'Per-row menu.' },
+        { name: 'onOpen / selectedId', type: '(id) => void / string', description: 'Row click opens the task (only the checkbox ticks); the open one is highlighted.' },
+        { name: 'undoable / draggable', type: 'boolean', description: 'Undo toast after ticking; rows can be dropped on a calendar.' },
         { name: 'doneLast', type: 'boolean', default: 'true', description: 'Done tasks move to the end of their group.' },
       ],
     },

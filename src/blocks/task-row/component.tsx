@@ -1,7 +1,7 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { Avatar, Button, Checkbox, Chip, Label } from '@heroui/react'
+import type { MouseEvent, ReactNode } from 'react'
+import { Avatar, Button, Checkbox, Chip, Label, toast } from '@heroui/react'
 import { ListCheck } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
 import { setKitDrag } from '../../composites/_dom/drag'
@@ -38,6 +38,11 @@ export interface TaskRowProps extends DomProps {
   draggable?: boolean
   /** Controls at the end (a menu). */
   actions?: ReactNode
+  /**
+   * After a task is checked off, show a toast with Undo for 6 s (Todoist, Gmail). Needs HeroUI's `<Toast.Provider />`
+   * in the app.
+   */
+  undoable?: boolean
   /** `li` inside a list (default), `div` on its own. */
   as?: 'li' | 'div'
   className?: string
@@ -49,9 +54,25 @@ const TONE = { low: 'default', medium: 'accent', high: 'warning', urgent: 'dange
  * One task in a list (Todoist / Things / Linear row): check it off, open it, drag it onto a calendar. Title and project
  * on the first lines; priority, due date (overdue said in words), tags and assignee at the end.
  */
-export function TaskRow({ task: t, onToggle, onOpen, selected, draggable, actions, as: Tag = 'li', className, ...rest }: TaskRowProps) {
+export function TaskRow({ task: t, onToggle: onToggleIn, onOpen, selected, draggable, actions, undoable, as: Tag = 'li', className, ...rest }: TaskRowProps) {
   const { t: say, number } = useKitI18n()
   const titleCls = t.done ? 'text-muted line-through' : undefined
+  const onToggle =
+    onToggleIn &&
+    ((id: string, done: boolean) => {
+      onToggleIn(id, done)
+      if (!done || !undoable) return
+      const key = toast(say('task.completed', { title: t.title }), {
+        timeout: 6000,
+        actionProps: {
+          children: say('task.undo'),
+          onPress: () => {
+            onToggleIn(id, false)
+            toast.close(key)
+          },
+        },
+      })
+    })
   const meta = [
     t.project && (
       <span key="p" className="flex items-center gap-1">
@@ -78,8 +99,17 @@ export function TaskRow({ task: t, onToggle, onOpen, selected, draggable, action
       draggable={draggable || undefined}
       onDragStart={draggable ? (e) => setKitDrag(e, { id: t.id, kind: 'task', title: t.title, duration: t.duration }) : undefined}
       aria-current={selected || undefined}
+      onClick={
+        onOpen
+          ? (e: MouseEvent) => {
+              // The checkbox, buttons, links and menus keep their own click; the rest of the row opens the task.
+              if (!(e.target as HTMLElement).closest('button, a, input, label, [role="checkbox"], [role="menu"], [role="dialog"]')) onOpen(t.id)
+            }
+          : undefined
+      }
       title={draggable ? say('task.dragHint') : undefined}
-      className={['flex flex-wrap items-start gap-x-3 gap-y-1 border-b border-separator px-2 py-2.5 last:border-b-0', selected ? 'rounded-lg bg-accent-soft' : '', draggable ? 'cursor-grab' : '', className]
+      className={['flex flex-wrap items-start gap-x-3 gap-y-1 border-b border-separator px-2 py-2.5 last:border-b-0', selected ? 'rounded-lg bg-accent-soft' : '', draggable ? 'cursor-grab' : onOpen ? 'cursor-pointer' : '',
+        onOpen && !selected ? 'rounded-lg hover:bg-default/40' : '', className]
         .filter(Boolean)
         .join(' ')}
     >
@@ -96,8 +126,9 @@ export function TaskRow({ task: t, onToggle, onOpen, selected, draggable, action
         ) : (
           <>
             {onToggle && (
-              <Checkbox isSelected={Boolean(t.done)} onChange={(v) => onToggle(t.id, v)} aria-label={t.title} className="mt-0.5">
-                <Checkbox.Content>
+              <Checkbox isSelected={Boolean(t.done)} onChange={(v) => onToggle(t.id, v)} aria-label={t.title} className="-m-1 mt-px">
+                {/* Padding brings the target to 24 × 24 px (WCAG 2.5.8) without moving the box. */}
+                <Checkbox.Content className="p-1">
                   <Checkbox.Control>
                     <Checkbox.Indicator />
                   </Checkbox.Control>

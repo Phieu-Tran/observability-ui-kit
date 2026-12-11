@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, FieldError, Form, Input, Label, ListBox, Modal, Select, TextField, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
 import { LayoutColumns, ListUl, Plus, Xmark } from '@gravity-ui/icons'
@@ -101,6 +101,7 @@ export function Tasks() {
   const setView = (v: 'board' | 'list') => setParams(v === 'list' ? { view: 'list' } : {}, { replace: true })
   const [adding, setAdding] = useState<TaskStatus | null>(null)
   const [priority, setPriority] = useState<string>('medium')
+  const before = useRef(new Map<string, TaskStatus>())
   const openId = params.get('task')
   const open = list.find((t) => t.id === openId)
   const setOpen = (id: string | null) => setParams(id ? { view: 'list', task: id } : { view: 'list' }, { replace: true })
@@ -159,6 +160,7 @@ export function Tasks() {
             <Card.Content>
               <TaskList
                 onOpen={setOpen}
+              undoable
                 selectedId={openId}
                 items={COLUMNS.flatMap((c) =>
                   list
@@ -177,7 +179,11 @@ export function Tasks() {
                     })),
                 )}
                 doneLast={false}
-                onToggle={(id, done) => move(id, done ? 'done' : 'todo')}
+                onToggle={(id, done) => {
+                // Undo puts the task back in the column it came from, not always "To do".
+                if (done) before.current.set(id, list.find((t) => t.id === id)?.status ?? 'todo')
+                move(id, done ? 'done' : (before.current.get(id) ?? 'todo'))
+              }}
                 onAdd={(title) => setList((l) => [...l, { id: `T-${160 + l.length}`, title, status: 'todo', priority: 'medium', assignee: me.name, initials: me.initials, tags: [] }])}
               />
             </Card.Content>

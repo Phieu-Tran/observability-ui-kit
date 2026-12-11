@@ -24,7 +24,7 @@ function Openable() {
     <div className="flex w-full flex-col gap-2">
       <ul aria-label="Tasks" className="w-full">
         {items.map((t) => (
-          <TaskRow key={t.id} task={t} selected={open === t.id} onOpen={setOpen} onToggle={(id, done) => setItems((l) => l.map((x) => (x.id === id ? { ...x, done } : x)))} draggable />
+          <TaskRow key={t.id} task={t} selected={open === t.id} onOpen={setOpen} undoable onToggle={(id, done) => setItems((l) => l.map((x) => (x.id === id ? { ...x, done } : x)))} draggable />
         ))}
       </ul>
       <p className="text-sm text-muted">Open: {open ?? 'none'}</p>
@@ -46,7 +46,8 @@ export const doc: BlockDoc = {
       rows: [
         { name: 'task', type: 'TaskRowTask', description: '`{ id, title, done?, priority?, due?, overdue?, assignee?, tags?, project?, subtasks?, duration? }`.' },
         { name: 'onToggle', type: '(id, done) => void', description: 'Shows the checkbox.' },
-        { name: 'onOpen', type: '(id) => void', description: 'Title becomes a button; pair it with TaskProperties in a side panel.' },
+        { name: 'onOpen', type: '(id) => void', description: 'Clicking the row (anywhere but the checkbox, buttons and menus) or its title opens the task; pair it with TaskProperties in a side panel. Without it, the whole label ticks, as in a checklist.' },
+        { name: 'undoable', type: 'boolean', description: 'Toast with Undo for 6 s after checking a task off. Needs HeroUI `<Toast.Provider />`.' },
         { name: 'selected', type: 'boolean', description: 'The open task: highlighted, aria-current.' },
         { name: 'draggable', type: 'boolean', description: 'Drag onto TimeGrid / EventCalendar (`onDropItem` gets `{ id, kind: "task", title, duration }`).' },
         { name: 'actions / as', type: 'ReactNode / "li" | "div"', default: '— / "li"', description: 'Controls at the end; the element (put `li` rows in a `ul`).' },

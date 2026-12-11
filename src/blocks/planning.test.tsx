@@ -23,6 +23,33 @@ describe('TaskRow', () => {
     expect(screen.getByLabelText('2 of 5 subtasks')).toBeInTheDocument()
     expect(screen.getByText('Overdue · Dec 8')).toBeInTheDocument()
   })
+
+  it('opens from anywhere on the row except the checkbox', async () => {
+    const onToggle = vi.fn()
+    const onOpen = vi.fn()
+    render(
+      <ul>
+        <TaskRow task={{ id: 'T-2', title: 'Rotate keys', due: 'Dec 12' }} onToggle={onToggle} onOpen={onOpen} />
+      </ul>,
+    )
+    await userEvent.click(screen.getByText('Dec 12'))
+    expect(onOpen).toHaveBeenCalledWith('T-2')
+    onOpen.mockClear()
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Rotate keys' }))
+    expect(onToggle).toHaveBeenCalledWith('T-2', true)
+    expect(onOpen).not.toHaveBeenCalled()
+  })
+
+  it('without onOpen, the title ticks like a checklist', async () => {
+    const onToggle = vi.fn()
+    render(
+      <ul>
+        <TaskRow task={{ id: 'T-3', title: 'Invite your team' }} onToggle={onToggle} />
+      </ul>,
+    )
+    await userEvent.click(screen.getByText('Invite your team'))
+    expect(onToggle).toHaveBeenCalledWith('T-3', true)
+  })
 })
 
 describe('TaskProperties', () => {
