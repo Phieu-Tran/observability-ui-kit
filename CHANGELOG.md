@@ -2,6 +2,22 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.2 · 2026-12-12
+
+Gaps found while adopting the kit in a planner app: a time grid, an editable month calendar, and task pieces.
+
+### Added
+- `TimeGrid` (composite): hours down, days across, for day, 3-day, 5-day and week views. Drag an event to move it (also to another day), drag its bottom edge to resize it, drag across empty time to create one (double-click or double-tap too), drop tasks on a time; overlapping events sit side by side, all-day events get their own row, a current-time line marks now. Every drag has a key: arrows move a focused event, Shift + ↑/↓ changes its end, a focused day column picks a slot with the arrows and creates it with Enter; changes are announced. Calendar › Week / 5 days / 3 days / Day (`/calendar?view=week|work|3day|day`); a picked slot opens the New event form filled in.
+- `EventCalendar` editing, all opt-in: `onCreate` (double-click a day, its "+" button, or Enter on the day number when there is no `onDayPress`), `onEventMove` (drag an event to another day, or Alt + arrows), `onDropItem` (a task dropped on a day). The "+N more" list keeps these. Used on Calendar › Month.
+- Blocks `TaskRow` (one task: checkbox and a separate "Open" title, project, subtasks, length, tags, priority, due, assignee, `selected`, `draggable` onto a calendar), `TaskProperties` (status, priority, assignee, due date, project, labels and estimate edited in place; rows only for the options given) and `PlannerPanel` (tasks still to plan, grouped and searchable, dragged onto a calendar or placed with a Schedule button).
+- Calendar page: a Plan panel (PlannerPanel) beside the month and time views lists open tasks; drop one on a day or a time, or press Schedule to put it in the next free slot today. Tasks › List: opening a task shows TaskProperties beside the list, kept in the URL (`/tasks?view=list&task=T-141`).
+- `setKitDrag` / `readKitDrag` (`src/composites/_dom/drag.ts`): one way to drag items between kit components, so any list can feed the calendars.
+- ui-kit skill: a "Calendars, tasks and planning" section and recipes for time blocking, planning tasks onto a calendar and editing a task beside its list.
+
+### Changed
+- `TaskList` renders `TaskRow` and takes `onOpen`, `selectedId` and `draggable`; `TaskListItem` gains `project`, `subtasks` and `duration`. With `onOpen`, the checkbox is named by the title and the title is its own button (before, clicking the title toggled the task).
+- `NewEventModal` (demo app) takes `defaultStart`, `defaultEnd` and `defaultAllDay`; calendar events have end times and a "Planned task" kind.
+
 ## 0.1.1 · 2026-12-10
 
 First published version: `npx shadcn@latest add Phieu-Tran/observability-ui-kit/<slug>#v0.1.1` pins it.

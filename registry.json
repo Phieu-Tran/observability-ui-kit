@@ -89,6 +89,11 @@
           "path": "src/composites/_dom/dom.ts",
           "type": "registry:lib",
           "target": "~/src/ui/composites/_dom/dom.ts"
+        },
+        {
+          "path": "src/composites/_dom/drag.ts",
+          "type": "registry:lib",
+          "target": "~/src/ui/composites/_dom/drag.ts"
         }
       ],
       "categories": [
@@ -818,6 +823,32 @@
       ]
     },
     {
+      "name": "planner-panel",
+      "type": "registry:block",
+      "title": "Planner Panel",
+      "description": "A side panel of tasks still to plan, grouped and searchable: drag one onto a TimeGrid or EventCalendar beside it, or press Schedule to let the app place it.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/planner-panel/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/planner-panel/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
       "name": "pricing-table",
       "type": "registry:block",
       "title": "Pricing Table",
@@ -984,13 +1015,67 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
-        "Phieu-Tran/observability-ui-kit/i18n"
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/task-row"
       ],
       "files": [
         {
           "path": "src/blocks/task-list/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/task-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "task-properties",
+      "type": "registry:block",
+      "title": "Task Properties",
+      "description": "The properties of one task, edited in place: status, priority, assignee, due date, project, labels and estimate. For the detail panel or drawer next to a task list; rows appear only for the options you pass.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/task-properties/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-properties/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "task-row",
+      "type": "registry:block",
+      "title": "Task Row",
+      "description": "One task in a list: check it off, open it in a detail panel, drag it onto a calendar. Shows project, subtasks, length, tags, priority, due date (overdue in words) and assignee. TaskList is built from it.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/task-row/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-row/component.tsx"
         }
       ],
       "categories": [
@@ -1399,8 +1484,9 @@
       "name": "event-calendar",
       "type": "registry:component",
       "title": "Event Calendar",
-      "description": "A month grid with events: six weeks as a real table, today marked, a highlighted range, event pills with a details popover, and \"+N more\" when a day is busy.",
+      "description": "A month grid with events: six weeks as a real table, today marked, a highlighted range, event pills with a details popover, \"+N more\" when a day is busy, and optionally create on a day, drag events between days and drop tasks on a day.",
       "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
         "@heroui/styles@^3.2.9",
         "@internationalized/date@^3.12.4"
@@ -2161,6 +2247,33 @@
           "path": "src/composites/theme-switcher/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/theme-switcher/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "time-grid",
+      "type": "registry:component",
+      "title": "Time Grid",
+      "description": "Hours down, days across: a day, 3-day, work-week or week view. Drag an event to move it, drag its bottom edge to resize it, drag across empty time to create one, drop tasks from a planner on it; arrow keys do the same.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@internationalized/date@^3.12.4"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/event-calendar",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/time-grid/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/time-grid/component.tsx"
         }
       ],
       "categories": [

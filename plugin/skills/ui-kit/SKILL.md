@@ -76,6 +76,13 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 - **Alerts:** group by shared labels (`AlertGroup`), Ack is a short silence in the user's name, silenced and inhibited alerts stay visible with the reason, and a missing Watchdog alert is shown as a problem.
 - **Investigate by selecting:** drag a window on a chart, then rank what is different in it (`MetricCorrelations` for metrics, `CompareSelection` for event attributes).
 
+## Calendars, tasks and planning
+
+- **Which calendar**: EventCalendar (month) when the day matters; TimeGrid (`days` 1, 3, 5 or 7) when the time of day matters. They share the `CalendarEvent` shape, so one list of events feeds both and a view switch (ToggleButtonGroup) flips between them, as on `/calendar`.
+- **Editing is opt-in by callback**: EventCalendar `onCreate` / `onEventMove` / `onDropItem`, TimeGrid `onEventChange` / `onCreate` / `onDropItem`. The parent owns the events and applies the change; open NewEventModal-style forms prefilled from the picked slot rather than creating untitled events.
+- **Drag between components** goes through `setKitDrag` / `readKitDrag` (`src/composites/_dom/drag.ts`): TaskRow `draggable` and PlannerPanel items are sources, both calendars are targets, `duration` sets the event length. HTML5 drag does not work on touch or keyboard, so every source also needs a button path (PlannerPanel's Schedule; the app picks the next free slot).
+- **Tasks**: TaskList for a list (it renders TaskRow), TaskRow alone in your own layouts, TaskProperties for the open task beside the list (URL keeps `task=<id>`), KanbanBoard when the stage matters most.
+
 ## References (load only what you need)
 
 - [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.

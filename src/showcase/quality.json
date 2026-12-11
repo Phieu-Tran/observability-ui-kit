@@ -2033,6 +2033,24 @@
    "upstream": []
   }
  },
+ "block:planner-panel": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "block:pricing-table": {
   "light": {
    "ok": true,
@@ -2142,6 +2160,42 @@
   }
  },
  "block:task-list": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "block:task-properties": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "block:task-row": {
   "light": {
    "ok": true,
    "errors": [],
@@ -3628,6 +3682,24 @@
   }
  },
  "composite:theme-switcher": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "composite:time-grid": {
   "light": {
    "ok": true,
    "errors": [],

@@ -37,6 +37,7 @@
 - [Navbar](src/blocks/navbar/component.tsx): Public pages (marketing, docs, status): brand, 3–6 links, sign in and the main call to action.
 - [OnboardingChecklist](src/blocks/onboarding-checklist/component.tsx): First-run setup steps on a dashboard, each with the button that does it.
 - [PageHeader](src/blocks/page-header/component.tsx): The top of every page: h1, one-line description, the page's main actions; tabs or filters under it.
+- [PlannerPanel](src/blocks/planner-panel/component.tsx): Next to a TimeGrid or EventCalendar: the tasks still to plan, dragged onto the calendar or placed with Schedule.
 - [PlanUsage](src/blocks/plan-usage/component.tsx): The top of a billing page: current plan, next invoice, usage against limits.
 - [PricingTable](src/blocks/pricing-table/component.tsx): Marketing pricing pages and the in-app plan picker.
 - [ProfileHeader](src/blocks/profile-header/component.tsx): The top of a person's or a team's page: name as the h1, meta line, actions.
@@ -45,6 +46,8 @@
 - [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
 - [StatsRow](src/blocks/stats-row/component.tsx): 3–5 headline numbers at the top of a dashboard, with change against a period.
 - [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board.
+- [TaskProperties](src/blocks/task-properties/component.tsx): The detail panel or drawer of one task: status, priority, assignee, due date, project, labels, estimate edited in place.
+- [TaskRow](src/blocks/task-row/component.tsx): One task in your own list layout (a project page, a search result, a planner): checkbox, open button, drag onto a calendar.
 - [UserCard / UserGrid](src/blocks/user-grid/component.tsx): Team pages and member directories where faces and presence matter.
 - [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
@@ -67,7 +70,7 @@
 - [DescriptionList](src/composites/description-list/component.tsx): Label / value details of one record: an invoice, a user, a span.
 - [DonutChart](src/composites/donut-chart/component.tsx): Parts of one whole with 2–6 segments.
 - [Dropzone / Upload](src/composites/dropzone/component.tsx): Drag-and-drop or browse uploads with type/size checks and progress.
-- [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'.
+- [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'; with onCreate / onEventMove / onDropItem, a planning calendar where users add events on a day, drag them between days and drop tasks on a day.
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
 - [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
 - [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend.
@@ -114,6 +117,7 @@
 - [SwitchIcon](src/composites/switch-icon/component.tsx): Icon toggles with a nice swap: star, like, mute, pin.
 - [TextShimmer](src/composites/text-shimmer/component.tsx): In-progress labels: 'Generating report…', 'Waiting for logs…'.
 - [ThemeSwitcher](src/composites/theme-switcher/component.tsx): Light / dark / system switch in a header or settings page.
+- [TimeGrid](src/composites/time-grid/component.tsx): Day, 3-day, work-week and week views where the time of day matters: meetings, shifts, time-blocking tasks. Drag to move, resize and create; drop tasks from PlannerPanel.
 - [Timeline](src/composites/timeline/component.tsx): A chronological list of events: activity feed, release history, order tracking.
 - [TimePicker](src/composites/time-picker/component.tsx): Pick a time of day: meetings, quiet hours, schedules.
 - [TimeRangePicker](src/domains/observability/time-range-picker/component.tsx): Every observability page: 15m–14d presets, custom range, auto refresh.

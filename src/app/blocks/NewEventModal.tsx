@@ -12,13 +12,31 @@ const KINDS: { id: CalEvent['kind']; label: string }[] = [
 ]
 
 const hhmm = (t: Time) => t.toString().slice(0, 5)
+const parse = (s: string | undefined, fallback: Time) => (s ? new Time(Number(s.slice(0, 2)), Number(s.slice(3, 5))) : fallback)
 
-/** "New event" form: title, date, all-day switch, start/end times (end stays after start), kind. */
-export function NewEventModal({ isOpen, onOpenChange, defaultDate, onCreate }: { isOpen: boolean; onOpenChange: (o: boolean) => void; defaultDate: CalendarDate; onCreate: (e: CalEvent) => void }) {
+/** "New event" form: title, date, all-day switch, start/end times (end stays after start), kind. Opened from a picked slot, it starts filled in. */
+export function NewEventModal({
+  isOpen,
+  onOpenChange,
+  defaultDate,
+  defaultStart,
+  defaultEnd,
+  defaultAllDay = false,
+  onCreate,
+}: {
+  isOpen: boolean
+  onOpenChange: (o: boolean) => void
+  defaultDate: CalendarDate
+  /** HH:MM */
+  defaultStart?: string
+  defaultEnd?: string
+  defaultAllDay?: boolean
+  onCreate: (e: CalEvent) => void
+}) {
   const [date, setDate] = useState<CalendarDate | null>(defaultDate)
-  const [allDay, setAllDay] = useState(false)
-  const [start, setStart] = useState<Time | null>(new Time(10, 0))
-  const [end, setEnd] = useState<Time | null>(new Time(10, 30))
+  const [allDay, setAllDay] = useState(defaultAllDay)
+  const [start, setStart] = useState<Time | null>(parse(defaultStart, new Time(10, 0)))
+  const [end, setEnd] = useState<Time | null>(parse(defaultEnd, new Time(10, 30)))
   const [kind, setKind] = useState<Key | null>('meeting')
   const endInvalid = Boolean(!allDay && start && end && end.compare(start) <= 0)
 

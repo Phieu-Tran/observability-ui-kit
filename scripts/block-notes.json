@@ -48,6 +48,18 @@
     "use": "Checklists and to-dos with due dates and owners; the list view of a task board.",
     "alternative": "KanbanBoard when the stage of each task matters most."
   },
+  "task-row": {
+    "use": "One task in your own list layout (a project page, a search result, a planner): checkbox, open button, drag onto a calendar.",
+    "alternative": "TaskList when you want grouping, done-last and quick add for free; it is made of TaskRows."
+  },
+  "task-properties": {
+    "use": "The detail panel or drawer of one task: status, priority, assignee, due date, project, labels, estimate edited in place.",
+    "avoid": "Creating a task (use a short form or TaskList quick add); generic records (DescriptionList to show, FormLayout to edit)."
+  },
+  "planner-panel": {
+    "use": "Next to a TimeGrid or EventCalendar: the tasks still to plan, dragged onto the calendar or placed with Schedule.",
+    "alternative": "TaskList for working through tasks without a calendar."
+  },
   "kanban-board": {
     "use": "Work that moves through stages: tasks, deals, hiring pipelines.",
     "avoid": "More than ~7 columns or hundreds of cards; use DataTable with a stage filter."

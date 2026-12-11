@@ -53,8 +53,8 @@ wired yet.
 | Layer | Content |
 | --- | --- |
 | 1 · Primitives | the 73 HeroUI components, 699 examples from the official docs |
-| 2 · Components | 51 components HeroUI lacks (vs Ant Design, Tabler) + a 24-piece observability pack (`src/domains/observability`) |
-| 3 · Blocks | 36 page sections (`src/blocks`): app frame, page header, data table, command palette, entity drawer… |
+| 2 · Components | 52 components HeroUI lacks (vs Ant Design, Tabler) + a 24-piece observability pack (`src/domains/observability`) |
+| 3 · Blocks | 39 page sections (`src/blocks`): app frame, page header, data table, command palette, entity drawer, task row and planner… |
 | 4 · Templates | 59 pages in the demo app (`src/app/pages`) |
 
 Every component and block passes `id`, `style`, `aria-*`, `data-*` and `ref` to its root element, and starts with

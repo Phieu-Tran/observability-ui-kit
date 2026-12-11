@@ -107,6 +107,8 @@ export interface Task {
   initials: string
   due?: Date
   tags: string[]
+  /** Minutes. */
+  estimate?: number
 }
 
 export const tasks: Task[] = (() => {
@@ -126,14 +128,18 @@ export interface CalEvent {
   time?: string
   /** End time, HH:MM. */
   end?: string
-  kind: 'meeting' | 'deploy' | 'oncall' | 'holiday'
+  kind: 'meeting' | 'deploy' | 'oncall' | 'holiday' | 'task'
+  /** Set when the event is a planned task (dropped from the plan panel). */
+  taskId?: string
 }
 
 export const events: CalEvent[] = [
-  { id: 'ev1', title: 'Postmortem INC-212', date: '2026-12-10', time: '10:00', kind: 'meeting' },
-  { id: 'ev2', title: 'Release v2.15', date: '2026-12-11', time: '15:00', kind: 'deploy' },
+  { id: 'ev1', title: 'Postmortem INC-212', date: '2026-12-10', time: '10:00', end: '11:00', kind: 'meeting' },
+  { id: 'ev2', title: 'Release v2.15', date: '2026-12-11', time: '15:00', end: '16:00', kind: 'deploy' },
   { id: 'ev3', title: 'On-call: Mai', date: '2026-12-14', kind: 'oncall' },
-  { id: 'ev4', title: 'Design review', date: '2026-12-09', time: '16:30', kind: 'meeting' },
+  { id: 'ev4', title: 'Design review', date: '2026-12-09', time: '16:30', end: '17:30', kind: 'meeting' },
+  { id: 'ev8', title: 'Standup', date: '2026-12-09', time: '09:15', end: '09:30', kind: 'meeting' },
+  { id: 'ev9', title: '1:1 Linh', date: '2026-12-08', time: '11:00', end: '11:30', kind: 'meeting' },
   { id: 'ev5', title: 'Christmas', date: '2026-12-25', kind: 'holiday' },
   { id: 'ev6', title: 'Quarter planning', date: '2026-12-17', time: '09:30', kind: 'meeting' },
   { id: 'ev7', title: 'DB maintenance', date: '2026-12-20', time: '02:00', kind: 'deploy' },
