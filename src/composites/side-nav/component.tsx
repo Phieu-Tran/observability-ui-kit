@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react'
 import { Button, Chip, Disclosure, Link, Tooltip } from '@heroui/react'
-import { ChevronDown } from '@gravity-ui/icons'
+import { ArrowUpRightFromSquare, ChevronDown } from '@gravity-ui/icons'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../_dom/dom'
 import { useKitI18n } from '../_i18n/i18n'
@@ -15,6 +15,17 @@ export interface SideNavItem {
   /** Count or short label shown at the end. */
   badge?: ReactNode
   children?: SideNavItem[]
+  /**
+   * Where the link opens: `_blank` opens a new tab (with `rel="noopener noreferrer"` and a small icon), which also
+   * keeps a client router from catching it.
+   */
+  target?: '_blank' | '_self' | '_parent' | '_top' | (string & {})
+  rel?: string
+  /**
+   * A full page load in this tab, never handled by the client router: a same-origin page the app does not route
+   * (docs served by another app, a server-rendered report).
+   */
+  reloadDocument?: boolean
 }
 
 export interface SideNavSection {
@@ -53,6 +64,7 @@ function Badge({ children }: { children: ReactNode }) {
 }
 
 function NavRow({ item, depth, activeId, collapsed, onNavigate }: { item: SideNavItem; depth: 0 | 1 | 2; activeId?: string; collapsed?: boolean; onNavigate?: SideNavProps['onNavigate'] }) {
+  const { t } = useKitI18n()
   const [open, setOpen] = useState(() => containsActive(item, activeId))
   const active = item.id === activeId
 
@@ -79,17 +91,46 @@ function NavRow({ item, depth, activeId, collapsed, onNavigate }: { item: SideNa
     )
   }
 
-  const content = (
+  const newTab = item.target === '_blank'
+  const rel = item.rel ?? (newTab ? 'noopener noreferrer' : undefined)
+  const name = newTab ? `${item.label} (${t('sidenav.newTab')})` : item.label
+  const inner = (
+    <>
+      {item.icon && <span className="size-4 shrink-0 [&>svg]:size-4">{item.icon}</span>}
+      {!collapsed && <span className="truncate">{item.label}</span>}
+      {!collapsed && newTab && (
+        <>
+          <ArrowUpRightFromSquare className="size-3 shrink-0 text-muted" aria-hidden />
+          <span className="sr-only">({t('sidenav.newTab')})</span>
+        </>
+      )}
+      {!collapsed && item.badge !== undefined && <Badge>{item.badge}</Badge>}
+    </>
+  )
+  // A plain anchor: RAC's Link hands same-tab links to the RouterProvider, and this one must load the page itself.
+  const content = item.reloadDocument ? (
+    <a
+      href={item.href ?? '#'}
+      target={item.target}
+      rel={rel}
+      aria-current={active ? 'page' : undefined}
+      aria-label={collapsed ? name : undefined}
+      className={row({ depth, active, collapsed, className: 'outline-none focus-visible:ring-2 focus-visible:ring-focus' })}
+      onClick={() => onNavigate?.(item)}
+    >
+      {inner}
+    </a>
+  ) : (
     <Link
       href={item.href ?? '#'}
+      target={item.target}
+      rel={rel}
       aria-current={active ? 'page' : undefined}
-      aria-label={collapsed ? item.label : undefined}
+      aria-label={collapsed ? name : undefined}
       className={row({ depth, active, collapsed })}
       onPress={() => onNavigate?.(item)}
     >
-      {item.icon && <span className="size-4 shrink-0 [&>svg]:size-4">{item.icon}</span>}
-      {!collapsed && <span className="truncate">{item.label}</span>}
-      {!collapsed && item.badge !== undefined && <Badge>{item.badge}</Badge>}
+      {inner}
     </Link>
   )
 
@@ -98,7 +139,7 @@ function NavRow({ item, depth, activeId, collapsed, onNavigate }: { item: SideNa
     <Tooltip delay={200}>
       {content}
       <Tooltip.Content placement="right">
-        <p>{item.label}</p>
+        <p>{name}</p>
       </Tooltip.Content>
     </Tooltip>
   )

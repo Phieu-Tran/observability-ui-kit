@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Avatar, Badge, ListBox, ScrollShadow } from '@heroui/react'
-import { PaperPlane } from '@gravity-ui/icons'
+import { PaperPlane, SquareFill } from '@gravity-ui/icons'
 import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
 import type { MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
@@ -77,7 +77,8 @@ export interface ThreadMessage {
   /** The other person by default; set it in group chats. */
   author?: { name: string; initials: string }
   body: ReactNode
-  time: Date
+  /** Leave out for saved turns that have no time. */
+  time?: Date
   status?: 'sending' | 'sent' | 'delivered' | 'read'
 }
 
@@ -103,16 +104,28 @@ export interface ChatThreadProps extends DomProps {
   onSend: (text: string, mentioned: string[]) => void
   mentionOptions?: MentionOption[]
   placeholder?: string
+  /**
+   * A reply is being written (an assistant streaming its answer): the composer is locked and, with `onStop`, the send
+   * button becomes Stop. The thread is marked busy for screen readers.
+   */
+  busy?: boolean
+  /** Stops the reply in progress; shown as a Stop button while `busy`. */
+  onStop?: () => void
+  /** Locks the composer for another reason (archived chat, no permission, offline). */
+  composerDisabled?: boolean
+  /** Said in the composer while it is locked, instead of the placeholder ("Waiting for the answer…"). */
+  lockedPlaceholder?: string
   className?: string
 }
 
 /** One conversation: header with presence, messages grouped by author with reactions and delivery state, typing indicator, and a composer that sends on Enter (Tabler chat, Slack-style thread). */
-export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel, showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, className, ...rest }: ChatThreadProps) {
+export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel, showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, busy, onStop, composerDisabled, lockedPlaceholder, className, ...rest }: ChatThreadProps) {
   const { t } = useKitI18n()
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [title, messages.length])
+  const locked = Boolean(busy || composerDisabled)
   return (
     <section {...rest} className={['flex min-h-0 flex-col', className].filter(Boolean).join(' ')} aria-label={t('chat.with', { name: title })}>
       <header className="flex items-center gap-3 border-b border-separator px-4 py-3">
@@ -127,7 +140,7 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
       </header>
       {/* Focusable so keyboard users can scroll the history (axe scrollable-region-focusable). */}
       <ScrollShadow className="flex-1 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset" tabIndex={0} role="region" aria-label={t('chat.with', { name: title })}>
-        <ol className="flex flex-col gap-3" aria-live="polite" aria-label={t('chat.messagesWith', { name: title })}>
+        <ol className="flex flex-col gap-3" aria-live="polite" aria-busy={busy || undefined} aria-label={t('chat.messagesWith', { name: title })}>
           {dayLabel !== '' && <ChatDivider>{dayLabel ?? t('chat.today')}</ChatDivider>}
           {messages.map((m, i) => {
             const prev = messages[i - 1]
@@ -155,11 +168,15 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
         onChange={onDraftChange}
         rows={1}
         placement="top"
-        placeholder={placeholder ?? t('chat.messagePlaceholder', { name: title })}
-        hint="@ to mention · Enter to send · Shift+Enter for a new line"
+        placeholder={locked ? (lockedPlaceholder ?? (busy ? t('chat.replying', { name: title }) : placeholder ?? t('chat.messagePlaceholder', { name: title }))) : (placeholder ?? t('chat.messagePlaceholder', { name: title }))}
+        hint={t('chat.hint')}
         submitOnEnter
-        submitLabel="Send"
+        submitLabel={t('chat.send')}
         submitIcon={<PaperPlane />}
+        isDisabled={locked}
+        onStop={busy && onStop ? onStop : undefined}
+        stopLabel={t('chat.stop')}
+        stopIcon={<SquareFill />}
         onSubmit={onSend}
       />
     </section>

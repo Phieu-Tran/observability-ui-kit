@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Key, Selection, SortDescriptor } from '@heroui/react'
-import { Button, Checkbox, Dropdown, Header, Input, Label, ListBox, Pagination, Select, Spinner, Table } from '@heroui/react'
+import { Button, Checkbox, Dropdown, Header, Input, Label, ListBox, Pagination, Select, Spinner, Table, TableLayout, Virtualizer } from '@heroui/react'
 import { ArrowDownToLine, ChevronRight, PencilToLine, Sliders } from '@gravity-ui/icons'
 import type { DomProps } from '../../composites/_dom/dom'
 import { useKitI18n } from '../../composites/_i18n/i18n'
@@ -103,7 +103,38 @@ export interface DataTableProps<T> extends DomProps {
   getSubRows?: (row: T) => T[] | undefined
   /** Rows open at first (ids), or "all". */
   defaultExpanded?: string[] | 'all'
+  /**
+   * Controlled open rows (ids), e.g. to open every branch that holds a search match (see `expandToMatches`). Pair it
+   * with `onExpandedChange`, or the chevrons cannot change it.
+   */
+  expandedKeys?: string[]
+  onExpandedChange?: (ids: string[]) => void
+  /**
+   * Render only the rows in view (thousands of rows, a tree whose branches open to 1,000+ children). The table gets a
+   * fixed height and scrolls inside; every row is shown (no pages), rows have one fixed height, and pinned columns
+   * do not stick. `true` uses 480 px and the row height of the density.
+   */
+  virtualized?: boolean | { height?: number; rowHeight?: number; headingHeight?: number }
 }
+
+/**
+ * Ids of every row that holds a match below it, so a tree opens down to each match: pass the result as
+ * `expandedKeys` while a search is on. Rows that match but have no matching children stay closed.
+ */
+export function expandToMatches<T>(rows: T[], getSubRows: (row: T) => T[] | undefined, getRowId: (row: T) => string, matches: (row: T) => boolean): string[] {
+  const out: string[] = []
+  const walk = (row: T): boolean => {
+    let below = false
+    for (const c of getSubRows(row) ?? []) if (walk(c)) below = true
+    if (below) out.push(getRowId(row))
+    return below || matches(row)
+  }
+  rows.forEach(walk)
+  return out
+}
+
+/** Row and header heights (px) the virtualized table lays out with, per density. */
+const VIRTUAL_ROW: Record<TableDensity, number> = { compact: 41, normal: 53, comfortable: 69 }
 
 function SelectionBox({ label }: { label: string }) {
   return (
@@ -316,7 +347,7 @@ export function DataTable<T>({
   loading = false,
   selectable,
   bulkActions,
-  pageSize = 10,
+  pageSize: pageSizeIn = 10,
   page: pageProp,
   onPageChange,
   toolbar,
@@ -335,6 +366,9 @@ export function DataTable<T>({
   exportCsv,
   getSubRows,
   defaultExpanded,
+  expandedKeys,
+  onExpandedChange,
+  virtualized,
   ...rest
 }: DataTableProps<T>) {
   const { t, number } = useKitI18n()
@@ -354,7 +388,16 @@ export function DataTable<T>({
     onDensityChange?.(d)
   }
   // "all" opens every row that has children at first; later rows start closed.
-  const [expanded, setExpanded] = useState<Selection>(() => new Set(defaultExpanded === 'all' ? (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []) : (defaultExpanded ?? [])))
+  const allExpandable = useMemo(() => (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []), [rows, getSubRows, getRowId])
+  const [expandedState, setExpandedState] = useState<Selection>(() => new Set(defaultExpanded === 'all' ? (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []) : (defaultExpanded ?? [])))
+  const expanded = useMemo<Selection>(() => (expandedKeys ? new Set(expandedKeys) : expandedState), [expandedKeys, expandedState])
+  const setExpanded = (keys: Selection) => {
+    if (expandedKeys === undefined) setExpandedState(keys)
+    onExpandedChange?.(keys === 'all' ? allExpandable : [...keys].map(String))
+  }
+  const virtual = virtualized ? (typeof virtualized === 'object' ? virtualized : {}) : null
+  // A virtualized table scrolls through every row instead of paging.
+  const pageSize = virtual ? 0 : pageSizeIn
   const page = pageProp ?? pageState
   const setPage = (p: number) => (onPageChange ? onPageChange(p) : setPageState(p))
   const sort = sortDescriptor ?? sortState
@@ -407,19 +450,18 @@ export function DataTable<T>({
     const out = new Map<string, number>()
     let x = selectable ? 48 : 0
     for (const c of shown) {
-      if (c.pin !== 'start' || typeof c.width !== 'number') continue
+      if (virtualized || c.pin !== 'start' || typeof c.width !== 'number') continue
       out.set(c.id, x)
       x += c.width
     }
     return out
-  }, [shown, selectable])
+  }, [shown, selectable, virtualized])
   const hasPins = pinOffset.size > 0
   const lastPin = [...pinOffset.keys()].pop()
   const pinClass = (id: string) =>
     pinOffset.has(id) ? `sticky z-[1] bg-surface ${id === lastPin ? 'shadow-[inset_-1px_0_0_var(--separator)] rtl:shadow-[inset_1px_0_0_var(--separator)]' : ''}` : ''
   const pinStyle = (id: string) => (pinOffset.has(id) ? { insetInlineStart: pinOffset.get(id) } : undefined)
 
-  const allExpandable = useMemo(() => (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []), [rows, getSubRows, getRowId])
 
   const doExport = () => {
     const cols = shown.filter((c) => !c.hideHeader)
@@ -507,8 +549,8 @@ export function DataTable<T>({
   const content = (
     <Table.Content
       aria-label={ariaLabel}
-      style={{ minWidth }}
-      className={DENSITY[density]}
+      style={virtual ? { minWidth, height: virtual.height ?? 480 } : { minWidth }}
+      className={[DENSITY[density], virtual && 'overflow-auto'].filter(Boolean).join(' ')}
       selectionMode={selectable ? 'multiple' : 'none'}
       selectedKeys={selectable ? selected : undefined}
       onSelectionChange={selectable ? onSelect : undefined}
@@ -538,7 +580,7 @@ export function DataTable<T>({
         {[
           ...(selectable
             ? [
-                <Table.Column key="__select" id="__select" className={`pe-0 ${hasPins ? 'sticky start-0 z-[2] bg-surface-secondary' : ''}`} width={resizable ? 48 : undefined} minWidth={resizable ? 48 : undefined} style={hasPins && !resizable ? { width: 48, minWidth: 48 } : undefined}>
+                <Table.Column key="__select" id="__select" className={`pe-0 ${hasPins ? 'sticky start-0 z-[2] bg-surface-secondary' : ''}`} width={resizable || virtual ? 48 : undefined} minWidth={resizable || virtual ? 48 : undefined} style={hasPins && !resizable ? { width: 48, minWidth: 48 } : undefined}>
                   <SelectionBox label={t('table.selectAll')} />
                 </Table.Column>,
               ]
@@ -548,8 +590,9 @@ export function DataTable<T>({
             const label = c.hideHeader ? <span className="sr-only">{c.header}</span> : c.align === 'end' ? <span className="block w-full text-end">{c.header}</span> : c.header
             const resizer = resizable && i < shown.length - 1 ? <Table.ColumnResizer aria-label={t('table.resize')} /> : null
             const cls = [align, pinOffset.has(c.id) ? 'sticky z-[2] bg-surface-secondary' : ''].filter(Boolean).join(' ') || undefined
-            const sizing = resizable ? { defaultWidth: c.width ?? ('1fr' as const), minWidth: c.minWidth ?? 80 } : {}
-            const style = { ...pinStyle(c.id), ...(!resizable && typeof c.width === 'number' ? { width: c.width, minWidth: c.width } : {}) }
+            // Resizable and virtualized tables lay columns out themselves, from these sizes.
+            const sizing = resizable || virtual ? { defaultWidth: c.width ?? ('1fr' as const), minWidth: c.minWidth ?? 80 } : {}
+            const style = { ...pinStyle(c.id), ...(!resizable && !virtual && typeof c.width === 'number' ? { width: c.width, minWidth: c.width } : {}) }
             return c.sortValue ? (
               <Table.Column key={c.id} id={c.id} allowsSorting isRowHeader={c.id === rowHeader} className={cls} style={style} {...sizing}>
                 {({ sortDirection }) => (
@@ -659,7 +702,13 @@ export function DataTable<T>({
           trigger.click()
         }}
       >
-      <Table variant={variant}>{resizable ? <Table.ResizableContainer>{content}</Table.ResizableContainer> : <Table.ScrollContainer>{content}</Table.ScrollContainer>}</Table>
+      {virtual ? (
+        <Virtualizer layout={TableLayout} layoutOptions={{ rowHeight: virtual.rowHeight ?? VIRTUAL_ROW[density], headingHeight: virtual.headingHeight ?? VIRTUAL_ROW.compact }}>
+          <Table variant={variant}>{resizable ? <Table.ResizableContainer>{content}</Table.ResizableContainer> : <Table.ScrollContainer>{content}</Table.ScrollContainer>}</Table>
+        </Virtualizer>
+      ) : (
+        <Table variant={variant}>{resizable ? <Table.ResizableContainer>{content}</Table.ResizableContainer> : <Table.ScrollContainer>{content}</Table.ScrollContainer>}</Table>
+      )}
       </div>
       {pageSize > 0 && total > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">

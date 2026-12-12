@@ -63,6 +63,29 @@ function SearchAndView() {
   )
 }
 
+function TwoGroups() {
+  const [status, setStatus] = useState('all')
+  const [probe, setProbe] = useState('all')
+  return (
+    <div className="flex flex-col gap-3">
+      <FilterBar
+        segments={[
+          { id: 'status', label: 'Status', 'aria-label': 'Status', value: status, onChange: setStatus, options: [{ id: 'all', label: 'All', count: 42 }, { id: 'up', label: 'Up', count: 39 }, { id: 'down', label: 'Down', count: 3 }] },
+          { id: 'probe', label: 'Probe', 'aria-label': 'Probe type', value: probe, onChange: setProbe, options: [{ id: 'all', label: 'All' }, { id: 'http', label: 'HTTP' }, { id: 'tcp', label: 'TCP' }, { id: 'icmp', label: 'ICMP' }, { id: 'dns', label: 'DNS' }] },
+        ]}
+        isFiltered={status !== 'all' || probe !== 'all'}
+        onClear={() => {
+          setStatus('all')
+          setProbe('all')
+        }}
+      />
+      <p className="text-sm text-muted" aria-live="polite">
+        Status: {status} · Probe: {probe}
+      </p>
+    </div>
+  )
+}
+
 export const doc: BlockDoc = {
   slug: 'filter-bar',
   name: 'FilterBar',
@@ -74,7 +97,7 @@ export const doc: BlockDoc = {
     {
       component: 'FilterBar',
       rows: [
-        { name: 'segments', type: '{ aria-label; options: { id; label; count? }[]; value; onChange }', description: 'One status at a time, with counts.' },
+        { name: 'segments', type: 'FilterSegments | FilterSegments[]', description: '`{ aria-label, options: { id, label, count? }[], value, onChange, label?, id? }`: one choice at a time, with counts. An array puts several independent groups on one line (Status · Probe type); `label` shows a visible name before each.' },
         { name: 'search', type: '{ aria-label; value; onChange; placeholder? }', description: 'Free-text search.' },
         { name: 'filters', type: 'FilterSelect[]', description: '`{ id, label, options, value, onChange, anyLabel?, width? }`; `""` means any.' },
         { name: 'isFiltered / onClear', type: 'boolean / () => void', description: 'Shows "Clear filters" while anything is narrowed.' },
@@ -89,5 +112,6 @@ export const doc: BlockDoc = {
   demos: [
     { title: 'Status, search, two filters, export', Demo: Full },
     { title: 'Search and a view switch', Demo: SearchAndView },
+    { title: 'Two segment groups', description: 'Status and probe type, each with its own value; Clear resets both.', Demo: TwoGroups },
   ],
 }

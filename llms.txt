@@ -77,7 +77,7 @@
 - [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
 - [CategoryBar](src/composites/category-bar/component.tsx): Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).
 - [ChartLegend](src/composites/chart-legend/component.tsx): Legends that toggle series; built into the chart components already.
-- [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator.
+- [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator; `time` is optional for saved turns.
 - [CodeBlock](src/composites/code-block/component.tsx): Code or config with copy button and line numbers.
 - [CompareSelection](src/domains/observability/compare-selection/component.tsx): After selecting slow or failing events (a heatmap box), show which attribute values are over-represented compared with the rest.
 - [ContextMenu](src/composites/context-menu/component.tsx): Right-click shortcuts on rows, files, cards and canvas items in desktop-style apps.
@@ -91,7 +91,7 @@
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
 - [FilePreview](src/composites/file-preview/component.tsx): Opening attachments and files in place: drives, mail, chat, tickets, invoices.
 - [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
-- [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend.
+- [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend. Pass `trend` when the backend already computed the rate and days left.
 - [FunnelChart](src/composites/funnel-chart/component.tsx): Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.
 - [GanttChart](src/composites/gantt-chart/component.tsx): Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.
 - [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
@@ -134,7 +134,7 @@
 - [ServiceMap](src/domains/observability/service-map/component.tsx): Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.
 - [SeverityBadge / SeverityFilter](src/domains/observability/severity/component.tsx): Any severity or priority: alerts, incidents, problems, issues. One scale everywhere, filter by level with counts.
 - [Shape](src/composites/shape/component.tsx): Tinted icon tiles and avatar shapes in stat cards and feature grids.
-- [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell.
+- [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell; `target` / `reloadDocument` for links the client router must not catch (docs on the same origin, a status page).
 - [Signal](src/composites/signal/component.tsx): Quality in a few levels: network, sync, data freshness.
 - [SortableList](src/composites/sortable-list/component.tsx): Let users order items: escalation order, priorities, menu order.
 - [SpanDetail](src/domains/observability/span-detail/component.tsx): Side panel for one span or step: timing, attributes, events.

@@ -40,6 +40,38 @@ export function forecast(values: number[], horizon: number, capacity?: number) {
   return { center, lower, upper, slope, reachesAt: reach === undefined || reach < 0 ? undefined : reach }
 }
 
+/** A trend worked out somewhere else (the backend's growth rate over the last 30 days), to draw instead of fitting one. */
+export interface ForecastTrend {
+  /** Change per future point: GB a day when the points are days. */
+  slope: number
+  /** Value the trend starts from at "now"; default the last measured value. */
+  from?: number
+  /** Half-width of the uncertainty band at the first future point; it widens with distance. Default 0: no band. */
+  spread?: number
+  /**
+   * Points from now until the capacity is reached, as the backend counted them (days left). Wins over the chart's own
+   * count; `null` says it never does. Beyond the horizon the chart says it is not reached in view.
+   */
+  reachesIn?: number | null
+  /** What the trend is based on, shown under the verdict: "Growth over the last 30 days". */
+  basis?: ReactNode
+}
+
+/** The same shape as `forecast()`, but from a trend you pass in. */
+export function forecastFromTrend(trend: ForecastTrend, last: number, horizon: number, capacity?: number) {
+  const from = trend.from ?? last
+  const spread = trend.spread ?? 0
+  const center = Array.from({ length: horizon }, (_, i) => from + trend.slope * (i + 1))
+  const width = (i: number) => spread * Math.sqrt(i + 1)
+  const lower = center.map((v, i) => v - width(i))
+  const upper = center.map((v, i) => v + width(i))
+  let reach: number | undefined
+  if (trend.reachesIn === null) reach = undefined
+  else if (trend.reachesIn !== undefined) reach = Math.max(0, Math.ceil(trend.reachesIn) - 1)
+  else if (capacity !== undefined && trend.slope > 0) reach = center.findIndex((v) => v >= capacity)
+  return { center, lower, upper, slope: trend.slope, reachesAt: reach === undefined || reach < 0 || reach >= horizon ? undefined : reach }
+}
+
 export interface ForecastChartProps extends DomProps {
   title?: ReactNode
   description?: ReactNode
@@ -55,27 +87,41 @@ export interface ForecastChartProps extends DomProps {
   height?: number
   /** Header controls: history length, horizon. */
   actions?: ReactNode
-  /** Says when the limit is reached, e.g. (label) => `full around ${label}`. */
-  verdict?: (at: string | undefined, index: number | undefined) => ReactNode
+  /**
+   * Says when the limit is reached, e.g. (label) => `full around ${label}`. `info.reachesIn` is the trend's own count
+   * (with `trend`), also when it lies beyond the horizon.
+   */
+  verdict?: (at: string | undefined, index: number | undefined, info: { slope: number; reachesIn?: number | null }) => ReactNode
+  /**
+   * Draw this trend instead of fitting a line through every value, so the chart says what the backend says (its rate
+   * over a recent window, its days left).
+   */
+  trend?: ForecastTrend
 }
 
 /**
  * A measured series and its forecast (Checkmk forecast graphs): solid history, a dashed trend with a band that
  * widens with distance, a "now" divider, the capacity line and the point where the trend meets it.
  */
-export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel: capacityLabelIn, formatValue = defaultFormat, height = 220, actions, verdict, ...rest }: ForecastChartProps) {
+export function ForecastChart({ title, description, labels, values, futureLabels, capacity, capacityLabel: capacityLabelIn, formatValue = defaultFormat, height = 220, actions, verdict, trend, ...rest }: ForecastChartProps) {
   const { t } = useKitI18n()
   const capacityLabel = capacityLabelIn ?? t('forecast.capacity')
   const motion = useChartMotion()
   const gid = useId().replace(/:/g, '')
-  const f = useMemo(() => forecast(values, futureLabels.length, capacity), [values, futureLabels.length, capacity])
+  const f = useMemo(
+    () => (trend ? forecastFromTrend(trend, values.at(-1) ?? 0, futureLabels.length, capacity) : forecast(values, futureLabels.length, capacity)),
+    [values, futureLabels.length, capacity, trend],
+  )
   const now = labels.at(-1)
   const rows = [
-    ...labels.map((l, i) => ({ label: l, value: values[i], trend: i === labels.length - 1 ? values[i] : undefined, band: i === labels.length - 1 ? [values[i], values[i]] : undefined })),
+    ...labels.map((l, i) => {
+      const start = i === labels.length - 1 ? (trend?.from ?? values[i]) : undefined
+      return { label: l, value: values[i], trend: start, band: start === undefined ? undefined : [start, start] }
+    }),
     ...futureLabels.map((l, i) => ({ label: l, value: undefined, trend: f.center[i], band: [f.lower[i], f.upper[i]] as [number, number] })),
   ]
   const hitLabel = f.reachesAt !== undefined ? futureLabels[f.reachesAt] : undefined
-  const said = verdict?.(hitLabel, f.reachesAt) ?? (hitLabel ? t('forecast.reaches', { what: capacityLabel, when: hitLabel }) : t('forecast.notReach', { what: capacityLabel, when: futureLabels.at(-1) ?? '' }))
+  const said = verdict?.(hitLabel, f.reachesAt, { slope: f.slope, reachesIn: trend?.reachesIn }) ?? (hitLabel ? t('forecast.reaches', { what: capacityLabel, when: hitLabel }) : t('forecast.notReach', { what: capacityLabel, when: futureLabels.at(-1) ?? '' }))
   return (
     <ChartFrame {...rest}
       title={title}
@@ -84,6 +130,7 @@ export function ForecastChart({ title, description, labels, values, futureLabels
       table={{ columns: [t('chart.time'), t('forecast.measured'), t('forecast.label'), t('forecast.low'), t('forecast.high')], rows: rows.map((r) => [r.label, r.value === undefined ? '' : formatValue(r.value), r.trend === undefined ? '' : formatValue(r.trend), r.band ? formatValue(r.band[0]) : '', r.band ? formatValue(r.band[1]) : '']) }}
     >
       <p className={`text-sm ${hitLabel ? 'font-medium text-danger' : 'text-muted'}`}>{said}</p>
+      {trend?.basis && <p className="-mt-1 text-xs text-muted">{trend.basis}</p>}
       <div role="img" aria-label={`${typeof title === 'string' ? title : t('forecast.label')}: ${said}`} className="w-full" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
           <ComposedChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} accessibilityLayer={false}>

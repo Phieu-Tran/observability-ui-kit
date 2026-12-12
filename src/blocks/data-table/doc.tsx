@@ -7,7 +7,8 @@ import { StatusDot } from '../../composites/status-dot/component'
 import { ago, PEOPLE, type DemoPerson } from '../_demo/people'
 import { FilterBar } from '../filter-bar/component'
 import type { BlockDoc } from '../types'
-import { DataTable, type DataTableColumn } from './component'
+import { SearchField } from '@heroui/react'
+import { DataTable, expandToMatches, type DataTableColumn } from './component'
 
 const STATUS_KIND = { active: 'success', invited: 'pending', suspended: 'error' } as const
 
@@ -220,6 +221,84 @@ const ORDERS: Line[] = [
   { id: 'o-1045', name: 'Order #1045 · Huy Le', total: 18 },
 ]
 
+
+interface PodRow {
+  id: string
+  name: string
+  kind: 'namespace' | 'pod'
+  phase?: 'Running' | 'Pending' | 'Failed'
+  restarts: number
+  pods?: PodRow[]
+}
+
+const PHASES = ['Running', 'Running', 'Running', 'Running', 'Pending', 'Failed'] as const
+// 6 namespaces, 1,260 pods: every branch open is far more than a page can draw at once without virtualization.
+const NAMESPACES: PodRow[] = ['payments', 'checkout', 'search', 'ingest', 'monitoring', 'kube-system'].map((ns, n) => ({
+  id: ns,
+  name: ns,
+  kind: 'namespace',
+  restarts: 0,
+  pods: Array.from({ length: 150 + n * 30 }, (_, i) => ({
+    id: `${ns}/${i}`,
+    name: `${ns}-${['api', 'worker', 'cron', 'web'][i % 4]}-${(i * 7919).toString(36).padStart(5, '0').slice(-5)}`,
+    kind: 'pod' as const,
+    phase: PHASES[(i * 13 + n) % PHASES.length],
+    restarts: (i * 31 + n) % 9 === 0 ? (i % 5) + 1 : 0,
+  })),
+}))
+
+/** B1 + B2: a pod tree that opens down to every search match (controlled expandedKeys) and draws only the rows in view. */
+function PodTree() {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState<string[]>(['payments'])
+  const q = query.trim().toLowerCase()
+  const rows = useMemo(
+    () => (q ? NAMESPACES.map((ns) => ({ ...ns, pods: ns.pods!.filter((p) => p.name.includes(q)) })).filter((ns) => ns.name.includes(q) || ns.pods.length) : NAMESPACES),
+    [q],
+  )
+  // While a search is on, every namespace holding a match is open; clearing it gives back what the user had open.
+  const searchOpen = useMemo(() => (q ? expandToMatches(rows, (r) => r.pods, (r) => r.id, (r) => r.name.includes(q)) : null), [rows, q])
+  const total = rows.reduce((n, ns) => n + (ns.pods?.length ?? 0), 0)
+  return (
+    <DataTable<PodRow>
+      aria-label="Pods by namespace"
+      rows={rows}
+      getRowId={(r) => r.id}
+      getRowLabel={(r) => r.name}
+      getSubRows={(r) => r.pods}
+      expandedKeys={searchOpen ?? open}
+      onExpandedChange={(ids) => !searchOpen && setOpen(ids)}
+      virtualized={{ height: 360 }}
+      density="compact"
+      minWidth={560}
+      toolbar={
+        <div className="flex flex-wrap items-center gap-3">
+          <SearchField aria-label="Search pods" value={query} onChange={setQuery}>
+            <SearchField.Group>
+              <SearchField.SearchIcon />
+              <SearchField.Input className="w-56" placeholder="Search pods…" />
+              <SearchField.ClearButton />
+            </SearchField.Group>
+          </SearchField>
+          <span className="text-sm text-muted tabular-nums" aria-live="polite">
+            {total.toLocaleString()} pods
+          </span>
+        </div>
+      }
+      columns={[
+        { id: 'name', header: 'Name', cell: (r) => (r.kind === 'namespace' ? <span className="font-medium">{r.name}</span> : <span className="font-mono text-xs">{r.name}</span>) },
+        {
+          id: 'phase',
+          header: 'Phase',
+          width: 140,
+          cell: (r) => (r.phase ? <StatusDot status={r.phase === 'Running' ? 'running' : r.phase === 'Pending' ? 'pending' : 'error'} label={r.phase} size="sm" /> : <span className="text-xs text-muted">{r.pods?.length} pods</span>),
+        },
+        { id: 'restarts', header: 'Restarts', align: 'end', width: 110, cell: (r) => (r.kind === 'pod' ? <span className={`tabular-nums ${r.restarts ? 'text-warning' : 'text-muted'}`}>{r.restarts}</span> : '') },
+      ]}
+    />
+  )
+}
+
 export const doc: BlockDoc = {
   slug: 'data-table',
   name: 'DataTable',
@@ -248,6 +327,8 @@ export const doc: BlockDoc = {
         { name: 'density / defaultDensity / onDensityChange', type: '"compact" | "normal" | "comfortable"', default: '"normal"', description: 'Row height.' },
         { name: 'exportCsv', type: 'boolean | { filename }', description: 'Export button: every filtered row (all pages, child rows too), visible columns. Values come from `csvValue`, `sortValue`, then the cell text.' },
         { name: 'getSubRows / defaultExpanded', type: '(row) => T[] / string[] | "all"', description: 'Child rows under a chevron in the row-header column.' },
+        { name: 'expandedKeys / onExpandedChange', type: 'string[] / (ids) => void', description: 'Controlled open rows: open every branch that holds a search match (`expandToMatches`), remember what was open, open from a URL.' },
+        { name: 'virtualized', type: 'boolean | { height?, rowHeight?, headingHeight? }', description: 'Draws only the rows in view (React Aria Virtualizer): a tree of 1,000+ rows stays fast. Fixed height (480 px), one row height per density, all rows (no pages); pinned columns do not stick.' },
       ],
     },
     {
@@ -265,6 +346,7 @@ export const doc: BlockDoc = {
       rows: [
         { name: 'EditableCell', type: 'component', description: 'The in-place editor, to use in your own `cell`.' },
         { name: 'toCsv(rows, columns) / csvCell(value) / downloadText(text, filename)', type: 'functions', description: 'CSV text (quoted, formula-safe) and a download.' },
+        { name: 'expandToMatches(rows, getSubRows, getRowId, matches)', type: 'function', description: 'Ids of every row with a match below it: pass as `expandedKeys` while searching.' },
       ],
     },
   ],
@@ -299,6 +381,11 @@ export const doc: BlockDoc = {
           ]}
         />
       ),
+    },
+    {
+      title: 'A big tree: search opens the branches, only visible rows are drawn',
+      description: '1,260 pods in 6 namespaces. Searching opens every namespace with a match (controlled `expandedKeys`); clearing it restores what you had open. `virtualized` keeps scrolling smooth with every branch open.',
+      Demo: PodTree,
     },
     { title: 'Server-side: sorting and pages from an API', description: 'The table only shows what the request returned; sort and page changes go back to it.', Demo: ServerSide },
     {

@@ -28,6 +28,9 @@ function Horizon() {
   )
 }
 
+// The backend measured 30 days and reports +1.8 % a day and 12 days left; the 14 days shown here grow slower.
+const recent = Array.from({ length: 14 }, (_, i) => 70 + i * 0.6 + Math.sin(i) * 0.8)
+
 export const doc: CompositeDoc = {
   slug: 'forecast-chart',
   name: 'ForecastChart',
@@ -43,7 +46,8 @@ export const doc: CompositeDoc = {
         { name: 'labels / values', type: 'string[] / number[]', description: 'The measured points.' },
         { name: 'futureLabels', type: 'string[]', description: 'How far ahead the forecast goes, one label per point.' },
         { name: 'capacity / capacityLabel', type: 'number / string', default: '— / "capacity"', description: 'The limit: a red line, and the point where the trend meets it.' },
-        { name: 'verdict', type: '(label?, index?) => ReactNode', description: 'The sentence above the chart; red when the limit is reached.' },
+        { name: 'verdict', type: '(label?, index?, { slope, reachesIn? }) => ReactNode', description: 'The sentence above the chart; red when the limit is reached.' },
+        { name: 'trend', type: '{ slope; from?; spread?; reachesIn?; basis? }', description: 'A trend worked out elsewhere (the backend\'s rate over the last 30 days): drawn instead of the fit, and `reachesIn` (days left, `null` = never) decides the point and the verdict, so chart and text agree with the backend. `basis` says what it is based on.' },
         { name: 'formatValue', type: '(v) => string', description: 'Axis, tooltip and table.' },
         { name: 'actions', type: 'ReactNode', description: 'Header controls (what to forecast, horizon).' },
       ],
@@ -56,6 +60,24 @@ export const doc: CompositeDoc = {
   a11y: ['The verdict is text above the chart and is also the chart’s spoken summary.', 'The table toggle lists measured, forecast, low and high per point.'],
   demos: [
     { title: 'Disk filling up', Demo: Horizon },
+    {
+      title: 'Trend from the backend',
+      description: 'The service measured +1.8 points a day over 30 days and 12 days left; the chart draws that instead of fitting the 14 days on screen.',
+      Demo: () => (
+        <ForecastChart
+          title="/data"
+          labels={recent.map((_, i) => day(i - 13))}
+          values={recent}
+          futureLabels={Array.from({ length: 30 }, (_, i) => day(i + 1))}
+          capacity={100}
+          capacityLabel="full"
+          formatValue={(v) => `${Math.round(v)}%`}
+          trend={{ slope: 1.8, spread: 0.8, reachesIn: 12, basis: 'Growth over the last 30 days: +1.8 % a day' }}
+          verdict={(at, _i, info) => (at ? `Full in ${info.reachesIn} days, around ${at}` : 'Not full within 30 days')}
+          height={200}
+        />
+      ),
+    },
     {
       title: 'Flat memory',
       Demo: () => (

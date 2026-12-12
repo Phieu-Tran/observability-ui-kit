@@ -117,7 +117,7 @@ MockupBrowser frames a screenshot or live preview in a browser window. Affix sti
 
 Multi-level sidebar menu with sections, icons, badges, an active item and a folded icon-only mode.
 
-- **Use when:** Sectioned navigation with icons, badges and nested groups inside AppShell.
+- **Use when:** Sectioned navigation with icons, badges and nested groups inside AppShell; `target` / `reloadDocument` for links the client router must not catch (docs on the same origin, a status page).
 - **Don't use when:** Fewer than 4 destinations; use Tabs or a top bar.
 - **Replaces:** AntD Menu (inline), Tabler vertical navbar, Tabler folded sidebar
 - **Built from:** Link, Disclosure, Button, Chip, Tooltip
@@ -186,7 +186,7 @@ Slides on native scroll-snap (swipe, trackpad and keyboard scroll just work) wit
 
 A chat message with avatar, bubble, time and delivery ticks; emoji reactions as toggle buttons and a reaction picker; grouping for consecutive messages; plus a day divider and a typing indicator.
 
-- **Use when:** Chat and comment threads with reactions, delivery state and typing indicator.
+- **Use when:** Chat and comment threads with reactions, delivery state and typing indicator; `time` is optional for saved turns.
 - **Don't use when:** Email-style long messages; use a reading pane.
 - **Replaces:** Tabler chat, Slack-style reactions, messenger delivery ticks
 - **Built from:** Avatar, ToggleButton, Popover, Button, @gravity-ui/icons
@@ -1082,7 +1082,7 @@ What is different about the events you selected (a box on a heatmap) compared wi
 
 A measured series and where its trend is heading: solid history, a dashed trend with a range that widens with distance, a "now" divider, the capacity line and the day the trend reaches it. For disks, memory, quotas, certificates.
 
-- **Use when:** A capacity question: when will this disk, memory, quota or certificate run out at the current trend.
+- **Use when:** A capacity question: when will this disk, memory, quota or certificate run out at the current trend. Pass `trend` when the backend already computed the rate and days left.
 - **Instead / related:** time-series-chart for what happened; radial-gauge or meter for how full it is now.
 - **Replaces:** Checkmk forecast graphs, Prometheus predict_linear, Datadog forecast()
 - **Built from:** Recharts, ChartFrame (table toggle)

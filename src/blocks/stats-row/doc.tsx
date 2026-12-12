@@ -28,6 +28,26 @@ function Filters() {
   )
 }
 
+function HostHealth() {
+  const [sel, setSel] = useState<string | null>(null)
+  const down = 3
+  const warn = 7
+  return (
+    <StatsRow
+      columns={4}
+      aria-label="Hosts"
+      selectedId={sel}
+      onSelect={(id) => setSel((s) => (s === id ? null : id))}
+      items={[
+        { id: 'all', label: 'Hosts', value: 248 },
+        { id: 'up', label: 'Up', value: 238, tone: 'success' },
+        { id: 'warn', label: 'Warning', value: warn, tone: warn > 0 ? 'warning' : 'default' },
+        { id: 'down', label: 'Down', value: down, tone: down > 0 ? 'danger' : 'default', toneLabel: `${down} hosts not answering` },
+      ]}
+    />
+  )
+}
+
 export const doc: BlockDoc = {
   slug: 'stats-row',
   name: 'StatsRow',
@@ -59,15 +79,18 @@ export const doc: BlockDoc = {
         { name: 'data', type: 'number[]', description: 'Recent values for the sparkline.' },
         { name: 'highlight', type: 'boolean', description: 'Accent card. Use once per row.' },
         { name: 'href / onPress', type: 'string / () => void', description: 'The whole card opens a page or acts as a button (one tab stop, the label is its name).' },
+        { name: 'tone / toneLabel', type: '"default" | "success" | "warning" | "danger" | "accent" / string', description: 'What the number means now, decided by you (down > 0 is danger): coloured value and a dot before the label. The words ("Problem", "Warning", "OK") are read with the label.' },
       ],
     },
   ],
   a11y: [
     'The row is a named `section`; each sparkline has a text name, and the trend reads as a signed percent, not only a color.',
     'A pressable card is one link or button (its label), stretched over the card: one tab stop, a focus ring on the card, aria-pressed when it filters.',
+    'A tone is never colour alone: a word ("Problem", or your `toneLabel`) is read after the label and shown as the dot\'s tooltip.',
     'Highlight text uses the accent foreground token on the accent gradient, so it keeps contrast in both themes.',
   ],
   demos: [
+    { title: 'Status tones', description: 'Down is red while any host is down, Warning amber; press a card to filter.', Demo: HostHealth },
     { title: 'Cards you can press', description: 'Open and Waiting filter the list below (press again to clear); Solved opens its own page.', Demo: Filters },
     {
       title: 'Highlight, icons and sparklines',

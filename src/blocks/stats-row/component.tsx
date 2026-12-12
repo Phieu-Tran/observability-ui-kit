@@ -35,6 +35,22 @@ export interface StatItem {
   href?: string
   /** The whole card is a button: filter the list below, open a drawer. */
   onPress?: () => void
+  /**
+   * What the number means right now, decided by you ("3 hosts down" is `danger` while the count is above 0): the
+   * value takes the colour and a dot leads the label. Ignored on the `highlight` card.
+   */
+  tone?: StatTone
+  /** Words for the tone, read by screen readers and shown as the dot's tooltip; default "Problem", "Warning", "OK". */
+  toneLabel?: string
+}
+
+export type StatTone = 'default' | 'success' | 'warning' | 'danger' | 'accent'
+
+const TONE: Record<Exclude<StatTone, 'default'>, { text: string; dot: string }> = {
+  success: { text: 'text-success', dot: 'bg-success' },
+  warning: { text: 'text-warning', dot: 'bg-warning' },
+  danger: { text: 'text-danger', dot: 'bg-danger' },
+  accent: { text: 'text-accent', dot: 'bg-accent' },
 }
 
 export interface StatsRowProps extends DomProps {
@@ -116,8 +132,11 @@ function Highlight({ s, locale, press }: { s: StatItem; locale?: string; press: 
 }
 
 function StatCard({ s, locale, press }: { s: StatItem; locale?: string; press: Press }) {
+  const { t } = useKitI18n()
+  const tone = s.tone && s.tone !== 'default' ? TONE[s.tone] : null
+  const toneWord = s.toneLabel ?? (s.tone && s.tone !== 'default' ? t(`stats.tone.${s.tone}` as 'stats.tone.danger') : '')
   return (
-    <Card className={[pressable(press) && PRESS_CARD, press.pressed && 'ring-2 ring-accent'].filter(Boolean).join(' ') || undefined}>
+    <Card data-tone={tone ? s.tone : undefined} className={[pressable(press) && PRESS_CARD, press.pressed && 'ring-2 ring-accent'].filter(Boolean).join(' ') || undefined}>
       <Card.Content className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           {s.icon && (
@@ -125,13 +144,15 @@ function StatCard({ s, locale, press }: { s: StatItem; locale?: string; press: P
               {s.icon}
             </Shape>
           )}
+          {tone && <span className={`size-2 shrink-0 rounded-full ${tone.dot}`} title={toneWord} aria-hidden />}
           <PressLabel press={press} className="text-sm text-muted">
             {s.label}
+            {tone && <span className="sr-only">, {toneWord}</span>}
           </PressLabel>
         </div>
         <div className="flex items-end justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="text-2xl font-semibold tracking-tight tabular-nums">
+            <span className={`text-2xl font-semibold tracking-tight tabular-nums ${tone?.text ?? ''}`}>
               {s.prefix && <span className="me-0.5 text-base font-normal text-muted">{s.prefix}</span>}
               {show(s, locale)}
               {s.suffix && <span className="ms-1 text-base font-normal text-muted">{s.suffix}</span>}

@@ -35,6 +35,13 @@ export interface CommentBoxProps extends DomProps {
   /** Opens mention suggestions upward, for a box at the bottom of a screen. */
   placement?: 'top' | 'bottom'
   isDisabled?: boolean
+  /**
+   * While set, the send button becomes a Stop button that calls it (an answer is streaming, an upload is running).
+   * It stays pressable when the box is disabled.
+   */
+  onStop?: () => void
+  stopLabel?: string
+  stopIcon?: ReactNode
   className?: string
 }
 
@@ -55,18 +62,22 @@ export function CommentBox({
   rows = 2,
   placement = 'bottom',
   isDisabled,
+  onStop,
+  stopLabel: stopLabelIn,
+  stopIcon,
   className,
   ...rest
 }: CommentBoxProps) {
   const { t } = useKitI18n()
   const submitLabel = submitLabelIn ?? t('comment.submit')
+  const stopLabel = stopLabelIn ?? t('comment.stop')
   const [own, setOwn] = useState('')
   const [mentioned, setMentioned] = useState<string[]>([])
   const text = value ?? own
   const set = (t: string) => (onChange ? onChange(t) : setOwn(t))
   const send = () => {
     const t = text.trim()
-    if (!t || isDisabled) return
+    if (!t || isDisabled || onStop) return
     onSubmit(t, mentioned)
     if (value === undefined) setOwn('')
   }
@@ -110,9 +121,15 @@ export function CommentBox({
       {hint && <span className="hidden text-xs text-muted sm:block">{hint}</span>}
       </div>
       {tools}
-      <Button type="submit" isIconOnly={Boolean(submitIcon)} aria-label={submitIcon ? submitLabel : undefined} isDisabled={isDisabled || !text.trim()}>
-        {submitIcon ?? submitLabel}
-      </Button>
+      {onStop ? (
+        <Button type="button" variant="secondary" isIconOnly={Boolean(stopIcon)} aria-label={stopIcon ? stopLabel : undefined} onPress={onStop}>
+          {stopIcon ?? stopLabel}
+        </Button>
+      ) : (
+        <Button type="submit" isIconOnly={Boolean(submitIcon)} aria-label={submitIcon ? submitLabel : undefined} isDisabled={isDisabled || !text.trim()}>
+          {submitIcon ?? submitLabel}
+        </Button>
+      )}
     </Form>
   )
 }

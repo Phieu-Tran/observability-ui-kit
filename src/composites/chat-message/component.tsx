@@ -17,7 +17,8 @@ export interface ChatMessageProps extends DomProps {
   author: { name: string; initials: string }
   /** Sent by the current user: right-aligned, accent bubble. */
   mine?: boolean
-  time: Date
+  /** When it was sent; leave out for saved turns that have no time (the time line then shows only the delivery state). */
+  time?: Date
   children: ReactNode
   /** Delivery state of the user's own messages. */
   status?: 'sending' | 'sent' | 'delivered' | 'read'
@@ -60,8 +61,9 @@ export function ChatMessage({ author, mine, time, children, status, reactions = 
           <div className={`rounded-2xl px-3 py-2 text-sm ${mine ? 'rounded-ee-sm bg-accent text-accent-foreground' : 'rounded-es-sm bg-surface-secondary'}`}>
             <span className="sr-only">{mine ? t('chat.you') : author.name}: </span>
             <div className="break-words">{children}</div>
+            {(time || (mine && S)) && (
             <p className={`mt-1 flex items-center gap-1 text-[11px] ${mine ? 'justify-end opacity-80' : 'text-muted'}`}>
-              <time dateTime={time.toISOString()}>{fmt(time)}</time>
+              {time && <time dateTime={time.toISOString()}>{fmt(time)}</time>}
               {mine && S && (
                 <>
                   <S.icon className={`size-3.5 ${status === 'read' ? 'opacity-100' : 'opacity-70'}`} aria-hidden />
@@ -69,6 +71,7 @@ export function ChatMessage({ author, mine, time, children, status, reactions = 
                 </>
               )}
             </p>
+            )}
           </div>
           {onReact && (
             <Popover>

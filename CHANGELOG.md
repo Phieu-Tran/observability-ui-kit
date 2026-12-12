@@ -2,6 +2,23 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.6 · 2026-12-12
+
+The rest of the gaps found in the monitoring project. Everything is opt-in and backwards compatible: code written for 0.1.5 renders the same.
+
+### Added
+- `DataTable`: `expandedKeys` / `onExpandedChange` control which rows are open (a search opens every branch that holds a match; `expandToMatches()` works out which). `virtualized` (`true` or `{ height, rowHeight, headingHeight }`) draws only the rows in view through React Aria's Virtualizer, so a namespace tree with 1,000+ pods scrolls smoothly; it shows every row (no pages), with one row height per density, and pinned columns do not stick.
+- `ForecastChart`: `trend` (`{ slope, from?, spread?, reachesIn?, basis? }`) draws a trend computed elsewhere instead of fitting every value, and the backend's days left (`reachesIn`, `null` = never) decides the point and the verdict. `verdict` gets a third argument `{ slope, reachesIn }`. `forecastFromTrend()` is exported.
+- `StatsRow`: item `tone` (`success` / `warning` / `danger` / `accent`) colours the value and puts a dot before the label; `toneLabel` (default "OK", "Warning", "Problem", "Note") is read with the label.
+- `FilterBar`: `segments` takes an array of groups, each with its own value and an optional visible `label` (Status · Probe type). `FilterSegments` is exported.
+- `ChatThread`: `busy` locks the composer and marks the thread busy; with `onStop` the send button becomes Stop. `composerDisabled` and `lockedPlaceholder` lock it for other reasons. `CommentBox` has `onStop`, `stopLabel`, `stopIcon`.
+- `ChatMessage.time` and `ThreadMessage.time` are optional (saved turns without a time).
+- `SideNav` items: `target` (`_blank` adds rel "noopener noreferrer", an icon and "opens in a new tab"; the router never catches it), `rel`, and `reloadDocument` for a full page load on a same-origin page the app does not route.
+- Words in English and Vietnamese for all of the above.
+
+### Changed
+- `ChatThread`'s Send label and composer hint now go through `useKitI18n` (they were fixed in English).
+
 ## 0.1.5 · 2026-12-12
 
 Gaps found by using the kit in a real monitoring project. Everything is opt-in and backwards compatible: code written for 0.1.4 renders the same.

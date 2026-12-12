@@ -971,6 +971,16 @@ export const en = {
   'help.categories': 'Topics',
   'help.articles': '{count} articles',
   'help.popular': 'Popular articles',
+  'chat.send': 'Send',
+  'chat.stop': 'Stop',
+  'chat.hint': '@ to mention · Enter to send · Shift+Enter for a new line',
+  'chat.replying': '{name} is replying…',
+  'comment.stop': 'Stop',
+  'stats.tone.success': 'OK',
+  'stats.tone.warning': 'Warning',
+  'stats.tone.danger': 'Problem',
+  'stats.tone.accent': 'Note',
+  'sidenav.newTab': 'opens in a new tab',
 }
 
 export type KitMessageKey = keyof typeof en
@@ -1945,4 +1955,14 @@ export const vi: KitMessages = {
   'help.categories': 'Chủ đề',
   'help.articles': '{count} bài',
   'help.popular': 'Bài được đọc nhiều',
+  'chat.send': 'Gửi',
+  'chat.stop': 'Dừng',
+  'chat.hint': '@ để nhắc tên · Enter để gửi · Shift+Enter để xuống dòng',
+  'chat.replying': '{name} đang trả lời…',
+  'comment.stop': 'Dừng',
+  'stats.tone.success': 'Ổn',
+  'stats.tone.warning': 'Cảnh báo',
+  'stats.tone.danger': 'Có sự cố',
+  'stats.tone.accent': 'Lưu ý',
+  'sidenav.newTab': 'mở trong thẻ mới',
 }
