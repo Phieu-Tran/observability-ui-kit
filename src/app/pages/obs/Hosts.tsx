@@ -13,6 +13,7 @@ import { Sparkline } from '../../../composites/sparkline/component'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
 import { HEALTH_LABEL, HEALTH_ORDER, Honeycomb, worstHealth, type HealthStatus } from '../../../domains/observability/honeycomb/component'
 import { filterHostNav, HostNavigator, type HostNavNode } from '../../../domains/observability/host-navigator/component'
+import { ServiceLogo } from '../../../domains/observability/service-logo/component'
 import { fleetHosts, HOST_DETAIL, infraHosts, SITES, type HostKind, type InfraHost } from '../../data/infra'
 import { servicesOn, TARGETS, TECH, UP } from '../../data/exporters'
 import { useInstant } from '../../data/prom'
@@ -127,7 +128,7 @@ function GroupCards({ hosts, group, onPick }: { hosts: InfraHost[]; group: Group
   const plural = GROUPS.find((g) => g.id === group)!.plural
   return (
     <section aria-label={plural} className="flex flex-col gap-2">
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className={`grid gap-3 sm:grid-cols-2 xl:grid-cols-4 ${all ? '' : 'max-sm:[&>li:nth-child(n+5)]:hidden'}`}>
         {shown.map((c) => {
           const sub = group === 'cluster' ? `${c.list[0].env} · ${c.list[0].site}` : `${uniq(c.list.map((h) => h.cluster)).length} clusters`
           return (
@@ -160,8 +161,8 @@ function GroupCards({ hosts, group, onPick }: { hosts: InfraHost[]; group: Group
           )
         })}
       </ul>
-      {cards.length > 8 && (
-        <Button size="sm" variant="ghost" className="self-start" onPress={() => setAll((v) => !v)}>
+      {cards.length > 4 && (
+        <Button size="sm" variant="ghost" className={`self-start ${cards.length > 8 ? '' : 'sm:hidden'}`} onPress={() => setAll((v) => !v)}>
           {all ? 'Show fewer' : `Show all ${cards.length} ${plural.toLowerCase()}`}
         </Button>
       )}
@@ -453,6 +454,7 @@ export function Hosts() {
                       <div className="flex flex-wrap items-center gap-1.5" aria-label="Services on this host">
                         {servicesOn(up.data, host.id).map((svc) => (
                           <Chip key={svc.tech} size="sm" variant="soft" color={svc.up ? 'default' : 'danger'}>
+                            <ServiceLogo name={svc.tech} size="sm" />
                             {TECH[svc.tech].label}
                             {!svc.up && ' · down'}
                           </Chip>

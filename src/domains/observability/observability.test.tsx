@@ -13,6 +13,8 @@ import { QueryInspector } from './query-inspector/component'
 import { SeverityBadge, SeverityFilter } from './severity/component'
 import { Honeycomb } from './honeycomb/component'
 import { filterHostNav, HostNavigator } from './host-navigator/component'
+import { ServiceLogo, serviceInfo } from './service-logo/component'
+import { ServicePicker } from './service-picker/component'
 import { IncidentTimeline } from './incident-timeline/component'
 import { LatencyHeatmap } from './latency-heatmap/component'
 import { findPatterns, templateOf } from './log-patterns/component'
@@ -288,6 +290,58 @@ describe('HostNavigator', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No host matches “nope”')
     rerender(<HostNavigator aria-label="Hosts" items={tree} />)
     expect(screen.getByRole('treeitem', { name: /Frankfurt/ })).toBeInTheDocument()
+  })
+})
+
+describe('ServiceLogo', () => {
+  it('knows services by their usual job names, first match wins', () => {
+    expect(['pg_exporter', 'postgres', 'rabbitmq_prometheus', 'ingress-nginx', 'kube-state-metrics', 'node', 'wmi', 'opensips', 'my-app'].map((n) => serviceInfo(n).label)).toEqual([
+      'PostgreSQL', 'PostgreSQL', 'RabbitMQ', 'NGINX', 'Kubernetes', 'Linux', 'Windows', 'opensips', 'my-app',
+    ])
+    expect(serviceInfo('my-app')).toEqual({ id: 'my-app', label: 'my-app', category: 'other', known: false })
+    expect(serviceInfo('opensips')).toEqual({ id: 'opensips', label: 'opensips', category: 'voip', known: true })
+  })
+
+  it('is decorative unless it has a label, and spells unknown names', () => {
+    const { container } = render(
+      <>
+        <ServiceLogo name="redis" />
+        <ServiceLogo name="redis" label="Redis" />
+        <ServiceLogo name="zz-custom" />
+      </>,
+    )
+    expect(screen.getAllByRole('img', { hidden: false })).toHaveLength(1)
+    expect(screen.getByRole('img', { name: 'Redis' })).toBeInTheDocument()
+    expect(container.textContent).toBe('zz')
+  })
+})
+
+describe('ServicePicker', () => {
+  const options = [
+    { id: 'node', count: 300 },
+    { id: 'postgres', count: 13, problems: 1 },
+    { id: 'redis', count: 29 },
+    { id: 'ingress-nginx', count: 33 },
+    { id: 'nginx-vts', count: 8 },
+    { id: 'opensips', count: 9 },
+  ]
+
+  it('shows problems first as buttons and the rest behind a searchable "more" list grouped by kind', async () => {
+    const onChange = vi.fn()
+    render(<ServicePicker aria-label="Job" options={options} value={null} onChange={onChange} maxVisible={3} />)
+    const group = screen.getByRole('radiogroup', { name: 'Job' })
+    expect(within(group).getAllByRole('radio').map((b) => b.textContent)).toEqual(['All services', 'PostgreSQL13, 1 down', 'Linux300', 'ingress-nginx33'])
+    await userEvent.click(screen.getByRole('button', { name: 'Show 3 more services' }))
+    const list = await screen.findByRole('listbox', { name: 'Job' })
+    expect(within(list).getByText('Web and proxies')).toBeInTheDocument()
+    await userEvent.type(screen.getByRole('searchbox', { name: 'Find a service' }), 'sip')
+    await userEvent.click(within(screen.getByRole('listbox', { name: 'Job' })).getByRole('option', { name: /opensips/ }))
+    expect(onChange).toHaveBeenCalledWith('opensips')
+  })
+
+  it('always shows the picked service', () => {
+    render(<ServicePicker aria-label="Job" options={options} value="opensips" onChange={() => {}} maxVisible={2} />)
+    expect(screen.getByRole('radio', { name: /opensips/ })).toBeChecked()
   })
 })
 

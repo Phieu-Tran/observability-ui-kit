@@ -14,48 +14,14 @@ import { DescriptionList } from '../../../composites/description-list/component'
 import { StatusDot, type StatusKind } from '../../../composites/status-dot/component'
 import { HEALTH_LABEL, HEALTH_ORDER, Honeycomb, worstHealth, type HealthStatus } from '../../../domains/observability/honeycomb/component'
 import { filterHostNav, HostNavigator, type HostNavNode } from '../../../domains/observability/host-navigator/component'
-import { PROBES, scrapeMock } from '../../data/exporters'
+import { ServiceLogo } from '../../../domains/observability/service-logo/component'
 import { fleetHosts, infraHosts } from '../../data/infra'
+import { demoTargets, hostOf } from '../../data/inventory'
 import type { ScrapeTarget } from '../../data/prom'
 import { useTargets } from '../../data/prom'
 import { AppLayout } from '../../layout/AppLayout'
 import { PAL } from '../../palette'
 
-/** Instance → host: drop the scheme, the port and the path ("https://a.io/x" → "a.io", "sgp-pg-01:9187" → "sgp-pg-01"). */
-const hostOf = (instance: string) => instance.replace(/^[a-z]+:\/\//i, '').split(/[/:]/)[0]
-
-/** Every target of the demo: the exporters, plus blackbox TCP / ICMP probes (they point at hosts). */
-function demoTargets(size: 'demo' | 'large'): ScrapeTarget[] {
-  const base = scrapeMock()
-  const probes: ScrapeTarget[] = PROBES.filter((p) => p.job !== 'blackbox-http').map((p, i) => ({
-    job: p.job,
-    instance: p.instance,
-    health: p.up ? 'up' : 'down',
-    lastScrapeAgo: 2 + ((i * 5) % 13),
-    lastScrapeDuration: p.up ? 0.004 + (i % 4) * 0.002 : 5,
-    lastError: p.up ? '' : 'probe failed: connection refused',
-    scrapeInterval: '30s',
-  }))
-  if (size === 'demo') return [...base, ...probes]
-  // The large fleet: one OS exporter target per generated host; unreachable or silent hosts are down.
-  const known = new Set(infraHosts.map((h) => h.id))
-  const extra: ScrapeTarget[] = fleetHosts('large')
-    .filter((h) => !known.has(h.id))
-    .map((h, i) => {
-      const win = h.os.startsWith('Windows')
-      const down = h.status === 'unknown' || h.problems[0] === 'Host unreachable (ICMP)'
-      return {
-        job: win ? 'windows' : 'node',
-        instance: `${h.id}:${win ? 9182 : 9100}`,
-        health: down ? 'down' : 'up',
-        lastScrapeAgo: down ? 600 : 1 + ((i * 7) % 14),
-        lastScrapeDuration: down ? 10 : 0.01 + (i % 9) * 0.004,
-        lastError: down ? `Get "http://${h.id}:${win ? 9182 : 9100}/metrics": context deadline exceeded` : '',
-        scrapeInterval: '15s',
-      }
-    })
-  return [...base, ...probes, ...extra]
-}
 
 /**
  * The project a host serves. In Prometheus this is a `project` label set in the scrape config or by relabelling;
@@ -234,6 +200,7 @@ export function HostsByProject() {
                 {jobs.map((j) => (
                   <ListBox.Item key={j.id} id={j.id} textValue={j.id}>
                     <span className="flex w-full items-center gap-2">
+                      <ServiceLogo name={j.id} size="sm" />
                       <span className="font-mono text-[13px]">{j.id}</span>
                       <span className={`ms-auto text-xs tabular-nums ${j.down ? 'text-danger' : 'text-muted'}`}>{j.down ? `${j.down} down · ` : ''}{j.targets.length}</span>
                     </span>

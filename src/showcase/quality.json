@@ -719,6 +719,78 @@
    "upstream": []
   }
  },
+ "app:/observability/host-inventory": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/host-inventory?host=sgp-pg-03": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/host-inventory?project=checkout,billing&g1=service&g2=project": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/host-inventory?view=map": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "app:/observability/hosts": {
   "light": {
    "ok": true,
@@ -4347,7 +4419,43 @@
    "upstream": []
   }
  },
+ "composite:service-logo": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "composite:service-map": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "composite:service-picker": {
   "light": {
    "ok": true,
    "errors": [],

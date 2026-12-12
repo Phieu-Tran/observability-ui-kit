@@ -45,6 +45,7 @@ const FinanceDashboard = lazy(() => import('./app/pages/dashboards/Finance').the
 const IncidentDetail = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentDetail })))
 const IncidentList = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentList })))
 const Hosts = lazy(() => import('./app/pages/obs/Hosts').then((m) => ({ default: m.Hosts })))
+const HostInventory = lazy(() => import('./app/pages/obs/HostInventory').then((m) => ({ default: m.HostInventory })))
 const HostsByProject = lazy(() => import('./app/pages/obs/HostsByProject').then((m) => ({ default: m.HostsByProject })))
 const Logs = lazy(() => import('./app/pages/obs/Logs').then((m) => ({ default: m.Logs })))
 const Metrics = lazy(() => import('./app/pages/obs/Metrics').then((m) => ({ default: m.Metrics })))
@@ -129,6 +130,7 @@ export function AppRoutes() {
       <Route path="/observability/incidents/:id" element={<IncidentDetail />} />
       <Route path="/observability/hosts" element={<Hosts />} />
       <Route path="/observability/hosts-by-project" element={<HostsByProject />} />
+      <Route path="/observability/host-inventory" element={<HostInventory />} />
       <Route path="/observability/hosts/:id" element={<HostDetail />} />
       <Route path="/observability/endpoints" element={<Endpoints />} />
       <Route path="/status" element={<StatusPage />} />

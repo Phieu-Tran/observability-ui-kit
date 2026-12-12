@@ -202,7 +202,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
       ) : rolledUp ? (
         <div role="group" aria-label={ariaLabel} className="flex flex-col gap-2">
           <p className="text-xs text-muted">{t('honeycomb.rollup', { total: number(list.length), groups: number(groups.length) })}</p>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-2">
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
             {groups.map((g) => {
               const body = (
                 <>

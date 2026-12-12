@@ -131,7 +131,9 @@
 - [ScatterChart](src/composites/scatter-chart/component.tsx): Two measures per item to spot outliers and trade-offs: latency vs traffic, price vs rating; bubble for a third.
 - [ScrollSpy](src/composites/scroll-spy/component.tsx): 'On this page' navigation on long docs, FAQ, changelog.
 - [ServiceHealthList](src/domains/observability/service-health-list/component.tsx): Services or components with status, uptime and latency, worst first.
+- [ServiceLogo](src/domains/observability/service-logo/component.tsx): A logo next to a Prometheus job, exporter or service name (lists, tabs, chips, pickers); serviceInfo() for its display name and kind.
 - [ServiceMap](src/domains/observability/service-map/component.tsx): Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.
+- [ServicePicker](src/domains/observability/service-picker/component.tsx): Choosing one of many services or Prometheus jobs (more than ~6): the main ones as buttons with logos, the rest searchable and grouped by kind.
 - [SeverityBadge / SeverityFilter](src/domains/observability/severity/component.tsx): Any severity or priority: alerts, incidents, problems, issues. One scale everywhere, filter by level with counts.
 - [Shape](src/composites/shape/component.tsx): Tinted icon tiles and avatar shapes in stat cards and feature grids.
 - [SideNav](src/composites/side-nav/component.tsx): Sectioned navigation with icons, badges and nested groups inside AppShell; `target` / `reloadDocument` for links the client router must not catch (docs on the same origin, a status page).

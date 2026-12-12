@@ -11,7 +11,7 @@ import { QueryInspector } from '../../../../domains/observability/query-inspecto
 import { TimeSeriesChart } from '../../../../domains/observability/time-series-chart/component'
 import { ForecastChart, forecast } from '../../../../domains/observability/forecast-chart/component'
 import { MetricCorrelations } from '../../../../domains/observability/metric-correlations/component'
-import { ES, GRAYLOG, GRAYLOG_INDEXER, GRAYLOG_INPUTS, INDEX_SETS, KAFKA, MONGO, NODE, PG, PROBES, REDIS, WIN, BLACKBOX, SIGNALS, signalQuery, servicesOn, TECH, UP } from '../../../data/exporters'
+import { ES, GRAYLOG, GRAYLOG_INDEXER, GRAYLOG_INPUTS, INDEX_SETS, KAFKA, MONGO, NODE, PG, PROBES, REDIS, WIN, BLACKBOX, SIGNALS, signalQuery, servicesOn, TECH, UP, type Tech } from '../../../data/exporters'
 import { useInstant, useRange, useRangeMany, withRange, type PromQuery, type PromSample, type PromSeries } from '../../../data/prom'
 import { ago, NOW } from '../../../data/seed'
 import { axis, type TimeRange } from '../../../data/telemetry'
@@ -737,4 +737,26 @@ export function HostLogs({ host, problems }: { host: string; problems: string[] 
       <LogViewer lines={GRAYLOG_LINES(host, problems)} aria-label={`Logs of ${host}`} maxHeight={320} />
     </Panel>
   )
+}
+
+/** The panels of one exporter on one instance: the host page's tabs and the service preview drawer. */
+export function ServicePanels({ tech, instance, up, range }: { tech: Tech; instance: string; up: boolean; range: TimeRange }) {
+  switch (tech) {
+    case 'node':
+      return <NodePanels instance={instance} range={range} />
+    case 'windows':
+      return <WindowsPanels instance={instance} range={range} />
+    case 'postgres':
+      return <PostgresPanels instance={instance} up={up} range={range} />
+    case 'redis':
+      return <RedisPanels instance={instance} range={range} />
+    case 'mongodb':
+      return <MongoPanels instance={instance} range={range} />
+    case 'kafka':
+      return <KafkaPanels range={range} />
+    case 'elasticsearch':
+      return <ElasticPanels range={range} />
+    case 'graylog':
+      return <GraylogPanels instance={instance} range={range} />
+  }
 }

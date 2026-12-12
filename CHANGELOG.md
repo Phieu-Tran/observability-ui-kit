@@ -2,6 +2,16 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.8 · 2026-12-12
+
+Services with many Prometheus jobs. Everything is opt-in and backwards compatible: code written for 0.1.7 renders the same.
+
+### Added
+- `ServiceLogo`: the logo of a service from its job or exporter name ("pg_exporter" → PostgreSQL, "ingress-nginx" → NGINX, "rabbitmq_prometheus" → RabbitMQ, node → Linux, windows → Windows) in one colour (`currentColor`), so it follows the theme. About 30 services (marks from Simple Icons, CC0, and gravity-ui); kinds such as VoIP, probes or storage get their kind's icon, unknown names two letters. `tile`, three sizes, decorative unless `label` is set. `serviceInfo(name)` returns the service's name and kind for grouping.
+- `ServicePicker`: pick one of many services or jobs. The main ones are buttons with their logo (services with problems first, the picked one always shown); the rest are behind "N more" in a searchable list grouped by kind (databases, messaging, web and proxies…). Replaces a row of tabs that scrolls sideways with 20+ jobs.
+- Acme Console: the service view uses the picker and logos; clicking a service opens its panels for the last hour in a drawer (no need to go to the host page first), with "Open host" for the rest. Host tabs and service chips show logos.
+- Words in English and Vietnamese for all of the above.
+
 ## 0.1.7 · 2026-12-12
 
 Many VM clusters and thousands of hosts. Everything is opt-in and backwards compatible: code written for 0.1.6 renders the same.

@@ -7,13 +7,14 @@ import { StatusDot } from '../../../composites/status-dot/component'
 import { HEALTH_LABEL } from '../../../domains/observability/honeycomb/component'
 import { QueryInspector } from '../../../domains/observability/query-inspector/component'
 import { TimeRangePicker } from '../../blocks/TimeRangePicker'
-import { PROBES, servicesOn, TECH, UP, type Tech } from '../../data/exporters'
+import { PROBES, servicesOn, TECH, UP } from '../../data/exporters'
 import { infraHosts } from '../../data/infra'
 import { useInstant } from '../../data/prom'
 import type { TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
 import { PAL } from '../../palette'
-import { ElasticPanels, GraylogPanels, HostChecks, HostLogs, KafkaPanels, MongoPanels, NodePanels, PostgresPanels, RedisPanels, WindowsPanels } from './host/panels'
+import { HostChecks, HostLogs, ServicePanels } from './host/panels'
+import { ServiceLogo } from '../../../domains/observability/service-logo/component'
 
 const DOT = { critical: 'error', warning: 'warning', ok: PAL.okDot, maintenance: PAL.calmDot, unknown: PAL.calmDot } as const
 
@@ -44,11 +45,12 @@ export function HostDetail() {
     )
   }
 
-  const tabs: { id: string; label: string; content: ReactNode }[] = [
+  const tabs: { id: string; label: string; icon?: ReactNode; content: ReactNode }[] = [
     ...services.map((svc) => ({
       id: svc.tech,
       label: svc.tech === 'node' || svc.tech === 'windows' ? 'System' : TECH[svc.tech].label,
-      content: panelFor(svc.tech, svc.instance, svc.up, range),
+      icon: <ServiceLogo name={svc.tech} size="sm" />,
+      content: <ServicePanels tech={svc.tech} instance={svc.instance} up={svc.up} range={range} />,
     })),
     ...(checks.length ? [{ id: 'checks', label: `Checks`, content: <HostChecks host={id} /> }] : []),
     { id: 'logs', label: 'Logs', content: <HostLogs host={id} problems={host.problems} /> },
@@ -67,6 +69,7 @@ export function HostDetail() {
           <StatusDot status={DOT[host.status]} label={HEALTH_LABEL[host.status]} variant="badge" size="sm" pulse={false} />
           {services.map((svc) => (
             <Chip key={svc.tech} size="sm" variant={svc.up ? 'soft' : 'secondary'} color={svc.up ? 'default' : 'danger'}>
+              <ServiceLogo name={svc.tech} size="sm" />
               {TECH[svc.tech].label}
               {!svc.up && ' · down'}
             </Chip>
@@ -88,7 +91,10 @@ export function HostDetail() {
           <Tabs.List aria-label={`Services on ${host.id}`}>
             {tabs.map((t) => (
               <Tabs.Tab key={t.id} id={t.id}>
-                {t.label}
+                <span className="flex items-center gap-1.5">
+                  {t.icon}
+                  {t.label}
+                </span>
                 <Tabs.Indicator />
               </Tabs.Tab>
             ))}
@@ -104,23 +110,3 @@ export function HostDetail() {
   )
 }
 
-function panelFor(tech: Tech, instance: string, up: boolean, range: TimeRange) {
-  switch (tech) {
-    case 'node':
-      return <NodePanels instance={instance} range={range} />
-    case 'windows':
-      return <WindowsPanels instance={instance} range={range} />
-    case 'postgres':
-      return <PostgresPanels instance={instance} up={up} range={range} />
-    case 'redis':
-      return <RedisPanels instance={instance} range={range} />
-    case 'mongodb':
-      return <MongoPanels instance={instance} range={range} />
-    case 'kafka':
-      return <KafkaPanels range={range} />
-    case 'elasticsearch':
-      return <ElasticPanels range={range} />
-    case 'graylog':
-      return <GraylogPanels instance={instance} range={range} />
-  }
-}

@@ -1,14 +1,19 @@
 import { useState } from 'react'
-import { Link, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { useNavigate } from 'react-router-dom'
+import { Button, ToggleButton, ToggleButtonGroup } from '@heroui/react'
+import { ChartLine } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../../../blocks/data-table/component'
+import { EntityDrawer } from '../../../../blocks/entity-drawer/component'
 import { FilterBar } from '../../../../blocks/filter-bar/component'
 import { StatusDot } from '../../../../composites/status-dot/component'
 import { QueryInspector } from '../../../../domains/observability/query-inspector/component'
+import { ServiceLogo } from '../../../../domains/observability/service-logo/component'
+import { ServicePicker } from '../../../../domains/observability/service-picker/component'
 import { ES, GRAYLOG, KAFKA, MONGO, NODE, PG, REDIS, scrapeMock, TECH, TECH_ORDER, techOf, UP, WIN, type Tech } from '../../../data/exporters'
 import { useInstant, useTargets, type PromSample } from '../../../data/prom'
 import { CoverageMatrix } from './CoverageMatrix'
 import { PAL } from '../../../palette'
-import { num, pct } from './panels'
+import { num, pct, ServicePanels } from './panels'
 
 interface Row {
   id: string
@@ -25,6 +30,9 @@ const SERVICE_TECHS: Tech[] = TECH_ORDER.filter((t) => t !== 'node' && t !== 'wi
 export function ServiceView({ roles, problemsOnly = false, mode = 'list', onModeChange }: { roles: Record<string, string | undefined>; problemsOnly?: boolean; mode?: 'list' | 'coverage'; onModeChange?: (m: 'list' | 'coverage') => void }) {
   const [kind, setKind] = useState<string>('services')
   const [q, setQ] = useState('')
+  // The row whose preview is open: its exporter's panels in a drawer, without leaving the list.
+  const [open, setOpen] = useState<Row | null>(null)
+  const navigate = useNavigate()
   const up = useInstant(UP)
   const targets = useTargets(scrapeMock)
   const scrape = (r: Row) => targets.data.find((t) => t.instance === r.instance && techOf(t.job) === r.tech)
@@ -82,19 +90,19 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
   )
 
   const columns: DataTableColumn<Row>[] = [
-    { id: 'tech', header: 'Service', sortValue: (r) => TECH_ORDER.indexOf(r.tech), cell: (r) => <span className="font-medium">{TECH[r.tech].label}</span> },
     {
-      id: 'host',
-      header: 'Host',
-      isRowHeader: true,
-      sortValue: (r) => r.host,
+      id: 'tech',
+      header: 'Service',
+      sortValue: (r) => TECH_ORDER.indexOf(r.tech),
       cell: (r) => (
-        <Link href={`/observability/hosts/${r.host}?tab=${r.tech}`} className="font-mono text-[13px]">
-          {r.instance}
-        </Link>
+        <span className="flex items-center gap-2 whitespace-nowrap font-medium">
+          <ServiceLogo name={r.tech} size="sm" tile />
+          {TECH[r.tech].label}
+        </span>
       ),
     },
-    { id: 'role', header: 'Role', sortValue: (r) => r.role ?? '', cell: (r) => <span className="text-muted">{r.role ?? '–'}</span> },
+    { id: 'host', header: 'Host', isRowHeader: true, sortValue: (r) => r.host, cell: (r) => <span className="whitespace-nowrap font-mono text-[13px]">{r.instance}</span> },
+    { id: 'role', header: 'Role', sortValue: (r) => r.role ?? '', cell: (r) => <span className="whitespace-nowrap text-muted">{r.role ?? '–'}</span> },
     {
       id: 'up',
       header: 'Last scrape',
@@ -130,15 +138,18 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
 
   return (
     <div className="flex flex-col gap-4">
+      {/* A few services as buttons with their logo, the rest behind "more" with a search: 26 jobs no longer scroll sideways. */}
+      <ServicePicker
+        aria-label="Kind of service"
+        value={kind === 'services' ? null : kind}
+        onChange={(id) => setKind(id ?? 'services')}
+        allCount={count('services')}
+        options={[...SERVICE_TECHS, 'node' as const, 'windows' as const]
+          .map((t) => ({ id: t, label: TECH[t].label, count: count(t), problems: rows.filter((r) => r.tech === t && !r.up).length }))
+          .filter((o) => o.count > 0)}
+      />
       <FilterBar
         search={{ value: q, onChange: setQ, placeholder: 'Host or role', 'aria-label': 'Search services' }}
-        segments={{
-          'aria-label': 'Kind of service',
-          value: kind,
-          onChange: setKind,
-          // Services first; the OS exporters (one per host) come last so they don't swamp the list.
-          options: [{ id: 'services', label: 'All services', count: count('services') }, ...[...SERVICE_TECHS, 'node' as const, 'windows' as const].map((t) => ({ id: t, label: TECH[t].label, count: count(t) })).filter((o) => o.count > 0)],
-        }}
         end={
           <span className="flex items-center gap-2">
             {/* Coverage: which host runs which exporter, and where one is missing (Prometheus 3 target health). */}
@@ -156,8 +167,62 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
       {mode === 'coverage' ? (
         <CoverageMatrix up={up.data} targets={targets.data} search={q} problemsOnly={problemsOnly} />
       ) : (
-        <DataTable aria-label="Services across hosts" columns={columns} rows={shown} getRowId={(r) => r.id} getRowLabel={(r) => r.instance} defaultSort={{ column: 'tech', direction: 'ascending' }} minWidth={820} pageSize={15} />
+        <DataTable aria-label="Services across hosts" columns={columns} rows={shown} getRowId={(r) => r.id} getRowLabel={(r) => r.instance} defaultSort={{ column: 'tech', direction: 'ascending' }} minWidth={820} pageSize={15} onRowAction={setOpen} />
       )}
+      <EntityDrawer
+        isOpen={Boolean(open)}
+        onOpenChange={(o) => !o && setOpen(null)}
+        kind={open ? TECH[open.tech].label : 'Service'}
+        icon={open && <ServiceLogo name={open.tech} />}
+        title={open?.instance ?? ''}
+        subtitle={open ? [open.role, open.host].filter(Boolean).join(' · ') : undefined}
+        status={open && <StatusDot status={open.up ? PAL.okDot : 'error'} label={open.up ? 'Up' : 'Down'} size="sm" pulse={false} />}
+        defaultWidth={880}
+        actions={
+          open && (
+            <Button size="sm" variant="secondary" onPress={() => navigate(`/observability/hosts/${open.host}?tab=${open.tech}`)}>
+              <ChartLine />
+              Open host
+            </Button>
+          )
+        }
+        tabs={
+          open
+            ? [
+                { id: 'overview', label: 'Last hour', content: <ServicePanels tech={open.tech} instance={open.instance} up={open.up} range="1h" /> },
+                {
+                  id: 'target',
+                  label: 'Scrape target',
+                  content: (() => {
+                    const t = scrape(open)
+                    return t ? (
+                      <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                        <dt className="text-muted">Job</dt>
+                        <dd className="font-mono">{t.job}</dd>
+                        <dt className="text-muted">Instance</dt>
+                        <dd className="font-mono">{t.instance}</dd>
+                        <dt className="text-muted">Health</dt>
+                        <dd>{t.health}</dd>
+                        <dt className="text-muted">Last scrape</dt>
+                        <dd className="tabular-nums">
+                          {Math.round(t.lastScrapeAgo)} s ago · took {t.lastScrapeDuration < 1 ? `${Math.round(t.lastScrapeDuration * 1000)} ms` : `${t.lastScrapeDuration.toFixed(1)} s`} · every {t.scrapeInterval}
+                        </dd>
+                        {t.lastError && (
+                          <>
+                            <dt className="text-muted">Error</dt>
+                            <dd className="break-all font-mono text-xs text-danger">{t.lastError}</dd>
+                          </>
+                        )}
+                      </dl>
+                    ) : (
+                      <p className="text-sm text-muted">Prometheus did not report this target.</p>
+                    )
+                  })(),
+                },
+              ]
+            : undefined
+        }
+      />
     </div>
   )
 }

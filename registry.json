@@ -3899,6 +3899,37 @@
       ]
     },
     {
+      "name": "service-logo",
+      "type": "registry:component",
+      "title": "Service Logo",
+      "description": "The logo of a service from its job or exporter name (\"pg_exporter\" → PostgreSQL, \"ingress-nginx\" → NGINX), in one colour so it follows the theme. Unknown names get two letters. serviceInfo() gives the service name and its kind for grouping.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/service-logo/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/service-logo/component.tsx"
+        },
+        {
+          "path": "src/domains/observability/service-logo/icons.ts",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/service-logo/icons.ts"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
       "name": "service-map",
       "type": "registry:component",
       "title": "Service Map",
@@ -3918,6 +3949,33 @@
           "path": "src/domains/observability/service-map/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/domains/observability/service-map/component.tsx"
+        }
+      ],
+      "categories": [
+        "observability"
+      ]
+    },
+    {
+      "name": "service-picker",
+      "type": "registry:component",
+      "title": "Service Picker",
+      "description": "Pick one service out of many (Prometheus jobs, exporters, technologies): the few that matter as buttons with their logo, the rest behind \"N more\" in a searchable list grouped by kind. Services with problems come first. Replaces a row of tabs that scrolls sideways.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/service-logo"
+      ],
+      "files": [
+        {
+          "path": "src/domains/observability/service-picker/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/domains/observability/service-picker/component.tsx"
         }
       ],
       "categories": [
