@@ -14,8 +14,10 @@
 ## Blocks
 - [ActivityFeed](src/blocks/activity-feed/component.tsx): Who did what and when: audit log, profile activity, project history.
 - [ApiKeys](src/blocks/api-keys/component.tsx): The API keys page of a developer product: create with scopes and expiry, show once, revoke.
+- [Article](src/blocks/article/component.tsx): Long reads: blog posts, case studies, announcements, with a table of contents and related posts.
 - [AuditLog](src/blocks/audit-log/component.tsx): Security and admin history: who changed roles, keys, billing and data, from where.
 - [AuthLayout](src/blocks/auth-layout/component.tsx): Sign in, sign up, password reset and two-step verification pages.
+- [BlogList / BlogCard](src/blocks/blog-list/component.tsx): A blog, news or changelog index with a featured post and categories; BlogCard for a 'From the blog' section.
 - [CartSummary / PaymentMethod](src/blocks/cart-summary/component.tsx): Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
 - [Changelog](src/blocks/changelog/component.tsx): Product release notes, newest first, linkable per version.
 - [ChartCard](src/blocks/chart-card/component.tsx): Any chart on a dashboard: title, period, metric switch, the chart and a takeaway.
@@ -25,6 +27,7 @@
 - [CookieBanner / TrialEndedBanner](src/blocks/notice-banners/component.tsx): Cookie consent on public pages; trial ending (bar) and trial ended (full page).
 - [DashboardBoard](src/blocks/dashboard-board/component.tsx): Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.
 - [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.
+- [DocsLayout / HelpCenter](src/blocks/docs-layout/component.tsx): Help centers and product docs: HelpCenter as the front page with search and topics, DocsLayout for each article with navigation, table of contents and feedback.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
 - [EntityDrawer](src/blocks/entity-drawer/component.tsx): Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.
 - [FAQ](src/blocks/faq/component.tsx): Help and pricing pages: questions grouped by topic, with search when there are more than ~10.
@@ -32,7 +35,7 @@
 - [Footer](src/blocks/footer/component.tsx): Public pages: link columns, legal and copyright.
 - [FormLayout](src/blocks/form-layout/component.tsx): Create or edit one record on its own page or panel: sections of fields, form-level error, Cancel / Save.
 - [Gallery](src/blocks/gallery/component.tsx): Albums, screenshots, product photos: several pictures to browse full screen.
-- [Hero / FeatureGrid / Testimonials / CTA](src/blocks/marketing-sections/component.tsx): Landing pages, stacked in order: hero, logos, features, testimonials, call to action.
+- [Hero / Features / Stats / Team / Newsletter / Contact / CTA](src/blocks/marketing-sections/component.tsx): Landing pages, stacked in order: hero, logos, features, testimonials, call to action; StatsSection, TeamSection, NewsletterSignup and ContactSection for company and contact pages.
 - [Invoice](src/blocks/invoice/component.tsx): Viewing and printing one invoice or receipt.
 - [KanbanBoard](src/blocks/kanban-board/component.tsx): Work that moves through stages: tasks, deals, hiring pipelines.
 - [MailList](src/blocks/mail-list/component.tsx): Message lists beside a reading pane: inbox, support tickets, notifications page.
@@ -44,6 +47,9 @@
 - [PlannerPanel](src/blocks/planner-panel/component.tsx): Next to a TimeGrid or EventCalendar: the tasks still to plan, dragged onto the calendar or placed with Schedule.
 - [PlanUsage](src/blocks/plan-usage/component.tsx): The top of a billing page: current plan, next invoice, usage against limits.
 - [PricingTable](src/blocks/pricing-table/component.tsx): Marketing pricing pages and the in-app plan picker.
+- [ProductCard / ProductGrid](src/blocks/product-card/component.tsx): Products in a store, a catalogue or a 'You may also like' row: picture, price, rating, Add to cart, wishlist.
+- [ProductDetail / ProductGallery / ProductReviews](src/blocks/product-detail/component.tsx): The page of one product: gallery, variants, quantity, Add to cart, perks, details and reviews.
+- [ProductFilters / ActiveFilters](src/blocks/product-filters/component.tsx): Narrowing a catalogue by category, price, colour, rating and stock, with the filters in use shown as chips and a sort.
 - [ProfileHeader](src/blocks/profile-header/component.tsx): The top of a person's or a team's page: name as the h1, meta line, actions.
 - [RolePermissions](src/blocks/role-permissions/component.tsx): Editing what each role may do when there are several roles and permission groups.
 - [SearchResults](src/blocks/search-results/component.tsx): A full search page with results of several kinds and filters by kind.
@@ -100,6 +106,7 @@
 - [LogPatterns](src/domains/observability/log-patterns/component.tsx): A flood of log lines: fold them into templates with counts and trends before reading single lines.
 - [LogViewer](src/domains/observability/log-viewer/component.tsx): Streaming or searched log lines with expand, highlight and follow mode.
 - [MarkdownView](src/composites/markdown-view/component.tsx): Showing Markdown people or the server wrote: release notes, comments, docs, AI answers, README files. Safe for user text.
+- [Marquee](src/composites/marquee/component.tsx): Logo walls and testimonial strips on marketing pages, where motion signals 'many customers'.
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
 - [MediaPlayer](src/composites/media-player/component.tsx): Video and audio inside the product: tutorials, call recordings, voice notes, podcasts.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.

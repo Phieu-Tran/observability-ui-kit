@@ -1,30 +1,8 @@
 import { useState } from 'react'
-import { Bell, Envelope, Smartphone, Comment } from '@gravity-ui/icons'
 import type { BlockDoc } from '../types'
-import { NotificationPreferences, type NotificationChannel, type NotificationEventType } from './component'
+import { DEMO_PREF_EVENTS, DEMO_CHANNELS, DEMO_PREFS } from '../_demo/admin'
+import { NotificationPreferences } from './component'
 
-export const DEMO_PREF_EVENTS: NotificationEventType[] = [
-  { id: 'mention', label: 'Someone mentions you', category: 'Activity' },
-  { id: 'assigned', label: 'You are assigned', category: 'Activity' },
-  { id: 'comment', label: 'New comment on your work', category: 'Activity' },
-  { id: 'alert', label: 'An alert fires', description: 'For services you own', category: 'Operations' },
-  { id: 'deploy', label: 'A deploy fails', category: 'Operations' },
-  { id: 'login', label: 'New sign-in to your account', category: 'Security' },
-]
-export const DEMO_CHANNELS: NotificationChannel[] = [
-  { id: 'inapp', label: 'In-app', icon: <Bell /> },
-  { id: 'email', label: 'Email', icon: <Envelope /> },
-  { id: 'push', label: 'Push', icon: <Smartphone /> },
-  { id: 'slack', label: 'Slack', icon: <Comment /> },
-]
-export const DEMO_PREFS: Record<string, string[]> = {
-  mention: ['inapp', 'email', 'push'],
-  assigned: ['inapp', 'email'],
-  comment: ['inapp'],
-  alert: ['inapp', 'push', 'slack'],
-  deploy: ['inapp', 'slack'],
-  login: ['inapp', 'email'],
-}
 
 function Demo() {
   const [value, setValue] = useState(DEMO_PREFS)

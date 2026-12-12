@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { Key, Selection, SortDescriptor } from '@heroui/react'
 import { Button, Checkbox, Dropdown, Header, Input, Label, ListBox, Pagination, Select, Spinner, Table } from '@heroui/react'
 import { ArrowDownToLine, ChevronRight, PencilToLine, Sliders } from '@gravity-ui/icons'
@@ -353,7 +353,8 @@ export function DataTable<T>({
     if (densityProp === undefined) setDensityState(d)
     onDensityChange?.(d)
   }
-  const [expanded, setExpanded] = useState<Selection>(() => (defaultExpanded === 'all' ? 'all' : new Set(defaultExpanded ?? [])))
+  // "all" opens every row that has children at first; later rows start closed.
+  const [expanded, setExpanded] = useState<Selection>(() => new Set(defaultExpanded === 'all' ? (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []) : (defaultExpanded ?? [])))
   const page = pageProp ?? pageState
   const setPage = (p: number) => (onPageChange ? onPageChange(p) : setPageState(p))
   const sort = sortDescriptor ?? sortState
@@ -418,12 +419,7 @@ export function DataTable<T>({
     pinOffset.has(id) ? `sticky z-[1] bg-surface ${id === lastPin ? 'shadow-[inset_-1px_0_0_var(--separator)] rtl:shadow-[inset_1px_0_0_var(--separator)]' : ''}` : ''
   const pinStyle = (id: string) => (pinOffset.has(id) ? { insetInlineStart: pinOffset.get(id) } : undefined)
 
-  // Keep the expanded set when rows change; drop nothing (ids that left are harmless).
   const allExpandable = useMemo(() => (getSubRows ? rows.filter((r) => getSubRows(r)?.length).map(getRowId) : []), [rows, getSubRows, getRowId])
-  useEffect(() => {
-    if (defaultExpanded === 'all' && expanded === 'all') setExpanded(new Set(allExpandable))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allExpandable])
 
   const doExport = () => {
     const cols = shown.filter((c) => !c.hideHeader)

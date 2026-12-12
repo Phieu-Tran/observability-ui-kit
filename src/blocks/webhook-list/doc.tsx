@@ -1,32 +1,9 @@
 import { useState } from 'react'
 import { toast } from '@heroui/react'
 import type { BlockDoc } from '../types'
-import { WebhookList, type Webhook } from './component'
+import { DEMO_EVENTS, DEMO_HOOKS } from '../_demo/admin'
+import { WebhookList } from './component'
 
-const MIN = 60000
-const NOW = new Date(2026, 11, 12, 10).getTime()
-export const DEMO_EVENTS = ['invoice.paid', 'invoice.failed', 'member.added', 'member.removed', 'alert.fired', 'alert.resolved', 'deploy.finished']
-export const DEMO_HOOKS: Webhook[] = [
-  {
-    id: 'w1',
-    url: 'https://billing.acme.dev/hooks/acme',
-    events: ['invoice.paid', 'invoice.failed'],
-    enabled: true,
-    secret: 'whsec_9f2c1e7d4b8a6f30',
-    deliveries: [
-      { id: 'd1', event: 'invoice.paid', status: 200, at: new Date(NOW - 4 * MIN), duration: 182, payload: { id: 'evt_1', type: 'invoice.paid', data: { invoice: 'in_7Hq2', amount: 4900, currency: 'usd' } } },
-      { id: 'd2', event: 'invoice.failed', status: 200, at: new Date(NOW - 95 * MIN), duration: 240, payload: { id: 'evt_0', type: 'invoice.failed', data: { invoice: 'in_7Hp9', reason: 'card_declined' } } },
-    ],
-  },
-  {
-    id: 'w2',
-    url: 'https://hooks.slack-relay.dev/T01/alerts',
-    events: ['alert.fired', 'alert.resolved'],
-    enabled: true,
-    secret: 'whsec_51aa07e3cc9d1b42',
-    deliveries: [{ id: 'd3', event: 'alert.fired', status: 503, at: new Date(NOW - 2 * MIN), duration: 10012 }],
-  },
-]
 
 function Demo() {
   const [hooks, setHooks] = useState(DEMO_HOOKS)

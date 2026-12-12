@@ -3,14 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { ApiKeys } from './api-keys/component'
-import { DEMO_AUDIT } from './audit-log/doc'
 import { AuditLog } from './audit-log/component'
 import { NotificationCenter } from './notification-center/component'
-import { demoNotifications } from './notification-center/doc'
 import { NotificationPreferences } from './notification-preferences/component'
-import { DEMO_CHANNELS, DEMO_PREF_EVENTS, DEMO_PREFS } from './notification-preferences/doc'
 import { RolePermissions } from './role-permissions/component'
-import { DEMO_GRANTS, DEMO_PERMISSION_GROUPS, DEMO_ROLES } from './role-permissions/doc'
+import { DEMO_AUDIT, DEMO_CHANNELS, DEMO_GRANTS, DEMO_PERMISSION_GROUPS, DEMO_PREF_EVENTS, DEMO_PREFS, DEMO_ROLES, demoNotifications } from './_demo/admin'
 
 describe('Admin blocks', () => {
   it('ApiKeys creates a key and shows the secret once', async () => {

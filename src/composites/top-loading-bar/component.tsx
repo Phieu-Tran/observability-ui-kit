@@ -64,12 +64,14 @@ export function TopLoadingBar({ loading = false, progress, delay = 150, height =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, delay])
 
-  // The creeping estimate: fast at first, slower near the end, never past 90 %.
+  // The creeping estimate: one long CSS transition to 90 % (fast at first, slower near the end), not a timer.
+  // A timer would re-render every few hundred ms, and as a Suspense fallback that keeps interrupting the page it waits for.
+  const creeping = loading && visible && progress === undefined
   useEffect(() => {
-    if (!loading || !visible || progress !== undefined) return
-    const id = setInterval(() => setValue((v) => (v >= 90 ? v : v + (90 - v) * 0.08)), 200)
-    return () => clearInterval(id)
-  }, [loading, visible, progress])
+    if (!creeping) return
+    const id = requestAnimationFrame(() => setValue((v) => Math.max(v, 90)))
+    return () => cancelAnimationFrame(id)
+  }, [creeping])
 
   const shown = progress !== undefined && loading ? Math.max(0, Math.min(100, progress)) : value
   return (
@@ -84,7 +86,7 @@ export function TopLoadingBar({ loading = false, progress, delay = 150, height =
       className={s.root({ className: `${visible ? 'opacity-100' : 'opacity-0'} ${className ?? ''}` })}
       style={{ height, ...rest.style }}
     >
-      <div className={s.fill()} style={{ width: `${shown}%` }} />
+      <div className={s.fill()} style={{ width: `${shown}%`, ...(creeping && { transitionDuration: '10s', transitionTimingFunction: 'cubic-bezier(0.1, 0.7, 0.3, 1)' }) }} />
     </div>
   )
 }

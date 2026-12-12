@@ -1,19 +1,10 @@
 import { useState } from 'react'
 import { toast } from '@heroui/react'
 import type { BlockDoc } from '../types'
-import { ApiKeys, type ApiKey, type ApiScope } from './component'
+import { DEMO_SCOPES, DEMO_KEYS } from '../_demo/admin'
+import { ApiKeys } from './component'
 
 const DAY = 86400000
-const NOW = new Date(2026, 11, 12, 10).getTime()
-export const DEMO_SCOPES: ApiScope[] = [
-  { id: 'read', label: 'Read data', description: 'Metrics, logs, dashboards' },
-  { id: 'write', label: 'Write data', description: 'Send metrics and events' },
-  { id: 'admin', label: 'Manage workspace', description: 'Members, billing, keys' },
-]
-export const DEMO_KEYS: ApiKey[] = [
-  { id: 'k1', name: 'CI pipeline', prefix: 'acme_live_7f3a', scopes: ['read', 'write'], created: new Date(NOW - 40 * DAY), lastUsed: new Date(NOW - 12 * 60000), expires: new Date(NOW + 9 * DAY) },
-  { id: 'k2', name: 'Grafana bridge', prefix: 'acme_live_19c0', scopes: ['read'], created: new Date(NOW - 120 * DAY), lastUsed: new Date(NOW - 3 * 3600000) },
-]
 
 function Demo() {
   const [keys, setKeys] = useState(DEMO_KEYS)

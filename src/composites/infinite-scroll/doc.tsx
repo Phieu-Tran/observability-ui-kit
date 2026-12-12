@@ -17,7 +17,8 @@ function Feed({ mode }: { mode: 'auto' | 'button' }) {
   const box = useRef<HTMLDivElement>(null)
   const list = usePaged(fetchEvents)
   return (
-    <div ref={box} className="h-72 w-full overflow-y-auto rounded-2xl border border-separator">
+    // The scroll box is focusable so keyboard users can scroll it too.
+    <div ref={box} tabIndex={0} role="region" aria-label={`Deploys, ${mode === 'auto' ? 'loads as you scroll' : 'load more with the button'}`} className="h-72 w-full overflow-y-auto rounded-2xl border border-separator outline-none focus-visible:ring-2 focus-visible:ring-focus">
       <InfiniteScroll
         root={box}
         mode={mode}

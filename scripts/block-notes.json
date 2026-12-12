@@ -137,7 +137,7 @@
     "alternative": "CommandPalette for jumping somewhere quickly."
   },
   "marketing-sections": {
-    "use": "Landing pages, stacked in order: hero, logos, features, testimonials, call to action.",
+    "use": "Landing pages, stacked in order: hero, logos, features, testimonials, call to action; StatsSection, TeamSection, NewsletterSignup and ContactSection for company and contact pages.",
     "avoid": "Inside the signed-in app; use PageHeader and cards."
   },
   "notice-banners": {
@@ -179,5 +179,29 @@
   "notification-center": {
     "use": "An inbox of notifications with tabs, days and read state, in a bell popover or a side sheet.",
     "alternative": "header-menus NotificationMenu for a short dropdown of recent items."
+  },
+  "product-card": {
+    "use": "Products in a store, a catalogue or a 'You may also like' row: picture, price, rating, Add to cart, wishlist.",
+    "avoid": "Plans and seats of a SaaS (use pricing-table)."
+  },
+  "product-filters": {
+    "use": "Narrowing a catalogue by category, price, colour, rating and stock, with the filters in use shown as chips and a sort.",
+    "alternative": "filter-bar for records in a table (users, invoices)."
+  },
+  "product-detail": {
+    "use": "The page of one product: gallery, variants, quantity, Add to cart, perks, details and reviews.",
+    "avoid": "Digital plans and add-ons with no variants (pricing-table or a simple form)."
+  },
+  "blog-list": {
+    "use": "A blog, news or changelog index with a featured post and categories; BlogCard for a 'From the blog' section.",
+    "alternative": "changelog for release notes by version."
+  },
+  "article": {
+    "use": "Long reads: blog posts, case studies, announcements, with a table of contents and related posts.",
+    "alternative": "docs-layout for documentation with section navigation."
+  },
+  "docs-layout": {
+    "use": "Help centers and product docs: HelpCenter as the front page with search and topics, DocsLayout for each article with navigation, table of contents and feedback.",
+    "alternative": "faq for short questions and answers on one page."
   }
 }

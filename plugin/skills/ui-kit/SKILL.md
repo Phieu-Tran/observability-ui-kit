@@ -84,6 +84,15 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 - **Tasks**: TaskList for a list (it renders TaskRow), TaskRow alone in your own layouts, TaskProperties for the open task beside the list (URL keeps `task=<id>`), KanbanBoard when the stage matters most.
 - **Task list power features are props, not app code** (0.1.3): bulk selection with an action bar (`selectable`, `bulkActions`), delete with undo and a trash (`onDelete`, `onRestore`, `deleted`), subtasks (`parentId`; drag to nest with `onMakeSubtask`, Alt + arrows from the keyboard), live countdowns (`dueAt` + `countdown`) and keyboard shortcuts (`shortcuts`, `TaskShortcuts` lists them). On TaskProperties: `colors`, `withTime`, `repeats` (TaskRepeat, `toRRule` / `fromRRule` / `nextOccurrence`), `planned` (time blocks) and `reminders`. Undo handlers run later (toast, Ctrl + Z): read app state through a ref or functional updates, not the closure of the render that deleted.
 
+## Everyday web UI (0.1.4)
+
+- **Text people write or read**: RichTextEditor for formatted input (HTML out; show it again with RichTextContent), MarkdownView for Markdown from people or the server (safe: never sets HTML), TagsInput for free lists (emails, domains, labels), CopyField for keys and links.
+- **Files**: Dropzone + `useUploads(upload)` for any upload (queue, progress, cancel, retry; `xhrUpload(url)` for real requests); AvatarUpload for profile pictures (crops before saving); FilePreview to open what was uploaded; MediaPlayer for audio and video.
+- **Tables**: grow DataTable with props before building a new table: `resizable`, `pin` + `width`, `columnMenu`, `exportCsv`, column `edit`, `getSubRows`. A spreadsheet with formulas is out of scope.
+- **Admin pages**: ApiKeys, WebhookList, AuditLog, RolePermissions, NotificationPreferences, and NotificationCenter in a bell Popover. Put wide ones in `SettingsSection stacked`.
+- **Charts**: FunnelChart for steps, ScatterChart for two measures, RadarChart for profiles, TreemapChart for parts with levels, CalendarHeatmap for counts per day, GanttChart for dated plans.
+- **Website and shop**: marketing sections (Stats, Team, Newsletter, Contact), Marquee for logo walls, BlogList + Article for a blog, HelpCenter + DocsLayout for help and docs, ProductGrid + ProductFilters + ProductDetail for a store. Demo pages: `/shop`, `/blog`, `/help`, linked from the footer.
+
 ## References (load only what you need)
 
 - [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.

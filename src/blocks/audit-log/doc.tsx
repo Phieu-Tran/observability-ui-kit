@@ -1,16 +1,7 @@
 import type { BlockDoc } from '../types'
-import { AuditLog, type AuditEntry } from './component'
+import { DEMO_AUDIT } from '../_demo/admin'
+import { AuditLog } from './component'
 
-const MIN = 60000
-const NOW = new Date(2026, 11, 12, 10, 30).getTime()
-export const DEMO_AUDIT: AuditEntry[] = [
-  { id: 'a1', at: new Date(NOW - 8 * MIN), actor: { name: 'Mai Tran', detail: 'mai@acme.io', initials: 'MT' }, action: 'member.role_changed', summary: 'changed the role of', target: 'Duc Nguyen', ip: '113.161.42.8', location: 'Ho Chi Minh City', changes: [{ field: 'role', from: 'Viewer', to: 'Admin' }] },
-  { id: 'a2', at: new Date(NOW - 42 * MIN), actor: { name: 'ci-pipeline', detail: 'API key', initials: 'CI' }, action: 'deploy.created', summary: 'deployed', target: 'checkout v2.4.0', ip: '34.90.12.4' },
-  { id: 'a3', at: new Date(NOW - 3 * 60 * MIN), actor: { name: 'Linh Pham', detail: 'linh@acme.io', initials: 'LP' }, action: 'key.created', summary: 'created the API key', target: 'Grafana bridge', severity: 'warning', ip: '27.72.9.130', location: 'Hanoi', changes: [{ field: 'scopes', to: 'read' }, { field: 'expires', to: '90 days' }] },
-  { id: 'a4', at: new Date(NOW - 26 * 60 * MIN), actor: { name: 'Huy Le', detail: 'huy@acme.io', initials: 'HL' }, action: 'auth.mfa_disabled', summary: 'turned off two-step verification', severity: 'danger', ip: '171.244.3.20', location: 'Da Nang' },
-  { id: 'a5', at: new Date(NOW - 27 * 60 * MIN), actor: { name: 'Mai Tran', detail: 'mai@acme.io', initials: 'MT' }, action: 'billing.plan_changed', summary: 'changed the plan of', target: 'Acme workspace', ip: '113.161.42.8', changes: [{ field: 'plan', from: 'Team', to: 'Business' }, { field: 'seats', from: '25', to: '40' }] },
-  { id: 'a6', at: new Date(NOW - 50 * 60 * MIN), actor: { name: 'An Garcia', detail: 'an@acme.io', initials: 'AG' }, action: 'dashboard.deleted', summary: 'deleted the dashboard', target: 'Old checkout funnel', ip: '88.12.4.77', location: 'Madrid' },
-]
 
 export const doc: BlockDoc = {
   slug: 'audit-log',

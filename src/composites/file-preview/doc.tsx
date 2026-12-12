@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Button } from '@heroui/react'
 import type { CompositeDoc } from '../types'
 import { artwork } from '../_demo/art'
-import { sampleAudioUrl } from '../_demo/media'
+import { SAMPLE_PDF, sampleAudioUrl } from '../_demo/media'
 import { FileIcon } from '../file-icon/component'
 import { FilePreview, previewKind, type PreviewFile } from './component'
 
@@ -13,7 +13,7 @@ function Gallery() {
       { id: '2', name: 'README.md', url: '', size: 2_300, text: '# Acme SDK\n\nInstall with `npm install acme-sdk`, then:\n\n```ts\nimport { Acme } from "acme-sdk"\nconst acme = new Acme({ key: process.env.ACME_KEY })\n```\n\n- Typed client\n- Retries with backoff' },
       { id: '3', name: 'deploy.yaml', url: '', size: 640, text: 'replicas: 3\nimage: acme/api:2.4.0\nresources:\n  cpu: 500m\n  memory: 1Gi\n' },
       { id: '4', name: 'Standup notes.wav', url: sampleAudioUrl(6), type: 'audio/wav', size: 264_000 },
-      { id: '5', name: 'Q3 report.pdf', url: 'data:application/pdf;base64,JVBERi0xLjQKJcOkw7zDtsOfCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBSPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9LaWRzWzMgMCBSXS9Db3VudCAxPj4KZW5kb2JqCjMgMCBvYmoKPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+CmVuZG9iago0IDAgb2JqCjw8L0xlbmd0aCA1NT4+c3RyZWFtCkJUIC9GMSAyNCBUZiA3MiA3NjAgVGQgKFEzIHJlcG9ydDogcmV2ZW51ZSArMTglKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhPj4KZW5kb2JqCnRyYWlsZXIKPDwvUm9vdCAxIDAgUj4+CiUlRU9G', type: 'application/pdf', size: 1_200 },
+      { id: '5', name: 'Q3 report.pdf', url: SAMPLE_PDF, type: 'application/pdf', size: 1_200 },
       { id: '6', name: 'archive.zip', url: 'data:application/zip;base64,UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA==', size: 22 },
     ],
     [],

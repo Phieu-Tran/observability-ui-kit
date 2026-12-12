@@ -182,6 +182,34 @@
       ]
     },
     {
+      "name": "article",
+      "type": "registry:block",
+      "title": "Article",
+      "description": "A long read: category, title, author with reading time, a copyable share link, the cover, the body with a sticky “On this page” table of contents that follows the scroll, tags, the author’s bio and related posts. The body is yours: MarkdownView with headingIds fits.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/blog-list",
+        "Phieu-Tran/observability-ui-kit/copy-button",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/scroll-spy"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/article/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/article/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
       "name": "audit-log",
       "type": "registry:block",
       "title": "Audit Log",
@@ -227,6 +255,31 @@
           "path": "src/blocks/auth-layout/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/auth-layout/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "blog-list",
+      "type": "registry:block",
+      "title": "Blog List",
+      "description": "A blog index: the latest post as a big featured card, category tabs, then a grid of posts with cover, category, title, excerpt, author, date and reading time. BlogCard alone works in a “From the blog” section.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/blog-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/blog-list/component.tsx"
         }
       ],
       "categories": [
@@ -436,6 +489,34 @@
           "path": "src/blocks/data-table/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/data-table/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "docs-layout",
+      "type": "registry:block",
+      "title": "Docs Layout",
+      "description": "Documentation and a help center. HelpCenter is the front page: a big search over the articles, topic cards and popular articles. DocsLayout is an article: section navigation (a menu on phones), breadcrumbs, the page with “On this page”, previous / next, last update, Edit this page and “Was this helpful?”.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/scroll-spy",
+        "Phieu-Tran/observability-ui-kit/shape"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/docs-layout/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/docs-layout/component.tsx"
         }
       ],
       "categories": [
@@ -727,8 +808,9 @@
       "name": "marketing-sections",
       "type": "registry:block",
       "title": "Marketing Sections",
-      "description": "The sections of a landing page, to stack in order: Hero (eyebrow, headline, actions, product shot), LogoCloud (trusted by), FeatureGrid (icon, title, sentence), Testimonials (quotes in a carousel) and CallToAction (closing band on the accent color).",
+      "description": "The sections of a landing or company page, to stack in order: Hero (eyebrow, headline, actions, product shot), LogoCloud (trusted by), FeatureGrid (icon, title, sentence), StatsSection (big numbers that count up), Testimonials (quotes in a carousel), TeamSection (people), NewsletterSignup (email with thank-you state), ContactSection (ways to reach you and a form) and CallToAction (closing band on the accent color).",
       "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
         "@heroui/styles@^3.2.9"
       ],
@@ -737,7 +819,8 @@
         "Phieu-Tran/observability-ui-kit/carousel",
         "Phieu-Tran/observability-ui-kit/dom-props",
         "Phieu-Tran/observability-ui-kit/i18n",
-        "Phieu-Tran/observability-ui-kit/shape"
+        "Phieu-Tran/observability-ui-kit/shape",
+        "Phieu-Tran/observability-ui-kit/statistic"
       ],
       "files": [
         {
@@ -976,6 +1059,89 @@
           "path": "src/blocks/pricing-table/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/pricing-table/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:block",
+      "title": "Product Card",
+      "description": "A product in a catalogue: picture (zoom on hover), badge or sale percentage, name linking to its page, rating, price with the old one struck through, colour dots, Add to cart and a wishlist heart. Sold-out products say so. ProductGrid lays cards out in a grid or a list.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/rating"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/product-card/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/product-card/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "product-detail",
+      "type": "registry:block",
+      "title": "Product Detail",
+      "description": "The product page: a gallery with thumbnails and full-screen view, name, rating linking to the reviews, price with sale, colour swatches that switch the picture, sizes with sold-out ones crossed out, quantity, Add to cart with a confirmation, perks and detail sections. ProductReviews shows the average, a bar per star and the reviews.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/image",
+        "Phieu-Tran/observability-ui-kit/product-card",
+        "Phieu-Tran/observability-ui-kit/rating"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/product-detail/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/product-detail/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "product-filters",
+      "type": "registry:block",
+      "title": "Product Filters",
+      "description": "Facets for a catalogue in collapsible sections (categories with counts, a price range, colour swatches, a minimum rating, in stock only) and the bar over the results (how many, the filters in use as removable chips, Clear all, sort). `filterProducts()` applies a filter and a sort on the client.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/product-card"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/product-filters/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/product-filters/component.tsx"
         }
       ],
       "categories": [
@@ -2106,6 +2272,32 @@
           "path": "src/composites/markdown-view/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/markdown-view/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "A row that scrolls on its own and loops without a seam, for logo walls and testimonial strips. It pauses on hover and focus, has a Pause button (WCAG 2.2.2), fades its edges, follows RTL, and becomes a still, wrapped list when the user prefers reduced motion.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/marquee/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/marquee/component.tsx"
         }
       ],
       "categories": [

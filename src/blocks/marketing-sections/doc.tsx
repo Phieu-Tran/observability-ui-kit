@@ -1,14 +1,14 @@
-import { Button, Card } from '@heroui/react'
+import { Button, Card, toast } from '@heroui/react'
 import { Bell, ChartLine, ListCheck } from '@gravity-ui/icons'
 import { MockupBrowser } from '../../composites/mockup-affix/component'
 import type { BlockDoc } from '../types'
-import { CallToAction, FeatureGrid, Hero, LogoCloud, Testimonials } from './component'
+import { CallToAction, ContactSection, FeatureGrid, Hero, LogoCloud, NewsletterSignup, StatsSection, TeamSection, Testimonials } from './component'
 
 export const doc: BlockDoc = {
   slug: 'marketing-sections',
-  name: 'Hero / FeatureGrid / Testimonials / CTA',
+  name: 'Hero / Features / Stats / Team / Newsletter / Contact / CTA',
   group: 'Marketing',
-  description: 'The sections of a landing page, to stack in order: Hero (eyebrow, headline, actions, product shot), LogoCloud (trusted by), FeatureGrid (icon, title, sentence), Testimonials (quotes in a carousel) and CallToAction (closing band on the accent color).',
+  description: 'The sections of a landing or company page, to stack in order: Hero (eyebrow, headline, actions, product shot), LogoCloud (trusted by), FeatureGrid (icon, title, sentence), StatsSection (big numbers that count up), Testimonials (quotes in a carousel), TeamSection (people), NewsletterSignup (email with thank-you state), ContactSection (ways to reach you and a form) and CallToAction (closing band on the accent color).',
   covers: ['Tailwind Plus hero, logo cloud, feature, testimonial and CTA sections', 'HeroUI Pro marketing blocks'],
   builtFrom: ['Card', 'Chip', 'Avatar', 'Shape', 'Carousel'],
   props: [
@@ -17,6 +17,10 @@ export const doc: BlockDoc = {
     { component: 'FeatureGrid', rows: [{ name: 'title / subtitle / features / columns', type: 'ReactNode / { icon; title; text }[] / 2 | 3', default: 'columns: 3', description: 'Icon tiles take palette slots in order.' }] },
     { component: 'Testimonials', rows: [{ name: 'title / items / perView / autoplay', type: 'ReactNode / { name; role; quote; initials? }[] / 1 | 2 | 3 / number', default: 'perView: 2', description: 'Autoplay pauses on hover and focus.' }] },
     { component: 'CallToAction', rows: [{ name: 'title / text / actions', type: 'ReactNode', description: 'One action, on the accent background.' }] },
+    { component: 'StatsSection', rows: [{ name: 'title / subtitle / stats / countUp', type: 'ReactNode / { label; value; prefix?; suffix?; format?; caption? }[] / boolean', default: 'countUp: true', description: 'Numbers count up when they come into view (not with reduced motion).' }] },
+    { component: 'TeamSection', rows: [{ name: 'title / subtitle / members', type: 'ReactNode / { name; role; photo?; bio?; links? }[]', description: 'Initials when there is no photo.' }] },
+    { component: 'NewsletterSignup', rows: [{ name: 'title / text / onSubscribe / note / variant', type: 'ReactNode / (email) => Promise / ReactNode / "card" | "inline"', default: 'variant: "card"', description: 'Throw from onSubscribe to show an error; a thank-you replaces the form.' }] },
+    { component: 'ContactSection', rows: [{ name: 'title / subtitle / email / phone / address / topics / onSubmit', type: '… / (data) => Promise', description: 'The form sends { name, email, company?, topic?, message }.' }] },
   ],
   a11y: ['Each section is named by its heading; the Hero holds the page `h1`, the others `h2`.', 'The testimonial carousel has controls, pauses on focus, and announces the slide.'],
   demos: [
@@ -74,6 +78,70 @@ export const doc: BlockDoc = {
             ]}
           />
           <CallToAction title="Your next incident, handled calmly." text="Set up in ten minutes." actions={<Button size="lg" variant="secondary">Start free</Button>} />
+        </div>
+      ),
+    },
+    {
+      title: 'Stats and team',
+      Demo: () => (
+        <div className="w-full">
+          <StatsSection
+            title="Acme in numbers"
+            stats={[
+              { label: 'Teams', value: 2400, format: { notation: 'compact' }, suffix: '+' },
+              { label: 'Events a day', value: 18_000_000_000, format: { notation: 'compact' } },
+              { label: 'Uptime last year', value: 99.99, suffix: '%' },
+              { label: 'Countries', value: 64 },
+            ]}
+          />
+          <TeamSection
+            title="The people behind Acme"
+            subtitle="Twelve engineers and designers in Ho Chi Minh City, Hanoi and Berlin."
+            members={[
+              { name: 'Mai Tran', role: 'CEO', bio: 'Ran on-call for eight years.', links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com' }] },
+              { name: 'Duc Nguyen', role: 'CTO', bio: 'Builds the query engine.' },
+              { name: 'Linh Pham', role: 'Design', bio: 'Makes charts calm.' },
+              { name: 'Lena Weber', role: 'Customer success', bio: 'Answers in your timezone.' },
+            ]}
+          />
+        </div>
+      ),
+    },
+    {
+      title: 'Newsletter and contact',
+      Demo: () => (
+        <div className="w-full">
+          <NewsletterSignup
+            title="Get the monthly reliability letter"
+            text="Incident write-ups, new features and one good chart."
+            note="One email a month. Unsubscribe any time."
+            onSubscribe={async (email) => {
+              await new Promise((r) => setTimeout(r, 500))
+              if (email.endsWith('@example.com')) throw new Error('That address cannot receive mail.')
+            }}
+          />
+          <ContactSection
+            title="Talk to us"
+            subtitle="Questions about plans, security or a migration? A real person answers."
+            email="hello@acme.dev"
+            phone="+84 28 3812 0000"
+            address={
+              <>
+                12 Ton Duc Thang, District 1
+                <br />
+                Ho Chi Minh City, Vietnam
+              </>
+            }
+            topics={[
+              { id: 'sales', label: 'Sales' },
+              { id: 'support', label: 'Support' },
+              { id: 'press', label: 'Press' },
+            ]}
+            onSubmit={async () => {
+              await new Promise((r) => setTimeout(r, 500))
+              toast.success('Sent')
+            }}
+          />
         </div>
       ),
     },

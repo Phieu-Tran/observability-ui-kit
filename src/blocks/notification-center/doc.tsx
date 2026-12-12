@@ -1,18 +1,10 @@
 import { useState } from 'react'
 import { Button, Popover, toast, Badge } from '@heroui/react'
-import { Bell, Rocket, TriangleExclamation } from '@gravity-ui/icons'
+import { Bell } from '@gravity-ui/icons'
 import type { BlockDoc } from '../types'
-import { NotificationCenter, type NotificationCenterItem } from './component'
+import { demoNotifications } from '../_demo/admin'
+import { NotificationCenter } from './component'
 
-const MIN = 60000
-export const demoNotifications = (now = Date.now()): NotificationCenterItem[] => [
-  { id: 'n1', title: 'Mai Tran mentioned you in “Checkout redesign”', body: '@you can you check the empty state copy before Friday?', at: new Date(now - 6 * MIN), unread: true, kind: 'mentions', actor: { name: 'Mai Tran', initials: 'MT' } },
-  { id: 'n2', title: 'checkout-api p95 latency above 800 ms', body: 'Fired 12 min ago in eu-west-1', at: new Date(now - 12 * MIN), unread: true, icon: <TriangleExclamation />, actions: <Button size="sm" variant="secondary">Acknowledge</Button> },
-  { id: 'n3', title: 'Duc Nguyen assigned you “Fix CSV export quotes”', at: new Date(now - 3 * 60 * MIN), unread: true, kind: 'assigned', actor: { name: 'Duc Nguyen', initials: 'DN' } },
-  { id: 'n4', title: 'Deploy of web v4.2.1 finished', at: new Date(now - 26 * 60 * MIN), icon: <Rocket /> },
-  { id: 'n5', title: 'Linh Pham replied to your comment', body: 'Agreed, let’s keep the old flow behind a flag.', at: new Date(now - 30 * 60 * MIN), kind: 'mentions', actor: { name: 'Linh Pham', initials: 'LP' } },
-  { id: 'n6', title: 'Your trial ends in 3 days', at: new Date(now - 4 * 24 * 60 * MIN) },
-]
 
 function Panel() {
   const [items, setItems] = useState(() => demoNotifications())

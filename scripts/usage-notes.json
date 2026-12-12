@@ -95,5 +95,6 @@
   "diff-viewer": { "use": "Showing what changed between two versions of text: configs, documents, templates, AI edits, audit details.", "avoid": "Structured records (show a before / after table) or editing (use a code editor)." },
   "media-player": { "use": "Video and audio inside the product: tutorials, call recordings, voice notes, podcasts.", "avoid": "Background or decorative video (a muted <video> without controls)." },
   "file-preview": { "use": "Opening attachments and files in place: drives, mail, chat, tickets, invoices.", "alternative": "image Lightbox for photo galleries only." },
-  "gantt-chart": { "use": "Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.", "alternative": "time-grid for hours in a day; event-calendar for a month; kanban-board for status without dates." }
+  "gantt-chart": { "use": "Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.", "alternative": "time-grid for hours in a day; event-calendar for a month; kanban-board for status without dates." },
+  "marquee": { "use": "Logo walls and testimonial strips on marketing pages, where motion signals 'many customers'.", "avoid": "Anything people must read or click to do their task; use a static grid or a Carousel." }
 }

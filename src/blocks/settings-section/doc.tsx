@@ -38,6 +38,7 @@ export const doc: BlockDoc = {
         { name: 'children', type: 'ReactNode', description: 'Fields and SettingRows.' },
         { name: 'footer', type: 'ReactNode', description: 'Save / reset, aligned to the end.' },
         { name: 'tone', type: '"default" | "danger"', default: '"default"', description: 'Danger zone: red heading and outline.' },
+        { name: 'stacked', type: 'boolean', default: 'false', description: 'Heading above the fields, for wide content like permission matrices and logs.' },
       ],
     },
     {

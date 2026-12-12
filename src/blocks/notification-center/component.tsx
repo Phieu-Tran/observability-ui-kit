@@ -79,8 +79,8 @@ export function NotificationCenter({ items, tabs = [], onOpen, onMarkRead, onMar
           </Button>
         )}
       </header>
-      <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(String(k))} className="px-4">
-        <Tabs.ListContainer>
+      <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(String(k))}>
+        <Tabs.ListContainer className="px-4">
           <Tabs.List aria-label={t('center.filter')}>
             {allTabs.map((x) => (
               <Tabs.Tab key={x.id} id={x.id} className="whitespace-nowrap">
@@ -91,64 +91,69 @@ export function NotificationCenter({ items, tabs = [], onOpen, onMarkRead, onMar
             ))}
           </Tabs.List>
         </Tabs.ListContainer>
-      </Tabs>
-      <div className="overflow-y-auto" style={{ maxHeight }}>
-        {groups.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 px-6 py-10 text-center text-sm text-muted">
-            <Bell className="size-6" aria-hidden />
-            {tab === 'unread' ? t('nav.caughtUp') : t('center.empty')}
-          </div>
-        ) : (
-          groups.map((g) => (
-            <div key={g.label} role="group" aria-label={g.label}>
-              <h3 className="sticky top-0 z-[1] bg-surface px-4 pt-3 pb-1 text-xs font-medium text-muted">{g.label}</h3>
-              <ul>
-                {g.items.map((n) => (
-                  <li key={n.id} className={`group/item relative flex gap-3 px-4 py-3 hover:bg-default/50 ${n.unread ? 'bg-accent-soft/30' : ''}`}>
-                    <span className="relative shrink-0">
-                      {n.actor ? (
-                        <Avatar size="sm">
-                          {n.actor.avatarUrl && <Avatar.Image src={n.actor.avatarUrl} alt="" />}
-                          <Avatar.Fallback>{n.actor.initials ?? n.actor.name.slice(0, 2).toUpperCase()}</Avatar.Fallback>
-                        </Avatar>
-                      ) : (
-                        <span className="flex size-8 items-center justify-center rounded-full bg-default text-muted [&>svg]:size-4" aria-hidden>
-                          {n.icon ?? <Bell />}
+        {/* One panel per tab (each tab's aria-controls points at one); only the chosen one is rendered. */}
+        {allTabs.map((x) => (
+          <Tabs.Panel key={x.id} id={x.id} className="p-0">
+          <div className="overflow-y-auto" style={{ maxHeight }}>
+            {groups.length === 0 ? (
+              <div className="flex flex-col items-center gap-2 px-6 py-10 text-center text-sm text-muted">
+                <Bell className="size-6" aria-hidden />
+                {tab === 'unread' ? t('nav.caughtUp') : t('center.empty')}
+              </div>
+            ) : (
+              groups.map((g) => (
+                <div key={g.label} role="group" aria-label={g.label}>
+                  <h3 className="sticky top-0 z-[1] bg-surface px-4 pt-3 pb-1 text-xs font-medium text-muted">{g.label}</h3>
+                  <ul>
+                    {g.items.map((n) => (
+                      <li key={n.id} className={`group/item relative flex gap-3 px-4 py-3 hover:bg-default/50 ${n.unread ? 'bg-accent-soft/30' : ''}`}>
+                        <span className="relative shrink-0">
+                          {n.actor ? (
+                            <Avatar size="sm">
+                              {n.actor.avatarUrl && <Avatar.Image src={n.actor.avatarUrl} alt="" />}
+                              <Avatar.Fallback>{n.actor.initials ?? n.actor.name.slice(0, 2).toUpperCase()}</Avatar.Fallback>
+                            </Avatar>
+                          ) : (
+                            <span className="flex size-8 items-center justify-center rounded-full bg-default text-muted [&>svg]:size-4" aria-hidden>
+                              {n.icon ?? <Bell />}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                      <button type="button" onClick={() => onOpen(n)} className="text-start text-sm outline-none after:absolute after:inset-0 focus-visible:underline">
-                        <span className={n.unread ? 'font-semibold' : undefined}>{n.title}</span>
-                        {n.unread && <span className="sr-only"> {t('nav.unread')}</span>}
-                      </button>
-                      {n.body && <p className="line-clamp-2 text-xs text-muted">{n.body}</p>}
-                      <time className="text-xs text-muted" dateTime={n.at.toISOString()}>
-                        {ago(n.at)}
-                      </time>
-                      {n.actions && <div className="relative z-[1] mt-1 flex flex-wrap gap-2">{n.actions}</div>}
-                    </div>
-                    {n.unread && onMarkRead ? (
-                      <button
-                        type="button"
-                        className="relative z-[1] mt-1.5 flex size-5 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus"
-                        aria-label={t('center.markRead')}
-                        title={t('center.markRead')}
-                        onClick={() => onMarkRead([n.id])}
-                      >
-                        <span className="size-2 rounded-full bg-accent" />
-                      </button>
-                    ) : (
-                      n.unread && <span className="mt-2.5 size-2 shrink-0 rounded-full bg-accent" aria-hidden />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        )}
-        {footer}
-      </div>
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <button type="button" onClick={() => onOpen(n)} className="text-start text-sm outline-none after:absolute after:inset-0 focus-visible:underline">
+                            <span className={n.unread ? 'font-semibold' : undefined}>{n.title}</span>
+                            {n.unread && <span className="sr-only"> {t('nav.unread')}</span>}
+                          </button>
+                          {n.body && <p className="line-clamp-2 text-xs text-muted">{n.body}</p>}
+                          <time className="text-xs text-muted" dateTime={n.at.toISOString()}>
+                            {ago(n.at)}
+                          </time>
+                          {n.actions && <div className="relative z-[1] mt-1 flex flex-wrap gap-2">{n.actions}</div>}
+                        </div>
+                        {n.unread && onMarkRead ? (
+                          <button
+                            type="button"
+                            className="relative z-[1] mt-1.5 flex size-5 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                            aria-label={t('center.markRead')}
+                            title={t('center.markRead')}
+                            onClick={() => onMarkRead([n.id])}
+                          >
+                            <span className="size-2 rounded-full bg-accent" />
+                          </button>
+                        ) : (
+                          n.unread && <span className="mt-2.5 size-2 shrink-0 rounded-full bg-accent" aria-hidden />
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
+            {footer}
+          </div>
+          </Tabs.Panel>
+        ))}
+      </Tabs>
     </section>
   )
 }

@@ -87,8 +87,8 @@ function PowerList() {
             </Tabs.Tab>
           </Tabs.List>
         </Tabs.ListContainer>
-      </Tabs>
-      {view === 'tasks' ? (
+        {/* One panel per tab: each tab's aria-controls must point at a panel. */}
+        <Tabs.Panel id="tasks" className="pt-3">
         <TaskList
           items={items}
           selectable
@@ -103,9 +103,11 @@ function PowerList() {
           onMakeSubtask={(id, parentId) => setItems((l) => l.map((t) => (t.id === id ? { ...t, parentId: parentId ?? undefined } : t)))}
           onAdd={(title) => setItems((l) => [...l, { id: `p${Date.now()}`, title }])}
         />
-      ) : (
-        <TaskList aria-label="Trash" items={trash} deleted selectable onToggle={() => {}} onRestore={restore} emptyText="The trash is empty." />
-      )}
+        </Tabs.Panel>
+        <Tabs.Panel id="trash" className="pt-3">
+          <TaskList aria-label="Trash" items={trash} deleted selectable onToggle={() => {}} onRestore={restore} emptyText="The trash is empty." />
+        </Tabs.Panel>
+      </Tabs>
       <p className="text-sm text-muted">Open: {open ?? 'none'} · click a row, then try J, K, X, E, Delete, Alt + →, Ctrl + Z, ?</p>
     </div>
   )
