@@ -125,6 +125,16 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
     }
   }
 
+  /** The host under a service: CPU (last point of the last hour) and memory now, from its node or windows exporter. */
+  const hostLoad = (host: string): { cpu?: number; mem?: number } => {
+    const at = (series: PromSeries[], inst: string) => series.find((x) => x.metric.instance === inst)?.values.at(-1)
+    const n = `${host}:9100`
+    const w = `${host}:9182`
+    const cpu = at(nodeCpu.data, n) ?? at(winCpu.data, w)
+    const mem = nodeMem.data.find((x) => x.metric.instance === n)?.value ?? winMem.data.find((x) => x.metric.instance === w)?.value
+    return { cpu, mem }
+  }
+
   const shown = rows.filter(
     (r) => (kind === 'services' ? SERVICE_TECHS.includes(r.tech) : r.tech === kind) && (!q || `${r.host} ${r.role ?? ''}`.toLowerCase().includes(q.toLowerCase())) && (!problemsOnly || headline(r).bad),
   )
@@ -133,6 +143,7 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
     {
       id: 'tech',
       header: 'Service',
+      width: 160,
       sortValue: (r) => TECH_ORDER.indexOf(r.tech),
       cell: (r) => (
         <span className="flex items-center gap-2 whitespace-nowrap font-medium">
@@ -141,11 +152,23 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
         </span>
       ),
     },
-    { id: 'host', header: 'Host', isRowHeader: true, sortValue: (r) => r.host, cell: (r) => <span className="whitespace-nowrap font-mono text-[13px]">{r.instance}</span> },
-    { id: 'role', header: 'Role', sortValue: (r) => r.role ?? '', cell: (r) => <span className="whitespace-nowrap text-muted">{r.role ?? '–'}</span> },
+    {
+      id: 'host',
+      header: 'Host · role',
+      isRowHeader: true,
+      width: 210,
+      sortValue: (r) => r.host,
+      cell: (r) => (
+        <span className="flex min-w-0 flex-col whitespace-nowrap">
+          <span className="font-mono text-[13px]">{r.instance}</span>
+          <span className="truncate text-xs text-muted">{r.role ?? '–'}</span>
+        </span>
+      ),
+    },
     {
       id: 'up',
       header: 'Last scrape',
+      width: 180,
       sortValue: (r) => Number(r.up),
       cell: (r) => {
         const t = scrape(r)
@@ -154,7 +177,7 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
             <StatusDot status={r.up ? PAL.okDot : 'error'} label={r.up ? 'up' : 'down'} size="sm" pulse={false} />
             {t &&
               (t.lastError ? (
-                <span className="max-w-64 truncate font-mono text-[11px] text-danger" title={t.lastError}>
+                <span className="max-w-40 truncate font-mono text-[11px] text-danger" title={t.lastError}>
                   {t.lastError}
                 </span>
               ) : (
@@ -167,13 +190,39 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
       },
     },
     {
+      id: 'load',
+      header: 'Host CPU · RAM',
+      width: 170,
+      sortValue: (r) => hostLoad(r.host).cpu ?? -1,
+      cell: (r) => {
+        const { cpu, mem } = hostLoad(r.host)
+        if (cpu === undefined && mem === undefined) return <span className="text-sm text-muted">no OS exporter</span>
+        const bar = (label: string, v?: number) => (
+          <span className="flex items-center gap-2">
+            <span className="w-8 text-xs text-muted">{label}</span>
+            <span className="h-1.5 w-14 overflow-hidden rounded-full bg-default" aria-hidden>
+              <span className={`block h-full rounded-full ${(v ?? 0) >= 0.9 ? 'bg-danger' : (v ?? 0) >= 0.8 ? 'bg-warning' : 'bg-accent'}`} style={{ width: `${Math.round((v ?? 0) * 100)}%` }} />
+            </span>
+            <span className={`w-9 text-end text-xs tabular-nums ${(v ?? 0) >= 0.9 ? 'font-medium text-danger' : ''}`}>{pct(v)}</span>
+          </span>
+        )
+        return (
+          <span className="flex flex-col gap-1 whitespace-nowrap">
+            {bar('CPU', cpu)}
+            {bar('RAM', mem)}
+          </span>
+        )
+      },
+    },
+    {
       id: 'trend',
       header: 'Last hour',
+      width: 230,
       cell: (r) => {
         const tr = trend(r)
         return tr ? (
           <span className="flex items-center gap-3 whitespace-nowrap">
-            <Sparkline data={tr.data} type="area" width={120} height={28} aria-label={`${TECH[r.tech].label} on ${r.instance}, ${tr.unit}, last hour`} />
+            <Sparkline data={tr.data} type="area" width={96} height={28} aria-label={`${TECH[r.tech].label} on ${r.instance}, ${tr.unit}, last hour`} />
             <span className="flex flex-col leading-tight">
               <span className="font-medium tabular-nums">{tr.last}</span>
               <span className="text-xs text-muted">{tr.unit}</span>
@@ -189,7 +238,7 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
       header: 'Now',
       cell: (r) => {
         const h = headline(r)
-        return <span className={`whitespace-nowrap ${h.bad ? 'font-medium text-danger' : ''}`}>{h.text}</span>
+        return <span className={`text-sm ${h.bad ? 'font-medium text-danger' : ''}`}>{h.text}</span>
       },
     },
   ]
@@ -232,7 +281,7 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
           getRowId={(r) => r.id}
           getRowLabel={(r) => r.instance}
           defaultSort={{ column: 'tech', direction: 'ascending' }}
-          minWidth={1040}
+          minWidth={1100}
           pageSize={15}
           onRowAction={setOpen}
           summary={({ from, to, total }) => `Showing ${from}–${to} of ${total} · click a row for its charts`}
