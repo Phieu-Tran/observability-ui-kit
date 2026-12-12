@@ -365,8 +365,9 @@
       "name": "data-table",
       "type": "registry:block",
       "title": "Data Table",
-      "description": "A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state.",
+      "description": "A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state. Opt in to resizable and pinned columns, a View menu (show / hide columns, row height), edit in place, CSV export and child rows.",
       "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
         "@heroui/styles@^3.2.9"
       ],
@@ -1178,6 +1179,32 @@
       ]
     },
     {
+      "name": "avatar-upload",
+      "type": "registry:component",
+      "title": "Avatar Upload",
+      "description": "Pick a picture, crop it in a dialog and save a square: the profile-photo flow every app has. `ImageCropper` alone crops covers and thumbnails at any aspect; `cropImage()` turns a crop into a Blob. Drag, arrow keys, wheel, slider and + / − move and zoom; R rotates.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/avatar-upload/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/avatar-upload/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "banner",
       "type": "registry:component",
       "title": "Banner",
@@ -1391,6 +1418,57 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A right-click menu at the pointer, also opened by a long press on touch screens and by Shift + F10 or the Menu key. Items can depend on what was clicked, with icons, shortcuts, separators, danger items and submenus. Built on HeroUI Dropdown.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/context-menu/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/context-menu/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "Copy to clipboard with a confirmation: `CopyButton` (icon with tooltip, or with text) and `CopyField`, a read-only field with Copy and, for secrets, Show / Hide. `useCopy()` and `copyText()` for your own triggers; it falls back to the old copy command on http pages.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/copy-button/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/copy-button/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "date-range-filter",
       "type": "registry:component",
       "title": "Date Range Filter",
@@ -1474,7 +1552,7 @@
       "name": "dropzone",
       "type": "registry:component",
       "title": "Dropzone",
-      "description": "Drag-and-drop or browse, with type and size validation, a file list with progress, error and remove. Upload transport stays with the caller.",
+      "description": "Drag-and-drop or browse, with type, size and count checks, and a file list with thumbnails, progress, cancel, retry and remove. `useUploads(upload)` runs the queue (a few files at a time) and `xhrUpload(url)` sends files with real progress.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
@@ -1603,6 +1681,31 @@
       ]
     },
     {
+      "name": "infinite-scroll",
+      "type": "registry:component",
+      "title": "Infinite Scroll",
+      "description": "Loads the next page as the end of a list comes into view, in the page or inside a scrolling panel. After a few pages it switches to a Load more button so the footer stays reachable; errors show Retry. `usePaged(load)` keeps the pages in order and starts over when filters change.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/infinite-scroll/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/infinite-scroll/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:component",
       "title": "Line Chart",
@@ -1650,6 +1753,33 @@
           "path": "src/composites/list/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/list/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "markdown-view",
+      "type": "registry:component",
+      "title": "Markdown View",
+      "description": "Renders Markdown safely: headings, emphasis, links, images, lists and task lists, quotes, code (with copy), rules and GFM tables. It builds React elements and never sets HTML, so user text cannot inject markup or `javascript:` links. `proseClass` styles any rich text with tokens.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/code-block",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/markdown-view/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/markdown-view/component.tsx"
         }
       ],
       "categories": [
@@ -1906,6 +2036,39 @@
           "path": "src/composites/ribbon/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/ribbon/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "Rich text on Tiptap (the engine behind Mantine RichTextEditor): headings, bold to code, links, images, lists, quotes, code blocks and @mentions, with a HeroUI toolbar, field styling, undo / redo and Ctrl + Enter to submit. HTML in and out; `RichTextContent` shows saved HTML read-only.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "@tiptap/extension-image@^3.35.2",
+        "@tiptap/extension-mention@^3.35.2",
+        "@tiptap/extension-placeholder@^3.35.2",
+        "@tiptap/react@^3.35.2",
+        "@tiptap/starter-kit@^3.35.2",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/markdown-view"
+      ],
+      "files": [
+        {
+          "path": "src/composites/rich-text-editor/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/rich-text-editor/component.tsx"
         }
       ],
       "categories": [
@@ -2220,6 +2383,32 @@
       ]
     },
     {
+      "name": "tags-input",
+      "type": "registry:component",
+      "title": "Tags Input",
+      "description": "A free-text list of tags: Enter or a comma adds one, Backspace removes the last, pasted lists split into tags. Optional suggestions, a fixed vocabulary, a limit, duplicates kept out and your own validation (emails, domains).",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/tags-input/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/tags-input/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "text-shimmer",
       "type": "registry:component",
       "title": "Text Shimmer",
@@ -2343,6 +2532,32 @@
           "path": "src/composites/timeline/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/timeline/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "top-loading-bar",
+      "type": "registry:component",
+      "title": "Top Loading Bar",
+      "description": "A thin bar along the top while a page or request loads: it waits a moment (no flash on fast loads), creeps towards 90 %, then fills and fades. Give `progress` for real numbers. The demo app shows it while a page’s code downloads.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/top-loading-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/top-loading-bar/component.tsx"
         }
       ],
       "categories": [

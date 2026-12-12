@@ -14,7 +14,7 @@
   "list": { "use": "Rows with avatar, title, description and right-side meta: people, deals, files.", "avoid": "Sortable or multi-column data; use Table." },
   "status-dot": { "use": "A state with a word: online, running, error, paid. variant=badge in tables.", "avoid": "Colour alone without a label." },
   "popconfirm": { "use": "Confirm a small destructive action next to its button (delete a row).", "avoid": "Big irreversible actions; use AlertDialog with a typed confirmation." },
-  "dropzone": { "use": "Drag-and-drop or browse uploads with type/size checks and progress.", "avoid": "Single avatar uploads where a Button is enough." },
+  "dropzone": { "use": "Drag-and-drop or browse uploads with type, size and count checks; useUploads runs the queue with progress, cancel and retry.", "avoid": "A profile photo (use avatar-upload, which crops) or a single file where a Button is enough." },
   "rating": { "use": "Star ratings for reviews and feedback, read-only or editable.", "avoid": "Precise scores; use a NumberField or Slider." },
   "tree": { "use": "Hierarchies: folders, permissions with tri-state checkboxes, org charts.", "alternative": "tree-select when the tree lives in a dropdown field." },
   "password-strength": { "use": "Sign-up and change-password forms.", "avoid": "Sign-in forms." },
@@ -75,5 +75,13 @@
   "metric-correlations": { "use": "After someone selects a spike: rank every other metric of the same host or service by how much it changed in that window.", "alternative": "compare-selection for attributes of events (BubbleUp); breakdown-grid to compare one metric across services." },
   "query-inspector": { "use": "A panel whose number people may want to check or copy: shows the PromQL or log query behind it and whether it is mock or live.", "alternative": "code-block when the query is the content of the page, not a detail of a panel." },
   "metric-picker": { "use": "Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.", "alternative": "query-bar when people type filters on known fields." },
-  "breakdown-grid": { "use": "One metric across every value of a label (service, region, status) to spot the one that moves, without writing a query.", "avoid": "More than ~24 values; filter first or use a table sorted by the metric." }
+  "breakdown-grid": { "use": "One metric across every value of a label (service, region, status) to spot the one that moves, without writing a query.", "avoid": "More than ~24 values; filter first or use a table sorted by the metric." },
+  "markdown-view": { "use": "Showing Markdown people or the server wrote: release notes, comments, docs, AI answers, README files. Safe for user text.", "avoid": "HTML from RichTextEditor (use RichTextContent) or code alone (use code-block)." },
+  "rich-text-editor": { "use": "Formatted text people write: descriptions, emails, posts, comments with @mentions and links.", "avoid": "Plain one-line or short text (TextField / TextArea) or code (a code editor); mentions in plain text use the mentions composite." },
+  "tags-input": { "use": "A free list of short values: labels, skills, emails to invite, allowed domains, keywords.", "alternative": "HeroUI Select / ComboBox with multiple selection when values come only from a known list without typing new ones." },
+  "copy-button": { "use": "Anything people copy: API keys, invite links, ids, commands, webhook URLs; CopyField with secret for keys.", "avoid": "Long code (code-block has its own copy) or text people will edit." },
+  "avatar-upload": { "use": "Profile and workspace pictures: pick, crop to a square, save; ImageCropper for covers and thumbnails at any aspect.", "alternative": "dropzone for documents and many files." },
+  "context-menu": { "use": "Right-click shortcuts on rows, files, cards and canvas items in desktop-style apps.", "avoid": "Being the only way to an action: every item must also be in a visible menu or toolbar." },
+  "top-loading-bar": { "use": "Page changes and long requests that block a whole view: route loads, exports, saves.", "avoid": "Loading inside one card or table (use Skeleton, Spinner or DataTable loading)." },
+  "infinite-scroll": { "use": "Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.", "alternative": "DataTable pagination when people need to jump to a page or know the total." }
 }

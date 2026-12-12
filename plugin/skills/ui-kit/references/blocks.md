@@ -138,13 +138,13 @@ A dashboard as tabs of collapsible rows of panels: an outline to jump to any pan
 
 `src/blocks/data-table/component.tsx` · import from `@/blocks/data-table/component`
 
-A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state.
+A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state. Opt in to resizable and pinned columns, a View menu (show / hide columns, row height), edit in place, CSV export and child rows.
 
-- **Use when:** Records people sort, select and act on: users, invoices, orders.
-- **Instead / related:** List or ActivityFeed for a few rows without columns; LogViewer for streaming lines.
+- **Use when:** Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.
+- **Instead / related:** List or ActivityFeed for a few rows without columns; LogViewer for streaming lines; a spreadsheet library for formulas and many editable cells.
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
-- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
 
 ### EmptyBlock

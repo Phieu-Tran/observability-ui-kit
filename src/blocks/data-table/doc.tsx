@@ -168,11 +168,63 @@ function ServerSide() {
   )
 }
 
+function PowerTable() {
+  const [people, setPeople] = useState(PEOPLE.slice(0, 14))
+  const update = (id: string, patch: Partial<DemoPerson>) => setPeople((list) => list.map((p) => (p.id === id ? { ...p, ...patch } : p)))
+  const columns: DataTableColumn<DemoPerson>[] = [
+    { ...COLUMNS[0], pin: 'start', width: 240 },
+    {
+      ...COLUMNS[1],
+      edit: { type: 'select', options: ['Admin', 'Editor', 'Viewer'].map((r) => ({ id: r, label: r })), value: (u) => u.role, onSave: (u, v) => update(u.id, { role: v as DemoPerson['role'] }) },
+    },
+    {
+      id: 'email',
+      header: 'Email',
+      width: 260,
+      sortValue: (u) => u.email,
+      cell: (u) => u.email,
+      edit: { value: (u) => u.email, onSave: (u, v) => (/^[^\s@]+@[^\s@]+$/.test(v) ? update(u.id, { email: v }) : 'Not an email address') },
+    },
+    COLUMNS[2],
+    COLUMNS[3],
+    { ...COLUMNS[4], defaultHidden: true },
+  ]
+  return (
+    <DataTable
+      aria-label="Team members"
+      columns={columns}
+      rows={people}
+      getRowId={(u) => u.id}
+      getRowLabel={(u) => u.name}
+      selectable
+      resizable
+      columnMenu
+      exportCsv={{ filename: 'team-members.csv' }}
+      pageSize={6}
+      minWidth={980}
+    />
+  )
+}
+
+interface Line {
+  id: string
+  name: string
+  qty?: number
+  total: number
+  lines?: Line[]
+}
+const ORDERS: Line[] = [
+  { id: 'o-1042', name: 'Order #1042 · Mai Tran', total: 184, lines: [{ id: 'o-1042-1', name: 'Desk lamp', qty: 1, total: 64 }, { id: 'o-1042-2', name: 'Monitor arm', qty: 1, total: 120 }] },
+  { id: 'o-1043', name: 'Order #1043 · Duc Nguyen', total: 42, lines: [{ id: 'o-1043-1', name: 'USB-C cable', qty: 3, total: 42 }] },
+  { id: 'o-1044', name: 'Order #1044 · Linh Pham', total: 910, lines: [{ id: 'o-1044-1', name: 'Standing desk', qty: 1, total: 790 }, { id: 'o-1044-2', name: 'Chair mat', qty: 1, total: 120 }] },
+  { id: 'o-1045', name: 'Order #1045 · Huy Le', total: 18 },
+]
+
 export const doc: BlockDoc = {
   slug: 'data-table',
   name: 'DataTable',
   group: 'Data',
-  description: 'A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state.',
+  description: 'A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state. Opt in to resizable and pinned columns, a View menu (show / hide columns, row height), edit in place, CSV export and child rows.',
   covers: ['Tailwind Plus tables', 'shadcn data table', 'Tabler datatables', 'AntD Table (sort, selection, pagination)'],
   builtFrom: ['Table', 'Checkbox', 'Pagination'],
   props: [
@@ -191,6 +243,28 @@ export const doc: BlockDoc = {
         { name: 'onRowAction', type: '(row) => void', description: 'Click or Enter on a row.' },
         { name: 'emptyState / summary', type: 'ReactNode / (info) => ReactNode', description: 'What shows with no rows; the line before pagination.' },
         { name: 'minWidth / variant', type: 'number / "primary" | "secondary"', default: '640 / "secondary"', description: 'Below `minWidth` the table scrolls sideways.' },
+        { name: 'resizable', type: 'boolean', default: 'false', description: 'Drag a header edge (or focus it and use the arrows) to change a column width; columns take `width` and `minWidth`.' },
+        { name: 'columnMenu / hiddenColumns / onHiddenColumnsChange', type: 'boolean / string[]', description: 'A View menu with row height and show / hide columns; column `defaultHidden` and `hideable` set the start.' },
+        { name: 'density / defaultDensity / onDensityChange', type: '"compact" | "normal" | "comfortable"', default: '"normal"', description: 'Row height.' },
+        { name: 'exportCsv', type: 'boolean | { filename }', description: 'Export button: every filtered row (all pages, child rows too), visible columns. Values come from `csvValue`, `sortValue`, then the cell text.' },
+        { name: 'getSubRows / defaultExpanded', type: '(row) => T[] / string[] | "all"', description: 'Child rows under a chevron in the row-header column.' },
+      ],
+    },
+    {
+      component: 'DataTableColumn<T> (new fields)',
+      rows: [
+        { name: 'width / minWidth', type: 'number | "1fr" | "20%"', description: 'Column size (resizable tables), or a fixed width.' },
+        { name: 'pin', type: '"start"', description: 'Stays in view while scrolling sideways; needs a numeric `width`.' },
+        { name: 'edit', type: '{ value(row), onSave(row, value), type?, options? }', description: 'Edit in place: double-click, the pencil, Enter or F2. onSave can return an error message.' },
+        { name: 'csvValue', type: '(row) => string | number', description: 'Value written to the CSV.' },
+        { name: 'defaultHidden / hideable', type: 'boolean', description: 'Columns menu start state; false keeps a column always on.' },
+      ],
+    },
+    {
+      component: 'Helpers',
+      rows: [
+        { name: 'EditableCell', type: 'component', description: 'The in-place editor, to use in your own `cell`.' },
+        { name: 'toCsv(rows, columns) / csvCell(value) / downloadText(text, filename)', type: 'functions', description: 'CSV text (quoted, formula-safe) and a download.' },
       ],
     },
   ],
@@ -199,9 +273,33 @@ export const doc: BlockDoc = {
     'Each row checkbox is named after the row ("Select Mai Tran"); sortable headers announce their direction.',
     'Bulk actions are a named toolbar that states how many rows are selected.',
     'While a server request runs the table is aria-busy and the summary line is a polite live region, so the new range is read out.',
+    'Column resizers are named ("Resize Email") and move with the arrow keys; the edit button is named after the cell and keeps the grid keys out of the field while typing.',
+    'Child rows use React Aria tree rows: the chevron button says Expand or Collapse, and the rows announce their level.',
   ],
   demos: [
     { title: 'Users with filters, selection and bulk actions', description: 'Sort by any column, select rows across pages, Enter opens a row.', Demo: Users },
+    { title: 'Pinned, resizable, editable, with a View menu and CSV', description: 'Scroll sideways: Name stays. Double-click a role or an email to edit it; View hides columns and changes row height.', Demo: PowerTable },
+    {
+      title: 'Child rows',
+      Demo: () => (
+        <DataTable<Line>
+          aria-label="Orders"
+          pageSize={0}
+          minWidth={480}
+          rows={ORDERS}
+          getRowId={(r) => r.id}
+          getRowLabel={(r) => r.name}
+          getSubRows={(r) => r.lines}
+          defaultExpanded={['o-1042']}
+          exportCsv
+          columns={[
+            { id: 'name', header: 'Order', cell: (r) => (r.lines ? <span className="font-medium">{r.name}</span> : r.name) },
+            { id: 'qty', header: 'Qty', align: 'end', cell: (r) => (r.qty ? <span className="tabular-nums">{r.qty}</span> : ''), csvValue: (r) => r.qty ?? '' },
+            { id: 'total', header: 'Total', align: 'end', cell: (r) => <span className="tabular-nums">${r.total}</span>, csvValue: (r) => r.total },
+          ]}
+        />
+      ),
+    },
     { title: 'Server-side: sorting and pages from an API', description: 'The table only shows what the request returned; sort and page changes go back to it.', Demo: ServerSide },
     {
       title: 'Read-only, all rows',

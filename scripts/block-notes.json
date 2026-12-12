@@ -33,8 +33,8 @@
     "avoid": "A single number; use StatsRow."
   },
   "data-table": {
-    "use": "Records people sort, select and act on: users, invoices, orders.",
-    "alternative": "List or ActivityFeed for a few rows without columns; LogViewer for streaming lines."
+    "use": "Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.",
+    "alternative": "List or ActivityFeed for a few rows without columns; LogViewer for streaming lines; a spreadsheet library for formulas and many editable cells."
   },
   "filter-bar": {
     "use": "Above a table or list: status with counts, search, 1–3 dropdown filters.",
