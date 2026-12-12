@@ -42,7 +42,8 @@ export const doc: CompositeDoc = {
         { name: 'series / labels', type: '{ id, name, data, slot? }[] / string[]', description: 'Values and time labels.' },
         { name: 'unit / formatValue', type: 'string / (v) => string', description: 'Axis and tooltip format.' },
         { name: 'mode', type: '"line" | "area" | "stacked"', default: '"line"', description: 'Marks.' },
-        { name: 'thresholds', type: '{ value, label, level? }[]', description: 'Dashed limits, amber or red by level.' },
+        { name: 'thresholds', type: '{ value, label, level?, op?, area? }[]', description: 'Dashed limits, amber or red by level. op ">" (default), ">=", "<", "<=" says which side breaks the rule; area shades that side (the violation band).' },
+        { name: 'breaches', type: 'boolean', description: 'Shade the time windows where a visible series breaks a warning / critical threshold, and list them under the chart in words.' },
         { name: 'onZoom', type: '(from, to) => void', description: 'After a drag selection; the chart zooms itself too.' },
         { name: 'onSelect / selection', type: '(from, to) => void / [from, to] | null', description: 'Drag selects a window instead of zooming (metric correlations); the window stays shaded. Indexes of points.' },
         { name: 'markers', type: '{ at, label, kind? }[]', description: 'Deploys, config changes, incidents: a neutral dashed line (red for incidents), also listed under the chart.' },
@@ -53,9 +54,26 @@ export const doc: CompositeDoc = {
       ],
     },
   ],
-  a11y: ['role="img" names the series and the visible window ("zoomed"); the table view follows the zoom.', 'Zoom is a pointer shortcut; the page time range picker is the keyboard path.'],
+  a11y: ['With breaches, the broken windows are also written under the chart ("Rule broken: 10:12–10:18 free disk < critical 10%"), so colour is not the only signal.', 'role="img" names the series and the visible window ("zoomed"); the table view follows the zoom.', 'Zoom is a pointer shortcut; the page time range picker is the keyboard path.'],
   demos: [
     { title: 'Thresholds and zoom', Demo: Zoom },
+    {
+      title: 'Violation bands and "<" rules',
+      description: 'Free disk must stay above its limits: the rules use "<", the bands shade the side that breaks them, and the windows that broke a rule are shaded and listed.',
+      Demo: () => (
+        <TimeSeriesChart
+          title="Free disk"
+          unit="%"
+          labels={MINUTES}
+          thresholds={[
+            { value: 20, label: 'warning 20%', level: 'warning', op: '<', area: true },
+            { value: 10, label: 'critical 10%', level: 'critical', op: '<', area: true },
+          ]}
+          breaches
+          series={[{ id: 'disk', name: 'free disk', data: wave(8, 30, 22, 3).map((v, i) => (i >= 12 && i <= 17 ? v - 14 : i >= 22 ? v - 6 : v)), slot: 1 }]}
+        />
+      ),
+    },
     {
       title: 'Deploy markers and exemplars',
       description: 'What changed, and slow requests to open as traces.',

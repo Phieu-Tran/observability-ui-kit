@@ -44,7 +44,9 @@ export const doc: CompositeDoc = {
       rows: [
         { name: 'title', type: 'ReactNode', description: 'The alertname or the value the page groups by.' },
         { name: 'severity', type: '"critical" | "warning" | "info"', default: '"warning"', description: 'The worst in the group: the dot beside the title.' },
-        { name: 'alerts', type: '{ id, labels, summary?, startsAt, state?, reason?, href? }[]', description: 'state "silenced" / "inhibited" dims the row and shows `reason`.' },
+        { name: 'alerts', type: '{ id, labels, summary?, startsAt, state?, value?, activeAt?, for?, reason?, href? }[]', description: 'state "silenced" / "inhibited" dims the row and shows `reason`; "pending" (condition holds, `for` not reached) gets its own dot and is not counted as firing.' },
+        { name: 'alerts[].value', type: 'ReactNode', description: 'The value that broke the rule, formatted ("97.3 %").' },
+        { name: 'alerts[].for / activeAt', type: 'string | number / Date | string', description: 'The rule\'s hold time ("5m", "1h30m" or ms) and when the condition first held: a pending row shows "2 m / 5 m" and "fires in 3 m".' },
         { name: 'hideLabels', type: 'string[]', description: 'Labels never shown as pills (the grouping label, env).' },
         { name: 'history', type: 'number[]', description: '24 counts, oldest first: one cell per hour, one hue.' },
         { name: 'onAck / onSilence', type: '() => void', description: 'Ack: a short silence in one click. Silence: open your silence editor.' },
@@ -54,11 +56,31 @@ export const doc: CompositeDoc = {
     },
   ],
   a11y: [
+    'Pending is written next to its own dot; its time reads "pending for 2 m of 5 m". The value is read as "Value 97.3 %".',
     'Ack and Silence buttons are named after the group ("Acknowledge ProbeFailed for 1 hour").',
     'Silenced and inhibited are written next to a grey dot, not only shown by dimming; the history strip is an image with "fired N times in 24 hours".',
   ],
   demos: [
     { title: 'Ack a group', description: 'One alert is inhibited by another, so it stays dimmed.', Demo: Ackable },
+    {
+      title: 'Pending, values and how long',
+      description: 'Two hosts fire, a third holds the condition but has not reached the rule\'s 5 minutes yet.',
+      Demo: () => (
+        <AlertGroup
+          className="w-full max-w-xl"
+          title="HostHighCpu"
+          severity="warning"
+          hideLabels={['alertname']}
+          now={NOW}
+          alerts={[
+            { id: 'h1', labels: { alertname: 'HostHighCpu', team: 'platform', instance: 'sgp-app-01' }, summary: 'CPU above 90% for 5 minutes', value: '97.3 %', startsAt: ago(38), for: '5m' },
+            { id: 'h2', labels: { alertname: 'HostHighCpu', team: 'platform', instance: 'sgp-app-04' }, summary: 'CPU above 90% for 5 minutes', value: '92.1 %', startsAt: ago(7), for: '5m' },
+            { id: 'h3', labels: { alertname: 'HostHighCpu', team: 'platform', instance: 'sgp-app-07' }, value: '91.0 %', state: 'pending', startsAt: ago(2), for: '5m' },
+          ]}
+          onAck={() => {}}
+        />
+      ),
+    },
     {
       title: 'One alert, no actions',
       Demo: () => (

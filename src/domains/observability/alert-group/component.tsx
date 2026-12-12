@@ -13,9 +13,19 @@ export interface AlertGroupAlert {
   id: string
   labels: Record<string, string>
   summary?: string
+  /** When it started firing. For a pending alert, when the condition first held (or pass `activeAt`). */
   startsAt: Date | string
-  /** Silenced (acknowledged) and inhibited alerts stay listed, dimmed, with the reason. */
-  state?: 'active' | 'silenced' | 'inhibited'
+  /**
+   * active = firing. pending = the condition holds but not yet for the rule's `for` (Prometheus pending): listed with
+   * its own dot and how long it has waited. Silenced (acknowledged) and inhibited alerts stay listed, dimmed, with the reason.
+   */
+  state?: 'active' | 'pending' | 'silenced' | 'inhibited'
+  /** The value that broke the rule, already formatted: "97.3 %", "1.2 s". */
+  value?: ReactNode
+  /** When the condition first held (Prometheus `activeAt`); a pending alert counts from here. Defaults to `startsAt`. */
+  activeAt?: Date | string
+  /** The rule's hold time ("5m", "1h30m", or ms): a pending alert shows "2 m / 5 m". */
+  for?: string | number
   /** "Mai Tran: print spooler disabled on purpose · ends in 42 m". */
   reason?: ReactNode
   /** Where the alert's object lives (host page, endpoint). */
@@ -43,8 +53,23 @@ export interface AlertGroupProps extends DomProps {
 
 const SEV_DOT = { critical: 'error', warning: 'warning', info: 'info' } as const
 
+/** "5m", "1h30m", "90s", "2d" or milliseconds → milliseconds (Prometheus duration syntax). NaN when it cannot be read. */
+export function parseDuration(d: string | number) {
+  if (typeof d === 'number') return d
+  const unit: Record<string, number> = { ms: 1, s: 1e3, m: 6e4, h: 36e5, d: 864e5, w: 6048e5, y: 31536e6 }
+  const parts = [...d.trim().matchAll(/(\d+(?:\.\d+)?)(ms|s|m|h|d|w|y)/g)]
+  if (!parts.length || parts.map((p) => p[0]).join('') !== d.trim()) return NaN
+  return parts.reduce((sum, p) => sum + Number(p[1]) * unit[p[2]], 0)
+}
+
+/** "5 m", "1 h 30 m", "45 s": like `since`, for a length of time. */
+export function formatSpan(ms: number) {
+  if (ms < 60_000) return `${Math.max(0, Math.round(ms / 1000))} s`
+  return since(0, ms)
+}
+
 /** "47 m", "2 h 12 m", "3 d". */
-export function since(start: Date | string, now = Date.now()) {
+export function since(start: Date | string | number, now = Date.now()) {
   const m = Math.max(0, Math.round((now - new Date(start).getTime()) / 60_000))
   if (m < 60) return `${m} m`
   if (m < 24 * 60) return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} m` : ''}`
@@ -98,6 +123,7 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
   const shared = alerts.length > 1 ? commonLabels(alerts) : {}
   const hidden = new Set([...hideLabels, ...Object.keys(shared)])
   const active = alerts.filter((a) => (a.state ?? 'active') === 'active').length
+  const pending = alerts.filter((a) => a.state === 'pending').length
   const shown = all ? alerts : alerts.slice(0, maxShown)
   const name = typeof title === 'string' ? title : t('alertGroup.name')
   return (
@@ -105,11 +131,16 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
       <Card.Header className="flex flex-col gap-1.5">
         {/* The name keeps its width; on a narrow card the buttons move to the next line instead of eating it. */}
         <div className="flex flex-wrap items-center gap-2">
-          <StatusDot status={active ? SEV_DOT[severity] : 'offline'} label={null} size="sm" pulse={false} />
+          <StatusDot status={active ? SEV_DOT[severity] : pending ? 'pending' : 'offline'} label={null} size="sm" pulse={false} />
           <Card.Title className="max-w-[calc(100%-5rem)] truncate font-mono text-sm">{title}</Card.Title>
           <Chip size="sm" variant="soft" aria-label={t('alertGroup.count', { total: alerts.length, active })}>
             {active < alerts.length ? t('alertGroup.of', { active, total: alerts.length }) : alerts.length}
           </Chip>
+          {pending > 0 && (
+            <Chip size="sm" variant="soft" color="accent">
+              {t('alertGroup.pendingCount', { count: pending })}
+            </Chip>
+          )}
         {(onAck || onSilence) && active > 0 && (
           <div className="ms-auto flex shrink-0 items-center gap-1">
             {onAck && (
@@ -137,20 +168,45 @@ export function AlertGroup({ title, severity = 'warning', alerts, hideLabels = [
           {shown.map((a) => {
             const st = a.state ?? 'active'
             const own = Object.entries(a.labels).filter(([k]) => !hidden.has(k))
+            const since0 = st === 'pending' ? (a.activeAt ?? a.startsAt) : a.startsAt
+            const hold = a.for === undefined ? NaN : parseDuration(a.for)
+            const waited = Math.max(0, now - new Date(since0).getTime())
             return (
-              <li key={a.id} className={`flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 ${st === 'active' ? '' : 'opacity-70'}`}>
+              <li key={a.id} className={`flex flex-col gap-1 py-2.5 first:pt-0 last:pb-0 ${st === 'active' || st === 'pending' ? '' : 'opacity-70'}`}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-wrap items-center gap-1">
                     {own.map(([k, v]) => (
                       <Pill key={k} name={k} value={v} />
                     ))}
                   </div>
-                  <span className="shrink-0 text-xs text-muted tabular-nums" title={new Date(a.startsAt).toLocaleString(locale)}>
-                    {since(a.startsAt, now)}
+                  <span className="flex shrink-0 items-center gap-2 text-xs text-muted tabular-nums">
+                    {a.value !== undefined && (
+                      <span className="font-mono text-foreground">
+                        <span className="sr-only">{t('alertGroup.value')} </span>
+                        {a.value}
+                      </span>
+                    )}
+                    {st === 'pending' ? (
+                      <span title={new Date(since0).toLocaleString(locale)}>
+                        <span aria-hidden>{Number.isNaN(hold) ? formatSpan(waited) : `${formatSpan(waited)} / ${formatSpan(hold)}`}</span>
+                        <span className="sr-only">
+                          {Number.isNaN(hold) ? t('alertGroup.pendingFor', { time: formatSpan(waited) }) : t('alertGroup.pendingOf', { time: formatSpan(waited), hold: formatSpan(hold) })}
+                        </span>
+                      </span>
+                    ) : (
+                      <span title={new Date(a.startsAt).toLocaleString(locale)}>{since(a.startsAt, now)}</span>
+                    )}
                   </span>
                 </div>
                 {a.summary && <p className="text-sm">{a.href ? <Link href={a.href}>{a.summary}</Link> : a.summary}</p>}
-                {st !== 'active' && (
+                {st === 'pending' && (
+                  <p className="flex items-center gap-1.5 text-xs text-muted">
+                    <StatusDot status="pending" label={t('alertGroup.pending')} size="sm" pulse={false} />
+                    {!Number.isNaN(hold) && <span className="min-w-0">{t('alertGroup.firesIn', { time: formatSpan(Math.max(0, hold - waited)) })}</span>}
+                    {a.reason && <span className="min-w-0">{a.reason}</span>}
+                  </p>
+                )}
+                {(st === 'silenced' || st === 'inhibited') && (
                   <p className="flex items-center gap-1.5 text-xs text-muted">
                     <StatusDot status="offline" label={st === 'silenced' ? t('alertGroup.silenced') : t('alertGroup.inhibited')} size="sm" pulse={false} />
                     {a.reason && <span className="min-w-0">{a.reason}</span>}

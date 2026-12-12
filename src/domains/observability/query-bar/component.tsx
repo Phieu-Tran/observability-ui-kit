@@ -3,7 +3,7 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Button, Tag, TagGroup } from '@heroui/react'
 import { Magnifier } from '@gravity-ui/icons'
-import type { DomProps } from '../../../composites/_dom/dom'
+import { isComposing, type DomProps } from '../../../composites/_dom/dom'
 import { useKitI18n } from '../../../composites/_i18n/i18n'
 
 export interface QueryField {
@@ -109,6 +109,7 @@ export function QueryBar({ fields, value, defaultValue = '', onSubmit, onChange,
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (isComposing(e)) return
     if (show && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
       e.preventDefault()
       setActive((a) => (a + (e.key === 'ArrowDown' ? 1 : -1) + suggestions.length) % suggestions.length)

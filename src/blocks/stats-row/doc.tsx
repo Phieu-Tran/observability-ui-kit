@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Card } from '@heroui/react'
 import { Persons, ShoppingCart, Wallet } from '@gravity-ui/icons'
 import { Signal } from '../../composites/signal/component'
@@ -6,6 +7,26 @@ import { StatsRow } from './component'
 
 // Deterministic demo series: a gentle rise with a weekly wobble.
 const wave = (base: number, rise: number, seed: number) => Array.from({ length: 24 }, (_, i) => base * (1 + (rise * i) / 24 + 0.06 * Math.sin(i * 0.9 + seed)))
+
+function Filters() {
+  const [sel, setSel] = useState<string | null>('open')
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <StatsRow
+        columns={3}
+        aria-label="Tickets"
+        selectedId={sel}
+        onSelect={(id) => setSel((s) => (s === id ? null : id))}
+        items={[
+          { id: 'open', label: 'Open', value: 42, trend: 12, invertTrend: true, caption: 'vs last week' },
+          { id: 'pending', label: 'Waiting on customer', value: 17 },
+          { id: 'solved', label: 'Solved', value: 318, trend: 6.4, caption: 'vs last week', href: '#solved' },
+        ]}
+      />
+      <p className="text-sm text-muted" aria-live="polite">{sel ? `Filtered: ${sel}` : 'All tickets'}</p>
+    </div>
+  )
+}
 
 export const doc: BlockDoc = {
   slug: 'stats-row',
@@ -23,6 +44,7 @@ export const doc: BlockDoc = {
         { name: 'leading / trailing', type: 'ReactNode', description: 'Custom cards (a live counter, a gauge) in the same grid.' },
         { name: 'locale', type: 'string', description: 'Number formatting locale.' },
         { name: 'aria-label', type: 'string', default: '"Key figures"', description: 'Name of the section.' },
+        { name: 'onSelect / selectedId', type: '(id) => void / string | null', description: 'Every card becomes a button (numbers as filter tabs); the selected one is outlined and pressed.' },
       ],
     },
     {
@@ -36,14 +58,17 @@ export const doc: BlockDoc = {
         { name: 'icon / slot', type: 'ReactNode / number', description: 'Icon tile and its palette slot (also colors the sparkline).' },
         { name: 'data', type: 'number[]', description: 'Recent values for the sparkline.' },
         { name: 'highlight', type: 'boolean', description: 'Accent card. Use once per row.' },
+        { name: 'href / onPress', type: 'string / () => void', description: 'The whole card opens a page or acts as a button (one tab stop, the label is its name).' },
       ],
     },
   ],
   a11y: [
     'The row is a named `section`; each sparkline has a text name, and the trend reads as a signed percent, not only a color.',
+    'A pressable card is one link or button (its label), stretched over the card: one tab stop, a focus ring on the card, aria-pressed when it filters.',
     'Highlight text uses the accent foreground token on the accent gradient, so it keeps contrast in both themes.',
   ],
   demos: [
+    { title: 'Cards you can press', description: 'Open and Waiting filter the list below (press again to clear); Solved opens its own page.', Demo: Filters },
     {
       title: 'Highlight, icons and sparklines',
       Demo: () => (

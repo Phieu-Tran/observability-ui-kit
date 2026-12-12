@@ -2,6 +2,25 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.5 · 2026-12-12
+
+Gaps found by using the kit in a real monitoring project. Everything is opt-in and backwards compatible: code written for 0.1.4 renders the same.
+
+### Added
+- `AlertGroup`: `state: 'pending'` (the condition holds, the rule's `for` is not reached yet) with its own dot and a "N pending" chip, not counted as firing and never acknowledged; `value` (the value that broke the rule, "97.3 %"); `for` ("5m", "1h30m" or ms) and `activeAt`, so a pending row shows "2 m / 5 m" and "fires in 3 m". Helpers `parseDuration` and `formatSpan`.
+- `MetricCard`: `status` (`ok` / `warning` / `critical` / `unknown`) and `statusLabel` take the status decided elsewhere (alert rules, an SLO service); with `status` the card never derives one from `thresholds` and only prints them as limits. `value` may be `null` or `undefined`: "—" and "No data", no trend, no status. `data` may hold `null` gaps. `metricLevel()` is exported.
+- `TimeSeriesChart`: thresholds take `op` (`>` default, `>=`, `<`, `<=`) for rules like free disk or Apdex, and `area` to shade the side that breaks the rule (violation band). `breaches` shades the time windows where a visible series broke a warning / critical rule and lists them in words. `breaks()` and `breachWindows()` are exported.
+- `ServiceMap`: `highlightPath` lights up the whole route through the hovered, focused or selected node (callers all the way up, callees all the way down, lines in accent) and fades the rest; `path` lights a route you already know (a trace). A live line names the lit route. `reachable()` and `routeThrough()` are exported.
+- `BarChart`: `onSelect(category, index, seriesId)` makes bars pressable, `selected` keeps one category bright; keyboard users get one button per category, shown on focus.
+- `MarkedMeter` (new): a HeroUI Meter with ticks for limits, targets or a quota, labelled under the bar and described to screen readers. The fill colour stays the one you pass.
+- `StatsRow`: `onSelect` / `selectedId` turn the cards into filter buttons (aria-pressed); an item's `href` or `onPress` makes that card a link or a button (one tab stop, the label names it).
+- `isComposing(event)` in `composites/_dom`: true while an input method is composing a word.
+- Words in English and Vietnamese for all of the above.
+
+### Fixed
+- `CommentBox`, `Mentions`, `TagsInput` and `QueryBar` no longer send, submit, pick a suggestion or add a tag on the Enter that confirms a word typed with an input method (Vietnamese Telex / VNI, Japanese, Chinese, Korean), including Safari's keyCode 229.
+- `MetricCard` and `ServiceMap` words that were fixed in English ("Healthy", "View …", "… trend", "+N healthy services") now go through `useKitI18n`.
+
 ## 0.1.4 · 2026-12-12
 
 UI that most web apps and sites need and the kit did not have yet, found by comparing it with Ant Design, MUI, Mantine, shadcn/ui, Chakra, Tabler and the Tailwind Plus blocks. Everything is opt-in; nothing that existed changed its default behaviour.

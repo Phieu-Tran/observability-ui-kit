@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Avatar, Button, Form } from '@heroui/react'
 import { Mentions, type MentionOption } from '../../composites/mentions/component'
-import type { DomProps } from '../../composites/_dom/dom'
+import { isComposing, type DomProps } from '../../composites/_dom/dom'
 import { useKitI18n } from '../../composites/_i18n/i18n'
 
 export interface CommentBoxProps extends DomProps {
@@ -22,7 +22,10 @@ export interface CommentBoxProps extends DomProps {
   submitLabel?: string
   /** Icon-only submit (chat); the label becomes its accessible name. */
   submitIcon?: ReactNode
-  /** Enter sends, Shift+Enter adds a line (chat). Otherwise Ctrl/⌘+Enter sends. */
+  /**
+   * Enter sends, Shift+Enter adds a line (chat). Otherwise Ctrl/⌘+Enter sends. Never while an input method is still
+   * composing a word (Vietnamese Telex / VNI, Japanese…): that Enter only confirms the word.
+   */
   submitOnEnter?: boolean
   /** Who is writing. */
   author?: { name: string; initials: string }
@@ -95,6 +98,8 @@ export function CommentBox({
         isDisabled={isDisabled}
         className="min-w-0"
         onKeyDown={(e) => {
+          // The Enter that ends an IME composition confirms the word; it must not send a half-typed message.
+          if (isComposing(e)) return
           const enter = e.key === 'Enter'
           if (enter && (submitOnEnter ? !e.shiftKey : e.ctrlKey || e.metaKey)) {
             e.preventDefault()

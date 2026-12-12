@@ -28,8 +28,16 @@ export interface TimeSeriesChartProps extends DomProps {
   height?: number
   /** Areas instead of lines; stacked when the series are parts of a total. */
   mode?: 'line' | 'area' | 'stacked'
-  /** Horizontal lines for SLOs or limits; warning is amber, critical red. */
-  thresholds?: { value: number; label: string; level?: 'warning' | 'critical' }[]
+  /**
+   * Horizontal lines for SLOs or limits; warning is amber, critical red. `op` says which side breaks the rule ("<" for
+   * free disk, Apdex, throughput floors; default ">"), `area` shades that side of the plot (the violation band).
+   */
+  thresholds?: Threshold[]
+  /**
+   * Shade the time windows where a visible series breaks a warning or critical threshold, and list them under the chart
+   * ("10:05–10:20 above 500 ms"). The chart only draws where the rule is broken; whether that is an incident stays yours.
+   */
+  breaches?: boolean
   /** Called with the selected label range after a drag; the chart also zooms itself. */
   onZoom?: (from: string, to: string) => void
   /**
@@ -49,6 +57,46 @@ export interface TimeSeriesChartProps extends DomProps {
   /** Controls in the chart header: group by, aggregate (Netdata NIDL dropdowns). */
   controls?: ReactNode
 }
+
+export interface Threshold {
+  value: number
+  label: string
+  level?: 'warning' | 'critical'
+  /** Which side breaks the rule: ">" (default) above the line, "<" below it. */
+  op?: '>' | '>=' | '<' | '<='
+  /** Shade the side that breaks the rule, from the line to the edge of the plot. */
+  area?: boolean
+}
+
+/** True when `v` is on the breaking side of the threshold. */
+export function breaks(v: number | null | undefined, t: Pick<Threshold, 'value' | 'op'>) {
+  if (v === null || v === undefined || Number.isNaN(v)) return false
+  switch (t.op ?? '>') {
+    case '>': return v > t.value
+    case '>=': return v >= t.value
+    case '<': return v < t.value
+    case '<=': return v <= t.value
+  }
+}
+
+/** Runs of consecutive points that break the threshold, as [first, last] point indexes. */
+export function breachWindows(data: (number | null | undefined)[], t: Pick<Threshold, 'value' | 'op'>) {
+  const out: [number, number][] = []
+  let start = -1
+  data.forEach((v, i) => {
+    const b = breaks(v, t)
+    if (b && start < 0) start = i
+    if (!b && start >= 0) {
+      out.push([start, i - 1])
+      start = -1
+    }
+  })
+  if (start >= 0) out.push([start, data.length - 1])
+  return out
+}
+
+const FAR = 1e15
+const LEVEL_COLOR = { critical: 'var(--danger)', warning: 'var(--warning)' } as const
 
 export interface ChartMarker {
   /** The label (time) it sits on. */
@@ -71,7 +119,7 @@ const MARK_ICON = { deploy: <ArrowUpFromLine />, config: <Gear />, incident: <Tr
  * A metric chart for observability (Grafana time series panel): lines or areas, units, warning and critical
  * thresholds, a legend that toggles series, and drag across the plot to zoom into a time window.
  */
-export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls, ...rest }: TimeSeriesChartProps) {
+export function TimeSeriesChart({ series, labels, title, description, unit = '', height = 240, mode = 'line', thresholds = [], breaches, onZoom, onSelect, selection, formatValue, markers = [], exemplars = [], onExemplar, anomalies, controls, ...rest }: TimeSeriesChartProps) {
   const fmt = formatValue ?? ((v: number) => `${defaultFormat(Math.round(v * 10) / 10)}${unit ? ` ${unit}` : ''}`)
   const { t } = useKitI18n()
   const [hidden, setHidden] = useState<Set<string>>(new Set())
@@ -88,6 +136,23 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
     [labels, series, lo, hi],
   )
   const indexOf = (label: unknown) => labels.indexOf(String(label))
+
+  // Windows where a visible series breaks a warning / critical rule, inside the zoomed range; critical wins an overlap.
+  const breachList = useMemo(() => {
+    if (!breaches) return []
+    const list: { from: number; to: number; level: 'warning' | 'critical'; text: string }[] = []
+    for (const th of thresholds.filter((x) => x.level)) {
+      for (const s of series.filter((x) => !hidden.has(x.id))) {
+        for (const [a, b] of breachWindows(s.data, th)) {
+          const from = Math.max(a, lo)
+          const to = Math.min(b, hi)
+          if (from > to) continue
+          list.push({ from, to, level: th.level!, text: `${s.name} ${th.op ?? '>'} ${th.label}` })
+        }
+      }
+    }
+    return list.sort((x, y) => x.from - y.from || (x.level === 'critical' ? -1 : 1))
+  }, [breaches, thresholds, series, hidden, lo, hi])
 
   const finish = () => {
     if (drag && Math.abs(drag.b - drag.a) >= 2) {
@@ -158,6 +223,26 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
             <XAxis dataKey="label" {...xAxisProps} />
             <YAxis {...yAxisProps} tickFormatter={(v: number) => fmt(v)} width={56} />
             <Tooltip cursor={areaCursor} content={(p) => <TooltipCard active={p.active && !drag} payload={p.payload} label={p.label} formatValue={fmt} showTotal={mode === 'stacked'} />} />
+            {thresholds
+              .filter((th) => th.area)
+              .map((th) => {
+                const below = th.op === '<' || th.op === '<='
+                return (
+                  <ReferenceArea
+                    key={`area-${th.label}`}
+                    // Far past the plot on the breaking side; the plot clips it (a missing y would not follow the direction).
+                    y1={below ? -FAR : th.value}
+                    y2={below ? th.value : FAR}
+                    ifOverflow="hidden"
+                    fill={th.level ? LEVEL_COLOR[th.level] : 'var(--foreground)'}
+                    fillOpacity={th.level === 'critical' ? 0.1 : 0.07}
+                    stroke="none"
+                  />
+                )
+              })}
+            {breachList.map((b, i) => (
+              <ReferenceArea key={`breach-${i}`} x1={labels[b.from]} x2={labels[b.to]} fill={LEVEL_COLOR[b.level]} fillOpacity={0.08} stroke="none" ifOverflow="hidden" />
+            ))}
             {thresholds.map((t) => (
               <ReferenceLine
                 key={t.label}
@@ -211,6 +296,13 @@ export function TimeSeriesChart({ series, labels, title, description, unit = '',
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      {breaches && (
+        <p className="text-xs text-muted" aria-live="polite">
+          {breachList.length
+            ? t('ts.breaches', { list: breachList.map((b) => `${b.from === b.to ? labels[b.from] : `${labels[b.from]}–${labels[b.to]}`} ${b.text}`).join('; ') })
+            : t('ts.noBreaches')}
+        </p>
+      )}
       {(markers.length > 0 || exemplars.length > 0) && (
         <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted" aria-label={t('ts.events')}>
           {markers.map((m) => (

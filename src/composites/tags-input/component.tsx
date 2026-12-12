@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Label, Tag, TagGroup } from '@heroui/react'
 import { tv } from 'tailwind-variants'
-import type { DomProps } from '../_dom/dom'
+import { isComposing, type DomProps } from '../_dom/dom'
 import { useKitI18n } from '../_i18n/i18n'
 
 const field = tv({
@@ -136,6 +136,7 @@ export function TagsInput({
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (isComposing(e)) return
     if (e.key === 'ArrowDown' && matches.length) {
       e.preventDefault()
       setActive((a) => (a + 1) % matches.length)

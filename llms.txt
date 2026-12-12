@@ -106,11 +106,12 @@
 - [LogPatterns](src/domains/observability/log-patterns/component.tsx): A flood of log lines: fold them into templates with counts and trends before reading single lines.
 - [LogViewer](src/domains/observability/log-viewer/component.tsx): Streaming or searched log lines with expand, highlight and follow mode.
 - [MarkdownView](src/composites/markdown-view/component.tsx): Showing Markdown people or the server wrote: release notes, comments, docs, AI answers, README files. Safe for user text.
+- [MarkedMeter](src/composites/marked-meter/component.tsx): How full something is, with its limits, target or quota as ticks on the bar: disk, plan usage, error budget.
 - [Marquee](src/composites/marquee/component.tsx): Logo walls and testimonial strips on marketing pages, where motion signals 'many customers'.
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
 - [MediaPlayer](src/composites/media-player/component.tsx): Video and audio inside the product: tutorials, call recordings, voice notes, podcasts.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
-- [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with thresholds (healthy/warning/critical), trend and sparkline.
+- [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with a status (pass the one your alert rules decided, or let thresholds derive it), trend, sparkline, and a clear No data.
 - [MetricCorrelations](src/domains/observability/metric-correlations/component.tsx): After someone selects a spike: rank every other metric of the same host or service by how much it changed in that window.
 - [MetricPicker](src/domains/observability/metric-picker/component.tsx): Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.
 - [MockupBrowser / Affix](src/composites/mockup-affix/component.tsx): MockupBrowser frames screenshots on marketing pages; Affix makes toolbars stick while scrolling.
@@ -151,7 +152,7 @@
 - [Timeline](src/composites/timeline/component.tsx): A chronological list of events: activity feed, release history, order tracking.
 - [TimePicker](src/composites/time-picker/component.tsx): Pick a time of day: meetings, quiet hours, schedules.
 - [TimeRangePicker](src/domains/observability/time-range-picker/component.tsx): Every observability page: 15m–14d presets, custom range, auto refresh.
-- [TimeSeriesChart](src/domains/observability/time-series-chart/component.tsx): Metric panels: units, warning/critical lines, legend toggles, drag to zoom.
+- [TimeSeriesChart](src/domains/observability/time-series-chart/component.tsx): Metric panels: units, warning/critical lines ("<" or ">" rules, shaded violation bands, broken windows listed), legend toggles, drag to zoom.
 - [TopLoadingBar](src/composites/top-loading-bar/component.tsx): Page changes and long requests that block a whole view: route loads, exports, saves.
 - [Tour](src/composites/tour/component.tsx): A short guided walkthrough for first-time users or new features.
 - [TraceWaterfall](src/domains/observability/trace-waterfall/component.tsx): Distributed traces or any nested timed steps (CI pipelines, request phases).

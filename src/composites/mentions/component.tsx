@@ -2,7 +2,7 @@
 
 import { Fragment, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Description, Label, TextArea, TextField } from '@heroui/react'
-import type { DomProps } from '../_dom/dom'
+import { isComposing, type DomProps } from '../_dom/dom'
 import { useKitI18n } from '../_i18n/i18n'
 
 export interface MentionOption {
@@ -135,6 +135,8 @@ export function Mentions({
   }
 
   const keyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // Keys that confirm an IME word (Vietnamese, Japanese…) belong to the IME, not to the suggestions or the form.
+    if (isComposing(e)) return
     if (open) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault()

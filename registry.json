@@ -2279,6 +2279,31 @@
       ]
     },
     {
+      "name": "marked-meter",
+      "type": "registry:component",
+      "title": "Marked Meter",
+      "description": "A HeroUI Meter with ticks across the track for limits, targets or a quota, labelled under it. The fill colour stays the one you pass: passing a mark never changes it, so the status is decided by your rules, not by the meter.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/marked-meter/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/marked-meter/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "marquee",
       "type": "registry:component",
       "title": "Marquee",
@@ -3691,7 +3716,7 @@
       "name": "metric-card",
       "type": "registry:component",
       "title": "Metric Card",
-      "description": "A KPI card for one metric: value with unit, change vs last period, a status from warning and critical thresholds (ring + dot), a sparkline, and a link to explore it.",
+      "description": "A KPI card for one metric: value with unit, change vs last period, a status (passed in, or from warning and critical thresholds) as ring + dot, a sparkline, and a link to explore it. A missing value shows \"—\" and \"No data\", never a status.",
       "dependencies": [
         "@heroui/react@^3.2.9",
         "@heroui/styles@^3.2.9"

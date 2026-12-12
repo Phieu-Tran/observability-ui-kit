@@ -62,7 +62,9 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 - **Show the query.** Every data panel carries a `QueryInspector` with its PromQL (or API request) and where the data comes from.
 - **Real metric names, sample data.** Panels are written against real exporter metrics and APIs (node, windows, postgres, redis, mongodb, kafka, elasticsearch, Graylog, blackbox, domain_exporter, Alertmanager v2) with deterministic samples in `src/app/data/exporters.ts` and `alertmanager.ts`. The kit ships sample data; it is not tuned to one installation.
 - **Say it in words.** Capacity as "full in about 40 days" (`forecast()`), alert groups as "2 of 3 active", certificates as "expires in 5 days"; the chart is the detail, not the answer.
-- **Alerts:** group by shared labels (`AlertGroup`), Ack is a short silence in the user's name, silenced and inhibited alerts stay visible with the reason, and a missing Watchdog alert is shown as a problem.
+- **Alerts:** group by shared labels (`AlertGroup`), Ack is a short silence in the user's name, silenced and inhibited alerts stay visible with the reason, and a missing Watchdog alert is shown as a problem. Pending alerts (`state: 'pending'` with the rule's `for`) are listed apart from firing ones; show the `value` that broke the rule.
+- **Status comes from outside** (0.1.5): when alert rules or an SLO service already decided a status, pass it (`MetricCard status`, `MarkedMeter color`) instead of letting a component derive one from thresholds; a missing value is `null` ("No data"), never 0. Chart rules can be "<" (free disk, Apdex): `TimeSeriesChart` thresholds `op`, `area`, `breaches`.
+- **Typing in Vietnamese** (or any input method): kit text inputs ignore the Enter that confirms a composed word. In your own `onKeyDown` handlers, return early on `isComposing(e)` from `composites/_dom/dom`.
 - **Investigate by selecting:** drag a window on a chart, then rank what is different in it (`MetricCorrelations` for metrics, `CompareSelection` for event attributes).
 
 ## Calendars, tasks and planning

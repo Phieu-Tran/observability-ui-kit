@@ -1,7 +1,27 @@
+import { useState } from 'react'
 import type { CompositeDoc } from '../types'
 import { BarChart } from './component'
 
 const Q = ['Q1', 'Q2', 'Q3', 'Q4']
+
+function Pressable() {
+  const [sel, setSel] = useState<string | null>(null)
+  const cats = ['api-gateway', 'checkout', 'billing', 'search', 'auth']
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <BarChart
+        title="Errors by service"
+        orientation="horizontal"
+        categories={cats}
+        series={[{ id: 'err', name: 'Errors', data: [412, 286, 198, 74, 31] }]}
+        showValues
+        selected={sel}
+        onSelect={(c) => setSel((s) => (s === c ? null : c))}
+      />
+      <p className="text-sm text-muted" aria-live="polite">{sel ? `Showing errors of ${sel}` : 'All services'}</p>
+    </div>
+  )
+}
 
 export const doc: CompositeDoc = {
   slug: 'bar-chart',
@@ -21,11 +41,14 @@ export const doc: CompositeDoc = {
         { name: 'showValues', type: 'boolean', default: 'false', description: 'Value at the bar end (single series).' },
         { name: 'height', type: 'number', description: 'Auto from category count when horizontal.' },
         { name: 'formatValue', type: '(v) => string', description: 'Axis and tooltip format.' },
+        { name: 'onSelect', type: '(category, index, seriesId) => void', description: 'Bars become pressable: drill down or filter the page. Keyboard: one button per category, shown when it has focus.' },
+        { name: 'selected', type: 'string | null', description: 'The category kept bright; the others fade.' },
       ],
     },
   ],
-  a11y: ['Data-table toggle; legend for 2+ series; values in tooltips as text.'],
+  a11y: ['Data-table toggle; legend for 2+ series; values in tooltips as text.', 'With onSelect, Tab reaches a row of category buttons (pressed state when one is selected), so the mouse is never required.'],
   demos: [
+    { title: 'Press a bar', description: 'Pressing a bar filters by its category; press it again to clear.', Demo: Pressable },
     {
       title: 'Grouped columns',
       Demo: () => (

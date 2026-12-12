@@ -53,12 +53,12 @@ export const doc: BlockDoc = {
         { name: 'mentionOptions', type: 'MentionOption[]', description: 'People to mention; empty turns suggestions off.' },
         { name: 'value / onChange', type: 'string / (text) => void', description: 'Control the draft (e.g. keep it per conversation); otherwise the box clears after sending.' },
         { name: 'submitLabel / submitIcon', type: 'string / ReactNode', default: '"Comment"', description: 'With an icon the button is icon-only and the label names it.' },
-        { name: 'submitOnEnter', type: 'boolean', description: 'Chat: Enter sends, Shift+Enter is a new line. Otherwise Ctrl/⌘+Enter sends.' },
+        { name: 'submitOnEnter', type: 'boolean', description: 'Chat: Enter sends, Shift+Enter is a new line. Otherwise Ctrl/⌘+Enter sends. Neither sends while an input method is composing (Vietnamese Telex / VNI, Japanese, Chinese, Korean): that Enter only confirms the word.' },
         { name: 'author / tools / rows / placement', type: '{ name; initials } / ReactNode / number / "top" | "bottom"', description: 'Avatar; extra buttons; height; suggestions open upward at the bottom of a screen.' },
       ],
     },
   ],
-  a11y: ['The text area is named by `aria-label`; the mention list is a listbox driven by the arrow keys.', 'An icon-only send button is named by `submitLabel`.'],
+  a11y: ['The text area is named by `aria-label`; the mention list is a listbox driven by the arrow keys.', 'Keys that confirm an IME composition (Enter, arrows) go to the input method, never to send or to the mention list.', 'An icon-only send button is named by `submitLabel`.'],
   demos: [
     { title: 'Incident update with @mentions', Demo: Thread },
     {

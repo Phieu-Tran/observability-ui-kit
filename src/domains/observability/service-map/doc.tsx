@@ -32,6 +32,11 @@ function Selectable() {
   )
 }
 
+function Route() {
+  const [sel, setSel] = useState<string>()
+  return <ServiceMap aria-label="Services" nodes={NODES} edges={EDGES} highlightPath selectedId={sel} onSelect={(id) => setSel((s) => (s === id ? undefined : id))} maxPerColumn={4} />
+}
+
 export const doc: CompositeDoc = {
   slug: 'service-map',
   name: 'ServiceMap',
@@ -47,12 +52,20 @@ export const doc: CompositeDoc = {
         { name: 'edges', type: '{ from, to, status? }[]', description: 'Caller → callee. A warning / critical status colours the line.' },
         { name: 'onSelect / selectedId', type: '(id) => void / string', description: 'Open a node, usually in an EntityDrawer.' },
         { name: 'maxPerColumn', type: 'number', default: '6', description: 'Healthy nodes beyond this fold into "+N healthy services".' },
+        { name: 'highlightPath', type: 'boolean', description: 'Hover, focus or select a node: its callers all the way up and what it calls all the way down light up, lines included; the rest fades.' },
+        { name: 'path', type: 'string[]', description: 'A known route in call order (one trace, a failing request): those nodes and the calls between them light up.' },
       ],
     },
   ],
-  a11y: ['Nodes are buttons named with status, metric and what they call, so the graph is usable without seeing the lines.', 'Lines and group boxes are decorative; the map scrolls sideways on small screens.'],
+  a11y: ['With highlightPath or path, a polite live line says which route is lit ("Route through checkout: 5 services").', 'Nodes are buttons named with status, metric and what they call, so the graph is usable without seeing the lines.', 'Lines and group boxes are decorative; the map scrolls sideways on small screens.'],
   demos: [
     { title: 'Map with groups and folding', Demo: Selectable },
+    { title: 'Light up the route', description: 'Hover or tab to a node: everything on the way to it and from it stays bright. Selecting one keeps its route lit.', Demo: Route },
+    {
+      title: 'A known path',
+      description: 'One failing request, as a trace saw it.',
+      Demo: () => <ServiceMap aria-label="Failing request" nodes={NODES.slice(0, 7)} edges={EDGES.filter((e) => NODES.slice(0, 7).some((n) => n.id === e.to))} path={['web', 'gw', 'checkout', 'billing', 'pg']} />,
+    },
     { title: 'Small, no folding', Demo: () => <ServiceMap aria-label="Checkout path" nodes={NODES.slice(0, 7)} edges={EDGES.filter((e) => NODES.slice(0, 7).some((n) => n.id === e.to))} /> },
   ],
 }
