@@ -4,8 +4,9 @@ import { afterEach } from 'vitest'
 
 afterEach(() => cleanup())
 
-// Pages are lazy chunks: the first one a test opens is transformed on demand, and under a full parallel run that can take several seconds, so give findBy* up to 10 s.
-configure({ asyncUtilTimeout: 10_000 })
+// Pages are lazy chunks: the first one a test opens is transformed on demand, and under a full parallel run (one worker per
+// test file, 25+ files) that can take over 10 s on a laptop, so give findBy* up to 25 s.
+configure({ asyncUtilTimeout: 25_000 })
 
 // jsdom lacks these browser APIs that React Aria / theme hook touch.
 if (!window.matchMedia) {

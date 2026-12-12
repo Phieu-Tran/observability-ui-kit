@@ -2,6 +2,36 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.4 · 2026-12-12
+
+UI that most web apps and sites need and the kit did not have yet, found by comparing it with Ant Design, MUI, Mantine, shadcn/ui, Chakra, Tabler and the Tailwind Plus blocks. Everything is opt-in; nothing that existed changed its default behaviour.
+
+### Added
+- Editing and content: `RichTextEditor` (Tiptap: headings, marks, lists, quotes, code, links, images, @mentions, Ctrl / ⌘ + Enter) with `RichTextContent` and `isRichTextEmpty`; `MarkdownView` (safe rendering to React elements, GFM tables and task lists, `markdownHeadings()` for a table of contents, `proseClass`); `TagsInput`; `CopyButton` and `CopyField` (masked secrets).
+- Files and media: `AvatarUpload` with `ImageCropper` and `cropImage()`; `FilePreview` (images with zoom, PDF, video and audio, Markdown, code, text; ← → between files); `MediaPlayer` (video and audio, keyboard shortcuts, speed, captions, full screen).
+- Interaction: `ContextMenu` (right-click, long press, Shift + F10), `TopLoadingBar`, `InfiniteScroll` with `usePaged()`, `Marquee`.
+- Data display: `QRCode` (with `qrToDataUrl`), `Watermark`, `JsonViewer`, `DiffViewer` (with `diffLines`), `GanttChart` (drag and keyboard editing, dependencies, day / week / month).
+- Charts: `ScatterChart` (bubbles, reference lines), `RadarChart`, `TreemapChart` (drill-down), `FunnelChart`, `CalendarHeatmap`.
+- Admin blocks: `ApiKeys`, `WebhookList`, `AuditLog`, `RolePermissions`, `NotificationPreferences`, `NotificationCenter`.
+- Commerce blocks: `ProductCard` / `ProductGrid`, `ProductFilters` / `ActiveFilters` (with `filterProducts`), `ProductDetail` / `ProductGallery` / `ProductReviews`.
+- Content blocks: `BlogList` / `BlogCard`, `Article`, `DocsLayout` / `HelpCenter`.
+- Marketing sections: `StatsSection`, `TeamSection`, `NewsletterSignup`, `ContactSection`.
+- `Dropzone`: queued and canceled states, thumbnails, Retry, Cancel, `maxFiles`, `compact`; `useUploads()` runs the queue and `xhrUpload()` sends files with real progress.
+- `DataTable`, all opt-in: `resizable` and pinned columns (`pin`, `width`), a View menu (`columnMenu`: show / hide columns, row height), edit in place (column `edit`, `EditableCell`, F2 or Enter), `exportCsv` (`toCsv`, `csvCell`, `downloadText`), child rows (`getSubRows`).
+- `SettingsSection`: `stacked` puts the heading above wide content.
+- Demo app: Settings uses AvatarUpload, NotificationPreferences, a QR code for two-step setup, sign-in domains (TagsInput), RolePermissions, ApiKeys and WebhookList (tab “API and webhooks”) and a new Audit log tab with Load more; Users has a pinned, resizable, exportable table with roles edited in place; Files previews files, uploads with a queue and has a right-click menu; Tasks has a Timeline view (`/tasks?view=timeline`); Analytics has a funnel and a scatter chart, CRM a radar chart, Finance a treemap; Profile shows contributions; invoices carry a PAID / DUE watermark and a payment QR code; Inbox composes rich text with @mentions; Changelog has upgrade notes with a config diff; the header bell opens a NotificationCenter; page loads show a TopLoadingBar.
+- Website: Landing has a logo marquee, numbers, posts from the blog and a newsletter; About has a contact section; Cart suggests store products; new pages Store (`/shop`, `/shop/:id`), Blog (`/blog`, `/blog/:slug`) and Help center (`/help`, `/help/:slug`), linked from the footer (no new menu items).
+- Words in English and Vietnamese for all of the above.
+- Dependencies: `@tiptap/*` (RichTextEditor) and `qrcode` (QRCode).
+
+### Changed
+- `useKitI18n`: `date`, `time` and `number` keep their Intl formatters instead of building one per call (same output, much faster in long lists and grids).
+- Tests: `findBy*` waits up to 25 s and tests up to 40 s, because the first lazy page of a file can take longer than 10 s under a full parallel run.
+- e2e: the Ctrl + K tests wait for the page heading before pressing the shortcut.
+
+### Fixed
+- Tabs without a panel in the TaskList demo, BlogList and NotificationCenter (each tab's `aria-controls` now points at a panel).
+
 ## 0.1.3 · 2026-12-12
 
 The task features a planner app (Mindoist) still kept in its own code, moved into the kit so every project gets them.

@@ -26,6 +26,8 @@ for (const [url, text] of [
 test('command palette: type, arrow keys and Enter from the search field', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
+  // Under a full parallel run the page can still be rendering at network idle: wait for its heading, then press.
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
   await page.keyboard.press('Control+k')
   const field = page.getByRole('dialog').getByRole('searchbox')
   await expect(field).toBeFocused()
@@ -95,6 +97,7 @@ test('kit preview switches language: words, numbers and dates follow', async ({ 
 test('kit search box: type, arrow down and Enter opens the result', async ({ page }) => {
   await page.goto('/kit')
   await page.waitForLoadState('networkidle')
+  await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()
   await page.keyboard.press('Control+k')
   const field = page.getByRole('searchbox', { name: 'Search components and examples' })
   await field.fill('data table')

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { AppRoutes, HeroRouter } from '../App'
 
 function renderAt(path: string) {
@@ -34,6 +34,12 @@ const PAGES: [string, string | RegExp][] = [
 ]
 
 describe('Acme Console pages', () => {
+  // Load the lazy page modules once, with time to spare: under a full parallel run the first transform of the app frame
+  // can take longer than a findBy wait.
+  beforeAll(async () => {
+    await Promise.all([import('./pages/Dashboard'), import('./pages/obs/ObsOverview'), import('./pages/obs/Metrics'), import('./layout/AppLayout')])
+  }, 120_000)
+
   for (const [path, heading] of PAGES) {
     it(`${path} renders its page heading inside the app frame`, async () => {
       renderAt(path)

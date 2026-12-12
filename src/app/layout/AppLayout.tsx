@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Link } from '@heroui/react'
-import { ArrowRightFromSquare, Gear, Person, Wallet } from '@gravity-ui/icons'
+import { Badge, Button, Link, Popover } from '@heroui/react'
+import { ArrowRightFromSquare, At, Bell, Gear, Person, Rocket, TriangleExclamation, Wallet } from '@gravity-ui/icons'
 import { CommandPalette } from '../../blocks/command-palette/component'
-import { NotificationMenu, UserMenu } from '../../blocks/header-menus/component'
+import { UserMenu } from '../../blocks/header-menus/component'
+import { NotificationCenter } from '../../blocks/notification-center/component'
 import { SidebarLayout } from '../../blocks/sidebar-layout/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
 import { me, users } from '../data/people'
-import { relative } from '../data/seed'
 import { services } from '../data/telemetry'
 import { notifications } from '../data/workspace'
 import { appNav, navIndex } from './nav'
@@ -30,6 +30,51 @@ const ACCOUNT = [
 
 // Read state lives here so it survives page changes inside the app.
 let readIds = new Set(notifications.filter((n) => !n.unread).map((n) => n.id))
+
+const KIND_ICON = { alert: <TriangleExclamation />, mention: <At />, deploy: <Rocket />, billing: <Wallet /> } as const
+
+/** The bell in the header: unread count, and the NotificationCenter in a popover (tabs, days, mark read, settings). */
+function NotificationBell({ read, markRead }: { read: Set<string>; markRead: (ids: string[]) => void }) {
+  const navigate = useNavigate()
+  const [open, setOpen] = useState(false)
+  const unread = notifications.filter((n) => !read.has(n.id)).length
+  const go = (id: string) => {
+    markRead([id])
+    setOpen(false)
+    const kind = notifications.find((x) => x.id === id)?.kind
+    navigate(kind === 'alert' ? '/observability/alerts' : kind === 'billing' ? '/billing' : kind === 'mention' ? '/chat' : '/')
+  }
+  return (
+    <Popover isOpen={open} onOpenChange={setOpen}>
+      <Badge.Anchor>
+        <Button isIconOnly size="sm" variant="ghost" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
+          <Bell />
+        </Button>
+        {unread > 0 && (
+          <Badge color="danger" size="sm">
+            {unread}
+          </Badge>
+        )}
+      </Badge.Anchor>
+      <Popover.Content placement="bottom end" className="w-[min(26rem,calc(100vw-1.5rem))] p-0">
+        <Popover.Dialog aria-label="Notifications" className="p-0">
+          <NotificationCenter
+            items={notifications.map((n) => ({ id: n.id, title: n.title, body: n.body, at: n.time, unread: !read.has(n.id), kind: n.kind === 'mention' ? 'mentions' : n.kind === 'alert' ? 'alerts' : undefined, icon: KIND_ICON[n.kind as keyof typeof KIND_ICON] }))}
+            tabs={[{ id: 'mentions', label: 'Mentions' }, { id: 'alerts', label: 'Alerts' }]}
+            onOpen={(n) => go(n.id)}
+            onMarkRead={markRead}
+            onMarkAllRead={() => markRead(notifications.map((n) => n.id))}
+            onSettings={() => {
+              setOpen(false)
+              navigate('/settings')
+            }}
+            maxHeight={380}
+          />
+        </Popover.Dialog>
+      </Popover.Content>
+    </Popover>
+  )
+}
 
 export interface Crumb {
   label: string
@@ -67,15 +112,7 @@ export function AppLayout({ crumbs, children }: { crumbs?: Crumb[]; children: Re
       actions={
         <>
           <ThemeSwitcher variant="toggle" />
-          <NotificationMenu
-            items={notifications.map((n) => ({ id: n.id, title: n.title, body: n.body, time: relative(n.time), unread: !read.has(n.id) }))}
-            onOpen={(n) => {
-              markRead([n.id])
-              const kind = notifications.find((x) => x.id === n.id)?.kind
-              navigate(kind === 'alert' ? '/observability/alerts' : kind === 'billing' ? '/billing' : kind === 'mention' ? '/chat' : '/')
-            }}
-            onMarkAllRead={() => markRead(notifications.map((n) => n.id))}
-          />
+          <NotificationBell read={read} markRead={markRead} />
           <UserMenu name={me.name} detail={me.role} initials={me.initials} items={ACCOUNT} onAction={(id) => navigate(id)} />
         </>
       }

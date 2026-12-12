@@ -10,6 +10,9 @@ import { PlanUsage } from '../../blocks/plan-usage/component'
 import { PricingTable } from '../../blocks/pricing-table/component'
 import { fmtDate, money } from '../data/seed'
 import { invoices, plans } from '../data/workspace'
+import { CopyField } from '../../composites/copy-button/component'
+import { QRCode } from '../../composites/qr-code/component'
+import { Watermark } from '../../composites/watermark/component'
 import { AppLayout } from '../layout/AppLayout'
 import { NotFoundPage } from './ErrorPages'
 
@@ -126,6 +129,13 @@ export function Invoice() {
           </>
         }
       />
+      <Watermark
+        text={inv.status === 'paid' ? 'PAID' : inv.status === 'refunded' ? 'REFUNDED' : 'DUE'}
+        tone={inv.status === 'paid' ? 'success' : inv.status === 'refunded' ? 'muted' : 'danger'}
+        fontSize={30}
+        opacity={0.1}
+        gap={[90, 110]}
+      >
       <InvoiceDocument
         number={inv.id}
         status={inv.status === 'paid' ? 'paid' : inv.status === 'refunded' ? 'refunded' : 'due'}
@@ -141,6 +151,17 @@ export function Invoice() {
         taxLabel="VAT"
         note="Thank you for your business. Questions: billing@acme.io"
       />
+      </Watermark>
+      <Card className="mt-4">
+        <Card.Content className="flex flex-row flex-wrap items-center gap-5">
+          <QRCode value={`https://pay.acme.io/i/${inv.id}`} size={112} label={`QR code to pay invoice ${inv.id}`} />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="font-semibold">{inv.status === 'paid' ? 'Paid, thank you' : 'Pay from your phone'}</span>
+            <span className="text-sm text-muted">Scan the code, or open the payment link. It works for card and bank transfer.</span>
+            <CopyField aria-label="Payment link" value={`https://pay.acme.io/i/${inv.id}`} mono={false} className="mt-2 max-w-md" />
+          </div>
+        </Card.Content>
+      </Card>
     </AppLayout>
   )
 }

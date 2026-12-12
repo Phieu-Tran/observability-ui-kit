@@ -239,6 +239,9 @@ export function Users() {
     {
       id: 'name',
       header: 'Name',
+      pin: 'start',
+      width: 260,
+      csvValue: (u) => `${u.name} <${u.email}>`,
       sortValue: (u) => u.name,
       cell: (u) => (
         <div className="flex items-center gap-3">
@@ -255,14 +258,26 @@ export function Users() {
     {
       id: 'role',
       header: 'Role',
+      width: 140,
       sortValue: (u) => u.role,
+      // Owners keep their role; everyone else can be changed in place (double-click, the pencil, Enter or F2).
+      edit: {
+        type: 'select',
+        options: ROLES.filter((r) => r !== 'Owner').map((r) => ({ id: r, label: r })),
+        value: (u) => u.role,
+        onSave: (u, v) => {
+          if (u.role === 'Owner') return 'The owner’s role cannot change here.'
+          setList((l) => l.map((x) => (x.id === u.id ? { ...x, role: v as User['role'] } : x)))
+          toast.success(`${u.name} is now ${v}`)
+        },
+      },
       cell: (u) => (
         <Chip size="sm" variant="soft" color={u.role === 'Owner' ? 'accent' : 'default'}>
           {u.role}
         </Chip>
       ),
     },
-    { id: 'team', header: 'Team', sortValue: (u) => u.team, cell: (u) => u.team },
+    { id: 'team', header: 'Team', width: 140, sortValue: (u) => u.team, cell: (u) => u.team },
     { id: 'status', header: 'Status', sortValue: (u) => u.status, cell: (u) => <StatusDot status={STATUS_KIND[u.status]} label={u.status} size="sm" variant="badge" /> },
     { id: 'lastActive', header: 'Last active', sortValue: (u) => u.lastActive.getTime(), cell: (u) => <span className="text-sm text-muted">{relative(u.lastActive)}</span> },
     {
@@ -330,7 +345,10 @@ export function Users() {
             pageSize={PAGE}
             page={page}
             onPageChange={setPage}
-            minWidth={760}
+            minWidth={980}
+            resizable
+            columnMenu
+            exportCsv={{ filename: 'acme-users.csv' }}
             onRowAction={setDetail}
             summary={({ from, to, total }) => `Showing ${from}–${to} of ${total} · updated ${fmtDate(NOW)}`}
             toolbar={

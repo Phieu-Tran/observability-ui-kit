@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Card } from '@heroui/react'
+import { Button, Card, Link } from '@heroui/react'
 import { Bell, ChartLine, Layers, ListCheck, Pulse, Timeline as TimelineIcon } from '@gravity-ui/icons'
 import { MockupBrowser } from '../../../composites/mockup-affix/component'
 import { Sparkline } from '../../../composites/sparkline/component'
@@ -8,7 +8,10 @@ import { plans } from '../../data/workspace'
 import { daily } from '../../data/seed'
 import { PricingTable } from '../../../blocks/pricing-table/component'
 import { Faq as FaqBlock } from '../../../blocks/faq/component'
-import { CallToAction, FeatureGrid, Hero, LogoCloud, Testimonials } from '../../../blocks/marketing-sections/component'
+import { CallToAction, FeatureGrid, Hero, NewsletterSignup, StatsSection, Testimonials } from '../../../blocks/marketing-sections/component'
+import { BlogCard } from '../../../blocks/blog-list/component'
+import { POSTS } from '../../../blocks/_demo/content'
+import { Marquee } from '../../../composites/marquee/component'
 import { SiteLayout } from '../../layout/SiteLayout'
 
 const FEATURES = [
@@ -69,9 +72,54 @@ export function Landing() {
           </MockupBrowser>
         }
       />
-      <LogoCloud title="Teams that sleep better" logos={['Globex', 'Initech', 'Umbrella', 'Hooli', 'Soylent', 'Vandelay']} />
+      <section aria-labelledby="logos" className="mx-auto w-full max-w-6xl px-4 py-12">
+        <p id="logos" className="mb-4 text-center text-sm text-muted">
+          Teams that sleep better
+        </p>
+        <Marquee aria-label="Customers" speed={36}>
+          {['Globex', 'Initech', 'Umbrella', 'Hooli', 'Soylent', 'Vandelay', 'Stark', 'Wayne', 'Wonka'].map((l) => (
+            <span key={l} className="text-lg font-semibold text-muted">
+              {l}
+            </span>
+          ))}
+        </Marquee>
+      </section>
       <FeatureGrid title="Everything on call needs" subtitle="One data model, so a log line links to its trace, its alert and its incident." features={FEATURES} />
+      <StatsSection
+        title="Acme in numbers"
+        stats={[
+          { label: 'Teams on Acme', value: 2400, format: { notation: 'compact' }, suffix: '+' },
+          { label: 'Events a day', value: 18_000_000_000, format: { notation: 'compact' } },
+          { label: 'Fewer pages after 90 days', value: 70, suffix: '%' },
+          { label: 'Median time to acknowledge', value: 3, suffix: ' min' },
+        ]}
+      />
       <Testimonials title="What on-call teams say" items={QUOTES} autoplay={7000} />
+      <section aria-labelledby="from-blog" className="mx-auto w-full max-w-6xl px-4 py-12">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <h2 id="from-blog" className="text-3xl font-semibold tracking-tight">
+            From the blog
+          </h2>
+          <Button variant="ghost" onPress={() => navigate('/blog')}>
+            All posts
+          </Button>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-3">
+          {POSTS.slice(0, 3).map((p) => (
+            <li key={p.slug} className="flex">
+              <BlogCard post={p} className="w-full" />
+            </li>
+          ))}
+        </ul>
+      </section>
+      <NewsletterSignup
+        title="The monthly reliability letter"
+        text="Incident write-ups, new features and one good chart. Read by 9,000 engineers."
+        note="One email a month. Unsubscribe any time."
+        onSubscribe={async () => {
+          await new Promise((r) => setTimeout(r, 400))
+        }}
+      />
       <CallToAction
         title="Your next incident, handled calmly."
         text="Set up in ten minutes: connect a data source, invite your team, pick who gets paged."
@@ -162,6 +210,9 @@ export function Faq() {
     <SiteLayout>
       <section className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-4 pt-16 pb-4 text-center">
         <h1 className="text-4xl font-semibold tracking-tight">Questions and answers</h1>
+        <p className="text-muted">
+          Short answers here; step-by-step guides live in the <Link href="/help">help center</Link>.
+        </p>
       </section>
       <div className="mx-auto max-w-6xl px-4 pb-16">
         <FaqBlock searchable rail sections={FAQS.map((sec) => ({ id: sec.id, title: sec.title, items: sec.items.map(([question, answer]) => ({ question, answer })) }))} />

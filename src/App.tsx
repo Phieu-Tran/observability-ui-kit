@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
 import { RouterProvider, Spinner, Toast } from '@heroui/react'
 import { lazy, Suspense, type ReactNode } from 'react'
+import { TopLoadingBar } from './composites/top-loading-bar/component'
 
 // Every page is its own chunk, loaded when its route is opened (the first load only fetches the page you open).
 const ForgotPassword = lazy(() => import('./app/pages/Auth').then((m) => ({ default: m.ForgotPassword })))
@@ -55,6 +56,12 @@ const NotFoundPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ 
 const ServerErrorPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.ServerErrorPage })))
 const TrialEndedPage = lazy(() => import('./app/pages/ErrorPages').then((m) => ({ default: m.TrialEndedPage })))
 const Search = lazy(() => import('./app/pages/Search').then((m) => ({ default: m.Search })))
+const Shop = lazy(() => import('./app/pages/site/Shop').then((m) => ({ default: m.Shop })))
+const ProductPage = lazy(() => import('./app/pages/site/Shop').then((m) => ({ default: m.ProductPage })))
+const Blog = lazy(() => import('./app/pages/site/Content').then((m) => ({ default: m.Blog })))
+const BlogPostPage = lazy(() => import('./app/pages/site/Content').then((m) => ({ default: m.BlogPostPage })))
+const HelpCenterPage = lazy(() => import('./app/pages/site/Content').then((m) => ({ default: m.HelpCenterPage })))
+const HelpArticlePage = lazy(() => import('./app/pages/site/Content').then((m) => ({ default: m.HelpArticlePage })))
 const Profile = lazy(() => import('./app/pages/Profile').then((m) => ({ default: m.Profile })))
 const Settings = lazy(() => import('./app/pages/Settings').then((m) => ({ default: m.Settings })))
 const Users = lazy(() => import('./app/pages/Users').then((m) => ({ default: m.Users })))
@@ -87,9 +94,13 @@ export function HeroRouter({ children }: { children: ReactNode }) {
 
 function PageLoading() {
   return (
-    <div className="flex min-h-dvh items-center justify-center" role="status" aria-label="Loading page">
-      <Spinner />
-    </div>
+    <>
+      {/* Shown while a page's code downloads: the bar for the wait, the spinner after a moment. */}
+      <TopLoadingBar loading />
+      <div className="flex min-h-dvh items-center justify-center" role="status" aria-label="Loading page">
+        <Spinner />
+      </div>
+    </>
   )
 }
 
@@ -154,6 +165,12 @@ export function AppRoutes() {
       <Route path="/maintenance" element={<MaintenancePage />} />
       <Route path="/trial-ended" element={<TrialEndedPage />} />
       <Route path="/search" element={<Search />} />
+      <Route path="/shop" element={<Shop />} />
+      <Route path="/shop/:id" element={<ProductPage />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<BlogPostPage />} />
+      <Route path="/help" element={<HelpCenterPage />} />
+      <Route path="/help/:slug" element={<HelpArticlePage />} />
 
       {/* Component library reference. */}
       <Route path="/kit" element={<Overview />} />

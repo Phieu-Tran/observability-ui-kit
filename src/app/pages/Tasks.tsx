@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, FieldError, Form, Input, Label, ListBox, Modal, Select, TextField, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
-import { LayoutColumns, ListUl, Plus, TrashBin, Xmark } from '@gravity-ui/icons'
+import { BarsAscendingAlignLeft, LayoutColumns, ListUl, Plus, TrashBin, Xmark } from '@gravity-ui/icons'
+import { GanttChart } from '../../composites/gantt-chart/component'
 import { CalendarDate, Time } from '@internationalized/date'
 import { KanbanBoard, moveCard } from '../../blocks/kanban-board/component'
 import { TaskList } from '../../blocks/task-list/component'
@@ -124,12 +125,21 @@ function CardBody({ t }: { t: Task }) {
   )
 }
 
+type View = 'board' | 'list' | 'trash' | 'timeline'
+
 /** Tasks as a Kanban board (drag cards or use their menu) or as a grouped list; add tasks from a modal or the list's quick-add. */
 export function Tasks() {
   const [list, setList] = useState<Task[]>(seed)
   const [params, setParams] = useSearchParams()
-  const view: 'board' | 'list' | 'trash' = params.get('view') === 'list' ? 'list' : params.get('view') === 'trash' ? 'trash' : 'board'
-  const setView = (v: 'board' | 'list' | 'trash') => setParams(v === 'board' ? {} : { view: v }, { replace: true })
+  const view: View = (['list', 'trash', 'timeline'] as const).find((v) => v === params.get('view')) ?? 'board'
+  const setView = (v: View) => setParams(v === 'board' ? {} : { view: v }, { replace: true })
+  // The timeline needs a start: tasks have a due date, so a start is kept here (three days before it by default).
+  const [spans, setSpans] = useState<Record<string, { start: Date; end: Date }>>({})
+  const spanOf = (t: Task, i: number) => {
+    if (spans[t.id]) return spans[t.id]
+    const end = t.due ?? new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() + 3 + i)
+    return { start: new Date(end.getFullYear(), end.getMonth(), end.getDate() - 2 - (i % 4)), end }
+  }
   const [trash, setTrash] = useState<Task[]>([])
   // Undo runs later from a toast or Ctrl + Z, so it reads the latest trash, not the one of the render that deleted.
   const trashNow = useRef(trash)
@@ -186,10 +196,10 @@ export function Tasks() {
       <PageHeader
         pretitle="Workspace"
         title="Tasks"
-        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards to move or reorder them' : view === 'list' ? ' · open a task to edit it, pick several to act on them, press ? for shortcuts' : ' · deleted tasks, restore them here'}`}
+        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards to move or reorder them' : view === 'list' ? ' · open a task to edit it, pick several to act on them, press ? for shortcuts' : view === 'timeline' ? ' · drag a bar to reschedule it, or its end to change the due date' : ' · deleted tasks, restore them here'}`}
         actions={
           <>
-            <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView([...k][0] as 'board' | 'list' | 'trash')}>
+            <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView([...k][0] as View)}>
               <ToggleButton id="board">
                 <LayoutColumns />
                 Board
@@ -198,6 +208,11 @@ export function Tasks() {
                 <ToggleButtonGroup.Separator />
                 <ListUl />
                 List
+              </ToggleButton>
+              <ToggleButton id="timeline">
+                <ToggleButtonGroup.Separator />
+                <BarsAscendingAlignLeft />
+                Timeline
               </ToggleButton>
               <ToggleButton id="trash">
                 <ToggleButtonGroup.Separator />
@@ -223,6 +238,28 @@ export function Tasks() {
           onMove={(id, to, index) => move(id, to as TaskStatus, index)}
           onAdd={(col) => setAdding(col as TaskStatus)}
         />
+      ) : view === 'timeline' ? (
+        <Card>
+          <Card.Content>
+            <GanttChart
+              aria-label="Task timeline"
+              today={NOW}
+              tasks={COLUMNS.flatMap((col) =>
+                list
+                  .filter((t) => t.status === col.id && !t.parentId)
+                  .map((t, i) => {
+                    const s = spanOf(t, i)
+                    return { id: t.id, name: t.title, start: s.start, end: s.end, group: col.title, progress: t.status === 'done' ? 100 : t.status === 'review' ? 80 : t.status === 'doing' ? 45 : 0, meta: t.initials, slot: COLUMNS.indexOf(col) }
+                  }),
+              )}
+              onTaskChange={(id, start, end) => {
+                setSpans((m) => ({ ...m, [id]: { start, end } }))
+                setList((l) => l.map((t) => (t.id === id ? { ...t, due: end } : t)))
+              }}
+              onTaskPress={(t) => setOpen(t.id)}
+            />
+          </Card.Content>
+        </Card>
       ) : view === 'trash' ? (
         <Card>
           <Card.Content>

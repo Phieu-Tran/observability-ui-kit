@@ -5,6 +5,7 @@ import { ActivityFeed } from '../../blocks/activity-feed/component'
 import { ProfileHeader } from '../../blocks/profile-header/component'
 import { UserGrid } from '../../blocks/user-grid/component'
 import { StatsRow } from '../../blocks/stats-row/component'
+import { CalendarHeatmap, type HeatmapDay } from '../../composites/calendar-heatmap/component'
 import { DescriptionList } from '../../composites/description-list/component'
 import { List } from '../../composites/list/component'
 import { StatusDot } from '../../composites/status-dot/component'
@@ -15,6 +16,17 @@ import { AppLayout } from '../layout/AppLayout'
 import { NotFoundPage } from './ErrorPages'
 
 const KIND_ICON = { deploy: <Rocket />, comment: <Comment />, incident: <CircleExclamation />, user: <PersonPlus />, config: <Gear /> }
+
+/** A year of daily counts (deploys, comments, tasks), seeded by the person so each profile has its own. */
+function contributions(seed: string): HeatmapDay[] {
+  let h = [...seed].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 233280
+  const next = () => (h = (h * 9301 + 49297) % 233280) / 233280
+  return Array.from({ length: 365 }, (_, i) => {
+    const d = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - i)
+    const weekend = d.getDay() === 0 || d.getDay() === 6
+    return { date: d, value: Math.max(0, Math.round(next() * (weekend ? 2 : 9) - (weekend ? 1 : 2))) }
+  })
+}
 
 /** Profile of the signed-in user (/profile) or any member (/users/:id). */
 export function Profile() {
@@ -104,7 +116,8 @@ export function Profile() {
                 ]}
               />
             </Tabs.Panel>
-            <Tabs.Panel id="activity" className="pt-6">
+            <Tabs.Panel id="activity" className="flex flex-col gap-8 pt-6">
+              <CalendarHeatmap title="Contributions" unit="contributions" data={contributions(user.id)} to={NOW} />
               <ActivityFeed
                 items={activity.map((a) => ({
                   id: a.id,

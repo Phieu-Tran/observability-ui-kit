@@ -2,6 +2,7 @@ import { Avatar, Card, Chip, Link, ProgressBar } from '@heroui/react'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { List } from '../../../composites/list/component'
+import { RadarChart } from '../../../composites/radar-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
 import { Timeline } from '../../../composites/timeline/component'
 import { PageHeader } from '../../../blocks/page-header/component'
@@ -180,6 +181,21 @@ export function CrmDashboard() {
           </Card.Content>
         </Card>
       </div>
+      <Card className="mt-4">
+        <Card.Content>
+          <RadarChart
+            title="How each rep sells"
+            description="Scores out of 100 from the last 50 deals, against the team average"
+            axes={['Discovery', 'Demo', 'Negotiation', 'Speed', 'Follow-up', 'Win rate']}
+            max={100}
+            series={[
+              { id: 'lp', name: 'Linh Pham', data: [88, 92, 71, 64, 90, 82] },
+              { id: 'hl', name: 'Huy Le', data: [72, 70, 88, 81, 66, 74] },
+              { id: 'avg', name: 'Team average', data: [74, 76, 72, 70, 71, 68], dashed: true, slot: 7 },
+            ]}
+          />
+        </Card.Content>
+      </Card>
     </AppLayout>
   )
 }

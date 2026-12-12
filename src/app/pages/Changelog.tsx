@@ -3,6 +3,8 @@ import { Changelog as ChangelogBlock } from '../../blocks/changelog/component'
 import { Faq } from '../../blocks/faq/component'
 import { artwork } from '../../composites/_demo/art'
 import { Carousel } from '../../composites/carousel/component'
+import { DiffViewer } from '../../composites/diff-viewer/component'
+import { MarkdownView } from '../../composites/markdown-view/component'
 import { Image } from '../../composites/image/component'
 import { PageHeader } from '../../blocks/page-header/component'
 import { AppLayout } from '../layout/AppLayout'
@@ -33,6 +35,37 @@ const FAQ = [
 ]
 
 
+const UPGRADE_NOTES = `Agents update on their own. If you pinned a version, change three lines in **acme-agent.yaml**:
+
+- \`logs.tail\` turns on the new live tail
+- \`traces.sample\` replaces \`traces.rate\` (same meaning, a fraction from 0 to 1)
+- \`time_range.max\` raises the longest range to 14 days
+
+> Old keys keep working until 2.16, with a warning in the agent log.`
+
+const AGENT_OLD = `agent:
+  version: 2.13.2
+  region: ap-southeast-1
+logs:
+  enabled: true
+traces:
+  enabled: true
+  rate: 0.2
+time_range:
+  max: 7d`
+
+const AGENT_NEW = `agent:
+  version: 2.14.0
+  region: ap-southeast-1
+logs:
+  enabled: true
+  tail: true
+traces:
+  enabled: true
+  sample: 0.2
+time_range:
+  max: 14d`
+
 /** Product changelog: highlight carousel, one section per release, FAQ, and an "On this page" rail that follows the reader. */
 export function Changelog() {
   return (
@@ -54,6 +87,21 @@ export function Changelog() {
         rail
         releases={RELEASES.map((r) => ({ version: r.v, date: r.date, kind: r.tag, summary: r.summary, notes: r.notes }))}
         extra={[
+          {
+            id: 'upgrade',
+            label: 'Upgrading to 2.14',
+            content: (
+              <Card>
+                <Card.Header>
+                  <h2 className="text-lg font-semibold">Upgrading to 2.14</h2>
+                </Card.Header>
+                <Card.Content className="flex flex-col gap-6">
+                  <MarkdownView size="sm">{UPGRADE_NOTES}</MarkdownView>
+                  <DiffViewer oldText={AGENT_OLD} newText={AGENT_NEW} oldLabel="acme-agent.yaml · 2.13" newLabel="acme-agent.yaml · 2.14" context={2} />
+                </Card.Content>
+              </Card>
+            ),
+          },
           {
             id: 'faq',
             label: 'FAQ',

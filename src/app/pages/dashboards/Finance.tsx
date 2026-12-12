@@ -6,6 +6,7 @@ import { DonutChart } from '../../../composites/donut-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { RadialGauge } from '../../../composites/radial-gauge/component'
 import { StatusDot } from '../../../composites/status-dot/component'
+import { TreemapChart } from '../../../composites/treemap-chart/component'
 import { ChartCard } from '../../../blocks/chart-card/component'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { StatsRow } from '../../../blocks/stats-row/component'
@@ -175,6 +176,22 @@ export function FinanceDashboard() {
           </Card.Content>
         </Card>
       </div>
+      <Card className="mt-4">
+        <Card.Content>
+          <TreemapChart
+            title="Where the money went"
+            description="December spend by category; open a box to see its parts"
+            formatValue={(v) => short(v)}
+            data={[
+              { id: 'payroll', name: 'Payroll', children: [{ id: 'eng', name: 'Engineering', value: 58_000 }, { id: 'sales', name: 'Sales', value: 21_000 }, { id: 'support', name: 'Support', value: 11_000 }, { id: 'ops', name: 'Operations', value: 6_000 }] },
+              { id: 'cloud', name: 'Cloud', children: [{ id: 'compute', name: 'Compute', value: 22_400 }, { id: 'db', name: 'Databases', value: 9_800 }, { id: 'storage', name: 'Storage', value: 5_200 }, { id: 'net', name: 'Network', value: 3_800 }] },
+              { id: 'marketing', name: 'Marketing', children: [{ id: 'ads', name: 'Ads', value: 7_600 }, { id: 'events', name: 'Events', value: 3_900 }, { id: 'content', name: 'Content', value: 1_300 }] },
+              { id: 'tools', name: 'Software', value: 7_950 },
+              { id: 'office', name: 'Office', value: 4_200 },
+            ]}
+          />
+        </Card.Content>
+      </Card>
     </AppLayout>
   )
 }

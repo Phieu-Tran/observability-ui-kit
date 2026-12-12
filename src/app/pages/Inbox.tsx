@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, TextArea, TextField, Tooltip, toast } from '@heroui/react'
+import { Avatar, Button, Card, Chip, Form, Input, Label, ListBox, Modal, TextField, Tooltip, toast } from '@heroui/react'
 import { Archive, ArrowShapeTurnUpLeft, Envelope, PencilToSquare, Star, StarFill, TrashBin } from '@gravity-ui/icons'
 import { Result } from '../../composites/result/component'
+import { RichTextEditor } from '../../composites/rich-text-editor/component'
+import { users } from '../data/people'
 import { Splitter } from '../../composites/splitter/component'
 import { SwitchIcon } from '../../composites/switch-icon/component'
 import { MailList } from '../../blocks/mail-list/component'
@@ -19,11 +21,12 @@ const FOLDERS = [
 ] as const
 
 function Compose({ isOpen, onOpenChange }: { isOpen: boolean; onOpenChange: (o: boolean) => void }) {
+  const [body, setBody] = useState('')
   return (
     <Modal>
       <Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
         <Modal.Container>
-          <Modal.Dialog className="sm:max-w-lg">
+          <Modal.Dialog className="sm:max-w-2xl">
             <Modal.CloseTrigger />
             <Modal.Header>
               <Modal.Heading>New message</Modal.Heading>
@@ -44,10 +47,20 @@ function Compose({ isOpen, onOpenChange }: { isOpen: boolean; onOpenChange: (o: 
                   <Label>Subject</Label>
                   <Input />
                 </TextField>
-                <TextField name="body">
-                  <Label>Message</Label>
-                  <TextArea rows={6} />
-                </TextField>
+                <RichTextEditor
+                  label="Message"
+                  value={body}
+                  onChange={setBody}
+                  minHeight={160}
+                  maxHeight={360}
+                  mentions={users.slice(0, 20).map((u) => ({ id: u.id, label: u.name, description: u.email }))}
+                  description="Type @ to mention a teammate. Ctrl + Enter sends."
+                  onSubmit={() => {
+                    toast.success('Message sent')
+                    setBody('')
+                    onOpenChange(false)
+                  }}
+                />
               </Modal.Body>
               <Modal.Footer>
                 <Button slot="close" variant="secondary">

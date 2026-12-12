@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Card, Chip, Meter, Table } from '@heroui/react'
 import { BarChart } from '../../../composites/bar-chart/component'
 import { DonutChart } from '../../../composites/donut-chart/component'
+import { FunnelChart } from '../../../composites/funnel-chart/component'
+import { ScatterChart } from '../../../composites/scatter-chart/component'
 import { LineChart } from '../../../composites/line-chart/component'
 import { Signal } from '../../../composites/signal/component'
 import { ChartCard } from '../../../blocks/chart-card/component'
@@ -200,6 +202,36 @@ export function AnalyticsDashboard() {
           </Table>
         </Card.Content>
       </Card>
+      <div className="mt-4 grid gap-4 xl:grid-cols-2">
+        <Card>
+          <Card.Content>
+            <FunnelChart
+              title="Sign-up funnel"
+              description="Last 30 days, visitors who reached each step"
+              stages={[
+                { id: 'visit', label: 'Visited the site', value: 128_400 },
+                { id: 'pricing', label: 'Saw pricing', value: 21_980 },
+                { id: 'signup', label: 'Started sign-up', value: 7_120 },
+                { id: 'verified', label: 'Verified email', value: 5_310 },
+                { id: 'active', label: 'Sent first data', value: 2_240 },
+              ]}
+            />
+          </Card.Content>
+        </Card>
+        <Card>
+          <Card.Content>
+            <ScatterChart
+              title="Views and bounce rate"
+              description="Each dot is a page; the line is the site average"
+              xLabel="Views"
+              yLabel="Bounce rate"
+              formatY={(v) => `${v}%`}
+              referenceY={{ value: 37, label: 'Average 37%' }}
+              series={[{ id: 'pages', name: 'Pages', points: PAGES.map(([path, title, views, bounce]) => ({ x: views, y: bounce, label: `${title} (${path})` })) }]}
+            />
+          </Card.Content>
+        </Card>
+      </div>
     </AppLayout>
   )
 }

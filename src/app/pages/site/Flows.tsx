@@ -1,12 +1,15 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, Checkbox, CheckboxGroup, Description, FieldError, Input, Label, ListBox, NumberField, Select, Switch, Tag, TagGroup, TextField } from '@heroui/react'
+import { Button, Checkbox, CheckboxGroup, Description, FieldError, Input, Label, ListBox, NumberField, Select, Switch, Tag, TagGroup, TextField, toast } from '@heroui/react'
 import { Time } from '@internationalized/date'
 import { CreditCard, FileText, Globe, Persons, ShoppingCart, TrashBin } from '@gravity-ui/icons'
 import { CartSummary, PaymentMethod } from '../../../blocks/cart-summary/component'
 import { FormLayout, FormSection } from '../../../blocks/form-layout/component'
 import { Wizard } from '../../../blocks/wizard/component'
 import { EmptyBlock } from '../../../blocks/empty-block/component'
+import { ProductGrid } from '../../../blocks/product-card/component'
+import { PRODUCTS } from '../../../blocks/_demo/products'
+import { toProduct } from './Shop'
 import { Result } from '../../../composites/result/component'
 import { Shape } from '../../../composites/shape/component'
 import { TimePicker } from '../../../composites/time-picker/component'
@@ -401,6 +404,17 @@ export function Cart() {
             </div>
           </div>
         )}
+        <section aria-labelledby="store" className="mt-14 flex flex-col gap-4">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="store" className="text-xl font-semibold">
+              From the Acme store
+            </h2>
+            <Button variant="ghost" onPress={() => navigate('/shop')}>
+              Visit the store
+            </Button>
+          </div>
+          <ProductGrid products={PRODUCTS.slice(0, 4).map(toProduct)} onAddToCart={(p) => toast.success(`${p.name} added`)} />
+        </section>
       </div>
     </SiteLayout>
   )

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import {
   AlertDialog,
-  Avatar,
   Button,
   Card,
   Description,
@@ -18,16 +17,13 @@ import {
   Separator,
   Slider,
   Switch,
-  Table,
   Tabs,
   TextArea,
-  ToggleButton,
-  ToggleButtonGroup,
   TextField,
   toast,
 } from '@heroui/react'
 import { Time } from '@internationalized/date'
-import { Key as KeyIcon, Plus, TrashBin } from '@gravity-ui/icons'
+import { TrashBin } from '@gravity-ui/icons'
 import { Cascader } from '../../composites/cascader/component'
 import { CodeBlock } from '../../composites/code-block/component'
 import { PasswordStrength } from '../../composites/password-strength/component'
@@ -35,7 +31,16 @@ import { PhoneInput } from '../../composites/phone-input/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
 import { TimePicker } from '../../composites/time-picker/component'
 import { SortableList } from '../../composites/sortable-list/component'
-import { Transfer } from '../../composites/transfer/component'
+import { AvatarUpload } from '../../composites/avatar-upload/component'
+import { InfiniteScroll, usePaged } from '../../composites/infinite-scroll/component'
+import { QRCode } from '../../composites/qr-code/component'
+import { TagsInput } from '../../composites/tags-input/component'
+import { ApiKeys as ApiKeysBlock } from '../../blocks/api-keys/component'
+import { AuditLog } from '../../blocks/audit-log/component'
+import { NotificationPreferences } from '../../blocks/notification-preferences/component'
+import { RolePermissions, type PermissionGroup } from '../../blocks/role-permissions/component'
+import { WebhookList } from '../../blocks/webhook-list/component'
+import { DEMO_AUDIT, DEMO_CHANNELS, DEMO_EVENTS, DEMO_HOOKS, DEMO_KEYS, DEMO_PREF_EVENTS, DEMO_PREFS, DEMO_SCOPES } from '../../blocks/_demo/admin'
 import { PageHeader } from '../../blocks/page-header/component'
 import { SettingRow, SettingsSection } from '../../blocks/settings-section/component'
 import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
@@ -46,6 +51,25 @@ import { AppLayout } from '../layout/AppLayout'
 
 const TIMEZONES = ['Asia/Ho_Chi_Minh', 'Asia/Singapore', 'Europe/Berlin', 'America/New_York', 'UTC']
 
+function ProfilePhoto() {
+  const [url, setUrl] = useState<string | undefined>()
+  return (
+    <AvatarUpload
+      label="Profile photo"
+      description="JPG, PNG or GIF up to 10 MB. You can crop it before it is saved."
+      value={url}
+      fallback={me.initials}
+      onChange={(_blob, next) => {
+        if (url) URL.revokeObjectURL(url)
+        setUrl(next)
+        toast.success('Photo updated')
+      }}
+      onRemove={() => setUrl(undefined)}
+      onError={(m) => toast.danger(m)}
+    />
+  )
+}
+
 function General() {
   return (
     <Form
@@ -55,17 +79,7 @@ function General() {
       }}
     >
       <SettingsSection title="Profile" description="How you appear to teammates in comments, alerts and on-call schedules." footer={<Button type="submit">Save changes</Button>}>
-        <div className="flex items-center gap-4">
-          <Avatar size="lg">
-            <Avatar.Fallback>{me.initials}</Avatar.Fallback>
-          </Avatar>
-          <Button size="sm" variant="secondary">
-            Change photo
-          </Button>
-          <Button size="sm" variant="ghost">
-            Remove
-          </Button>
-        </div>
+        <ProfilePhoto />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField name="name" defaultValue={me.name} isRequired>
             <Label>Full name</Label>
@@ -165,15 +179,24 @@ function Escalation() {
   )
 }
 
+function ChannelMatrix() {
+  const [value, setValue] = useState(DEMO_PREFS)
+  return (
+    <SettingsSection
+      stacked
+      title="What reaches you, and where"
+      description="Pick a channel for each kind of event. New sign-ins always reach you by email."
+      footer={<Button onPress={() => toast.success('Notification settings saved')}>Save</Button>}
+    >
+      <NotificationPreferences events={DEMO_PREF_EVENTS} channels={[...DEMO_CHANNELS, { id: 'sms', label: 'SMS', unavailable: 'Add a phone number in General' }]} value={value} onChange={setValue} required={{ login: ['email'] }} />
+    </SettingsSection>
+  )
+}
+
 function Notifications() {
   return (
     <>
-      <SettingsSection title="Channels" description="Where Acme reaches you.">
-        <SettingRow label="Email" description="Alerts, mentions and weekly digest" defaultSelected />
-        <SettingRow label="SMS" description="Critical alerts only, when you are on call" defaultSelected />
-        <SettingRow label="Slack" description="#incidents and direct messages" />
-        <SettingRow label="Push" description="Mobile app notifications" defaultSelected />
-      </SettingsSection>
+      <ChannelMatrix />
       <Separator />
       <QuietHours />
       <Separator />
@@ -200,6 +223,23 @@ function Notifications() {
         </RadioGroup>
       </SettingsSection>
     </>
+  )
+}
+
+function SignInDomains() {
+  const [domains, setDomains] = useState(['acme.io', 'acme.dev'])
+  return (
+    <SettingsSection title="Sign-in domains" description="People with an email at these domains can join the workspace without an invite." footer={<Button onPress={() => toast.success('Domains saved')}>Save domains</Button>}>
+      <TagsInput
+        label="Allowed domains"
+        value={domains}
+        onChange={setDomains}
+        lowercase
+        separators={[',', ' ']}
+        validate={(d) => (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) ? true : `“${d}” is not a domain name.`)}
+        description="Press Enter or a comma after each domain."
+      />
+    </SettingsSection>
   )
 }
 
@@ -239,7 +279,8 @@ function Security() {
                   <Modal.Heading>Set up authenticator</Modal.Heading>
                 </Modal.Header>
                 <Modal.Body className="flex flex-col gap-4">
-                  <p className="text-sm text-muted">Add this key to your authenticator app, then enter the 6-digit code it shows.</p>
+                  <p className="text-sm text-muted">Scan the code with your authenticator app, or type the key, then enter the 6-digit code it shows.</p>
+                  <QRCode value={`otpauth://totp/Acme:${me.email}?secret=JBSWY3DPEHPK3PXP&issuer=Acme`} size={168} label="QR code for your authenticator app" className="self-center" />
                   <CodeBlock code="JBSW Y3DP EHPK 3PXP" />
                   <InputOTP
                     maxLength={6}
@@ -268,6 +309,8 @@ function Security() {
           </Modal.Backdrop>
         </Modal>
       </SettingsSection>
+      <Separator />
+      <SignInDomains />
       <Separator />
       <SettingsSection title="Sessions" description="Devices signed in to your account.">
         <ul className="flex flex-col divide-y divide-separator rounded-xl border border-separator">
@@ -312,60 +355,46 @@ function Appearance() {
   )
 }
 
+const DAY = 86400000
+
 function ApiKeys() {
-  const [keys, setKeys] = useState([
-    { id: 'k1', name: 'CI pipeline', prefix: 'acme_live_7f3a', created: ago(60 * 24 * 40), used: ago(12) },
-    { id: 'k2', name: 'Grafana bridge', prefix: 'acme_live_19c0', created: ago(60 * 24 * 120), used: ago(60 * 3) },
-  ])
+  const [keys, setKeys] = useState(DEMO_KEYS)
+  const [hooks, setHooks] = useState(DEMO_HOOKS)
   return (
-    <SettingsSection title="API keys" description="Keys act on behalf of the workspace. Treat them like passwords.">
-      <div className="flex justify-end">
-        <Button
-          size="sm"
-          onPress={() => {
-            setKeys((k) => [...k, { id: `k${k.length + 1}`, name: 'New key', prefix: `acme_live_${Math.random().toString(16).slice(2, 6)}`, created: ago(0), used: ago(0) }])
-            toast.success('Key created — copy it now, it is shown once')
+    <>
+      <SettingsSection stacked title="API keys" description="Keys act on behalf of the workspace. Treat them like passwords, and give each one only the permissions it needs.">
+        <ApiKeysBlock
+          keys={keys}
+          scopes={DEMO_SCOPES}
+          onCreate={async ({ name, scopes, expiresInDays }) => {
+            const secret = `acme_live_${Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')}`
+            await new Promise((r) => setTimeout(r, 300))
+            setKeys((k) => [...k, { id: secret.slice(-8), name, prefix: secret.slice(0, 14), scopes, created: new Date(), expires: expiresInDays ? new Date(Date.now() + expiresInDays * DAY) : undefined }])
+            return { secret }
           }}
-        >
-          <Plus />
-          Create key
-        </Button>
-      </div>
-      <Table variant="secondary">
-        <Table.ScrollContainer>
-          <Table.Content aria-label="API keys" className="min-w-[520px]">
-            <Table.Header>
-              <Table.Column isRowHeader>Name</Table.Column>
-              <Table.Column>Key</Table.Column>
-              <Table.Column>Last used</Table.Column>
-              <Table.Column>
-                <span className="sr-only">Actions</span>
-              </Table.Column>
-            </Table.Header>
-            <Table.Body>
-              {keys.map((k) => (
-                <Table.Row key={k.id} id={k.id}>
-                  <Table.Cell>
-                    <span className="flex items-center gap-2">
-                      <KeyIcon className="size-4 text-muted" />
-                      {k.name}
-                    </span>
-                  </Table.Cell>
-                  <Table.Cell className="font-mono text-xs">{k.prefix}••••••••</Table.Cell>
-                  <Table.Cell className="text-sm text-muted">{relative(k.used)}</Table.Cell>
-                  <Table.Cell>
-                    <Button isIconOnly size="sm" variant="ghost" aria-label={`Revoke ${k.name}`} onPress={() => setKeys((l) => l.filter((x) => x.id !== k.id))}>
-                      <TrashBin />
-                    </Button>
-                  </Table.Cell>
-                </Table.Row>
-              ))}
-            </Table.Body>
-          </Table.Content>
-        </Table.ScrollContainer>
-      </Table>
-      <CodeBlock title="Example request" language="bash" code={`curl https://api.acme.io/v1/metrics \\\n  -H "Authorization: Bearer $ACME_API_KEY" \\\n  -d 'query=avg(http_p95{service="checkout"})'`} />
-    </SettingsSection>
+          onRevoke={(id) => {
+            setKeys((k) => k.filter((x) => x.id !== id))
+            toast('Key revoked')
+          }}
+        />
+        <CodeBlock title="Example request" language="bash" code={`curl https://api.acme.io/v1/metrics \\\n  -H "Authorization: Bearer $ACME_API_KEY" \\\n  -d 'query=avg(http_p95{service="checkout"})'`} />
+      </SettingsSection>
+      <Separator />
+      <SettingsSection stacked title="Webhooks" description="Acme sends a signed POST to these addresses when events happen.">
+        <WebhookList
+          webhooks={hooks}
+          eventTypes={DEMO_EVENTS}
+          onCreate={({ url, events }) => setHooks((h) => [...h, { id: String(Date.now()), url, events, enabled: true, secret: `whsec_${Math.random().toString(16).slice(2, 18)}` }])}
+          onToggle={(id, enabled) => setHooks((h) => h.map((w) => (w.id === id ? { ...w, enabled } : w)))}
+          onDelete={(id) => setHooks((h) => h.filter((w) => w.id !== id))}
+          onTest={async (id) => {
+            await new Promise((r) => setTimeout(r, 500))
+            setHooks((h) => h.map((w) => (w.id === id ? { ...w, deliveries: [{ id: String(Date.now()), event: 'ping', status: 200, at: new Date(), duration: 96, payload: { type: 'ping', workspace: 'acme' } }, ...(w.deliveries ?? [])] } : w)))
+            toast.success('Test event sent')
+          }}
+        />
+      </SettingsSection>
+    </>
   )
 }
 
@@ -404,39 +433,61 @@ function Danger() {
   )
 }
 
+const PERMISSION_GROUPS: PermissionGroup[] = [
+  { id: 'data', label: 'Data', permissions: PERMISSIONS.filter((p) => /^(dash|logs|traces)\./.test(p.key)).map((p) => ({ id: p.key, label: p.title, description: p.description })) },
+  { id: 'alerts', label: 'Alerts and status', permissions: PERMISSIONS.filter((p) => /^(alerts|status)\./.test(p.key)).map((p) => ({ id: p.key, label: p.title, description: p.description })) },
+  { id: 'workspace', label: 'Workspace', permissions: PERMISSIONS.filter((p) => /^(members|billing)\./.test(p.key)).map((p) => ({ id: p.key, label: p.title, description: p.description })) },
+]
+
 function Roles() {
-  const [role, setRole] = useState<keyof typeof ROLE_DEFAULTS>('Editor')
-  const [grants, setGrants] = useState(ROLE_DEFAULTS)
+  const [grants, setGrants] = useState<Record<string, string[]>>(ROLE_DEFAULTS)
   return (
     <SettingsSection
+      stacked
       title="Role permissions"
       description="What each role can do in this workspace. Owners can do everything; paying invoices stays with Owners."
       footer={
         <>
-          <Button variant="secondary" onPress={() => setGrants((g) => ({ ...g, [role]: ROLE_DEFAULTS[role] }))}>
-            Reset {role}
+          <Button variant="secondary" onPress={() => setGrants(ROLE_DEFAULTS)}>
+            Reset to defaults
           </Button>
-          <Button onPress={() => toast.success(`${role} permissions saved`)}>Save</Button>
+          <Button onPress={() => toast.success('Role permissions saved')}>Save</Button>
         </>
       }
     >
-      <ToggleButtonGroup aria-label="Role" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[role]} onSelectionChange={(k) => setRole([...k][0] as keyof typeof ROLE_DEFAULTS)}>
-        {(Object.keys(ROLE_DEFAULTS) as (keyof typeof ROLE_DEFAULTS)[]).map((r, i) => (
-          <ToggleButton key={r} id={r}>
-            {i > 0 && <ToggleButtonGroup.Separator />}
-            {r}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
-      <Transfer
-        key={role}
-        dataSource={PERMISSIONS}
-        targetKeys={grants[role]}
-        onChange={(keys) => setGrants((g) => ({ ...g, [role]: keys }))}
-        titles={['Not allowed', `${role} can`]}
-        listNames={['Not allowed', `${role} permissions`]}
-        showSearch
-        listHeight={280}
+      <RolePermissions
+        groups={PERMISSION_GROUPS}
+        roles={[
+          { id: 'Owner', label: 'Owner', locked: true, members: 1 },
+          { id: 'Admin', label: 'Admin', members: 4 },
+          { id: 'Editor', label: 'Editor', members: 18 },
+          { id: 'Viewer', label: 'Viewer', members: 25 },
+        ]}
+        value={grants}
+        onChange={(v) => setGrants({ ...v, Admin: (v.Admin ?? []).filter((k) => k !== 'billing.pay'), Editor: (v.Editor ?? []).filter((k) => k !== 'billing.pay'), Viewer: (v.Viewer ?? []).filter((k) => k !== 'billing.pay') })}
+      />
+    </SettingsSection>
+  )
+}
+
+/** A pretend API: each page is the demo log three days further back, until 4 pages. */
+const auditPage = (page: number) =>
+  new Promise<{ items: typeof DEMO_AUDIT; hasMore: boolean }>((resolve) =>
+    setTimeout(() => resolve({ items: DEMO_AUDIT.map((e) => ({ ...e, id: `${e.id}-${page}`, at: new Date(e.at.getTime() - (page - 1) * 3 * DAY) })), hasMore: page < 4 }), page === 1 ? 0 : 500),
+  )
+
+function AuditTab() {
+  const log = usePaged(auditPage)
+  return (
+    <SettingsSection stacked title="Audit log" description="Who changed what in this workspace, from where. Kept for 400 days on the Business plan.">
+      <AuditLog
+        entries={log.items}
+        exportable
+        footer={
+          <InfiniteScroll mode="button" hasMore={log.hasMore} loading={log.loading} error={log.error} onLoadMore={log.loadMore} itemCount={log.items.length} loadMoreLabel="Load older entries" endMessage="That is everything in the last 30 days.">
+            <span />
+          </InfiniteScroll>
+        }
       />
     </SettingsSection>
   )
@@ -448,7 +499,8 @@ const TABS = [
   { id: 'security', label: 'Security', C: Security },
   { id: 'roles', label: 'Roles', C: Roles },
   { id: 'appearance', label: 'Appearance', C: Appearance },
-  { id: 'api', label: 'API keys', C: ApiKeys },
+  { id: 'api', label: 'API and webhooks', C: ApiKeys },
+  { id: 'audit', label: 'Audit log', C: AuditTab },
   { id: 'danger', label: 'Danger zone', C: Danger },
 ]
 

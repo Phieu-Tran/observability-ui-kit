@@ -4,7 +4,7 @@ import { Button, Card, Chip, Link, toast } from '@heroui/react'
 import { ArrowDownToLine, Eye, Heart, Magnifier, Shield } from '@gravity-ui/icons'
 import { EmptyBlock } from '../../../blocks/empty-block/component'
 import { FilterBar } from '../../../blocks/filter-bar/component'
-import { CallToAction, FeatureGrid, Hero } from '../../../blocks/marketing-sections/component'
+import { CallToAction, ContactSection, FeatureGrid, Hero } from '../../../blocks/marketing-sections/component'
 import { UserGrid } from '../../../blocks/user-grid/component'
 import { BackTop, FloatButton, FloatButtonGroup } from '../../../composites/float-button/component'
 import { Rating } from '../../../composites/rating/component'
@@ -81,6 +81,28 @@ export function About() {
           </div>
         </Stack>
       </section>
+      <ContactSection
+        title="Talk to us"
+        subtitle="Questions about plans, security reviews or a migration? A real person answers within one working day."
+        email="hello@acme.dev"
+        phone="+84 28 3812 0000"
+        address={
+          <>
+            12 Ton Duc Thang, District 1
+            <br />
+            Ho Chi Minh City, Vietnam
+          </>
+        }
+        topics={[
+          { id: 'sales', label: 'Sales' },
+          { id: 'support', label: 'Support' },
+          { id: 'security', label: 'Security review' },
+          { id: 'press', label: 'Press' },
+        ]}
+        onSubmit={async () => {
+          await new Promise((r) => setTimeout(r, 500))
+        }}
+      />
       <CallToAction
         title="Come build it with us."
         text="We hire across engineering, design and support, remote within four hours of UTC+7."
