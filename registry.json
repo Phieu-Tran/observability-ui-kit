@@ -1007,8 +1007,9 @@
       "name": "task-list",
       "type": "registry:block",
       "title": "Task List",
-      "description": "A to-do list: check off tasks, see priority, due date (overdue in red with the word), assignee and tags, grouped, with done items sinking to the bottom and a quick-add field.",
+      "description": "A to-do list: check off tasks, see priority, due date (overdue in red with the word), assignee and tags, grouped, with done items sinking to the bottom and a quick-add field. Optional: subtasks under their parent, bulk selection with an action bar, delete with undo and a trash view, drag to nest, live countdowns and keyboard shortcuts.",
       "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
         "@heroui/styles@^3.2.9"
       ],
@@ -1023,6 +1024,11 @@
           "path": "src/blocks/task-list/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/task-list/component.tsx"
+        },
+        {
+          "path": "src/blocks/task-list/shortcuts.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-list/shortcuts.tsx"
         }
       ],
       "categories": [
@@ -1033,7 +1039,7 @@
       "name": "task-properties",
       "type": "registry:block",
       "title": "Task Properties",
-      "description": "The properties of one task, edited in place: status, priority, assignee, due date, project, labels and estimate. For the detail panel or drawer next to a task list; rows appear only for the options you pass.",
+      "description": "The properties of one task, edited in place: status, priority, assignee, due date and time, repeat, project, colour, labels, estimate, planned time and reminders. For the detail panel or drawer next to a task list; rows appear only for the options you pass.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
@@ -1050,6 +1056,11 @@
           "path": "src/blocks/task-properties/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/task-properties/component.tsx"
+        },
+        {
+          "path": "src/blocks/task-properties/repeat.ts",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-properties/repeat.ts"
         }
       ],
       "categories": [
@@ -1060,7 +1071,7 @@
       "name": "task-row",
       "type": "registry:block",
       "title": "Task Row",
-      "description": "One task in a list: check it off, open it in a detail panel, drag it onto a calendar. Shows project, subtasks, length, tags, priority, due date (overdue in words) and assignee. TaskList is built from it.",
+      "description": "One task in a list: check it off, open it in a detail panel, pick it for a bulk action, delete and restore it, drag it onto a calendar or onto another task to nest it, and watch a live countdown to its deadline. Shows project, subtasks, length, tags, priority, due date (overdue in words), colour and assignee. TaskList is built from it.",
       "dependencies": [
         "@gravity-ui/icons@^2.24.1",
         "@heroui/react@^3.2.9",
@@ -1076,6 +1087,11 @@
           "path": "src/blocks/task-row/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/task-row/component.tsx"
+        },
+        {
+          "path": "src/blocks/task-row/countdown.ts",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/task-row/countdown.ts"
         }
       ],
       "categories": [

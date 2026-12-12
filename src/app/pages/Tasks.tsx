@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Avatar, Button, Card, Chip, FieldError, Form, Input, Label, ListBox, Modal, Select, TextField, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
-import { LayoutColumns, ListUl, Plus, Xmark } from '@gravity-ui/icons'
-import { CalendarDate } from '@internationalized/date'
+import { LayoutColumns, ListUl, Plus, TrashBin, Xmark } from '@gravity-ui/icons'
+import { CalendarDate, Time } from '@internationalized/date'
 import { KanbanBoard, moveCard } from '../../blocks/kanban-board/component'
 import { TaskList } from '../../blocks/task-list/component'
 import { PageHeader } from '../../blocks/page-header/component'
@@ -29,8 +29,17 @@ const PRIORITY_OPTIONS: TaskPropertyOption[] = [
 ]
 const PEOPLE = users.slice(0, 20).map((u) => ({ id: u.name, label: u.name, initials: u.initials }))
 const LABELS = ['backend', 'frontend', 'infra', 'design'].map((l) => ({ id: l, label: l }))
+const TASK_COLORS: TaskPropertyOption[] = [
+  { id: 'blue', label: 'Blue', color: 'var(--chart-1)' },
+  { id: 'orange', label: 'Orange', color: 'var(--chart-2)' },
+  { id: 'teal', label: 'Teal', color: 'var(--chart-3)' },
+  { id: 'violet', label: 'Violet', color: 'var(--chart-4)' },
+  { id: 'pink', label: 'Pink', color: 'var(--chart-5)' },
+  { id: 'red', label: 'Red', color: 'var(--chart-8)' },
+]
 const toCal = (d?: Date) => (d ? new CalendarDate(d.getFullYear(), d.getMonth() + 1, d.getDate()) : null)
-const fromCal = (d: CalendarDate | null | undefined) => (d ? new Date(d.year, d.month - 1, d.day, 18) : undefined)
+const toTime = (d?: Date) => (d ? new Time(d.getHours(), d.getMinutes()) : null)
+const fromCal = (d: CalendarDate | null | undefined, t?: Time | null) => (d ? new Date(d.year, d.month - 1, d.day, t?.hour ?? 18, t?.minute ?? 0) : undefined)
 
 /** The open task beside the list: its title and every property, edited in place. */
 function TaskPanel({ task, onChange, onClose }: { task: Task; onChange: (patch: Partial<Task>) => void; onClose: () => void }) {
@@ -47,17 +56,39 @@ function TaskPanel({ task, onChange, onClose }: { task: Task; onChange: (patch: 
       </Card.Header>
       <Card.Content>
         <TaskProperties
-          value={{ status: task.status, priority: task.priority, assignee: task.assignee, due: toCal(task.due), labels: task.tags, estimate: task.estimate ?? null }}
+          value={{
+            status: task.status,
+            priority: task.priority,
+            assignee: task.assignee,
+            due: toCal(task.due),
+            dueTime: toTime(task.due),
+            labels: task.tags,
+            estimate: task.estimate ?? null,
+            color: task.color ?? null,
+            repeat: task.repeat ?? null,
+            planned: task.planned ?? [],
+            reminders: task.reminders ?? [],
+          }}
           onChange={(p) =>
             onChange({
               ...(p.status && { status: p.status as TaskStatus }),
               ...(p.priority && { priority: p.priority as Task['priority'] }),
               ...('assignee' in p && { assignee: p.assignee ?? '', initials: PEOPLE.find((x) => x.id === p.assignee)?.initials ?? '?' }),
-              ...('due' in p && { due: fromCal(p.due) }),
+              ...('due' in p && { due: fromCal(p.due, 'dueTime' in p ? p.dueTime : toTime(task.due)) }),
+              ...('dueTime' in p && !('due' in p) && { due: fromCal(toCal(task.due), p.dueTime) }),
               ...(p.labels && { tags: p.labels }),
               ...('estimate' in p && { estimate: p.estimate ?? undefined }),
+              ...('color' in p && { color: p.color ?? undefined }),
+              ...('repeat' in p && { repeat: p.repeat }),
+              ...(p.planned && { planned: p.planned }),
+              ...(p.reminders && { reminders: p.reminders }),
             })
           }
+          withTime
+          colors={TASK_COLORS}
+          repeats
+          planned
+          reminders={[0, 15, 60, 1440]}
           statuses={STATUS_OPTIONS}
           priorities={PRIORITY_OPTIONS}
           people={PEOPLE}
@@ -97,8 +128,41 @@ function CardBody({ t }: { t: Task }) {
 export function Tasks() {
   const [list, setList] = useState<Task[]>(seed)
   const [params, setParams] = useSearchParams()
-  const view: 'board' | 'list' = params.get('view') === 'list' ? 'list' : 'board'
-  const setView = (v: 'board' | 'list') => setParams(v === 'list' ? { view: 'list' } : {}, { replace: true })
+  const view: 'board' | 'list' | 'trash' = params.get('view') === 'list' ? 'list' : params.get('view') === 'trash' ? 'trash' : 'board'
+  const setView = (v: 'board' | 'list' | 'trash') => setParams(v === 'board' ? {} : { view: v }, { replace: true })
+  const [trash, setTrash] = useState<Task[]>([])
+  // Undo runs later from a toast or Ctrl + Z, so it reads the latest trash, not the one of the render that deleted.
+  const trashNow = useRef(trash)
+  useEffect(() => {
+    trashNow.current = trash
+  })
+  // Deleting a task takes its subtasks along; restoring brings them back (Todoist).
+  const remove = (id: string) => {
+    const gone = list.filter((t) => t.id === id || t.parentId === id)
+    setList((l) => l.filter((t) => !gone.some((g) => g.id === t.id)))
+    setTrash((l) => [...l, ...gone.filter((g) => !l.some((x) => x.id === g.id))])
+    if (openId && gone.some((g) => g.id === openId)) setOpen(null)
+  }
+  const restore = (id: string) => {
+    const back = trashNow.current.filter((t) => t.id === id || t.parentId === id)
+    setTrash((tr) => tr.filter((t) => !back.some((b) => b.id === t.id)))
+    setList((l) => [...l, ...back.filter((b) => !l.some((x) => x.id === b.id))])
+  }
+  const rowOf = (t: Task, group?: string) => ({
+    id: t.id,
+    title: t.title,
+    done: t.status === 'done',
+    priority: t.priority,
+    due: t.due ? fmtDate(t.due) : undefined,
+    dueAt: t.due,
+    overdue: Boolean(t.due && t.due < NOW),
+    assignee: { name: t.assignee, initials: t.initials },
+    tags: t.tags,
+    duration: t.estimate,
+    color: TASK_COLORS.find((c) => c.id === t.color)?.color,
+    parentId: t.parentId,
+    group,
+  })
   const [adding, setAdding] = useState<TaskStatus | null>(null)
   const [priority, setPriority] = useState<string>('medium')
   const before = useRef(new Map<string, TaskStatus>())
@@ -122,10 +186,10 @@ export function Tasks() {
       <PageHeader
         pretitle="Workspace"
         title="Tasks"
-        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards to move or reorder them' : ' · open a task to edit its properties'}`}
+        description={`${list.filter((t) => t.status !== 'done').length} open${view === 'board' ? ' · drag cards to move or reorder them' : view === 'list' ? ' · open a task to edit it, pick several to act on them, press ? for shortcuts' : ' · deleted tasks, restore them here'}`}
         actions={
           <>
-            <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView([...k][0] as 'board' | 'list')}>
+            <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView([...k][0] as 'board' | 'list' | 'trash')}>
               <ToggleButton id="board">
                 <LayoutColumns />
                 Board
@@ -134,6 +198,11 @@ export function Tasks() {
                 <ToggleButtonGroup.Separator />
                 <ListUl />
                 List
+              </ToggleButton>
+              <ToggleButton id="trash">
+                <ToggleButtonGroup.Separator />
+                <TrashBin />
+                Trash{trash.length > 0 ? ` (${trash.length})` : ''}
               </ToggleButton>
             </ToggleButtonGroup>
             <Button onPress={() => setAdding('todo')}>
@@ -154,36 +223,46 @@ export function Tasks() {
           onMove={(id, to, index) => move(id, to as TaskStatus, index)}
           onAdd={(col) => setAdding(col as TaskStatus)}
         />
+      ) : view === 'trash' ? (
+        <Card>
+          <Card.Content>
+            <TaskList aria-label="Trash" items={trash.map((t) => rowOf(t))} deleted selectable onToggle={() => {}} onRestore={restore} emptyText="The trash is empty. Deleted tasks wait here until you restore them." />
+          </Card.Content>
+        </Card>
       ) : (
         <div className={`grid items-start gap-4 ${open ? 'lg:grid-cols-[minmax(0,1fr)_22rem]' : ''}`}>
           <Card>
             <Card.Content>
               <TaskList
                 onOpen={setOpen}
-              undoable
+                undoable
+                selectable
+                shortcuts
+                countdown
                 selectedId={openId}
-                items={COLUMNS.flatMap((c) =>
-                  list
-                    .filter((t) => t.status === c.id)
-                    .map((t) => ({
-                      id: t.id,
-                      title: t.title,
-                      done: t.status === 'done',
-                      priority: t.priority,
-                      due: t.due ? fmtDate(t.due) : undefined,
-                      overdue: Boolean(t.due && t.due < NOW),
-                      assignee: { name: t.assignee, initials: t.initials },
-                      tags: t.tags,
-                      duration: t.estimate,
-                      group: c.title,
-                    })),
-                )}
+                items={COLUMNS.flatMap((c) => list.filter((t) => t.status === c.id).map((t) => rowOf(t, c.title)))}
                 doneLast={false}
                 onToggle={(id, done) => {
-                // Undo puts the task back in the column it came from, not always "To do".
-                if (done) before.current.set(id, list.find((t) => t.id === id)?.status ?? 'todo')
-                move(id, done ? 'done' : (before.current.get(id) ?? 'todo'))
-              }}
+                  // Undo puts the task back in the column it came from, not always "To do".
+                  if (done) before.current.set(id, list.find((t) => t.id === id)?.status ?? 'todo')
+                  move(id, done ? 'done' : (before.current.get(id) ?? 'todo'))
+                }}
+                onDelete={remove}
+                onRestore={restore}
+                onMakeSubtask={(id, parentId) => setList((l) => l.map((t) => (t.id === id ? { ...t, parentId: parentId ?? undefined } : t)))}
+                bulkActions={(ids, clear) => (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onPress={() => {
+                      setList((l) => l.map((t) => (ids.includes(t.id) ? { ...t, priority: 'urgent' } : t)))
+                      toast(`Marked ${ids.length} as urgent`)
+                      clear()
+                    }}
+                  >
+                    Mark urgent
+                  </Button>
+                )}
                 onAdd={(title) => setList((l) => [...l, { id: `T-${160 + l.length}`, title, status: 'todo', priority: 'medium', assignee: me.name, initials: me.initials, tags: [] }])}
               />
             </Card.Content>

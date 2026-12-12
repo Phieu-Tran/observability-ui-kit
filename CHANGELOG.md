@@ -2,6 +2,17 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.3 · 2026-12-12
+
+The task features a planner app (Mindoist) still kept in its own code, moved into the kit so every project gets them.
+
+### Added
+- `TaskRow`: bulk selection (`onBulkSelect`, `bulkSelected`, `bulkMode`: a Select checkbox on hover and focus; while picking, the start checkbox selects and a row click picks, Shift for a range, Ctrl / ⌘ to add), delete and restore (`onDelete` with an Undo toast, `onRestore`, `deleted` rows in a trash show Restore), drag a row onto another to make it a subtask (`onMakeSubtask`, `depth`), a live countdown to `task.dueAt` (`countdown`: "1 h 20 min left", "2 d overdue", coloured by urgency, every 30 s) and a task `color` bar. `useDueCountdown`, `dueCountdown` and `undoToast` are exported.
+- `TaskList`: subtasks under their parent (`parentId`), `selectable` with a bulk bar (Complete, Delete, Select all, Clear, your own `bulkActions`), controlled `bulkSelectedIds`, `onDelete` / `onRestore` with undo by toast or Ctrl / ⌘ + Z, `deleted` for a trash view, `onMakeSubtask` (drag onto a row, or onto the "top level" strip), `countdown`, and `shortcuts`: J / K or arrows, Shift to extend, X or Space to pick, Ctrl + A, Enter / O to open, E to complete, Delete, Alt + → / ← to nest and un-nest, Ctrl + Z, Esc, ? for the list (`TaskShortcuts`, also its own export). Rows are one tab stop with roving focus.
+- `TaskProperties`: `colors` (swatches), `withTime` (due time), `repeats` (daily, weekdays, weekly, every 2 weeks, monthly, yearly or custom: every n days / weeks / months / years on chosen weekdays, counted from the due date or from completion, with the next date shown), `planned` (blocks of time on given days) and `reminders` (minutes before the due time, or a custom date and time). `toRRule`, `fromRRule`, `nextOccurrence` and `presetOf` convert and compute repeats.
+- Tasks page: List view uses all of it (pick tasks and Mark urgent, delete and undo, Alt + → to nest, countdowns, ? for shortcuts); a new Trash view restores deleted tasks (`/tasks?view=trash`); the open task's panel edits colour, repeat, due time, planned time and reminders.
+- Words in English and Vietnamese for all of the above.
+
 ## 0.1.2 · 2026-12-12
 
 Gaps found while adopting the kit in a planner app: a time grid, an editable month calendar, and task pieces.

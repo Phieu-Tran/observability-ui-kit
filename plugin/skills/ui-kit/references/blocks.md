@@ -229,39 +229,39 @@ A row of KPI cards: label, value, change against the previous period, an optiona
 
 `src/blocks/task-list/component.tsx` · import from `@/blocks/task-list/component`
 
-A to-do list: check off tasks, see priority, due date (overdue in red with the word), assignee and tags, grouped, with done items sinking to the bottom and a quick-add field.
+A to-do list: check off tasks, see priority, due date (overdue in red with the word), assignee and tags, grouped, with done items sinking to the bottom and a quick-add field. Optional: subtasks under their parent, bulk selection with an action bar, delete with undo and a trash view, drag to nest, live countdowns and keyboard shortcuts.
 
-- **Use when:** Checklists and to-dos with due dates and owners; the list view of a task board.
+- **Use when:** Checklists and to-dos with due dates and owners; the list view of a task board. Turn on bulk selection, delete with undo and a trash, subtasks, countdowns and keyboard shortcuts with props.
 - **Instead / related:** KanbanBoard when the stage of each task matters most.
 - **Replaces:** Tailwind Plus stacked lists, Tabler tasks, Todoist / Linear list view
 - **Built from:** Checkbox, Chip, Avatar, Form, TextField
-- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`, kit `task-row`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`, kit `task-row`, kit `./shortcuts`
 - **Used in the app:** `src/app/pages/Tasks.tsx`
 
 ### TaskProperties
 
 `src/blocks/task-properties/component.tsx` · import from `@/blocks/task-properties/component`
 
-The properties of one task, edited in place: status, priority, assignee, due date, project, labels and estimate. For the detail panel or drawer next to a task list; rows appear only for the options you pass.
+The properties of one task, edited in place: status, priority, assignee, due date and time, repeat, project, colour, labels, estimate, planned time and reminders. For the detail panel or drawer next to a task list; rows appear only for the options you pass.
 
-- **Use when:** The detail panel or drawer of one task: status, priority, assignee, due date, project, labels, estimate edited in place.
+- **Use when:** The detail panel or drawer of one task: status, priority, assignee, due date and time, repeat, project, colour, labels, estimate, planned time and reminders edited in place.
 - **Don't use when:** Creating a task (use a short form or TaskList quick add); generic records (DescriptionList to show, FormLayout to edit).
 - **Replaces:** Linear issue properties, Todoist task detail, Notion page properties
 - **Built from:** Select, ListBox, DatePicker, Calendar, TagGroup, Avatar
-- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Tasks.tsx`
+- **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`, kit `./repeat`
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 27 more pages
 
 ### TaskRow
 
 `src/blocks/task-row/component.tsx` · import from `@/blocks/task-row/component`
 
-One task in a list: check it off, open it in a detail panel, drag it onto a calendar. Shows project, subtasks, length, tags, priority, due date (overdue in words) and assignee. TaskList is built from it.
+One task in a list: check it off, open it in a detail panel, pick it for a bulk action, delete and restore it, drag it onto a calendar or onto another task to nest it, and watch a live countdown to its deadline. Shows project, subtasks, length, tags, priority, due date (overdue in words), colour and assignee. TaskList is built from it.
 
-- **Use when:** One task in your own list layout (a project page, a search result, a planner): checkbox, open button, drag onto a calendar.
+- **Use when:** One task in your own list layout (a project page, a search result, a planner): checkbox, open button, bulk select, delete and restore, drag onto a calendar or another task, live countdown.
 - **Instead / related:** TaskList when you want grouping, done-last and quick add for free; it is made of TaskRows.
 - **Replaces:** Todoist / Things task row, Linear issue row, Tailwind Plus stacked list item
 - **Built from:** Checkbox, Button, Chip, Avatar, kit drag (setKitDrag)
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_dom/drag`, kit `composites/_i18n/i18n`
+- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_dom/drag`, kit `composites/_i18n/i18n`, kit `./countdown`
 - **Used in the app:** not yet (see the demos in doc.tsx)
 
 ## Forms

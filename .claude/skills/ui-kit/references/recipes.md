@@ -48,7 +48,8 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Mail-style list + reader | `Inbox.tsx` | MailList (+ Splitter, stacked on phones) |
 | Chat or comments | `Chat.tsx` | ConversationList + ChatThread; CommentBox alone for comments on a record |
 | Tasks as a board or a list | `Tasks.tsx` (`/tasks`, `/tasks?view=list`) | KanbanBoard, TaskList (made of TaskRow) |
-| Open a task and edit it beside the list | `Tasks.tsx` (`/tasks?view=list&task=T-141`) | TaskList `onOpen` + `selectedId`, TaskProperties in a sticky Card (Sheet / EntityDrawer on phones). Avoid a modal: people flip between tasks. |
+| Pick many tasks, delete with undo, a trash, subtasks, shortcuts | `Tasks.tsx` (`/tasks?view=list`, `/tasks?view=trash`) | TaskList `selectable` `bulkActions` `onDelete` `onRestore` `onMakeSubtask` `countdown` `shortcuts`; a second TaskList with `deleted` is the trash. Deleting a parent takes its subtasks. |
+| Open a task and edit it beside the list | `Tasks.tsx` (`/tasks?view=list&task=T-141`) | TaskList `onOpen` + `selectedId`, TaskProperties in a sticky Card (Sheet / EntityDrawer on phones) with `withTime`, `colors`, `repeats`, `planned`, `reminders`. Avoid a modal: people flip between tasks. |
 | Calendar with events | `CalendarPage.tsx` (`/calendar`) | — (EventCalendar `onCreate` / `onEventMove`, NewEventModal with TimePicker) |
 | Day / 3-day / week calendar, time blocking | `CalendarPage.tsx` (`/calendar?view=week`, `work`, `3day`, `day`) | TimeGrid (`onEventChange`, `onCreate` opens NewEventModal filled in with the slot) |
 | Plan tasks onto a calendar | `CalendarPage.tsx` (Plan button) | PlannerPanel beside TimeGrid or EventCalendar; both take `onDropItem`; Schedule puts a task in the next free slot (the app picks it). Any list can be a source: `draggable` TaskRow or `setKitDrag` in `onDragStart`. |

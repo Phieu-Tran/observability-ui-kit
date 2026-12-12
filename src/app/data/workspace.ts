@@ -1,3 +1,4 @@
+import type { TaskReminder, TaskRepeat, TaskTimeBlock } from '../../blocks/task-properties/component'
 import { users } from './people'
 import { ago, pick, rng } from './seed'
 
@@ -109,6 +110,13 @@ export interface Task {
   tags: string[]
   /** Minutes. */
   estimate?: number
+  /** The parent task (one level of subtasks). */
+  parentId?: string
+  /** Id of a task colour (TASK_COLORS on the Tasks page). */
+  color?: string
+  repeat?: TaskRepeat | null
+  planned?: TaskTimeBlock[]
+  reminders?: TaskReminder[]
 }
 
 export const tasks: Task[] = (() => {
@@ -117,7 +125,7 @@ export const tasks: Task[] = (() => {
   const STATUSES: TaskStatus[] = ['doing', 'todo', 'review', 'doing', 'backlog', 'todo', 'review', 'done', 'todo', 'backlog', 'done', 'doing']
   return TITLES.map((title, i) => {
     const u = users[(i * 7 + 1) % 20]
-    return { id: `T-${140 + i}`, title, status: STATUSES[i], priority: pick(r, ['low', 'medium', 'high', 'urgent'] as const), assignee: u.name, initials: u.initials, due: r() < 0.7 ? ago(-60 * 24 * Math.floor(r() * 10 - 2)) : undefined, tags: [pick(r, ['backend', 'frontend', 'infra', 'design'])] }
+    return { id: `T-${140 + i}`, ...(i === 7 && { parentId: 'T-150' }), ...(i === 2 && { color: 'red', repeat: null }), title, status: STATUSES[i], priority: pick(r, ['low', 'medium', 'high', 'urgent'] as const), assignee: u.name, initials: u.initials, due: r() < 0.7 ? ago(-60 * 24 * Math.floor(r() * 10 - 2)) : undefined, tags: [pick(r, ['backend', 'frontend', 'infra', 'design'])] }
   })
 })()
 

@@ -45,9 +45,9 @@
 - [SettingsSection](src/blocks/settings-section/component.tsx): Settings pages: each group of related settings with what it affects, its fields and Save.
 - [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
 - [StatsRow](src/blocks/stats-row/component.tsx): 3–5 headline numbers at the top of a dashboard, with change against a period.
-- [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board.
-- [TaskProperties](src/blocks/task-properties/component.tsx): The detail panel or drawer of one task: status, priority, assignee, due date, project, labels, estimate edited in place.
-- [TaskRow](src/blocks/task-row/component.tsx): One task in your own list layout (a project page, a search result, a planner): checkbox, open button, drag onto a calendar.
+- [TaskList](src/blocks/task-list/component.tsx): Checklists and to-dos with due dates and owners; the list view of a task board. Turn on bulk selection, delete with undo and a trash, subtasks, countdowns and keyboard shortcuts with props.
+- [TaskProperties](src/blocks/task-properties/component.tsx): The detail panel or drawer of one task: status, priority, assignee, due date and time, repeat, project, colour, labels, estimate, planned time and reminders edited in place.
+- [TaskRow](src/blocks/task-row/component.tsx): One task in your own list layout (a project page, a search result, a planner): checkbox, open button, bulk select, delete and restore, drag onto a calendar or another task, live countdown.
 - [UserCard / UserGrid](src/blocks/user-grid/component.tsx): Team pages and member directories where faces and presence matter.
 - [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.

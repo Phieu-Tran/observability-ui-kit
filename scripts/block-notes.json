@@ -45,15 +45,15 @@
     "alternative": "Timeline for dated milestones; IncidentTimeline for incidents."
   },
   "task-list": {
-    "use": "Checklists and to-dos with due dates and owners; the list view of a task board.",
+    "use": "Checklists and to-dos with due dates and owners; the list view of a task board. Turn on bulk selection, delete with undo and a trash, subtasks, countdowns and keyboard shortcuts with props.",
     "alternative": "KanbanBoard when the stage of each task matters most."
   },
   "task-row": {
-    "use": "One task in your own list layout (a project page, a search result, a planner): checkbox, open button, drag onto a calendar.",
+    "use": "One task in your own list layout (a project page, a search result, a planner): checkbox, open button, bulk select, delete and restore, drag onto a calendar or another task, live countdown.",
     "alternative": "TaskList when you want grouping, done-last and quick add for free; it is made of TaskRows."
   },
   "task-properties": {
-    "use": "The detail panel or drawer of one task: status, priority, assignee, due date, project, labels, estimate edited in place.",
+    "use": "The detail panel or drawer of one task: status, priority, assignee, due date and time, repeat, project, colour, labels, estimate, planned time and reminders edited in place.",
     "avoid": "Creating a task (use a short form or TaskList quick add); generic records (DescriptionList to show, FormLayout to edit)."
   },
   "planner-panel": {
