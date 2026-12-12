@@ -2,9 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, Card, Chip, Label, ListBox, Meter, SearchField, Select, Switch, ToggleButton, ToggleButtonGroup, toast } from '@heroui/react'
 import { BellSlash, ChartLine, Database, Display, HardDrive, ListUl, Server, SquareChartBar } from '@gravity-ui/icons'
-import { DataTable, type DataTableColumn } from '../../../blocks/data-table/component'
 import { EntityDrawer } from '../../../blocks/entity-drawer/component'
-import { FilterBar } from '../../../blocks/filter-bar/component'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { CategoryBar, type CategoryTone } from '../../../composites/category-bar/component'
 import { DescriptionList } from '../../../composites/description-list/component'
@@ -15,8 +13,10 @@ import { HEALTH_LABEL, HEALTH_ORDER, Honeycomb, worstHealth, type HealthStatus }
 import { filterHostNav, HostNavigator, type HostNavNode } from '../../../domains/observability/host-navigator/component'
 import { ServiceLogo } from '../../../domains/observability/service-logo/component'
 import { fleetHosts, HOST_DETAIL, infraHosts, SITES, type HostKind, type InfraHost } from '../../data/infra'
+import { demoTargets, inventory, projectsOf } from '../../data/inventory'
+import { InventoryList } from './host/InventoryList'
 import { servicesOn, TARGETS, TECH, UP } from '../../data/exporters'
-import { useInstant } from '../../data/prom'
+import { useInstant, useTargets } from '../../data/prom'
 import { AppLayout } from '../../layout/AppLayout'
 import { ServiceView } from './host/ServiceView'
 
@@ -40,19 +40,34 @@ const WITH_PAGE = new Set(infraHosts.map((h) => h.id))
 /** Above this many hosts the honeycomb rolls each cluster up into one cell and the tree opens less. */
 const ROLLUP = 300
 
-type GroupBy = 'site' | 'cluster' | 'kind'
+type GroupBy = 'project' | 'site' | 'cluster' | 'kind'
 const GROUPS: { id: GroupBy; label: string; plural: string }[] = [
-  { id: 'site', label: 'Site', plural: 'Sites' },
+  { id: 'project', label: 'Project', plural: 'Projects' },
   { id: 'cluster', label: 'Cluster', plural: 'Clusters' },
+  { id: 'site', label: 'Site', plural: 'Sites' },
   { id: 'kind', label: 'Kind', plural: 'Kinds' },
+]
+/** How the honeycomb splits the hosts: by Prometheus job (a host with several exporters sits in each), or one tag. */
+type Split = 'job' | 'project' | 'cluster' | 'none'
+const SPLITS: { id: Split; label: string }[] = [
+  { id: 'job', label: 'Job' },
+  { id: 'project', label: 'Project' },
+  { id: 'cluster', label: 'Cluster' },
+  { id: 'none', label: 'Nothing' },
 ]
 
 const uniq = <T,>(list: T[]) => [...new Set(list)]
-const leaf = (h: InfraHost): HostNavNode => ({ id: h.id, label: h.id, status: h.status })
-const clusterNode = (hosts: InfraHost[], c: string): HostNavNode => ({ id: `cluster:${c}`, label: c, children: hosts.filter((h) => h.cluster === c).map(leaf) })
+// Host rows are "host:<id>" (plus "@<group>" when a host sits in several groups), groups "<grouping>:<value>".
+const leaf = (h: InfraHost, under?: string): HostNavNode => ({ id: `host:${h.id}${under ? `@${under}` : ''}`, label: h.id, status: h.status })
+const hostIdOf = (navId: string) => navId.slice(5).split('@')[0]
+const clusterNode = (hosts: InfraHost[], c: string): HostNavNode => ({ id: `cluster:${c}`, label: c, children: hosts.filter((h) => h.cluster === c).map((h) => leaf(h)) })
 
-/** The navigator for a grouping: site → cluster → host, cluster → host, or kind → cluster → host. */
+/** The navigator for a grouping: project → host (a shared host under each of its projects), site → cluster → host, cluster → host, or kind → cluster → host. */
 function buildTree(hosts: InfraHost[], group: GroupBy): HostNavNode[] {
+  if (group === 'project')
+    return uniq(hosts.flatMap((h) => projectsOf(h.id)))
+      .sort()
+      .map((p) => ({ id: `project:${p}`, label: p, children: hosts.filter((h) => projectsOf(h.id).includes(p)).map((h) => leaf(h, p)) }))
   if (group === 'cluster') return uniq(hosts.map((h) => h.cluster)).map((c) => clusterNode(hosts, c))
   if (group === 'kind')
     return KINDS.filter((k) => hosts.some((h) => h.kind === k)).map((k) => {
@@ -65,14 +80,16 @@ function buildTree(hosts: InfraHost[], group: GroupBy): HostNavNode[] {
   })
 }
 
-const keyOf = (h: InfraHost, group: GroupBy) => (group === 'site' ? h.site : group === 'cluster' ? h.cluster : h.kind)
+const keysOf = (h: InfraHost, group: GroupBy) => (group === 'project' ? projectsOf(h.id) : [group === 'site' ? h.site : group === 'cluster' ? h.cluster : h.kind])
 
-function inScope(h: InfraHost, scope: string | null) {
+function inScope(h: InfraHost, scope: string | null, jobs: Map<string, string[]>) {
   if (!scope) return true
+  if (scope.startsWith('project:')) return projectsOf(h.id).includes(scope.slice(8))
+  if (scope.startsWith('job:')) return (jobs.get(h.id) ?? []).includes(scope.slice(4))
   if (scope.startsWith('site:')) return h.site === scope.slice(5)
   if (scope.startsWith('cluster:')) return h.cluster === scope.slice(8)
   if (scope.startsWith('kind:')) return h.kind === scope.slice(5)
-  return h.id === scope
+  return h.id === hostIdOf(scope)
 }
 
 const avg = (list: InfraHost[], k: 'cpu' | 'mem') => Math.round(list.reduce((a, h) => a + h[k], 0) / Math.max(1, list.length))
@@ -118,7 +135,7 @@ function GroupCards({ hosts, group, onPick }: { hosts: InfraHost[]; group: Group
   const [all, setAll] = useState(false)
   const cards = useMemo(() => {
     const by = new Map<string, InfraHost[]>()
-    hosts.forEach((h) => by.set(keyOf(h, group), [...(by.get(keyOf(h, group)) ?? []), h]))
+    hosts.forEach((h) => keysOf(h, group).forEach((k) => by.set(k, [...(by.get(k) ?? []), h])))
     return [...by]
       .map(([label, list]) => ({ label, list, status: worstHealth(list.map((h) => h.status)), problems: list.filter(isProblem).length }))
       .sort((a, b) => HEALTH_ORDER.indexOf(a.status) - HEALTH_ORDER.indexOf(b.status) || b.problems - a.problems)
@@ -130,7 +147,7 @@ function GroupCards({ hosts, group, onPick }: { hosts: InfraHost[]; group: Group
     <section aria-label={plural} className="flex flex-col gap-2">
       <ul className={`grid gap-3 sm:grid-cols-2 xl:grid-cols-4 ${all ? '' : 'max-sm:[&>li:nth-child(n+5)]:hidden'}`}>
         {shown.map((c) => {
-          const sub = group === 'cluster' ? `${c.list[0].env} · ${c.list[0].site}` : `${uniq(c.list.map((h) => h.cluster)).length} clusters`
+          const sub = group === 'cluster' ? `${c.list[0].env} · ${c.list[0].site}` : group === 'project' ? uniq(c.list.map((h) => h.cluster)).slice(0, 3).join(', ') : `${uniq(c.list.map((h) => h.cluster)).length} clusters`
           return (
             <li key={c.label}>
               <button
@@ -170,74 +187,6 @@ function GroupCards({ hosts, group, onPick }: { hosts: InfraHost[]; group: Group
   )
 }
 
-const pct = (v: number) => <span className={`tabular-nums ${v >= 90 ? 'font-medium text-danger' : v >= 80 ? 'text-warning' : ''}`}>{v}%</span>
-
-const nowrap = (v: ReactNode) => <span className="whitespace-nowrap">{v}</span>
-
-const COLUMNS: DataTableColumn<InfraHost>[] = [
-  {
-    id: 'host',
-    header: 'Host',
-    isRowHeader: true,
-    width: 190,
-    sortValue: (h) => h.id,
-    cell: (h) => (
-      <span className="flex items-center gap-2">
-        <StatusDot status={dot(h.status)} label={null} size="sm" pulse={false} />
-        <span className="font-mono text-[13px]">{h.id}</span>
-      </span>
-    ),
-  },
-  { id: 'status', header: 'Status', sortValue: (h) => HEALTH_ORDER.indexOf(h.status), csvValue: (h) => HEALTH_LABEL[h.status], cell: (h) => nowrap(HEALTH_LABEL[h.status]), width: 110 },
-  { id: 'cluster', header: 'Cluster', sortValue: (h) => h.cluster, cell: (h) => nowrap(h.cluster), width: 170 },
-  { id: 'env', header: 'Env', sortValue: (h) => h.env, cell: (h) => h.env, width: 90 },
-  { id: 'site', header: 'Site', sortValue: (h) => h.site, cell: (h) => nowrap(h.site), defaultHidden: true, width: 200 },
-  { id: 'kind', header: 'Kind', sortValue: (h) => h.kind, cell: (h) => nowrap(h.kind), width: 150 },
-  { id: 'os', header: 'OS', sortValue: (h) => h.os, cell: (h) => nowrap(h.os), width: 180 },
-  { id: 'cpu', header: 'CPU', align: 'end', sortValue: (h) => h.cpu, cell: (h) => pct(h.cpu) },
-  { id: 'mem', header: 'Memory', align: 'end', sortValue: (h) => h.mem, cell: (h) => pct(h.mem) },
-  { id: 'disk', header: 'Disk', align: 'end', sortValue: (h) => h.disk, cell: (h) => pct(h.disk) },
-  { id: 'uptime', header: 'Up for', align: 'end', sortValue: (h) => h.uptimeDays, cell: (h) => <span className="tabular-nums">{h.uptimeDays} d</span>, defaultHidden: true },
-]
-
-const options = (values: string[]) => values.map((v) => ({ id: v, label: v }))
-
-/** Every host as one virtualized table: search from the header, filter by cluster, env, kind and status, sort any column. */
-function HostList({ hosts, params, set, onOpen }: { hosts: InfraHost[]; params: URLSearchParams; set: (p: Record<string, string | null>) => void; onOpen: (id: string) => void }) {
-  const f = { cluster: params.get('cluster') ?? '', env: params.get('env') ?? '', kind: params.get('kind') ?? '', status: params.get('status') ?? '' }
-  const rows = hosts.filter((h) => (!f.cluster || h.cluster === f.cluster) && (!f.env || h.env === f.env) && (!f.kind || h.kind === f.kind) && (!f.status || h.status === f.status))
-  const pick = (k: keyof typeof f) => (v: string) => set({ [k]: v || null })
-  return (
-    <DataTable
-      aria-label="Hosts"
-      columns={COLUMNS}
-      rows={rows}
-      getRowId={(h) => h.id}
-      defaultSort={{ column: 'status', direction: 'ascending' }}
-      onRowAction={(h) => onOpen(h.id)}
-      virtualized={{ height: 560 }}
-      minWidth={1150}
-      defaultDensity="compact"
-      columnMenu
-      exportCsv={{ filename: 'hosts.csv' }}
-      summary={({ total }) => `${total.toLocaleString()} of ${hosts.length.toLocaleString()} hosts`}
-      emptyState={<p className="py-6 text-center text-sm text-muted">No host matches these filters.</p>}
-      toolbar={
-        <FilterBar
-          filters={[
-            { id: 'cluster', label: 'Cluster', options: options(uniq(hosts.map((h) => h.cluster)).sort()), value: f.cluster, onChange: pick('cluster'), anyLabel: 'Any cluster', width: 'w-48' },
-            { id: 'env', label: 'Env', options: options(uniq(hosts.map((h) => h.env))), value: f.env, onChange: pick('env'), anyLabel: 'Any env', width: 'w-32' },
-            { id: 'kind', label: 'Kind', options: options(KINDS.filter((k) => hosts.some((h) => h.kind === k))), value: f.kind, onChange: pick('kind'), anyLabel: 'Any kind', width: 'w-44' },
-            { id: 'status', label: 'Status', options: HEALTH_ORDER.map((s) => ({ id: s, label: HEALTH_LABEL[s] })), value: f.status, onChange: pick('status'), anyLabel: 'Any status', width: 'w-36' },
-          ]}
-          isFiltered={Boolean(f.cluster || f.env || f.kind || f.status)}
-          onClear={() => set({ cluster: null, env: null, kind: null, status: null })}
-        />
-      }
-    />
-  )
-}
-
 /** Hosts across sites and clusters (VMs, Kubernetes nodes, databases, network, storage): a status tree, cluster cards, a honeycomb, top-N lists, a list and a host panel. */
 export function Hosts() {
   const [params, setParams] = useSearchParams()
@@ -246,7 +195,8 @@ export function Hosts() {
   const openId = params.get('host')
   const tab = params.get('tab') ?? 'overview'
   const q = params.get('q') ?? ''
-  const group = (GROUPS.some((g) => g.id === params.get('group')) ? params.get('group') : 'cluster') as GroupBy
+  const group = (GROUPS.some((g) => g.id === params.get('group')) ? params.get('group') : 'project') as GroupBy
+  const split = (SPLITS.some((g) => g.id === params.get('split')) ? params.get('split') : 'job') as Split
   const size = params.get('fleet') === 'large' ? 'large' : 'demo'
   const set = (patch: Record<string, string | null>, replace = false) =>
     setParams(
@@ -259,15 +209,22 @@ export function Hosts() {
     )
 
   const fleet = fleetHosts(size)
+  // Every scrape target, folded into one record per host: which jobs (exporters) run where, and whether they answer.
+  const mock = useMemo(() => demoTargets(size), [size])
+  const targets = useTargets(() => mock).data
+  const inventoryHosts = useMemo(() => inventory(targets, size), [targets, size])
+  const jobs = useMemo(() => new Map(inventoryHosts.map((h) => [h.id, uniq(h.services.map((x) => x.job))])), [inventoryHosts])
+  const downJobs = useMemo(() => new Map(inventoryHosts.map((h) => [h.id, h.services.filter((x) => !x.up).map((x) => x.job)])), [inventoryHosts])
   const tree = useMemo(() => buildTree(fleet, group), [fleet, group])
-  const found = useMemo(() => (q.trim() ? filterHostNav(tree, q).hostIds : null), [tree, q])
+  const found = useMemo(() => (q.trim() ? new Set([...filterHostNav(tree, q).hostIds].map(hostIdOf)) : null), [tree, q])
   const matched = useMemo(() => fleet.filter((h) => (!found || found.has(h.id)) && (!problemsOnly || h.status !== 'ok')), [fleet, found, problemsOnly])
-  const list = useMemo(() => matched.filter((h) => inScope(h, scope)), [matched, scope])
+  const list = useMemo(() => matched.filter((h) => inScope(h, scope, jobs)), [matched, scope, jobs])
   const host = fleet.find((h) => h.id === openId)
   const problems = fleet.filter(isProblem).length
   const clusters = uniq(fleet.map((h) => h.cluster)).length
   const openHost = (id: string) => set({ host: id, tab: null })
-  const view = params.get('view') ?? 'hosts'
+  const view = params.get('view') === 'list' || params.get('view') === 'services' ? params.get('view')! : 'hosts'
+  const shownIds = new Set(matched.map((h) => h.id))
   const up = useInstant(UP)
   const navigate = useNavigate()
   const scopeLabel = scope ? scope.slice(scope.indexOf(':') + 1) : ''
@@ -301,25 +258,25 @@ export function Hosts() {
         }
       >
         <div className="flex flex-wrap items-center gap-3">
-          {/* Host first; the list is every host in one table; the service view lists every Postgres, Redis… across hosts. */}
+          {/* Host first (tree + honeycomb); then every Postgres, Redis… across hosts; then every host as one table. */}
           <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => set({ view: String([...k][0]) === 'hosts' ? null : String([...k][0]) })}>
             <ToggleButton id="hosts">
               <Server />
               By host
-            </ToggleButton>
-            <ToggleButton id="list">
-              <ToggleButtonGroup.Separator />
-              <ListUl />
-              List
             </ToggleButton>
             <ToggleButton id="services">
               <ToggleButtonGroup.Separator />
               <Database />
               By service
             </ToggleButton>
+            <ToggleButton id="list">
+              <ToggleButtonGroup.Separator />
+              <ListUl />
+              List
+            </ToggleButton>
           </ToggleButtonGroup>
           {view === 'hosts' && (
-            <ToggleButtonGroup aria-label="Group by" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[group]} onSelectionChange={(k) => set({ group: String([...k][0]) === 'cluster' ? null : String([...k][0]), scope: null })}>
+            <ToggleButtonGroup aria-label="Group by" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[group]} onSelectionChange={(k) => set({ group: String([...k][0]) === 'project' ? null : String([...k][0]), scope: null })}>
               {GROUPS.map((g, i) => (
                 <ToggleButton key={g.id} id={g.id}>
                   {i > 0 && <ToggleButtonGroup.Separator />}
@@ -355,7 +312,7 @@ export function Hosts() {
       {view === 'services' ? (
         <ServiceView roles={ROLES} problemsOnly={problemsOnly} mode={params.get('show') === 'coverage' ? 'coverage' : 'list'} onModeChange={(m) => set({ show: m === 'coverage' ? 'coverage' : null })} />
       ) : view === 'list' ? (
-        <HostList hosts={matched} params={params} set={set} onOpen={openHost} />
+        <InventoryList hosts={inventoryHosts.filter((h) => shownIds.has(h.id))} params={params} set={set} onOpen={openHost} />
       ) : (
       <div className="grid items-start gap-4 lg:grid-cols-[17rem_1fr]">
         <Card className="order-2 lg:order-1">
@@ -370,10 +327,10 @@ export function Hosts() {
               items={tree}
               query={q}
               selectedId={scope}
-              onSelect={(id) => (id && !id.includes(':') ? openHost(id) : set({ scope: id }))}
+              onSelect={(id) => (id?.startsWith('host:') ? openHost(hostIdOf(id)) : set({ scope: id }))}
               problemsOnly={problemsOnly}
               okTone={PAL.okTone}
-              defaultExpandedKeys={group !== 'cluster' ? tree.map((n) => n.id) : []}
+              defaultExpandedKeys={group === 'site' || group === 'kind' ? tree.map((n) => n.id) : []}
             />
           </Card.Content>
         </Card>
@@ -382,10 +339,34 @@ export function Hosts() {
           {!scope && !q.trim() && <GroupCards hosts={list} group={group} onPick={(s) => set({ scope: s })} />}
           <Card>
             <Card.Header>
-              <Card.Title>Fleet</Card.Title>
-              <Card.Description>
-                {list.length.toLocaleString()} hosts{scopeLabel ? ` in ${scopeLabel}` : ''} · worst first
-              </Card.Description>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <Card.Title>Fleet</Card.Title>
+                  <Card.Description>
+                    {list.length.toLocaleString()} hosts{scopeLabel ? ` in ${scopeLabel}` : ''} · worst first{split === 'job' ? ' · a host shows in each of its jobs' : ''}
+                  </Card.Description>
+                </div>
+                <span className="flex items-center gap-2 text-sm text-muted">
+                  Split by
+                  <Select aria-label="Split the map by" className="w-32" value={split} onChange={(k) => set({ split: k === 'job' ? null : String(k) })}>
+                    <Label className="sr-only">Split the map by</Label>
+                    <Select.Trigger>
+                      <Select.Value />
+                      <Select.Indicator />
+                    </Select.Trigger>
+                    <Select.Popover>
+                      <ListBox>
+                        {SPLITS.map((x) => (
+                          <ListBox.Item key={x.id} id={x.id} textValue={x.label}>
+                            {x.label}
+                            <ListBox.ItemIndicator />
+                          </ListBox.Item>
+                        ))}
+                      </ListBox>
+                    </Select.Popover>
+                  </Select>
+                </span>
+              </div>
             </Card.Header>
             <Card.Content className="flex flex-col gap-5">
               <CategoryBar
@@ -397,12 +378,24 @@ export function Hosts() {
               />
               <Honeycomb
                 aria-label="Hosts"
-                items={list.map((h) => ({ id: h.id, label: h.id, status: h.status, detail: HOST_DETAIL(h), group: h.cluster }))}
-                grouped={!scope?.startsWith('cluster:')}
+                items={list.flatMap((h) => {
+                  const hostJobs = jobs.get(h.id) ?? []
+                  const groups = split === 'job' ? (hostJobs.length ? hostJobs : ['no exporter']) : split === 'project' ? projectsOf(h.id) : split === 'cluster' ? [h.cluster] : ['']
+                  // One cell per host and group: a host running node and postgres sits in both job blocks. The tooltip names it.
+                  return groups.map((g) => ({
+                    id: `${g}|${h.id}`,
+                    label: h.id,
+                    status: split === 'job' && (downJobs.get(h.id) ?? []).includes(g) ? ('critical' as const) : h.status,
+                    detail: `${hostJobs.join(', ') || 'no exporter'} · ${HOST_DETAIL(h)}`,
+                    group: split === 'none' ? undefined : g,
+                  }))
+                })}
+                grouped={split !== 'none' && !(scope ?? '').startsWith(`${split}:`)}
+                groupIcon={split === 'job' ? (g) => (g === 'no exporter' ? null : <ServiceLogo name={g} size="sm" />) : undefined}
                 rollupAbove={ROLLUP}
-                onSelectGroup={(c) => set({ scope: `cluster:${c}` })}
-                selectedId={openId ?? undefined}
-                onSelect={openHost}
+                onSelectGroup={split === 'none' ? undefined : (g) => set({ scope: `${split}:${g}` })}
+                selectedId={openId ? `${(split === 'job' ? jobs.get(openId)?.[0] : split === 'project' ? projectsOf(openId)[0] : split === 'cluster' ? host?.cluster : '') ?? ''}|${openId}` : undefined}
+                onSelect={(id) => openHost(id.split('|').pop()!)}
                 okTone={PAL.okTone}
                 tint={PAL.tint}
               />

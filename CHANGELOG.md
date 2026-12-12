@@ -9,8 +9,13 @@ Services with many Prometheus jobs. Everything is opt-in and backwards compatibl
 ### Added
 - `ServiceLogo`: the logo of a service from its job or exporter name ("pg_exporter" → PostgreSQL, "ingress-nginx" → NGINX, "rabbitmq_prometheus" → RabbitMQ, node → Linux, windows → Windows) in one colour (`currentColor`), so it follows the theme. About 30 services (marks from Simple Icons, CC0, and gravity-ui); kinds such as VoIP, probes or storage get their kind's icon, unknown names two letters. `tile`, three sizes, decorative unless `label` is set. `serviceInfo(name)` returns the service's name and kind for grouping.
 - `ServicePicker`: pick one of many services or jobs. The main ones are buttons with their logo (services with problems first, the picked one always shown); the rest are behind "N more" in a searchable list grouped by kind (databases, messaging, web and proxies…). Replaces a row of tabs that scrolls sideways with 20+ jobs.
+- `Honeycomb`: `groupIcon` puts an icon (a `ServiceLogo`) before each group name, in the headings and the rolled-up cells. A roll-up counts distinct labels, so a host shown in several groups (one per Prometheus job) counts once.
+- Acme Console Hosts page: three views, By host · By service · List. By host keeps the tree (grouped by project by default; a shared host sits under each of its projects) and splits the honeycomb by Prometheus job ("Split by": job, project, cluster or nothing), so a host running node and postgres shows in both blocks and its tooltip names it. List is one row per host with its services as logos and its projects as chips, tag filters (project, service, env, site, cluster, status: OR inside one, AND across) and grouping by one or two of them. The hosts-by-project and host-inventory drafts redirect here.
 - Acme Console: the service view uses the picker and logos; clicking a service opens its panels for the last hour in a drawer (no need to go to the host page first), with "Open host" for the rest. Host tabs and service chips show logos.
 - Words in English and Vietnamese for all of the above.
+
+### Fixed
+- `Honeycomb`: the label on hover and keyboard focus (name, status, detail) now shows. The per-cell HeroUI Tooltip never opened on a plain button; one shared label replaces it, which is also lighter with thousands of cells.
 
 ## 0.1.7 · 2026-12-12
 

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { Tooltip } from '@heroui/react'
 import { tv } from 'tailwind-variants'
 import type { DomProps } from '../../../composites/_dom/dom'
 import { useKitI18n } from '../../../composites/_i18n/i18n'
@@ -49,6 +48,8 @@ export interface HoneycombProps extends DomProps {
   rollupAbove?: number
   /** A group heading or a rolled-up group was picked, usually to filter the page to that group. */
   onSelectGroup?: (group: string) => void
+  /** An icon before each group's name (a ServiceLogo when grouping by Prometheus job). */
+  groupIcon?: (group: string) => ReactNode
   className?: string
 }
 
@@ -114,6 +115,12 @@ function HexGrid({ items: list, label, onSelect, selectedId, size, okTone = 'acc
   const rows = Math.ceil(list.length / cols)
   const height = rows ? (rows - 1) * (h * 0.75 + GAP) + h : 0
   const refs = useRef<(HTMLButtonElement | null)[]>([])
+  // One hover label for the whole grid (not a tooltip per cell), so thousands of cells stay cheap.
+  const [tip, setTip] = useState<number | null>(null)
+  const posOf = (i: number) => {
+    const r = Math.floor(i / cols)
+    return { x: (i % cols) * (w + GAP) + (r % 2 ? (w + GAP) / 2 : 0), y: r * (h * 0.75 + GAP) }
+  }
 
   const move = (e: KeyboardEvent, i: number) => {
     const next =
@@ -128,11 +135,11 @@ function HexGrid({ items: list, label, onSelect, selectedId, size, okTone = 'acc
   return (
     <div ref={box} role="group" aria-label={label} className="relative w-full" style={{ height }}>
       {list.map((it, i) => {
-        const r = Math.floor(i / cols)
-        const c = i % cols
+        const { x, y } = posOf(i)
         const name = `${it.label}: ${t(`health.${it.status}`)}${it.detail ? `, ${it.detail}` : ''}`
-        const btn = (
+        return (
           <button
+            key={it.id}
             ref={(el) => {
               refs.current[i] = el
             }}
@@ -140,28 +147,36 @@ function HexGrid({ items: list, label, onSelect, selectedId, size, okTone = 'acc
             aria-label={name}
             aria-current={selectedId === it.id ? 'true' : undefined}
             tabIndex={i === Math.min(focus, list.length - 1) ? 0 : -1}
-            onFocus={() => setFocus(i)}
+            onFocus={() => {
+              setFocus(i)
+              setTip(i)
+            }}
+            onBlur={() => setTip((v) => (v === i ? null : v))}
+            onMouseEnter={() => setTip(i)}
+            onMouseLeave={() => setTip((v) => (v === i ? null : v))}
             onClick={() => onSelect?.(it.id)}
             onKeyDown={(e) => move(e, i)}
             className={cell({ status: it.status, okTone, tint, selected: selectedId === it.id })}
-            style={{ width: w, height: h, insetInlineStart: c * (w + GAP) + (r % 2 ? (w + GAP) / 2 : 0), top: r * (h * 0.75 + GAP) }}
+            style={{ width: w, height: h, insetInlineStart: x, top: y }}
           >
             {size !== 'sm' && <span aria-hidden>{GLYPH[it.status]}</span>}
           </button>
         )
-        return (
-          <Tooltip key={it.id} delay={150}>
-            {btn}
-            <Tooltip.Content>
-              <p className="font-medium">{it.label}</p>
-              <p className="text-xs">
-                {t(`health.${it.status}`)}
-                {it.detail ? ` · ${it.detail}` : ''}
-              </p>
-            </Tooltip.Content>
-          </Tooltip>
-        )
       })}
+      {tip !== null && list[tip] && (
+        // The cell's own name already says all of this to screen readers.
+        <div
+          aria-hidden
+          className="pointer-events-none absolute z-10 w-max max-w-80 -translate-x-1/2 -translate-y-full rounded-lg bg-overlay px-2.5 py-1.5 text-start text-sm text-overlay-foreground shadow-overlay rtl:translate-x-1/2"
+          style={{ insetInlineStart: Math.min(Math.max(posOf(tip).x + w / 2, 96), Math.max(96, width - 96)), top: posOf(tip).y - 6 }}
+        >
+          <p className="truncate font-medium">{list[tip].label}</p>
+          <p className="text-xs text-muted">
+            {t(`health.${list[tip].status}`)}
+            {list[tip].detail ? ` · ${list[tip].detail}` : ''}
+          </p>
+        </div>
+      )}
     </div>
   )
 }
@@ -174,7 +189,7 @@ const rank = (s: HealthStatus) => HEALTH_ORDER.indexOf(s)
  * worst first, a glyph on every non-OK cell so status never rests on colour alone. Arrow keys move between cells.
  * Items with a `group` (cluster, site) get one block per group; past `rollupAbove` items each group becomes one cell.
  */
-export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId, size = 'md', sort = 'status', okTone = 'accent', tint = 'solid', showLegend = true, grouped = true, rollupAbove = 300, onSelectGroup, className, ...rest }: HoneycombProps) {
+export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId, size = 'md', sort = 'status', okTone = 'accent', tint = 'solid', showLegend = true, grouped = true, rollupAbove = 300, onSelectGroup, groupIcon, className, ...rest }: HoneycombProps) {
   const { t, number } = useKitI18n()
   const list = useMemo(() => (sort === 'status' ? [...items].sort((a, b) => rank(a.status) - rank(b.status)) : items), [items, sort])
   const counts = HEALTH_ORDER.map((s) => [s, list.filter((i) => i.status === s).length] as const).filter(([, n]) => n > 0)
@@ -201,7 +216,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
         <HexGrid {...grid} items={list} label={ariaLabel} />
       ) : rolledUp ? (
         <div role="group" aria-label={ariaLabel} className="flex flex-col gap-2">
-          <p className="text-xs text-muted">{t('honeycomb.rollup', { total: number(list.length), groups: number(groups.length) })}</p>
+          <p className="text-xs text-muted">{t('honeycomb.rollup', { total: number(new Set(list.map((i) => i.label)).size), groups: number(groups.length) })}</p>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
             {groups.map((g) => {
               const body = (
@@ -210,7 +225,10 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
                     {GLYPH[g.status]}
                   </span>
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-medium">{g.label}</span>
+                    <span className="flex min-w-0 items-center gap-1.5 text-sm font-medium">
+                      {groupIcon && <span className="flex shrink-0 text-muted [&>*]:size-4" aria-hidden>{groupIcon(g.label)}</span>}
+                      <span className="truncate">{g.label}</span>
+                    </span>
                     <span className={`text-xs tabular-nums ${g.problems ? 'text-foreground' : 'text-muted'}`}>{g.problems ? `${g.problems}/${g.items.length}` : g.items.length}</span>
                   </span>
                 </>
@@ -240,6 +258,7 @@ export function Honeycomb({ items, 'aria-label': ariaLabel, onSelect, selectedId
             const heading = (
               <>
                 <span className={cell({ status: g.status, okTone, tint, className: 'relative size-3 text-[0px]' })} aria-hidden />
+                {groupIcon && <span className="flex shrink-0 [&>*]:size-4" aria-hidden>{groupIcon(g.label)}</span>}
                 <span className="truncate font-medium">{g.label}</span>
                 <span className={`tabular-nums ${g.problems ? 'text-foreground' : 'text-muted'}`} aria-hidden>
                   {g.problems ? `${g.problems}/${g.items.length}` : g.items.length}

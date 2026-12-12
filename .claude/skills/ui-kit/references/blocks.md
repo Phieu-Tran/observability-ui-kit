@@ -26,7 +26,7 @@ Global search for an app header: a trigger with the Ctrl/⌘+K hint opens a dial
 - **Replaces:** shadcn Command / command menu, Tabler search, Tailwind Plus command palettes
 - **Built from:** Modal, SearchField, ListBox, Kbd, Button
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### Footer
 
@@ -65,7 +65,7 @@ The top of every page: optional breadcrumbs, a pretitle, the h1, a description a
 - **Replaces:** Tabler page header, Tailwind Plus page headings, AntD PageHeader
 - **Built from:** Breadcrumbs, Button
 - **Needs:** kit `composites/_dom/dom`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 24 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 22 more pages
 
 ### SidebarLayout
 
@@ -78,7 +78,7 @@ The whole frame of a signed-in app in one block: folding sidebar with nav sectio
 - **Replaces:** shadcn sidebar blocks, Tabler vertical layout, Tailwind Plus sidebar application shells
 - **Built from:** AppShell, SideNav, Breadcrumbs
 - **Needs:** kit `composites/app-shell`, kit `composites/side-nav`, kit `composites/_dom/dom`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### UserMenu / NotificationMenu
 
@@ -91,7 +91,7 @@ The two menus at the end of an app header: the account menu (avatar, name, role;
 - **Replaces:** Tabler user and notification dropdowns, Tailwind Plus profile dropdowns
 - **Built from:** Dropdown, Avatar, Badge, Button
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ## Data
 
@@ -158,7 +158,7 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`, `src/app/pages/obs/Issues.tsx`, and 6 more pages
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 4 more pages
 
 ### EmptyBlock
 
@@ -184,7 +184,7 @@ The detail panel for any row: it slides in from the end and keeps the list visib
 - **Replaces:** Grafana Traces Drilldown drawer, AWS CloudWatch side panel, Komodor / Headlamp resource drawer, Datadog side panel
 - **Built from:** Drawer, Tabs
 - **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, and 2 more pages
+- **Used in the app:** `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Logs.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/host/ServiceView.tsx`
 
 ### FilterBar
 
@@ -197,7 +197,7 @@ The row of controls above a list or table: a status switch with counts, search, 
 - **Replaces:** Tailwind Plus filters, Tabler table toolbar, AntD Table filter bar
 - **Built from:** SearchField, Select, ToggleButtonGroup, Button
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx`
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx`
 
 ### KanbanBoard
 
@@ -262,7 +262,7 @@ The properties of one task, edited in place: status, priority, assignee, due dat
 - **Replaces:** Linear issue properties, Todoist task detail, Notion page properties
 - **Built from:** Select, ListBox, DatePicker, Calendar, TagGroup, Avatar
 - **Needs:** `@internationalized/date`, `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`, kit `./repeat`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 29 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 27 more pages
 
 ### TaskRow
 
@@ -675,7 +675,7 @@ A full notification inbox: All, Unread and your own tabs (Mentions, Assigned), i
 - **Replaces:** Linear / GitHub inbox, Novu / Knock notification feed, Mantine Notifications center
 - **Built from:** Tabs, Avatar, Button, Popover (in the demo)
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### OnboardingChecklist
 

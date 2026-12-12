@@ -79,8 +79,8 @@ describe('templates added in batch D', () => {
 
   it('hosts: a honeycomb cell opens the host in the drawer', async () => {
     renderAt('/observability/hosts')
-    const fleet = await screen.findByRole('group', { name: 'Hosts' })
-    await userEvent.click(within(fleet).getByRole('button', { name: /^sgp-pg-02: Critical/ }))
+    await screen.findByRole('group', { name: 'Hosts' })
+    await userEvent.click(within(screen.getByRole('group', { name: 'Hosts: postgres' })).getByRole('button', { name: /^sgp-pg-02: Critical/ }))
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByRole('heading', { name: 'sgp-pg-02' })).toBeInTheDocument()
     expect(within(dialog).getByText('PostgreSQL is down')).toBeInTheDocument()
@@ -90,27 +90,28 @@ describe('templates added in batch D', () => {
     renderAt('/observability/hosts')
     await userEvent.type(await screen.findByRole('searchbox', { name: 'Find a host' }), 'sgp-pg-0')
     const fleet = screen.getByRole('group', { name: 'Hosts' })
-    expect(within(fleet).getAllByRole('button').filter((b) => /^sgp-pg-0\d:/.test(b.getAttribute('aria-label') ?? ''))).toHaveLength(4)
+    const names = within(fleet).getAllByRole('button').map((b) => b.getAttribute('aria-label') ?? '')
+    expect(new Set(names.filter((n) => /^sgp-pg-0\d:/.test(n)).map((n) => n.split(':')[0])).size).toBe(4)
     expect(within(fleet).queryByRole('button', { name: /^sgp-k8s-01:/ })).toBeNull()
     expect(screen.getByText('4 hosts match “sgp-pg-0”')).toBeInTheDocument()
   })
 
   it('hosts: the large demo fleet rolls clusters up and a cluster opens its hosts', async () => {
-    renderAt('/observability/hosts?fleet=large')
+    renderAt('/observability/hosts?fleet=large&split=cluster')
     const fleet = await screen.findByRole('group', { name: 'Hosts' })
     await userEvent.click(within(fleet).getByRole('button', { name: /^hcm-dev-lab: / }))
     expect(await screen.findByText(/200 hosts in hcm-dev-lab/)).toBeInTheDocument()
   })
 
-  it('hosts by project: projects group the hosts, the job filters them, a host opens its targets', async () => {
-    renderAt('/observability/hosts-by-project?job=postgres')
+  it('hosts: the map splits by job, a host with several exporters sits in each, and the list shows one row per host', async () => {
+    renderAt('/observability/hosts')
     const fleet = await screen.findByRole('group', { name: 'Hosts' })
-    expect(within(fleet).getAllByRole('region').map((r) => r.getAttribute('aria-label'))).toEqual(['billing', 'checkout'])
-    expect(screen.getByRole('treeitem', { name: 'billing, Critical, 1 of 2 with problems' })).toBeInTheDocument()
-    await userEvent.click(within(fleet).getByRole('button', { name: /^sgp-pg-02: Critical/ }))
-    const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getByRole('heading', { name: 'sgp-pg-02' })).toBeInTheDocument()
-    expect(within(dialog).getAllByText(/connection refused/)).toHaveLength(2)
+    const blocks = within(fleet).getAllByRole('region').map((r) => r.getAttribute('aria-label'))
+    expect(blocks).toEqual(expect.arrayContaining(['node', 'postgres', 'redis']))
+    expect(within(screen.getByRole('group', { name: 'Hosts: postgres' })).getAllByRole('button', { name: /^sgp-pg-0\d:/ })).toHaveLength(3)
+    expect(within(screen.getByRole('group', { name: 'Hosts: redis' })).getByRole('button', { name: /^sgp-pg-03:/ })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: /List/ }))
+    expect(await screen.findByRole('group', { name: 'Filters' })).toBeInTheDocument()
   })
 
   it('services: a node in the URL opens the service drawer with its calls', async () => {

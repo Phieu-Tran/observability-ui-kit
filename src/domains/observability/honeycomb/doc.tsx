@@ -74,6 +74,7 @@ export const doc: CompositeDoc = {
         { name: 'grouped', type: 'boolean', default: 'true', description: 'false draws one flat grid even when items carry a group (e.g. once the page is scoped to one cluster).' },
         { name: 'rollupAbove', type: 'number', default: '300', description: 'Past this many items each group becomes one cell with its worst status and "problems / hosts", so thousands of hosts stay fast and readable. 0 never rolls up.' },
         { name: 'onSelectGroup', type: '(group) => void', description: 'A group heading or a rolled-up group was picked: filter the page to it.' },
+        { name: 'groupIcon', type: '(group) => ReactNode', description: 'An icon before each group name, e.g. a ServiceLogo when the groups are Prometheus jobs. One host can be an item in several groups (give each item its own id).' },
       ],
     },
   ],

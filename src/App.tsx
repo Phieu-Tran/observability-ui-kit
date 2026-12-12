@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useHref, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useHref, useNavigate } from 'react-router-dom'
 import { RouterProvider, Spinner, Toast } from '@heroui/react'
 import { lazy, Suspense, type ReactNode } from 'react'
 import { TopLoadingBar } from './composites/top-loading-bar/component'
@@ -45,8 +45,6 @@ const FinanceDashboard = lazy(() => import('./app/pages/dashboards/Finance').the
 const IncidentDetail = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentDetail })))
 const IncidentList = lazy(() => import('./app/pages/obs/Incidents').then((m) => ({ default: m.IncidentList })))
 const Hosts = lazy(() => import('./app/pages/obs/Hosts').then((m) => ({ default: m.Hosts })))
-const HostInventory = lazy(() => import('./app/pages/obs/HostInventory').then((m) => ({ default: m.HostInventory })))
-const HostsByProject = lazy(() => import('./app/pages/obs/HostsByProject').then((m) => ({ default: m.HostsByProject })))
 const Logs = lazy(() => import('./app/pages/obs/Logs').then((m) => ({ default: m.Logs })))
 const Metrics = lazy(() => import('./app/pages/obs/Metrics').then((m) => ({ default: m.Metrics })))
 const ObsOverview = lazy(() => import('./app/pages/obs/ObsOverview').then((m) => ({ default: m.ObsOverview })))
@@ -129,8 +127,9 @@ export function AppRoutes() {
       <Route path="/observability/incidents" element={<IncidentList />} />
       <Route path="/observability/incidents/:id" element={<IncidentDetail />} />
       <Route path="/observability/hosts" element={<Hosts />} />
-      <Route path="/observability/hosts-by-project" element={<HostsByProject />} />
-      <Route path="/observability/host-inventory" element={<HostInventory />} />
+      {/* The drafts of December 2026 now live in the Hosts page: By host (tree + map split by job) and List. */}
+      <Route path="/observability/hosts-by-project" element={<Navigate to="/observability/hosts" replace />} />
+      <Route path="/observability/host-inventory" element={<Navigate to="/observability/hosts?view=list" replace />} />
       <Route path="/observability/hosts/:id" element={<HostDetail />} />
       <Route path="/observability/endpoints" element={<Endpoints />} />
       <Route path="/status" element={<StatusPage />} />

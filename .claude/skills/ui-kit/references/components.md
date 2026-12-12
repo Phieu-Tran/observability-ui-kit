@@ -42,7 +42,7 @@ Application frame with sidebar, header, content and footer. The sidebar folds to
 - **Built from:** Drawer, ScrollShadow, Button, tailwind-variants
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### FloatButton / BackTop
 
@@ -123,7 +123,7 @@ Multi-level sidebar menu with sections, icons, badges, an active item and a fold
 - **Built from:** Link, Disclosure, Button, Chip, Tooltip
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** SidebarLayout
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### Splitter
 
@@ -162,7 +162,7 @@ Switch between HeroUI’s light and dark default theme or follow the OS. The cho
 - **Replaces:** AntD ConfigProvider (theme algorithm), Tabler color modes
 - **Built from:** useTheme, ToggleButtonGroup, Dropdown, Button, Tooltip
 - **Needs:** `@gravity-ui/icons`, kit `_dom/dom`, kit `_i18n/i18n`
-- **Used in the app:** `src/app/pages/Auth.tsx`, `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, and 32 more pages
+- **Used in the app:** `src/app/pages/Auth.tsx`, `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, and 30 more pages
 
 ## Data display
 
@@ -206,7 +206,7 @@ Label/value pairs for detail pages, in 1–4 responsive columns, horizontal or s
 - **Built from:** <dl> semantics, Chip, Link, tailwind-variants
 - **Needs:** `tailwind-variants`, kit `_dom/dom`
 - **Used by blocks:** Invoice
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 6 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Incidents.tsx`, and 4 more pages
 
 ### DiffViewer
 
@@ -460,7 +460,7 @@ A colored dot with a label for live states: presence, job state, health. Running
 - **Built from:** semantic tokens, tailwind-variants
 - **Needs:** `tailwind-variants`, kit `_dom/dom`, kit `_i18n/i18n`
 - **Used by blocks:** ChatThread, Invoice, UserCard / UserGrid, WebhookList
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Settings.tsx`, `src/app/pages/Users.tsx`, and 20 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/Settings.tsx`, `src/app/pages/Users.tsx`, and 19 more pages
 
 ### Steps
 
@@ -568,7 +568,7 @@ Parts of one total as a single stacked bar with a legend: pod phases, traffic by
 - **Replaces:** Tremor CategoryBar, Tabler progress (stacked), Grafana bar gauge (stacked)
 - **Built from:** ChartLegend, chart palette tokens
 - **Needs:** `tailwind-variants`, kit `_chart/core`, kit `chart-legend`, kit `_dom/dom`, kit `_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`, and 7 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, and 6 more pages
 
 ### ChartLegend
 
@@ -1074,7 +1074,7 @@ What is different about the events you selected (a box on a heatmap) compared wi
 - **Replaces:** Honeycomb BubbleUp, Datadog Watchdog insights, Dynatrace Davis comparisons
 - **Built from:** Button, chart palette (slots 1 and 2)
 - **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### ForecastChart
 
@@ -1100,7 +1100,7 @@ Many hosts, pods or devices at a glance: one hexagon each, worst first, with a g
 - **Replaces:** Zabbix Honeycomb widget, Checkmk site overview, Datadog host map
 - **Built from:** Tooltip, semantic status tokens
 - **Needs:** `tailwind-variants`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### HostNavigator
 
@@ -1113,7 +1113,7 @@ Sites, groups and hosts as a tree with a status dot on every row. A group shows 
 - **Replaces:** Zabbix Host navigator, Checkmk host tree, Lens / Headlamp resource tree
 - **Built from:** Tree
 - **Needs:** kit `composites/tree`, kit `honeycomb`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`
+- **Used in the app:** `src/app/pages/obs/Hosts.tsx`
 
 ### IncidentTimeline
 
@@ -1126,7 +1126,7 @@ An incident from detection to resolution: typed events with icons, who did what,
 - **Replaces:** PagerDuty incident timeline, incident.io timeline, postmortem timelines
 - **Built from:** Avatar, @gravity-ui/icons, semantic tokens
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 25 more pages
+- **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/Blank.tsx`, `src/app/pages/CalendarPage.tsx`, `src/app/pages/Changelog.tsx`, `src/app/pages/Chat.tsx`, `src/app/pages/Dashboard.tsx`, and 23 more pages
 
 ### LatencyHeatmap
 
@@ -1139,7 +1139,7 @@ Request latency over time as a heatmap: columns are time, rows are latency bucke
 - **Replaces:** Honeycomb heatmap, Grafana heatmap panel, Datadog distribution
 - **Built from:** ChartFrame (table view), single-hue sequential scale from --chart-1
 - **Needs:** kit `composites/_chart/core`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### LogPatterns
 
@@ -1204,7 +1204,7 @@ Find a metric by name or description and see what it is before you query it: typ
 - **Replaces:** Prometheus 3 metrics explorer, Grafana metric browser, Datadog metric summary
 - **Built from:** SearchField, ListBox, Chip
 - **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### QueryBar
 
@@ -1243,7 +1243,7 @@ What each resource was doing over time, one swimlane per pod, job or host: phase
 - **Replaces:** Komodor timeline, Radar replay timeline, Gantt of resource states
 - **Built from:** Tooltip, semantic status tokens
 - **Needs:** `tailwind-variants`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### ServiceHealthList
 
@@ -1269,7 +1269,7 @@ The logo of a service from its job or exporter name ("pg_exporter" → PostgreSQ
 - **Replaces:** Grafana / Datadog integration icons, Prometheus job lists
 - **Built from:** Simple Icons (CC0) marks, gravity-ui logos
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `composites/_dom/dom`, kit `./icons`
-- **Used in the app:** `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/HostsByProject.tsx`, `src/app/pages/obs/host/ServiceView.tsx`
+- **Used in the app:** `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/host/InventoryList.tsx`, `src/app/pages/obs/host/ServiceView.tsx`
 
 ### ServiceMap
 
@@ -1282,7 +1282,7 @@ Services and what they call, left to right by call depth: a status bar on every 
 - **Replaces:** AWS CloudWatch Application Map, New Relic trace map (clustering), Datadog service map, Coroot service map
 - **Built from:** SVG paths, buttons, semantic status tokens
 - **Needs:** `tailwind-variants`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### ServicePicker
 
@@ -1308,7 +1308,7 @@ One 5-level severity scale for alerts, incidents, problems and issues: Critical,
 - **Replaces:** Dynatrace severity levels, Zabbix problems by severity, PagerDuty / Opsgenie priorities
 - **Built from:** ToggleButtonGroup, semantic status tokens
 - **Needs:** `@gravity-ui/icons`, `tailwind-variants`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/HostInventory.tsx`, `src/app/pages/obs/Hosts.tsx`, and 11 more pages
+- **Used in the app:** `src/app/pages/dashboards/Builder.tsx`, `src/app/pages/obs/Alerts.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/HostDetail.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, and 10 more pages
 
 ### SpanDetail
 
