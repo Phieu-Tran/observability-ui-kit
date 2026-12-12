@@ -2,6 +2,19 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.7 · 2026-12-12
+
+Many VM clusters and thousands of hosts. Everything is opt-in and backwards compatible: code written for 0.1.6 renders the same.
+
+### Added
+- `Honeycomb`: items take a `group` (cluster, site, rack) and are drawn one labelled block per group, worst group first; small groups share a row. Past `rollupAbove` items (default 300, 0 never) each group becomes one cell with its worst status and "problems / hosts", so 2,000 hosts stay fast and readable. `onSelectGroup` reports a picked heading or group; `grouped={false}` keeps one flat grid.
+- `HostNavigator`: `query` finds hosts by name or by a group above them, opens the groups down to each match, marks the matching text and says when nothing matches. `filterHostNav(items, query)` returns the same matches (`hostIds`) to filter a Honeycomb or table.
+- Acme Console Hosts page: a search field in the header that narrows the tree, cards, honeycomb, top lists and list; group by site, cluster or kind; a card per group (worst first, average load); a List view (virtualized `DataTable` with filters for cluster, env, kind and status, CSV export); a "Large: ~2,000 hosts" demo fleet in 15 clusters. Hosts carry `cluster` and `env`.
+- Words in English and Vietnamese for all of the above.
+
+### Changed
+- `Tree`: row lookups no longer scan the visible rows, so a branch with thousands of children opens in linear time; tri-state checkbox state is only worked out with `selectionMode="multiple"`.
+
 ## 0.1.6 · 2026-12-12
 
 The rest of the gaps found in the monitoring project. Everything is opt-in and backwards compatible: code written for 0.1.5 renders the same.

@@ -1095,8 +1095,8 @@ A measured series and where its trend is heading: solid history, a dashed trend 
 
 Many hosts, pods or devices at a glance: one hexagon each, worst first, with a glyph on every problem cell and a count per status. Arrow keys move between cells; a tooltip names the host.
 
-- **Use when:** The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
-- **Don't use when:** Fewer than ~12 items or when the numbers matter: use a Table or service-health-list.
+- **Use when:** The status of dozens to thousands of hosts, pods or devices at once, worst first, each cell opening its details. Give items a group (cluster, site) to get one block per group; past rollupAbove (300) each group becomes one cell you pick with onSelectGroup.
+- **Don't use when:** Fewer than ~12 items or when the numbers matter: use a Table or service-health-list (a virtualized DataTable for thousands of rows).
 - **Replaces:** Zabbix Honeycomb widget, Checkmk site overview, Datadog host map
 - **Built from:** Tooltip, semantic status tokens
 - **Needs:** `tailwind-variants`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
@@ -1108,7 +1108,7 @@ Many hosts, pods or devices at a glance: one hexagon each, worst first, with a g
 
 Sites, groups and hosts as a tree with a status dot on every row. A group shows the worst status below it and "problems / hosts", so a collapsed tree still says where to look. Pairs with Honeycomb.
 
-- **Use when:** Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.
+- **Use when:** Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts (filterHostNav() gives the same matches for the rest of the page).
 - **Instead / related:** tree for hierarchies without status; tree-select to pick hosts inside a form.
 - **Replaces:** Zabbix Host navigator, Checkmk host tree, Lens / Headlamp resource tree
 - **Built from:** Tree

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Switch } from '@heroui/react'
+import { SearchField, Switch } from '@heroui/react'
 import type { CompositeDoc } from '../../../composites/types'
 import { HostNavigator, type HostNavNode } from './component'
 
@@ -40,6 +40,22 @@ function WithFilter() {
   )
 }
 
+function WithSearch() {
+  const [q, setQ] = useState('')
+  return (
+    <div className="flex w-72 flex-col gap-3">
+      <SearchField aria-label="Find a host" value={q} onChange={setQ}>
+        <SearchField.Group>
+          <SearchField.SearchIcon />
+          <SearchField.Input placeholder="Find a host" />
+          <SearchField.ClearButton />
+        </SearchField.Group>
+      </SearchField>
+      <HostNavigator aria-label="Hosts by site" items={TREE} query={q} />
+    </div>
+  )
+}
+
 export const doc: CompositeDoc = {
   slug: 'host-navigator',
   name: 'HostNavigator',
@@ -55,12 +71,14 @@ export const doc: CompositeDoc = {
         { name: 'selectedId / onSelect', type: 'string | null / (id | null) => void', description: 'A group to filter by, or a host to open. Selecting again clears it.' },
         { name: 'problemsOnly', type: 'boolean', description: 'Hide groups and hosts without critical, warning or no-data hosts.' },
         { name: 'okTone', type: '"accent" | "neutral" | "success"', default: '"accent"', description: 'Match the Honeycomb next to it.' },
+        { name: 'query', type: 'string', description: 'Find hosts: keep hosts whose name, or a group above them, holds the text; open the groups down to each match and mark it. Use filterHostNav(items, query).hostIds to filter the rest of the page the same way.' },
       ],
     },
   ],
-  a11y: ['A WAI-ARIA tree (the kit Tree): arrow keys to move and expand, Enter to select. Each row is named with its status and, for groups, "n of m with problems"; the dot is decorative.'],
+  a11y: ['A WAI-ARIA tree (the kit Tree): arrow keys to move and expand, Enter to select. Each row is named with its status and, for groups, "n of m with problems"; the dot is decorative.', 'With query, a search that finds nothing says so in a status line instead of an empty tree.'],
   demos: [
     { title: 'Sites with roll-up', Demo: () => <HostNavigator aria-label="Hosts by site" items={TREE} className="w-72" /> },
     { title: 'Problems only', Demo: WithFilter },
+    { title: 'Find a host', description: 'Type "pg" or "frankfurt": groups open down to each match.', Demo: WithSearch },
   ],
 }

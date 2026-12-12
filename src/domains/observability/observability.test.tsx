@@ -12,7 +12,7 @@ import { MetricPicker } from './metric-picker/component'
 import { QueryInspector } from './query-inspector/component'
 import { SeverityBadge, SeverityFilter } from './severity/component'
 import { Honeycomb } from './honeycomb/component'
-import { HostNavigator } from './host-navigator/component'
+import { filterHostNav, HostNavigator } from './host-navigator/component'
 import { IncidentTimeline } from './incident-timeline/component'
 import { LatencyHeatmap } from './latency-heatmap/component'
 import { findPatterns, templateOf } from './log-patterns/component'
@@ -221,6 +221,40 @@ describe('Honeycomb', () => {
   })
 })
 
+describe('Honeycomb groups', () => {
+  const items = [
+    { id: 'a', label: 'web-01', status: 'ok' as const, group: 'blue' },
+    { id: 'b', label: 'web-02', status: 'ok' as const, group: 'blue' },
+    { id: 'c', label: 'db-01', status: 'critical' as const, group: 'red' },
+    { id: 'd', label: 'db-02', status: 'ok' as const, group: 'red' },
+  ]
+
+  it('draws one labelled block per group, worst group first', async () => {
+    const onSelectGroup = vi.fn()
+    render(<Honeycomb aria-label="Fleet" items={items} onSelectGroup={onSelectGroup} />)
+    const fleet = screen.getByRole('group', { name: 'Fleet' })
+    expect(within(fleet).getAllByRole('region').map((r) => r.getAttribute('aria-label'))).toEqual(['red', 'blue'])
+    expect(within(screen.getByRole('group', { name: 'Fleet: red' })).getAllByRole('button')).toHaveLength(2)
+    await userEvent.click(screen.getByRole('button', { name: 'Show the hosts of red: Critical, 1 of 2 with problems' }))
+    expect(onSelectGroup).toHaveBeenCalledWith('red')
+  })
+
+  it('rolls each group into one cell past rollupAbove', async () => {
+    const onSelectGroup = vi.fn()
+    render(<Honeycomb aria-label="Fleet" items={items} rollupAbove={3} onSelectGroup={onSelectGroup} />)
+    expect(screen.queryByRole('button', { name: /^web-01/ })).toBeNull()
+    expect(screen.getByText('4 hosts in 2 groups. Pick a group to see its hosts.')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'blue: OK, 0 of 2 with problems' }))
+    expect(onSelectGroup).toHaveBeenCalledWith('blue')
+  })
+
+  it('stays flat with grouped={false}', () => {
+    render(<Honeycomb aria-label="Fleet" items={items} grouped={false} />)
+    expect(within(screen.getByRole('group', { name: 'Fleet' })).getAllByRole('button')).toHaveLength(4)
+    expect(screen.queryByRole('region')).toBeNull()
+  })
+})
+
 describe('HostNavigator', () => {
   const tree = [
     { id: 'sgp', label: 'Singapore', children: [{ id: 'h1', label: 'h1', status: 'ok' as const }, { id: 'h2', label: 'h2', status: 'critical' as const }] },
@@ -240,6 +274,20 @@ describe('HostNavigator', () => {
     expect(screen.queryByRole('treeitem', { name: /^h1/ })).toBeNull()
     await userEvent.click(screen.getByText('h2'))
     expect(onSelect).toHaveBeenCalledWith('h2')
+  })
+
+  it('finds hosts by name or group, opens down to them, and says when nothing matches', () => {
+    expect([...filterHostNav(tree, 'H2').hostIds]).toEqual(['h2'])
+    expect([...filterHostNav(tree, 'frank').hostIds]).toEqual(['h3'])
+    expect(filterHostNav(tree, 'h2').expanded).toEqual(['sgp'])
+    const { rerender } = render(<HostNavigator aria-label="Hosts" items={tree} query="h2" />)
+    expect(screen.getByRole('treeitem', { name: /^h2/ })).toBeInTheDocument()
+    expect(screen.queryByRole('treeitem', { name: /^h1/ })).toBeNull()
+    expect(screen.queryByRole('treeitem', { name: /Frankfurt/ })).toBeNull()
+    rerender(<HostNavigator aria-label="Hosts" items={tree} query="nope" />)
+    expect(screen.getByRole('status')).toHaveTextContent('No host matches “nope”')
+    rerender(<HostNavigator aria-label="Hosts" items={tree} />)
+    expect(screen.getByRole('treeitem', { name: /Frankfurt/ })).toBeInTheDocument()
   })
 })
 

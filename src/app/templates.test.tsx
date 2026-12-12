@@ -86,6 +86,22 @@ describe('templates added in batch D', () => {
     expect(within(dialog).getByText('PostgreSQL is down')).toBeInTheDocument()
   })
 
+  it('hosts: the search in the header narrows the tree and the honeycomb', async () => {
+    renderAt('/observability/hosts')
+    await userEvent.type(await screen.findByRole('searchbox', { name: 'Find a host' }), 'sgp-pg-0')
+    const fleet = screen.getByRole('group', { name: 'Hosts' })
+    expect(within(fleet).getAllByRole('button').filter((b) => /^sgp-pg-0\d:/.test(b.getAttribute('aria-label') ?? ''))).toHaveLength(4)
+    expect(within(fleet).queryByRole('button', { name: /^sgp-k8s-01:/ })).toBeNull()
+    expect(screen.getByText('4 hosts match “sgp-pg-0”')).toBeInTheDocument()
+  })
+
+  it('hosts: the large demo fleet rolls clusters up and a cluster opens its hosts', async () => {
+    renderAt('/observability/hosts?fleet=large')
+    const fleet = await screen.findByRole('group', { name: 'Hosts' })
+    await userEvent.click(within(fleet).getByRole('button', { name: /^hcm-dev-lab: / }))
+    expect(await screen.findByText(/200 hosts in hcm-dev-lab/)).toBeInTheDocument()
+  })
+
   it('services: a node in the URL opens the service drawer with its calls', async () => {
     renderAt('/observability/services?service=billing')
     const dialog = await screen.findByRole('dialog')

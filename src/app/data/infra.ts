@@ -12,10 +12,14 @@ import { services } from './telemetry'
 // ---------------------------------------------------------------- hosts across sites
 
 export type HostKind = 'VM' | 'Kubernetes node' | 'Database' | 'Network' | 'Storage'
+export type HostEnv = 'prod' | 'staging' | 'dev'
 
 export interface InfraHost {
   id: string
   site: string
+  /** The cluster the host belongs to: a vSphere / Proxmox cluster, a Kubernetes cluster, a DB HA group. */
+  cluster: string
+  env: HostEnv
   kind: HostKind
   status: HealthStatus
   os: string
@@ -31,17 +35,19 @@ export interface InfraHost {
 
 export const SITES = ['Singapore (sgp-1)', 'Frankfurt (fra-1)', 'Ho Chi Minh City office'] as const
 
-const PLAN: { site: (typeof SITES)[number]; kind: HostKind; prefix: string; n: number; os: string }[] = [
-  { site: SITES[0], kind: 'Kubernetes node', prefix: 'sgp-k8s', n: 12, os: 'Ubuntu 24.04' },
-  { site: SITES[0], kind: 'VM', prefix: 'sgp-vm', n: 10, os: 'Ubuntu 24.04' },
-  { site: SITES[0], kind: 'Database', prefix: 'sgp-pg', n: 4, os: 'Ubuntu 24.04' },
-  { site: SITES[0], kind: 'Network', prefix: 'sgp-sw', n: 4, os: 'Arista EOS' },
-  { site: SITES[1], kind: 'Kubernetes node', prefix: 'fra-k8s', n: 8, os: 'Ubuntu 24.04' },
-  { site: SITES[1], kind: 'VM', prefix: 'fra-vm', n: 6, os: 'Debian 12' },
-  { site: SITES[1], kind: 'Database', prefix: 'fra-redis', n: 3, os: 'Debian 12' },
-  { site: SITES[1], kind: 'Storage', prefix: 'fra-nfs', n: 2, os: 'TrueNAS SCALE 25' },
-  { site: SITES[2], kind: 'Network', prefix: 'hcm-fw', n: 2, os: 'FortiOS 7.6' },
-  { site: SITES[2], kind: 'VM', prefix: 'hcm-win', n: 3, os: 'Windows Server 2025' },
+type PlanRow = { site: (typeof SITES)[number]; cluster: string; env: HostEnv; kind: HostKind; prefix: string; n: number; os: string }
+
+const PLAN: PlanRow[] = [
+  { site: SITES[0], cluster: 'prod-sgp', env: 'prod', kind: 'Kubernetes node', prefix: 'sgp-k8s', n: 12, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'sgp-vsphere-01', env: 'prod', kind: 'VM', prefix: 'sgp-vm', n: 10, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'sgp-pg-ha', env: 'prod', kind: 'Database', prefix: 'sgp-pg', n: 4, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'sgp-core-net', env: 'prod', kind: 'Network', prefix: 'sgp-sw', n: 4, os: 'Arista EOS' },
+  { site: SITES[1], cluster: 'prod-fra', env: 'prod', kind: 'Kubernetes node', prefix: 'fra-k8s', n: 8, os: 'Ubuntu 24.04' },
+  { site: SITES[1], cluster: 'fra-proxmox-01', env: 'prod', kind: 'VM', prefix: 'fra-vm', n: 6, os: 'Debian 12' },
+  { site: SITES[1], cluster: 'fra-redis-ha', env: 'prod', kind: 'Database', prefix: 'fra-redis', n: 3, os: 'Debian 12' },
+  { site: SITES[1], cluster: 'fra-storage', env: 'prod', kind: 'Storage', prefix: 'fra-nfs', n: 2, os: 'TrueNAS SCALE 25' },
+  { site: SITES[2], cluster: 'hcm-office-net', env: 'prod', kind: 'Network', prefix: 'hcm-fw', n: 2, os: 'FortiOS 7.6' },
+  { site: SITES[2], cluster: 'hcm-office-win', env: 'dev', kind: 'VM', prefix: 'hcm-win', n: 3, os: 'Windows Server 2025' },
 ]
 
 // The story the pages tell: billing's database is down, one node is out of disk, a switch is flapping.
@@ -64,6 +70,8 @@ export const infraHosts: InfraHost[] = PLAN.flatMap((p, pi) =>
     const base: InfraHost = {
       id,
       site: p.site,
+      cluster: p.cluster,
+      env: p.env,
       kind: p.kind,
       status: 'ok',
       os: p.os,
@@ -80,6 +88,76 @@ export const infraHosts: InfraHost[] = PLAN.flatMap((p, pi) =>
     return h
   }),
 )
+
+/**
+ * The demo fleet at scale: the 54 hosts above plus ~1,950 generated ones in more clusters (about 2,000 in all), to
+ * see how the Hosts page behaves with a real estate. Built on first use, so pages that never ask for it pay nothing.
+ */
+const LARGE_PLAN: PlanRow[] = [
+  { site: SITES[0], cluster: 'sgp-vsphere-01', env: 'prod', kind: 'VM', prefix: 'sgp-vm', n: 400, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'sgp-vsphere-02', env: 'staging', kind: 'VM', prefix: 'sgp-stg', n: 240, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'prod-sgp', env: 'prod', kind: 'Kubernetes node', prefix: 'sgp-k8s', n: 150, os: 'Ubuntu 24.04' },
+  { site: SITES[0], cluster: 'staging', env: 'staging', kind: 'Kubernetes node', prefix: 'stg-k8s', n: 80, os: 'Ubuntu 24.04' },
+  { site: SITES[1], cluster: 'prod-fra', env: 'prod', kind: 'Kubernetes node', prefix: 'fra-k8s', n: 120, os: 'Ubuntu 24.04' },
+  { site: SITES[1], cluster: 'fra-proxmox-01', env: 'prod', kind: 'VM', prefix: 'fra-vm', n: 360, os: 'Debian 12' },
+  { site: SITES[1], cluster: 'fra-proxmox-02', env: 'staging', kind: 'VM', prefix: 'fra-stg', n: 200, os: 'Debian 12' },
+  { site: SITES[1], cluster: 'fra-vsphere-03', env: 'prod', kind: 'VM', prefix: 'fra-vsp', n: 160, os: 'Rocky Linux 9' },
+  { site: SITES[2], cluster: 'hcm-office-win', env: 'dev', kind: 'VM', prefix: 'hcm-win', n: 40, os: 'Windows Server 2025' },
+  { site: SITES[2], cluster: 'hcm-dev-lab', env: 'dev', kind: 'VM', prefix: 'hcm-lab', n: 200, os: 'Ubuntu 24.04' },
+]
+
+const NOISE: { status: HealthStatus; problems: string[]; patch?: (h: InfraHost) => Partial<InfraHost> }[] = [
+  { status: 'critical', problems: ['Host unreachable (ICMP)'] },
+  { status: 'critical', problems: ['Disk / above 95%'], patch: () => ({ disk: 97 }) },
+  { status: 'warning', problems: ['CPU above 85% for 15 min'], patch: () => ({ cpu: 88 }) },
+  { status: 'warning', problems: ['Memory above 90%'], patch: () => ({ mem: 92 }) },
+  { status: 'warning', problems: ['NTP drift above 500 ms'] },
+  { status: 'unknown', problems: ['No data for 10 min: agent not reporting'] },
+  { status: 'maintenance', problems: ['Patching window'] },
+]
+
+let large: InfraHost[] | null = null
+
+/** Every host of the demo: `demo` is the 54-host story, `large` adds ~1,950 generated hosts (about 2,000). */
+export function fleetHosts(size: 'demo' | 'large' = 'demo'): InfraHost[] {
+  if (size === 'demo') return infraHosts
+  if (large) return large
+  const taken = new Set(infraHosts.map((h) => h.id))
+  const extra = LARGE_PLAN.flatMap((p, pi) => {
+    const start = infraHosts.filter((h) => h.id.startsWith(`${p.prefix}-`)).length
+    return Array.from({ length: p.n }, (_, i) => {
+      const id = `${p.prefix}-${String(start + i + 1).padStart(3, '0')}`
+      const r = rng(9100 + pi * 4099 + i * 13)
+      r()
+      const h: InfraHost = {
+        id,
+        site: p.site,
+        cluster: p.cluster,
+        env: p.env,
+        kind: p.kind,
+        status: 'ok',
+        os: p.os,
+        cpu: Math.round(8 + r() * 60),
+        mem: Math.round(25 + r() * 50),
+        disk: Math.round(15 + r() * 55),
+        net: 3 + Math.round(r()),
+        uptimeDays: Math.round(2 + r() * 300),
+        problems: [],
+        cpuTrend: [],
+      }
+      // About 4% of generated hosts have something wrong, a few clusters more than others.
+      const roll = r() * (p.env === 'staging' ? 100 : 175)
+      if (roll < NOISE.length) {
+        const n = NOISE[Math.floor(roll)]
+        Object.assign(h, { status: n.status, problems: n.problems }, n.patch?.(h))
+      }
+      h.cpuTrend = walk(9300 + pi * 4099 + i, 30, h.cpu, 8, 1, 100)
+      return h
+    }).filter((h) => !taken.has(h.id))
+  })
+  large = [...infraHosts, ...extra]
+  return large
+}
 
 export const HOST_DETAIL = (h: InfraHost) => `CPU ${h.cpu}% · memory ${h.mem}% · disk ${h.disk}%`
 

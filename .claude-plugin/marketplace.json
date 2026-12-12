@@ -8,7 +8,7 @@
       "name": "observability-ui-kit",
       "source": "./plugin",
       "description": "Which HeroUI kit component, block or page to use and when not to, and /observability-ui-kit:kit-add to install them into a project.",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "category": "development"
     }
   ]

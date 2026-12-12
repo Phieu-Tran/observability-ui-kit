@@ -54,6 +54,8 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
     walk(items, 1)
     return out
   }, [items, expanded])
+  // Row lookups by id and position stay O(1), so a branch with thousands of children renders in linear time.
+  const rowOf = useMemo(() => new Map(visible.map((v, i) => [v.node.id, { ...v, index: i }])), [visible])
 
   const toggleExpand = (id: string, open?: boolean) =>
     setExpanded((e) => {
@@ -89,8 +91,8 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
     requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-tree-id="${CSS.escape(id)}"]`)?.focus())
   }
 
-  const onKeyDown = (e: KeyboardEvent, row: (typeof visible)[number]) => {
-    const i = visible.indexOf(row)
+  const onKeyDown = (e: KeyboardEvent, row: (typeof visible)[number] & { index: number }) => {
+    const i = row.index
     const n = row.node
     const has = Boolean(n.children?.length)
     switch (e.key) {
@@ -132,8 +134,8 @@ export function Tree({ items, 'aria-label': ariaLabel, selectionMode = 'none', s
     list.map((n) => {
       const has = Boolean(n.children?.length)
       const open = expanded.has(n.id)
-      const row = visible.find((v) => v.node.id === n.id)!
-      const st = checkState(n)
+      const row = rowOf.get(n.id)!
+      const st = selectionMode === 'multiple' ? checkState(n) : { checked: false, indeterminate: false }
       const isSel = selectionMode === 'single' && selected.has(n.id)
       return (
         <li

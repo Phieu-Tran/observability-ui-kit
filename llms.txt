@@ -94,8 +94,8 @@
 - [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend. Pass `trend` when the backend already computed the rate and days left.
 - [FunnelChart](src/composites/funnel-chart/component.tsx): Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.
 - [GanttChart](src/composites/gantt-chart/component.tsx): Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.
-- [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
-- [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.
+- [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to thousands of hosts, pods or devices at once, worst first, each cell opening its details. Give items a group (cluster, site) to get one block per group; past rollupAbove (300) each group becomes one cell you pick with onSelectGroup.
+- [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts (filterHostNav() gives the same matches for the rest of the page).
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
 - [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
 - [InfiniteScroll](src/composites/infinite-scroll/component.tsx): Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.

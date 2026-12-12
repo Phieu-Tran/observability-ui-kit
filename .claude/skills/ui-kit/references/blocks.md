@@ -158,7 +158,7 @@ A table for records: columns defined once with how to render and sort them, chec
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 3 more pages
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, and 4 more pages
 
 ### EmptyBlock
 
@@ -197,7 +197,7 @@ The row of controls above a list or table: a status switch with counts, search, 
 - **Replaces:** Tailwind Plus filters, Tabler table toolbar, AntD Table filter bar
 - **Built from:** SearchField, Select, ToggleButtonGroup, Button
 - **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
-- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx`
+- **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Hosts.tsx`, `src/app/pages/obs/host/ServiceView.tsx`, `src/app/pages/site/Company.tsx`
 
 ### KanbanBoard
 

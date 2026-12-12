@@ -18,6 +18,8 @@ const ROUTES = [
   '/observability/endpoints?target=https%3A%2F%2Fbilling.acme.io%2Fhealth', '/observability/logs?stream=61b2a0f3c1e4',
   '/observability/alerts?tab=silences', '/observability/alerts?tab=history', '/observability/alerts?watchdog=missing', '/observability/hosts?view=services&show=coverage',
   '/observability/hosts/sgp-pg-03?tab=system', '/observability/hosts/sgp-vm-04?tab=graylog',
+  '/observability/hosts?group=site', '/observability/hosts?q=sgp-pg', '/observability/hosts?view=list', '/observability/hosts?fleet=large',
+  '/observability/hosts?fleet=large&view=list', '/observability/hosts?fleet=large&scope=cluster%3Asgp-vsphere-02',
   '/tasks?view=timeline', '/shop', '/shop/lamp-arc', '/blog', '/blog/calmer-on-call', '/help', '/help/escalation-policies',
 ]
 
