@@ -54,6 +54,7 @@ export const doc: CompositeDoc = {
         { name: 'maxPerColumn', type: 'number', default: '6', description: 'Healthy nodes beyond this fold into "+N healthy services".' },
         { name: 'highlightPath', type: 'boolean', description: 'Hover, focus or select a node: its callers all the way up and what it calls all the way down light up, lines included; the rest fades.' },
         { name: 'path', type: 'string[]', description: 'A known route in call order (one trace, a failing request): those nodes and the calls between them light up.' },
+        { name: 'nodeWidth', type: 'number | "auto"', default: '168', description: 'Node width in px; "auto" fits the longest label (168 to 360 px), for Kubernetes workloads and FQDNs. A cut name shows in full on hover.' },
       ],
     },
   ],
@@ -65,6 +66,27 @@ export const doc: CompositeDoc = {
       title: 'A known path',
       description: 'One failing request, as a trace saw it.',
       Demo: () => <ServiceMap aria-label="Failing request" nodes={NODES.slice(0, 7)} edges={EDGES.filter((e) => NODES.slice(0, 7).some((n) => n.id === e.to))} path={['web', 'gw', 'checkout', 'billing', 'pg']} />,
+    },
+    {
+      title: 'Long names, nodeWidth="auto"',
+      description: 'Kubernetes workloads keep their full names; the map scrolls sideways when it is wider than the page.',
+      Demo: () => (
+        <ServiceMap
+          aria-label="Checkout in Kubernetes"
+          nodeWidth="auto"
+          nodes={[
+            { id: 'ing', label: 'ingress-nginx-controller', status: 'ok' },
+            { id: 'co', label: 'checkout-api.checkout.svc.cluster.local', status: 'warning', metric: 'p95 840 ms' },
+            { id: 'bi', label: 'billing-api.billing.svc.cluster.local', status: 'ok' },
+            { id: 'pg', label: 'postgres-primary-0.postgres-headless', status: 'critical', metric: '12% errors' },
+          ]}
+          edges={[
+            { from: 'ing', to: 'co' },
+            { from: 'co', to: 'bi' },
+            { from: 'bi', to: 'pg', status: 'critical' },
+          ]}
+        />
+      ),
     },
     { title: 'Small, no folding', Demo: () => <ServiceMap aria-label="Checkout path" nodes={NODES.slice(0, 7)} edges={EDGES.filter((e) => NODES.slice(0, 7).some((n) => n.id === e.to))} /> },
   ],

@@ -12,6 +12,8 @@ export interface HostNavNode {
   /** Leaves carry a status; groups roll up the worst status of their children. */
   status?: HealthStatus
   icon?: ReactNode
+  /** Other words that find this node with `query`: IP addresses, aliases, an FQDN. A matching one is shown next to the label. */
+  keywords?: string[]
   children?: HostNavNode[]
 }
 
@@ -25,8 +27,8 @@ export interface HostNavigatorProps extends DomProps {
   problemsOnly?: boolean
   defaultExpandedKeys?: Iterable<string>
   /**
-   * Find hosts: keep only hosts whose name, or a group above them, holds this text (any case), open the groups down
-   * to each match and mark the matching text. Clear it to get the tree back as it was.
+   * Find hosts: keep only hosts whose name or `keywords` (IP, alias), or a group above them, hold this text (any case),
+   * open the groups down to each match and mark the matching text. Clear it to get the tree back as it was.
    */
   query?: string
   /** Colour of an OK dot; problems always use danger / warning. Match the Honeycomb next to it. */
@@ -47,7 +49,7 @@ const dotOf = (s: HealthStatus, okTone: keyof typeof OK_DOT) => (s === 'ok' ? OK
 const norm = (q?: string) => (q ?? '').trim().toLowerCase()
 
 /**
- * The tree cut down to a search: hosts whose label, or a group above them, contains `query` (any case); `expanded`
+ * The tree cut down to a search: hosts whose label or keywords, or a group above them, contain `query` (any case); `expanded`
  * opens every group down to a match; `hostIds` are the hosts kept, to filter a Honeycomb or table the same way.
  */
 export function filterHostNav(items: HostNavNode[], query: string): { items: HostNavNode[]; expanded: string[]; hostIds: Set<string> } {
@@ -55,7 +57,7 @@ export function filterHostNav(items: HostNavNode[], query: string): { items: Hos
   const expanded: string[] = []
   const hostIds = new Set<string>()
   const walk = (n: HostNavNode, above: boolean, path: string[]): HostNavNode | null => {
-    const hit = Boolean(q) && n.label.toLowerCase().includes(q)
+    const hit = Boolean(q) && [n.label, ...(n.keywords ?? [])].some((w) => w.toLowerCase().includes(q))
     if (!n.children?.length) {
       if (!q || hit || above) {
         hostIds.add(n.id)
@@ -72,6 +74,8 @@ export function filterHostNav(items: HostNavNode[], query: string): { items: Hos
   const out = items.map((n) => walk(n, false, [])).filter((n): n is HostNavNode => n !== null)
   return { items: out, expanded: [...new Set(expanded)], hostIds }
 }
+
+const matchedKeyword = (n: HostNavNode, q: string) => (q && !n.label.toLowerCase().includes(q) ? n.keywords?.find((k) => k.toLowerCase().includes(q)) : undefined)
 
 function Highlight({ text, query }: { text: string; query: string }) {
   const q = norm(query)
@@ -115,6 +119,12 @@ export function HostNavigator({ items, 'aria-label': ariaLabel, selectedId, onSe
             <span className="truncate">
               <Highlight text={n.label} query={q} />
             </span>
+            {/* Found by an IP or alias rather than the name: show which, so the match makes sense. */}
+            {matchedKeyword(n, q) && (
+              <span className="truncate font-mono text-xs text-muted">
+                <Highlight text={matchedKeyword(n, q)!} query={q} />
+              </span>
+            )}
             {group && (
               <span className={`ms-auto ps-2 text-xs tabular-nums ${problems ? 'font-medium text-foreground' : 'text-muted'}`} aria-hidden>
                 {problems ? `${problems}/${hosts.length}` : hosts.length}

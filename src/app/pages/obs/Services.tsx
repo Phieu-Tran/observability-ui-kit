@@ -92,7 +92,7 @@ export function ServiceCatalog() {
           <Card.Description>Who calls whom, by call depth · failing calls in colour, unmonitored dependencies dashed · select a node for details</Card.Description>
         </Card.Header>
         <Card.Content>
-          <ServiceMap aria-label="Service map" nodes={MAP_NODES} edges={MAP_EDGES} selectedId={openId ?? undefined} onSelect={open} maxPerColumn={5} />
+          <ServiceMap aria-label="Service map" nodes={MAP_NODES} edges={MAP_EDGES} selectedId={openId ?? undefined} onSelect={open} maxPerColumn={5} nodeWidth="auto" />
         </Card.Content>
       </Card>
       <div className="grid items-start gap-4 lg:grid-cols-[16rem_1fr]">

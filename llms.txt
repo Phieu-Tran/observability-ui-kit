@@ -95,7 +95,7 @@
 - [FunnelChart](src/composites/funnel-chart/component.tsx): Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.
 - [GanttChart](src/composites/gantt-chart/component.tsx): Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.
 - [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to thousands of hosts, pods or devices at once, worst first, each cell opening its details. Give items a group (cluster, site) to get one block per group; past rollupAbove (300) each group becomes one cell you pick with onSelectGroup.
-- [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts (filterHostNav() gives the same matches for the rest of the page).
+- [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts, keywords on a node for IPs and aliases (filterHostNav() gives the same matches for the rest of the page).
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
 - [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
 - [InfiniteScroll](src/composites/infinite-scroll/component.tsx): Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.

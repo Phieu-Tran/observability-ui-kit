@@ -42,6 +42,11 @@ export interface ServiceMapProps extends DomProps {
   highlightPath?: boolean
   /** A route you already know, in call order (a trace, a failing request): those nodes and the calls between them light up. */
   path?: string[]
+  /**
+   * Width of a node in px (default 168). "auto" sizes every node to the longest label, between 168 and 360 px, so long
+   * names (Kubernetes workloads, FQDNs) are not cut. A cut name still shows in full on hover.
+   */
+  nodeWidth?: number | 'auto'
 }
 
 /** Every node a node reaches, following calls downstream ("down") or callers upstream ("up"). Cycles are safe. */
@@ -75,6 +80,9 @@ export function routeThrough(id: string, edges: MapEdge[]) {
 }
 
 const NODE_W = 168
+const NODE_W_MAX = 360
+/** Room for a label of this many characters: 13 px mono is ~7.9 px a character, plus the bar, the icon and padding. */
+const widthFor = (chars: number, icon: boolean) => Math.ceil(chars * 7.9 + (icon ? 56 : 34))
 const NODE_H = 58
 const COL_GAP = 48
 const ROW_GAP = 20
@@ -118,8 +126,12 @@ function layers(nodes: MapNode[], edges: MapEdge[]) {
  * status bar on every node, failing calls in colour, groups boxed, unmonitored dependencies dashed, quiet healthy nodes
  * folded into "+N". Nodes are buttons whose names say what they call, so the map also works without seeing the lines.
  */
-export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6, highlightPath, path, ...rest }: ServiceMapProps) {
+export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, selectedId, maxPerColumn = 6, highlightPath, path, nodeWidth = NODE_W, ...rest }: ServiceMapProps) {
   const { t } = useKitI18n()
+  const nodeW = useMemo(
+    () => (nodeWidth === 'auto' ? Math.min(NODE_W_MAX, Math.max(NODE_W, ...nodes.map((n) => widthFor(n.label.length, Boolean(n.icon))))) : Math.max(80, nodeWidth)),
+    [nodeWidth, nodes],
+  )
   const [expanded, setExpanded] = useState<Set<number>>(new Set())
   const [pointed, setPointed] = useState<string | null>(null)
   const cols = useMemo(() => layers(nodes, edges), [nodes, edges])
@@ -144,9 +156,9 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
   })
 
   const pos = new Map<string, { x: number; y: number }>()
-  shown.forEach(({ list }, ci) => list.forEach((n, ri) => pos.set(n.id, { x: PAD + ci * (NODE_W + COL_GAP), y: PAD + ri * (NODE_H + ROW_GAP) })))
+  shown.forEach(({ list }, ci) => list.forEach((n, ri) => pos.set(n.id, { x: PAD + ci * (nodeW + COL_GAP), y: PAD + ri * (NODE_H + ROW_GAP) })))
   const rowsMax = Math.max(1, ...shown.map((s) => s.list.length + (s.folded ? 1 : 0)))
-  const width = PAD * 2 + cols.length * NODE_W + (cols.length - 1) * COL_GAP
+  const width = PAD * 2 + cols.length * nodeW + (cols.length - 1) * COL_GAP
   const height = PAD * 2 + rowsMax * NODE_H + (rowsMax - 1) * ROW_GAP
 
   // Group boxes, per column, only where two or more members sit together (a box around one node is noise).
@@ -154,7 +166,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
     const groups = [...new Set(list.map((n) => n.group).filter(Boolean))] as string[]
     return groups.filter((g) => list.filter((n) => n.group === g).length > 1).map((g) => {
       const ys = list.filter((n) => n.group === g).map((n) => pos.get(n.id)!.y)
-      return { key: `${ci}-${g}`, label: g, x: PAD + ci * (NODE_W + COL_GAP) - 6, y: Math.min(...ys) - 6, h: Math.max(...ys) - Math.min(...ys) + NODE_H + 12 }
+      return { key: `${ci}-${g}`, label: g, x: PAD + ci * (nodeW + COL_GAP) - 6, y: Math.min(...ys) - 6, h: Math.max(...ys) - Math.min(...ys) + NODE_H + 12 }
     })
   })
 
@@ -165,7 +177,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
     <div {...rest} className="w-full overflow-x-auto" role="group" aria-label={ariaLabel}>
       <div className="relative" style={{ width, height: height + 8 }}>
         {boxes.map((b) => (
-          <div key={b.key} className="absolute rounded-2xl border border-dashed border-separator" style={{ left: b.x, top: b.y, width: NODE_W + 12, height: b.h }} aria-hidden>
+          <div key={b.key} className="absolute rounded-2xl border border-dashed border-separator" style={{ left: b.x, top: b.y, width: nodeW + 12, height: b.h }} aria-hidden>
             <span className="absolute -top-2 start-3 bg-surface px-1 text-[10px] font-medium tracking-wide text-muted uppercase">{b.label}</span>
           </div>
         ))}
@@ -181,7 +193,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
             const a = pos.get(e.from)
             const b = pos.get(e.to)
             if (!a || !b) return null
-            const x1 = a.x + NODE_W
+            const x1 = a.x + nodeW
             const y1 = a.y + NODE_H / 2
             const x2 = b.x
             const y2 = b.y + NODE_H / 2
@@ -225,12 +237,14 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
                   onBlur={highlightPath ? () => setPointed(null) : undefined}
                   data-lit={lit?.nodes.has(n.id) ? 'true' : undefined}
                   className={card({ instrumented: n.instrumented !== false, selected: selectedId === n.id, dim: Boolean(dim) })}
-                  style={{ left: p.x, top: p.y, width: NODE_W, height: NODE_H }}
+                  style={{ left: p.x, top: p.y, width: nodeW, height: NODE_H }}
                 >
                   <span className={`absolute inset-y-0 start-0 w-1 ${n.instrumented === false ? 'bg-transparent' : BAR[n.status]}`} aria-hidden />
                   {n.icon && <span className="flex text-muted [&>svg]:size-4" aria-hidden>{n.icon}</span>}
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate font-mono text-[13px]">{n.label}</span>
+                    <span className="truncate font-mono text-[13px]" title={n.label}>
+                      {n.label}
+                    </span>
                     <span className={`truncate text-xs ${n.status === 'critical' ? 'text-danger' : n.status === 'warning' ? 'text-warning' : 'text-muted'}`}>
                       {n.instrumented === false ? t('map.notInstrumented') : (n.metric ?? t(`health.${n.status}`))}
                     </span>
@@ -243,7 +257,7 @@ export function ServiceMap({ nodes, edges, 'aria-label': ariaLabel, onSelect, se
                 type="button"
                 onClick={() => setExpanded((s) => new Set(s).add(ci))}
                 className="absolute flex items-center justify-center rounded-xl bg-surface-secondary text-sm text-muted outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-focus"
-                style={{ left: PAD + ci * (NODE_W + COL_GAP), top: PAD + list.length * (NODE_H + ROW_GAP), width: NODE_W, height: NODE_H }}
+                style={{ left: PAD + ci * (nodeW + COL_GAP), top: PAD + list.length * (NODE_H + ROW_GAP), width: nodeW, height: NODE_H }}
               >
                 {t('map.folded', { count: folded })}
               </button>

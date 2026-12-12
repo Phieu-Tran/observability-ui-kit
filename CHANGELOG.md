@@ -2,6 +2,14 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.9 · 2026-12-12
+
+Two gaps found after 0.1.8. Both opt-in and backwards compatible: code written for 0.1.8 renders the same.
+
+### Added
+- `ServiceMap`: `nodeWidth` (px, default 168, or `"auto"` to fit the longest label between 168 and 360 px), so long names such as Kubernetes workloads and FQDNs are no longer cut. A cut name shows in full on hover. The Acme Console service map uses `"auto"`.
+- `HostNavigator`: node `keywords` (IPs, aliases, an FQDN) are searched with `query` and by `filterHostNav()`; when a keyword matches instead of the name, it shows next to the name. The Acme Console Hosts search finds hosts by IP.
+
 ## 0.1.8 · 2026-12-12
 
 Services with many Prometheus jobs. Everything is opt-in and backwards compatible: code written for 0.1.7 renders the same.

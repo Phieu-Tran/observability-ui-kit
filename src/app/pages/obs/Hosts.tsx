@@ -58,25 +58,27 @@ const SPLITS: { id: Split; label: string }[] = [
 
 const uniq = <T,>(list: T[]) => [...new Set(list)]
 // Host rows are "host:<id>" (plus "@<group>" when a host sits in several groups), groups "<grouping>:<value>".
-const leaf = (h: InfraHost, under?: string): HostNavNode => ({ id: `host:${h.id}${under ? `@${under}` : ''}`, label: h.id, status: h.status })
+/** Words besides the name that find a host in the tree's search: its IPs, aliases. */
+type Keywords = Map<string, string[]>
+const leaf = (h: InfraHost, kw: Keywords, under?: string): HostNavNode => ({ id: `host:${h.id}${under ? `@${under}` : ''}`, label: h.id, status: h.status, keywords: kw.get(h.id) })
 const hostIdOf = (navId: string) => navId.slice(5).split('@')[0]
-const clusterNode = (hosts: InfraHost[], c: string): HostNavNode => ({ id: `cluster:${c}`, label: c, children: hosts.filter((h) => h.cluster === c).map((h) => leaf(h)) })
+const clusterNode = (hosts: InfraHost[], c: string, kw: Keywords): HostNavNode => ({ id: `cluster:${c}`, label: c, children: hosts.filter((h) => h.cluster === c).map((h) => leaf(h, kw)) })
 
 /** The navigator for a grouping: project → host (a shared host under each of its projects), site → cluster → host, cluster → host, or kind → cluster → host. */
-function buildTree(hosts: InfraHost[], group: GroupBy): HostNavNode[] {
+function buildTree(hosts: InfraHost[], group: GroupBy, kw: Keywords): HostNavNode[] {
   if (group === 'project')
     return uniq(hosts.flatMap((h) => projectsOf(h.id)))
       .sort()
-      .map((p) => ({ id: `project:${p}`, label: p, children: hosts.filter((h) => projectsOf(h.id).includes(p)).map((h) => leaf(h, p)) }))
-  if (group === 'cluster') return uniq(hosts.map((h) => h.cluster)).map((c) => clusterNode(hosts, c))
+      .map((p) => ({ id: `project:${p}`, label: p, children: hosts.filter((h) => projectsOf(h.id).includes(p)).map((h) => leaf(h, kw, p)) }))
+  if (group === 'cluster') return uniq(hosts.map((h) => h.cluster)).map((c) => clusterNode(hosts, c, kw))
   if (group === 'kind')
     return KINDS.filter((k) => hosts.some((h) => h.kind === k)).map((k) => {
       const of = hosts.filter((h) => h.kind === k)
-      return { id: `kind:${k}`, label: k, icon: KIND_ICON[k], children: uniq(of.map((h) => h.cluster)).map((c) => clusterNode(of, c)) }
+      return { id: `kind:${k}`, label: k, icon: KIND_ICON[k], children: uniq(of.map((h) => h.cluster)).map((c) => clusterNode(of, c, kw)) }
     })
   return SITES.filter((s) => hosts.some((h) => h.site === s)).map((site) => {
     const of = hosts.filter((h) => h.site === site)
-    return { id: `site:${site}`, label: site, children: uniq(of.map((h) => h.cluster)).map((c) => clusterNode(of, c)) }
+    return { id: `site:${site}`, label: site, children: uniq(of.map((h) => h.cluster)).map((c) => clusterNode(of, c, kw)) }
   })
 }
 
@@ -215,7 +217,7 @@ export function Hosts() {
   const inventoryHosts = useMemo(() => inventory(targets, size), [targets, size])
   const jobs = useMemo(() => new Map(inventoryHosts.map((h) => [h.id, uniq(h.services.map((x) => x.job))])), [inventoryHosts])
   const downJobs = useMemo(() => new Map(inventoryHosts.map((h) => [h.id, h.services.filter((x) => !x.up).map((x) => x.job)])), [inventoryHosts])
-  const tree = useMemo(() => buildTree(fleet, group), [fleet, group])
+  const tree = useMemo(() => buildTree(fleet, group, new Map(inventoryHosts.map((h) => [h.id, [h.ip]]))), [fleet, group, inventoryHosts])
   const found = useMemo(() => (q.trim() ? new Set([...filterHostNav(tree, q).hostIds].map(hostIdOf)) : null), [tree, q])
   const matched = useMemo(() => fleet.filter((h) => (!found || found.has(h.id)) && (!problemsOnly || h.status !== 'ok')), [fleet, found, problemsOnly])
   const list = useMemo(() => matched.filter((h) => inScope(h, scope, jobs)), [matched, scope, jobs])
@@ -241,7 +243,7 @@ export function Hosts() {
               <SearchField aria-label="Find a host" value={q} onChange={(v) => set({ q: v }, true)}>
                 <SearchField.Group>
                   <SearchField.SearchIcon />
-                  <SearchField.Input className="w-44 sm:w-56" placeholder="Find a host or cluster" />
+                  <SearchField.Input className="w-44 sm:w-56" placeholder="Host, IP or cluster" />
                   <SearchField.ClearButton />
                 </SearchField.Group>
               </SearchField>
@@ -318,7 +320,7 @@ export function Hosts() {
         <Card className="order-2 lg:order-1">
           <Card.Header>
             <Card.Title>{GROUPS.find((g) => g.id === group)!.plural}</Card.Title>
-            <Card.Description>{q.trim() ? `${matched.length} hosts match “${q.trim()}”` : scope ? 'Select again to show every host' : 'Pick a group or a host'}</Card.Description>
+            <Card.Description>{q.trim() ? `${matched.length} ${matched.length === 1 ? 'host matches' : 'hosts match'} “${q.trim()}”` : scope ? 'Select again to show every host' : 'Pick a group or a host'}</Card.Description>
           </Card.Header>
           <Card.Content>
             <HostNavigator
@@ -343,7 +345,7 @@ export function Hosts() {
                 <div className="flex flex-col gap-1">
                   <Card.Title>Fleet</Card.Title>
                   <Card.Description>
-                    {list.length.toLocaleString()} hosts{scopeLabel ? ` in ${scopeLabel}` : ''} · worst first{split === 'job' ? ' · a host shows in each of its jobs' : ''}
+                    {list.length.toLocaleString()} {list.length === 1 ? 'host' : 'hosts'}{scopeLabel ? ` in ${scopeLabel}` : ''} · worst first{split === 'job' ? ' · a host shows in each of its jobs' : ''}
                   </Card.Description>
                 </div>
                 <span className="flex items-center gap-2 text-sm text-muted">

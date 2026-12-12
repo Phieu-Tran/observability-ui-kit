@@ -278,6 +278,14 @@ describe('HostNavigator', () => {
     expect(onSelect).toHaveBeenCalledWith('h2')
   })
 
+  it('finds a host by an IP or alias in keywords and shows which one matched', () => {
+    const withIps = [{ id: 'sgp', label: 'Singapore', children: [{ id: 'h1', label: 'h1', status: 'ok' as const, keywords: ['10.0.0.1'] }, { id: 'h2', label: 'h2', status: 'critical' as const, keywords: ['10.0.0.2', 'db-replica'] }] }]
+    expect([...filterHostNav(withIps, 'replica').hostIds]).toEqual(['h2'])
+    render(<HostNavigator aria-label="Hosts" items={withIps} query="10.0.0.2" />)
+    expect(screen.getByRole('treeitem', { name: /^h2/ })).toHaveTextContent('10.0.0.2')
+    expect(screen.queryByRole('treeitem', { name: /^h1/ })).toBeNull()
+  })
+
   it('finds hosts by name or group, opens down to them, and says when nothing matches', () => {
     expect([...filterHostNav(tree, 'H2').hostIds]).toEqual(['h2'])
     expect([...filterHostNav(tree, 'frank').hostIds]).toEqual(['h3'])
@@ -373,6 +381,16 @@ describe('ServiceMap', () => {
     { id: 'x', label: 'cards', status: 'unknown' as const, instrumented: false },
   ]
   const edges = [{ from: 'gw', to: 'a', status: 'critical' as const }, { from: 'gw', to: 'b' }, { from: 'gw', to: 'c' }, { from: 'a', to: 'x' }]
+
+  it('sizes nodes with nodeWidth, or to the longest label with "auto"', () => {
+    const long = [{ id: 'p', label: 'postgres-primary-0.postgres-headless.db', status: 'ok' as const }]
+    const { rerender } = render(<ServiceMap aria-label="Map" nodes={long} edges={[]} />)
+    expect(screen.getByRole('button', { name: /^postgres-primary/ }).style.width).toBe('168px')
+    rerender(<ServiceMap aria-label="Map" nodes={long} edges={[]} nodeWidth={220} />)
+    expect(screen.getByRole('button', { name: /^postgres-primary/ }).style.width).toBe('220px')
+    rerender(<ServiceMap aria-label="Map" nodes={long} edges={[]} nodeWidth="auto" />)
+    expect(parseInt(screen.getByRole('button', { name: /^postgres-primary/ }).style.width)).toBeGreaterThan(300)
+  })
 
   it('names nodes with status and what they call, and folds quiet nodes into +N', async () => {
     const onSelect = vi.fn()

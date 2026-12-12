@@ -1108,7 +1108,7 @@ Many hosts, pods or devices at a glance: one hexagon each, worst first, with a g
 
 Sites, groups and hosts as a tree with a status dot on every row. A group shows the worst status below it and "problems / hosts", so a collapsed tree still says where to look. Pairs with Honeycomb.
 
-- **Use when:** Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts (filterHostNav() gives the same matches for the rest of the page).
+- **Use when:** Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts, keywords on a node for IPs and aliases (filterHostNav() gives the same matches for the rest of the page).
 - **Instead / related:** tree for hierarchies without status; tree-select to pick hosts inside a form.
 - **Replaces:** Zabbix Host navigator, Checkmk host tree, Lens / Headlamp resource tree
 - **Built from:** Tree

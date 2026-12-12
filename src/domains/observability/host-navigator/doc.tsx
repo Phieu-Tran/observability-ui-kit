@@ -9,7 +9,7 @@ const TREE: HostNavNode[] = [
     label: 'Singapore',
     children: [
       { id: 'sgp-k8s', label: 'Kubernetes nodes', children: [{ id: 'k8s-1', label: 'sgp-k8s-01', status: 'ok' }, { id: 'k8s-2', label: 'sgp-k8s-02', status: 'critical' }, { id: 'k8s-3', label: 'sgp-k8s-03', status: 'ok' }] },
-      { id: 'sgp-db', label: 'Databases', children: [{ id: 'pg-1', label: 'sgp-pg-01', status: 'ok' }, { id: 'pg-2', label: 'sgp-pg-02', status: 'warning' }] },
+      { id: 'sgp-db', label: 'Databases', children: [{ id: 'pg-1', label: 'sgp-pg-01', status: 'ok', keywords: ['10.10.0.24', 'billing-primary'] }, { id: 'pg-2', label: 'sgp-pg-02', status: 'warning', keywords: ['10.10.0.25', 'billing-replica'] }] },
     ],
   },
   {
@@ -71,6 +71,7 @@ export const doc: CompositeDoc = {
         { name: 'selectedId / onSelect', type: 'string | null / (id | null) => void', description: 'A group to filter by, or a host to open. Selecting again clears it.' },
         { name: 'problemsOnly', type: 'boolean', description: 'Hide groups and hosts without critical, warning or no-data hosts.' },
         { name: 'okTone', type: '"accent" | "neutral" | "success"', default: '"accent"', description: 'Match the Honeycomb next to it.' },
+        { name: 'items[].keywords', type: 'string[]', description: 'Other words that find a host with query: IPs, aliases, an FQDN. When one matches instead of the name, it shows next to the name.' },
         { name: 'query', type: 'string', description: 'Find hosts: keep hosts whose name, or a group above them, holds the text; open the groups down to each match and mark it. Use filterHostNav(items, query).hostIds to filter the rest of the page the same way.' },
       ],
     },
@@ -79,6 +80,6 @@ export const doc: CompositeDoc = {
   demos: [
     { title: 'Sites with roll-up', Demo: () => <HostNavigator aria-label="Hosts by site" items={TREE} className="w-72" /> },
     { title: 'Problems only', Demo: WithFilter },
-    { title: 'Find a host', description: 'Type "pg" or "frankfurt": groups open down to each match.', Demo: WithSearch },
+    { title: 'Find a host', description: 'Type "pg", "frankfurt", an IP (10.10.0.25) or an alias (billing-replica): groups open down to each match.', Demo: WithSearch },
   ],
 }
