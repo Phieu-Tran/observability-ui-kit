@@ -673,7 +673,7 @@ A word-sized trend without axes on Recharts: line, area or bars, scaled to the d
 - **Built from:** Recharts, chart palette tokens
 - **Needs:** `recharts`, kit `_chart/core`, kit `_chart/recharts`, kit `_dom/dom`
 - **Used by blocks:** StatsRow
-- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Endpoints.tsx`, and 5 more pages
+- **Used in the app:** `src/app/pages/Dashboard.tsx`, `src/app/pages/Profile.tsx`, `src/app/pages/dashboards/Analytics.tsx`, `src/app/pages/dashboards/Crm.tsx`, `src/app/pages/dashboards/Finance.tsx`, `src/app/pages/obs/Endpoints.tsx`, and 6 more pages
 
 ### TreemapChart
 

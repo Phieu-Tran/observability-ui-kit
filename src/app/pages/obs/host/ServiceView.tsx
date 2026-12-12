@@ -10,7 +10,8 @@ import { QueryInspector } from '../../../../domains/observability/query-inspecto
 import { ServiceLogo } from '../../../../domains/observability/service-logo/component'
 import { ServicePicker } from '../../../../domains/observability/service-picker/component'
 import { ES, GRAYLOG, KAFKA, MONGO, NODE, PG, REDIS, scrapeMock, TECH, TECH_ORDER, techOf, UP, WIN, type Tech } from '../../../data/exporters'
-import { useInstant, useTargets, type PromSample } from '../../../data/prom'
+import { useInstant, useRange, useTargets, type PromSample, type PromSeries } from '../../../data/prom'
+import { Sparkline } from '../../../../composites/sparkline/component'
 import { CoverageMatrix } from './CoverageMatrix'
 import { PAL } from '../../../palette'
 import { num, pct, ServicePanels } from './panels'
@@ -44,6 +45,15 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
   const glJournal = useInstant(GRAYLOG.journal)
   const nodeMem = useInstant(NODE.mem)
   const winMem = useInstant(WIN.mem)
+  // One trend per kind for the last hour, drawn in the row: the number each exporter's dashboard leads with over time.
+  const pgTps = useRange(PG.tps, '1h')
+  const redisOps = useRange(REDIS.ops, '1h')
+  const mongoOps = useRange(MONGO.opcounters, '1h')
+  const kafkaIn = useRange(KAFKA.produceRate, '1h')
+  const esIndexing = useRange(ES.indexing, '1h')
+  const glIn = useRange(GRAYLOG.inputRate, '1h')
+  const nodeCpu = useRange(NODE.cpu, '1h')
+  const winCpu = useRange(WIN.cpu, '1h')
 
   const rows: Row[] = up.data.flatMap((s) => {
     const tech = techOf(s.metric.job)
@@ -82,6 +92,36 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
         return { text: `memory ${pct(at(nodeMem.data, r))}` }
       case 'windows':
         return { text: `memory ${pct(at(winMem.data, r))}` }
+    }
+  }
+
+  /** Sum the series of one instance (or of all, for cluster-wide numbers) point by point. */
+  const sum = (series: PromSeries[], instance?: string) => {
+    const list = instance ? series.filter((x) => x.metric.instance === instance) : series
+    if (!list.length) return []
+    return list[0].values.map((_, i) => list.reduce((a, x) => a + (x.values[i] ?? 0), 0))
+  }
+  const fmt = (v: number) => num(v)
+  const trend = (r: Row): { data: number[]; unit: string; last: string } | null => {
+    if (!r.up) return null
+    const pick = (data: number[], unit: string, f: (v: number) => string = fmt) => (data.length ? { data, unit, last: f(data[data.length - 1]) } : null)
+    switch (r.tech) {
+      case 'postgres':
+        return pick(sum(pgTps.data, r.instance), 'transactions/s')
+      case 'redis':
+        return pick(sum(redisOps.data, r.instance), 'commands/s')
+      case 'mongodb':
+        return pick(sum(mongoOps.data, r.instance), 'operations/s')
+      case 'kafka':
+        return pick(sum(kafkaIn.data), 'messages/s in')
+      case 'elasticsearch':
+        return pick(sum(esIndexing.data), 'docs/s indexed')
+      case 'graylog':
+        return pick(sum(glIn.data, r.instance), 'messages/s in')
+      case 'node':
+        return pick(sum(nodeCpu.data, r.instance), 'CPU', (v) => pct(v))
+      case 'windows':
+        return pick(sum(winCpu.data, r.instance), 'CPU', (v) => pct(v))
     }
   }
 
@@ -127,11 +167,29 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
       },
     },
     {
+      id: 'trend',
+      header: 'Last hour',
+      cell: (r) => {
+        const tr = trend(r)
+        return tr ? (
+          <span className="flex items-center gap-3 whitespace-nowrap">
+            <Sparkline data={tr.data} type="area" width={120} height={28} aria-label={`${TECH[r.tech].label} on ${r.instance}, ${tr.unit}, last hour`} />
+            <span className="flex flex-col leading-tight">
+              <span className="font-medium tabular-nums">{tr.last}</span>
+              <span className="text-xs text-muted">{tr.unit}</span>
+            </span>
+          </span>
+        ) : (
+          <span className="text-sm text-muted">no data</span>
+        )
+      },
+    },
+    {
       id: 'headline',
       header: 'Now',
       cell: (r) => {
         const h = headline(r)
-        return <span className={h.bad ? 'font-medium text-danger' : ''}>{h.text}</span>
+        return <span className={`whitespace-nowrap ${h.bad ? 'font-medium text-danger' : ''}`}>{h.text}</span>
       },
     },
   ]
@@ -167,7 +225,18 @@ export function ServiceView({ roles, problemsOnly = false, mode = 'list', onMode
       {mode === 'coverage' ? (
         <CoverageMatrix up={up.data} targets={targets.data} search={q} problemsOnly={problemsOnly} />
       ) : (
-        <DataTable aria-label="Services across hosts" columns={columns} rows={shown} getRowId={(r) => r.id} getRowLabel={(r) => r.instance} defaultSort={{ column: 'tech', direction: 'ascending' }} minWidth={820} pageSize={15} onRowAction={setOpen} />
+        <DataTable
+          aria-label="Services across hosts"
+          columns={columns}
+          rows={shown}
+          getRowId={(r) => r.id}
+          getRowLabel={(r) => r.instance}
+          defaultSort={{ column: 'tech', direction: 'ascending' }}
+          minWidth={1040}
+          pageSize={15}
+          onRowAction={setOpen}
+          summary={({ from, to, total }) => `Showing ${from}–${to} of ${total} · click a row for its charts`}
+        />
       )}
       <EntityDrawer
         isOpen={Boolean(open)}
