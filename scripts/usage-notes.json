@@ -83,5 +83,17 @@
   "avatar-upload": { "use": "Profile and workspace pictures: pick, crop to a square, save; ImageCropper for covers and thumbnails at any aspect.", "alternative": "dropzone for documents and many files." },
   "context-menu": { "use": "Right-click shortcuts on rows, files, cards and canvas items in desktop-style apps.", "avoid": "Being the only way to an action: every item must also be in a visible menu or toolbar." },
   "top-loading-bar": { "use": "Page changes and long requests that block a whole view: route loads, exports, saves.", "avoid": "Loading inside one card or table (use Skeleton, Spinner or DataTable loading)." },
-  "infinite-scroll": { "use": "Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.", "alternative": "DataTable pagination when people need to jump to a page or know the total." }
+  "infinite-scroll": { "use": "Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.", "alternative": "DataTable pagination when people need to jump to a page or know the total." },
+  "scatter-chart": { "use": "Two measures per item to spot outliers and trade-offs: latency vs traffic, price vs rating; bubble for a third.", "avoid": "Values over time (line-chart) or fewer than ~6 points (a table)." },
+  "radar-chart": { "use": "3–10 scores of one or a few things on the same scale: skills, plan features, health dimensions.", "avoid": "More than 3 series or different scales; use grouped bar-chart." },
+  "treemap-chart": { "use": "Parts of a whole with many items or levels: storage by folder, spend by service, bundle size.", "alternative": "donut-chart for 2–6 parts; bar-chart to compare exact sizes." },
+  "funnel-chart": { "use": "Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.", "avoid": "Stages that are not a sequence (use bar-chart)." },
+  "calendar-heatmap": { "use": "A count per day over months: contributions, deploys, incidents, habits.", "alternative": "latency-heatmap for distributions over time; line-chart for exact daily values." },
+  "qr-code": { "use": "Links and codes people scan with a phone: device sign-in, 2FA setup, payment, event tickets.", "avoid": "Being the only way: always show the link or code as text too." },
+  "watermark": { "use": "Marking confidential pages, drafts and paid invoices, or the viewer's name on shared screens.", "avoid": "Real protection of data; it is a deterrent only." },
+  "json-viewer": { "use": "Inspecting JSON people did not write: API responses, webhook payloads, log fields, raw settings.", "alternative": "code-block for JSON people copy or read top to bottom; description-list for a few known fields." },
+  "diff-viewer": { "use": "Showing what changed between two versions of text: configs, documents, templates, AI edits, audit details.", "avoid": "Structured records (show a before / after table) or editing (use a code editor)." },
+  "media-player": { "use": "Video and audio inside the product: tutorials, call recordings, voice notes, podcasts.", "avoid": "Background or decorative video (a muted <video> without controls)." },
+  "file-preview": { "use": "Opening attachments and files in place: drives, mail, chat, tickets, invoices.", "alternative": "image Lightbox for photo galleries only." },
+  "gantt-chart": { "use": "Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.", "alternative": "time-grid for hours in a day; event-calendar for a month; kanban-board for status without dates." }
 }

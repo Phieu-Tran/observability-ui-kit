@@ -154,6 +154,61 @@
       ]
     },
     {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "Api Keys",
+      "description": "The API keys page every SaaS has: keys with their scopes, last use and expiry (soon-to-expire in amber), a Create dialog with name, permissions and expiry, the secret shown once with Copy, and Revoke behind a confirmation.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/copy-button",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/popconfirm"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/api-keys/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/api-keys/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit Log",
+      "description": "Who did what, when and from where: entries grouped by day with the actor, the action as a sentence, IP and place, security-relevant actions marked, changed fields before → after, a search and an action filter, and CSV export.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/data-table",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/audit-log/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/audit-log/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
       "name": "auth-layout",
       "type": "registry:block",
       "title": "Auth Layout",
@@ -749,6 +804,57 @@
       ]
     },
     {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Notification Center",
+      "description": "A full notification inbox: All, Unread and your own tabs (Mentions, Assigned), items grouped by Today / Yesterday / date with who did it or an icon, unread marks you can clear one by one or all at once, inline actions and a settings button. Put it in a Popover from a bell or in a side sheet.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/notification-center/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/notification-center/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "notification-preferences",
+      "type": "registry:block",
+      "title": "Notification Preferences",
+      "description": "Which events reach people on which channel: events in categories down the side, channels across with a switch for the whole column, events that must stay on (security email), and channels not set up yet greyed out with the reason.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/notification-preferences/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/notification-preferences/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
       "name": "onboarding-checklist",
       "type": "registry:block",
       "title": "Onboarding Checklist",
@@ -894,6 +1000,32 @@
           "path": "src/blocks/profile-header/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/blocks/profile-header/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
+      "name": "role-permissions",
+      "type": "registry:block",
+      "title": "Role Permissions",
+      "description": "Who can do what: permissions down the side in groups, roles across with their member counts and totals, a checkbox per pair, a group checkbox (with a mixed state) per role, and locked roles that always have everything.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/role-permissions/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/role-permissions/component.tsx"
         }
       ],
       "categories": [
@@ -1126,6 +1258,37 @@
       ]
     },
     {
+      "name": "webhook-list",
+      "type": "registry:block",
+      "title": "Webhook List",
+      "description": "Webhook endpoints: URL, subscribed events, on / off, a failing state from the last delivery, the signing secret (masked, copyable), recent deliveries with their JSON payloads, and Send test.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/copy-button",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/json-viewer",
+        "Phieu-Tran/observability-ui-kit/popconfirm",
+        "Phieu-Tran/observability-ui-kit/status-dot",
+        "Phieu-Tran/observability-ui-kit/tags-input"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/webhook-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/blocks/webhook-list/component.tsx"
+        }
+      ],
+      "categories": [
+        "block"
+      ]
+    },
+    {
       "name": "wizard",
       "type": "registry:block",
       "title": "Wizard",
@@ -1253,6 +1416,32 @@
           "path": "src/composites/bar-chart/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/bar-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "calendar-heatmap",
+      "type": "registry:component",
+      "title": "Calendar Heatmap",
+      "description": "A year of days as a grid of weeks, shaded by value: contributions, deploys, incidents, workouts. Month and weekday labels, a Less → More legend, the week starts as the locale says, and the arrow keys walk the days.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/calendar-heatmap/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/calendar-heatmap/component.tsx"
         }
       ],
       "categories": [
@@ -1521,6 +1710,32 @@
       ]
     },
     {
+      "name": "diff-viewer",
+      "type": "registry:component",
+      "title": "Diff Viewer",
+      "description": "Compare two texts: side by side or unified, line numbers, changed words highlighted inside changed lines, unchanged stretches folded with “Show n lines”. `diffLines()` gives the raw diff for your own UI. For config history, document versions, audit logs and AI edits.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/diff-viewer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/diff-viewer/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:component",
       "title": "Donut Chart",
@@ -1628,6 +1843,37 @@
       ]
     },
     {
+      "name": "file-preview",
+      "type": "registry:component",
+      "title": "File Preview",
+      "description": "Opens a file in a large dialog and shows what the browser can: images with zoom, PDFs, video and audio, Markdown, code and text; anything else gets its icon and Download. ← → go through the files of a folder.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/code-block",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/dropzone",
+        "Phieu-Tran/observability-ui-kit/file-icon",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/markdown-view",
+        "Phieu-Tran/observability-ui-kit/media-player"
+      ],
+      "files": [
+        {
+          "path": "src/composites/file-preview/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/file-preview/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "float-button",
       "type": "registry:component",
       "title": "Float Button",
@@ -1648,6 +1894,59 @@
           "path": "src/composites/float-button/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/float-button/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:component",
+      "title": "Funnel Chart",
+      "description": "Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline. Each stage shows its count and share of the first; between stages, the conversion and how many were lost, with the biggest drop marked.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/funnel-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/funnel-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:component",
+      "title": "Gantt Chart",
+      "description": "A project schedule: tasks as bars on days, weeks or months, grouped in rows, with progress, milestones, dependency arrows and a today line. Drag a bar to move it or its end to stretch it; from the keyboard, ← → move a focused task and Shift + ← → change its end.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/gantt-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/gantt-chart/component.tsx"
         }
       ],
       "categories": [
@@ -1699,6 +1998,33 @@
           "path": "src/composites/infinite-scroll/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/infinite-scroll/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:component",
+      "title": "Json Viewer",
+      "description": "A collapsible JSON tree: values coloured by type, sizes on closed nodes, copy any node, expand / collapse all, and a search that opens and marks the matches. For API responses, webhook payloads, log fields and settings.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/copy-button",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/json-viewer/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/json-viewer/component.tsx"
         }
       ],
       "categories": [
@@ -1804,6 +2130,32 @@
           "path": "src/composites/masonry/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/masonry/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "media-player",
+      "type": "registry:component",
+      "title": "Media Player",
+      "description": "Video and audio with one set of controls in theme tokens: play, ±5 s, a seek bar, time, volume, speed, captions and full screen. Everything works from the keyboard (Space / K, ← →, ↑ ↓, M, C, F). For tutorials, call recordings, voice notes and podcasts.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/media-player/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/media-player/component.tsx"
         }
       ],
       "categories": [
@@ -1931,6 +2283,61 @@
           "path": "src/composites/popconfirm/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/popconfirm/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:component",
+      "title": "Qr Code",
+      "description": "A QR code as crisp SVG on a light plate (scanners need dark on light, in dark mode too), with a logo in the middle, error-correction level and expired / loading / scanned states. `qrToDataUrl()` makes a PNG for downloads.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "qrcode@^1.5.4",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/qr-code/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/qr-code/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar Chart",
+      "description": "Several measures of one or more things on spokes around a centre: skills, plan features, service health dimensions. Comparison series are dashed; the legend toggles series; a table view lists every value.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/radar-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/radar-chart/component.tsx"
         }
       ],
       "categories": [
@@ -2069,6 +2476,34 @@
           "path": "src/composites/rich-text-editor/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/rich-text-editor/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:component",
+      "title": "Scatter Chart",
+      "description": "Two measures per item, one dot each, to spot outliers and trade-offs: latency against traffic, price against rating. Bubble size for a third measure, reference lines for averages or targets, a tooltip with every value and a table view.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/chart-legend",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/scatter-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/scatter-chart/component.tsx"
         }
       ],
       "categories": [
@@ -2667,6 +3102,33 @@
       ]
     },
     {
+      "name": "treemap-chart",
+      "type": "registry:component",
+      "title": "Treemap Chart",
+      "description": "Parts of a whole as nested boxes sized by value: storage by folder, spend by service, bundle size by package. Click a box (or its chip below) to zoom in; the breadcrumb goes back. Every level has a table view.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "recharts@^3.11.3"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/chart-core",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/treemap-chart/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/treemap-chart/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "trending",
       "type": "registry:component",
       "title": "Trending",
@@ -2711,6 +3173,30 @@
           "path": "src/composites/uptime-bar/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/uptime-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "watermark",
+      "type": "registry:component",
+      "title": "Watermark",
+      "description": "Repeats a faint text or logo over its content: “Confidential” on documents, “DRAFT” or “PAID” on invoices, the viewer’s email on shared screens. The mark is an SVG mask, so its colour is a theme token and it follows dark mode; it shows in prints.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/composites/watermark/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/watermark/component.tsx"
         }
       ],
       "categories": [

@@ -13,6 +13,8 @@
 
 ## Blocks
 - [ActivityFeed](src/blocks/activity-feed/component.tsx): Who did what and when: audit log, profile activity, project history.
+- [ApiKeys](src/blocks/api-keys/component.tsx): The API keys page of a developer product: create with scopes and expiry, show once, revoke.
+- [AuditLog](src/blocks/audit-log/component.tsx): Security and admin history: who changed roles, keys, billing and data, from where.
 - [AuthLayout](src/blocks/auth-layout/component.tsx): Sign in, sign up, password reset and two-step verification pages.
 - [CartSummary / PaymentMethod](src/blocks/cart-summary/component.tsx): Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
 - [Changelog](src/blocks/changelog/component.tsx): Product release notes, newest first, linkable per version.
@@ -35,12 +37,15 @@
 - [KanbanBoard](src/blocks/kanban-board/component.tsx): Work that moves through stages: tasks, deals, hiring pipelines.
 - [MailList](src/blocks/mail-list/component.tsx): Message lists beside a reading pane: inbox, support tickets, notifications page.
 - [Navbar](src/blocks/navbar/component.tsx): Public pages (marketing, docs, status): brand, 3–6 links, sign in and the main call to action.
+- [NotificationCenter](src/blocks/notification-center/component.tsx): An inbox of notifications with tabs, days and read state, in a bell popover or a side sheet.
+- [NotificationPreferences](src/blocks/notification-preferences/component.tsx): Choosing which events reach people on which channel (email, push, in-app, Slack).
 - [OnboardingChecklist](src/blocks/onboarding-checklist/component.tsx): First-run setup steps on a dashboard, each with the button that does it.
 - [PageHeader](src/blocks/page-header/component.tsx): The top of every page: h1, one-line description, the page's main actions; tabs or filters under it.
 - [PlannerPanel](src/blocks/planner-panel/component.tsx): Next to a TimeGrid or EventCalendar: the tasks still to plan, dragged onto the calendar or placed with Schedule.
 - [PlanUsage](src/blocks/plan-usage/component.tsx): The top of a billing page: current plan, next invoice, usage against limits.
 - [PricingTable](src/blocks/pricing-table/component.tsx): Marketing pricing pages and the in-app plan picker.
 - [ProfileHeader](src/blocks/profile-header/component.tsx): The top of a person's or a team's page: name as the h1, meta line, actions.
+- [RolePermissions](src/blocks/role-permissions/component.tsx): Editing what each role may do when there are several roles and permission groups.
 - [SearchResults](src/blocks/search-results/component.tsx): A full search page with results of several kinds and filters by kind.
 - [SettingsSection](src/blocks/settings-section/component.tsx): Settings pages: each group of related settings with what it affects, its fields and Save.
 - [SidebarLayout](src/blocks/sidebar-layout/component.tsx): The frame of a signed-in app or admin: sections of navigation, breadcrumbs, search and account menus.
@@ -50,6 +55,7 @@
 - [TaskRow](src/blocks/task-row/component.tsx): One task in your own list layout (a project page, a search result, a planner): checkbox, open button, bulk select, delete and restore, drag onto a calendar or another task, live countdown.
 - [UserCard / UserGrid](src/blocks/user-grid/component.tsx): Team pages and member directories where faces and presence matter.
 - [UserMenu / NotificationMenu](src/blocks/header-menus/component.tsx): Account menu and notification bell at the end of an app header.
+- [WebhookList](src/blocks/webhook-list/component.tsx): Webhook endpoints people manage themselves: events, signing secret, delivery history, test send.
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
 
 ## Components
@@ -60,6 +66,7 @@
 - [Banner](src/composites/banner/component.tsx): Page-wide notices: incidents, trial ending, maintenance.
 - [BarChart](src/composites/bar-chart/component.tsx): Comparing categories, rankings (horizontal), parts per category (stacked).
 - [BreakdownGrid](src/domains/observability/breakdown-grid/component.tsx): One metric across every value of a label (service, region, status) to spot the one that moves, without writing a query.
+- [CalendarHeatmap](src/composites/calendar-heatmap/component.tsx): A count per day over months: contributions, deploys, incidents, habits.
 - [Carousel](src/composites/carousel/component.tsx): Highlights, testimonials, photos: a few items where only some fit.
 - [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
 - [CategoryBar](src/composites/category-bar/component.tsx): Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).
@@ -71,17 +78,22 @@
 - [CopyButton](src/composites/copy-button/component.tsx): Anything people copy: API keys, invite links, ids, commands, webhook URLs; CopyField with secret for keys.
 - [DateRangeFilter](src/composites/date-range-filter/component.tsx): Pick a date range with presets for reports, calendars and dashboards.
 - [DescriptionList](src/composites/description-list/component.tsx): Label / value details of one record: an invoice, a user, a span.
+- [DiffViewer](src/composites/diff-viewer/component.tsx): Showing what changed between two versions of text: configs, documents, templates, AI edits, audit details.
 - [DonutChart](src/composites/donut-chart/component.tsx): Parts of one whole with 2–6 segments.
 - [Dropzone / Upload](src/composites/dropzone/component.tsx): Drag-and-drop or browse uploads with type, size and count checks; useUploads runs the queue with progress, cancel and retry.
 - [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'; with onCreate / onEventMove / onDropItem, a planning calendar where users add events on a day, drag them between days and drop tasks on a day.
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
+- [FilePreview](src/composites/file-preview/component.tsx): Opening attachments and files in place: drives, mail, chat, tickets, invoices.
 - [FloatButton / BackTop](src/composites/float-button/component.tsx): One primary floating action on mobile-heavy pages, or Back to top on long pages.
 - [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend.
+- [FunnelChart](src/composites/funnel-chart/component.tsx): Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.
+- [GanttChart](src/composites/gantt-chart/component.tsx): Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.
 - [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to hundreds of hosts, pods or devices at once, worst first, each cell opening its details.
 - [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / group / kind with the worst status rolled up to each group; filter a Honeycomb or table from it.
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
 - [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
 - [InfiniteScroll](src/composites/infinite-scroll/component.tsx): Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.
+- [JsonViewer](src/composites/json-viewer/component.tsx): Inspecting JSON people did not write: API responses, webhook payloads, log fields, raw settings.
 - [LatencyHeatmap](src/domains/observability/latency-heatmap/component.tsx): Distributions over time: latency buckets, request sizes.
 - [LineChart / AreaChart](src/composites/line-chart/component.tsx): Values over time, comparisons with a previous period (dashed), stacked parts of a total.
 - [List](src/composites/list/component.tsx): Rows with avatar, title, description and right-side meta: people, deals, files.
@@ -89,6 +101,7 @@
 - [LogViewer](src/domains/observability/log-viewer/component.tsx): Streaming or searched log lines with expand, highlight and follow mode.
 - [MarkdownView](src/composites/markdown-view/component.tsx): Showing Markdown people or the server wrote: release notes, comments, docs, AI answers, README files. Safe for user text.
 - [Masonry](src/composites/masonry/component.tsx): Items of very different heights: galleries, notes, cards.
+- [MediaPlayer](src/composites/media-player/component.tsx): Video and audio inside the product: tutorials, call recordings, voice notes, podcasts.
 - [Mentions](src/composites/mentions/component.tsx): @mentions in comments, chat and incident updates.
 - [MetricCard](src/domains/observability/metric-card/component.tsx): A KPI with thresholds (healthy/warning/critical), trend and sparkline.
 - [MetricCorrelations](src/domains/observability/metric-correlations/component.tsx): After someone selects a spike: rank every other metric of the same host or service by how much it changed in that window.
@@ -97,14 +110,17 @@
 - [PasswordStrength](src/composites/password-strength/component.tsx): Sign-up and change-password forms.
 - [PhoneInput](src/composites/phone-input/component.tsx): Phone numbers with country code.
 - [Popconfirm](src/composites/popconfirm/component.tsx): Confirm a small destructive action next to its button (delete a row).
+- [QRCode](src/composites/qr-code/component.tsx): Links and codes people scan with a phone: device sign-in, 2FA setup, payment, event tickets.
 - [QueryBar](src/domains/observability/query-bar/component.tsx): Search with key:value filters: logs, traces, issues, any filterable list.
 - [QueryInspector](src/domains/observability/query-inspector/component.tsx): A panel whose number people may want to check or copy: shows the PromQL or log query behind it and whether it is mock or live.
+- [RadarChart](src/composites/radar-chart/component.tsx): 3–10 scores of one or a few things on the same scale: skills, plan features, health dimensions.
 - [RadialGauge](src/composites/radial-gauge/component.tsx): One value against a max: SLOs, quotas, runway, win rate.
 - [Rating](src/composites/rating/component.tsx): Star ratings for reviews and feedback, read-only or editable.
 - [ResourceTimeline](src/domains/observability/resource-timeline/component.tsx): What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.
 - [Result](src/composites/result/component.tsx): Whole-page or whole-card outcomes: success, empty, 403/404/500.
 - [Ribbon](src/composites/ribbon/component.tsx): Highlight one card in a set: 'Most popular', 'New'.
 - [RichTextEditor](src/composites/rich-text-editor/component.tsx): Formatted text people write: descriptions, emails, posts, comments with @mentions and links.
+- [ScatterChart](src/composites/scatter-chart/component.tsx): Two measures per item to spot outliers and trade-offs: latency vs traffic, price vs rating; bubble for a third.
 - [ScrollSpy](src/composites/scroll-spy/component.tsx): 'On this page' navigation on long docs, FAQ, changelog.
 - [ServiceHealthList](src/domains/observability/service-health-list/component.tsx): Services or components with status, uptime and latency, worst first.
 - [ServiceMap](src/domains/observability/service-map/component.tsx): Who calls whom and where it breaks: up to ~40 services, failing calls in colour, unmonitored dependencies dashed.
@@ -134,9 +150,11 @@
 - [TraceWaterfall](src/domains/observability/trace-waterfall/component.tsx): Distributed traces or any nested timed steps (CI pipelines, request phases).
 - [Transfer](src/composites/transfer/component.tsx): Move many items between two lists: permissions, columns to show, team members.
 - [Tree](src/composites/tree/component.tsx): Hierarchies: folders, permissions with tri-state checkboxes, org charts.
+- [TreemapChart](src/composites/treemap-chart/component.tsx): Parts of a whole with many items or levels: storage by folder, spend by service, bundle size.
 - [TreeSelect](src/composites/tree-select/component.tsx): Choose nodes from a tree in a form field, with tri-state multiple selection.
 - [Trending](src/composites/trending/component.tsx): Up/down percentage with the right colour (invert when lower is better).
 - [UptimeBar](src/composites/uptime-bar/component.tsx): Daily availability for status pages and service cards.
+- [Watermark](src/composites/watermark/component.tsx): Marking confidential pages, drafts and paid invoices, or the viewer's name on shared screens.
 
 ## HeroUI primitives
 - Official docs for the installed version: node_modules/@heroui/react/docs/components/*.md

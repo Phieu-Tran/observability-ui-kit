@@ -155,5 +155,29 @@
   "dashboard-board": {
     "use": "Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.",
     "avoid": "A single overview page with a fixed layout (compose StatsRow and ChartCard directly) or editing layouts by drag and drop (not supported)."
+  },
+  "api-keys": {
+    "use": "The API keys page of a developer product: create with scopes and expiry, show once, revoke.",
+    "avoid": "Personal passwords or OAuth app credentials with redirect URLs (a form)."
+  },
+  "webhook-list": {
+    "use": "Webhook endpoints people manage themselves: events, signing secret, delivery history, test send.",
+    "alternative": "settings-section with fields for a single fixed callback URL."
+  },
+  "audit-log": {
+    "use": "Security and admin history: who changed roles, keys, billing and data, from where.",
+    "alternative": "activity-feed for a friendly team activity stream; log-viewer for machine logs."
+  },
+  "role-permissions": {
+    "use": "Editing what each role may do when there are several roles and permission groups.",
+    "alternative": "transfer for one role at a time with long permission lists."
+  },
+  "notification-preferences": {
+    "use": "Choosing which events reach people on which channel (email, push, in-app, Slack).",
+    "alternative": "settings-section with SettingRow switches for a handful of channels."
+  },
+  "notification-center": {
+    "use": "An inbox of notifications with tabs, days and read state, in a bell popover or a side sheet.",
+    "alternative": "header-menus NotificationMenu for a short dropdown of recent items."
   }
 }
