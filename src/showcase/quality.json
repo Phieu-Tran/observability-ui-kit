@@ -737,6 +737,168 @@
    "upstream": []
   }
  },
+ "app:/observability/hosts-by-job": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-job?fleet=large": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-job?job=postgres&host=sgp-pg-02": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-job?view=list": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-project": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-project?fleet=large": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-project?job=postgres&host=sgp-pg-02": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-project?project=checkout": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/hosts-by-project?view=list": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "app:/observability/hosts/hcm-win-02": {
   "light": {
    "ok": true,

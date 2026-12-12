@@ -20,6 +20,7 @@ const ROUTES = [
   '/observability/hosts/sgp-pg-03?tab=system', '/observability/hosts/sgp-vm-04?tab=graylog',
   '/observability/hosts?group=site', '/observability/hosts?q=sgp-pg', '/observability/hosts?view=list', '/observability/hosts?fleet=large',
   '/observability/hosts?fleet=large&view=list', '/observability/hosts?fleet=large&scope=cluster%3Asgp-vsphere-02',
+  '/observability/hosts-by-project', '/observability/hosts-by-project?view=list', '/observability/hosts-by-project?fleet=large', '/observability/hosts-by-project?job=postgres&host=sgp-pg-02', '/observability/hosts-by-project?project=checkout',
   '/tasks?view=timeline', '/shop', '/shop/lamp-arc', '/blog', '/blog/calmer-on-call', '/help', '/help/escalation-policies',
 ]
 

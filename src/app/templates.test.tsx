@@ -102,6 +102,17 @@ describe('templates added in batch D', () => {
     expect(await screen.findByText(/200 hosts in hcm-dev-lab/)).toBeInTheDocument()
   })
 
+  it('hosts by project: projects group the hosts, the job filters them, a host opens its targets', async () => {
+    renderAt('/observability/hosts-by-project?job=postgres')
+    const fleet = await screen.findByRole('group', { name: 'Hosts' })
+    expect(within(fleet).getAllByRole('region').map((r) => r.getAttribute('aria-label'))).toEqual(['billing', 'checkout'])
+    expect(screen.getByRole('treeitem', { name: 'billing, Critical, 1 of 2 with problems' })).toBeInTheDocument()
+    await userEvent.click(within(fleet).getByRole('button', { name: /^sgp-pg-02: Critical/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('heading', { name: 'sgp-pg-02' })).toBeInTheDocument()
+    expect(within(dialog).getAllByText(/connection refused/)).toHaveLength(2)
+  })
+
   it('services: a node in the URL opens the service drawer with its calls', async () => {
     renderAt('/observability/services?service=billing')
     const dialog = await screen.findByRole('dialog')

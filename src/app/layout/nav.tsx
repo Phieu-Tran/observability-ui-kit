@@ -30,6 +30,7 @@ export const appNav: SideNavSection[] = [
       { id: '/observability/services', label: 'Services', href: '/observability/services', icon: <Layers /> },
       { id: '/observability/kubernetes', label: 'Kubernetes', href: '/observability/kubernetes', icon: <Cubes3 /> },
       { id: '/observability/hosts', label: 'Hosts', href: '/observability/hosts', icon: <Server /> },
+      { id: '/observability/hosts-by-project', label: 'Hosts by project', href: '/observability/hosts-by-project', icon: <Server /> },
       { id: '/observability/endpoints', label: 'Endpoints', href: '/observability/endpoints', icon: <Globe /> },
       { id: '/status', label: 'Status page', href: '/status', icon: <ShieldExclamation /> },
     ],
