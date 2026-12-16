@@ -131,6 +131,33 @@ describe('data blocks', () => {
     expect(screen.getByRole('toolbar', { name: 'Bulk actions' })).toHaveTextContent('1 selected')
   })
 
+  it('DataTable bulkBar="floating" moves the bulk actions into a floating ActionBar', async () => {
+    const user = userEvent.setup()
+    const rows = [
+      { id: 'a', name: 'Ana' },
+      { id: 'b', name: 'Bao' },
+    ]
+    render(
+      <DataTable
+        aria-label="People"
+        rows={rows}
+        getRowId={(r) => r.id}
+        getRowLabel={(r) => r.name}
+        columns={[{ id: 'name', header: 'Name', cell: (r) => r.name }]}
+        selectable
+        bulkBar="floating"
+        bulkActions={(ids, clear) => <button onClick={clear}>Archive {ids.length}</button>}
+      />,
+    )
+    expect(screen.queryByRole('toolbar')).toBeNull()
+    await user.click(screen.getByRole('checkbox', { name: /Select Ana/ }))
+    await user.click(screen.getByRole('checkbox', { name: /Select Bao/ }))
+    const bar = screen.getByRole('toolbar', { name: 'Bulk actions' })
+    expect(bar).toHaveTextContent('2 selected')
+    await user.click(within(bar).getByRole('button', { name: 'Clear selection' }))
+    expect(screen.getByRole('checkbox', { name: /Select Ana/ })).not.toBeChecked()
+  })
+
   it('FilterBar reports segments and clears', async () => {
     const user = userEvent.setup()
     const onClear = vi.fn()

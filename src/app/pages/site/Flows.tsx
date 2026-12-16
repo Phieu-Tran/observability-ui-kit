@@ -1,8 +1,8 @@
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, Checkbox, CheckboxGroup, Description, FieldError, Input, Label, ListBox, NumberField, Select, Switch, Tag, TagGroup, TextField, toast } from '@heroui/react'
+import { Button, Description, FieldError, Input, Label, ListBox, Select, Switch, Tag, TagGroup, TextField, toast } from '@heroui/react'
 import { Time } from '@internationalized/date'
-import { CreditCard, FileText, Globe, Persons, ShoppingCart, TrashBin } from '@gravity-ui/icons'
+import { ChartLine, Cloud, CreditCard, Cubes3, FileText, Globe, GraphNode, Persons, ShoppingCart, TrashBin, TriangleUp } from '@gravity-ui/icons'
 import { CartSummary, PaymentMethod } from '../../../blocks/cart-summary/component'
 import { FormLayout, FormSection } from '../../../blocks/form-layout/component'
 import { Wizard } from '../../../blocks/wizard/component'
@@ -10,6 +10,8 @@ import { EmptyBlock } from '../../../blocks/empty-block/component'
 import { ProductGrid } from '../../../blocks/product-card/component'
 import { PRODUCTS } from '../../../blocks/_demo/products'
 import { toProduct } from './Shop'
+import { CheckboxCardGroup, RadioCardGroup } from '../../../composites/choice-cards/component'
+import { NumberStepper } from '../../../composites/number-stepper/component'
 import { Result } from '../../../composites/result/component'
 import { Shape } from '../../../composites/shape/component'
 import { TimePicker } from '../../../composites/time-picker/component'
@@ -68,15 +70,7 @@ export function Checkout() {
           {step === 0 && (
             <>
               <div className="grid gap-4 sm:grid-cols-2">
-                <NumberField value={seats} onChange={setSeats} minValue={1} maxValue={500}>
-                  <Label>Seats</Label>
-                  <NumberField.Group>
-                    <NumberField.DecrementButton />
-                    <NumberField.Input />
-                    <NumberField.IncrementButton />
-                  </NumberField.Group>
-                  <Description>People who can sign in. Status page viewers are free.</Description>
-                </NumberField>
+                <NumberStepper label="Seats" unit="people" value={seats} onChange={setSeats} minValue={1} maxValue={500} description="People who can sign in. Status page viewers are free." />
                 <Switch isSelected={yearly} onChange={setYearly} className="self-center">
                   <Switch.Content>
                     <Switch.Control>
@@ -175,6 +169,7 @@ const SOURCES = [
   ['aws', 'AWS CloudWatch', 'Metrics and logs from your AWS accounts'],
   ['vercel', 'Vercel', 'Edge and function logs'],
 ] as const
+const SOURCE_ICON: Record<(typeof SOURCES)[number][0], ReactNode> = { otel: <GraphNode />, prom: <ChartLine />, k8s: <Cubes3 />, aws: <Cloud />, vercel: <TriangleUp /> }
 
 /** First-run wizard: workspace, team invites, data sources and alert hours, then straight into the app. */
 export function Onboarding() {
@@ -242,27 +237,18 @@ export function Onboarding() {
                 <Description>Your address will be {slug}.acme.io</Description>
                 <FieldError>Use at least 2 characters.</FieldError>
               </TextField>
-              <Select defaultValue="sg" fullWidth>
-                <Label>Data region</Label>
-                <Select.Trigger>
-                  <Select.Value />
-                  <Select.Indicator />
-                </Select.Trigger>
-                <Select.Popover>
-                  <ListBox>
-                    {[
-                      ['sg', 'Singapore (ap-southeast-1)'],
-                      ['fra', 'Frankfurt (eu-central-1)'],
-                      ['iad', 'Virginia (us-east-1)'],
-                    ].map(([id, l]) => (
-                      <ListBox.Item key={id} id={id} textValue={l}>
-                        {l}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                    ))}
-                  </ListBox>
-                </Select.Popover>
-              </Select>
+              <RadioCardGroup
+                label="Data region"
+                description="Where your logs, metrics and traces are stored. It cannot change later."
+                name="region"
+                defaultValue="sg"
+                columns={3}
+                options={[
+                  { id: 'sg', title: 'Singapore', description: 'ap-southeast-1', meta: <span className="text-xs font-normal text-muted">Closest to you</span> },
+                  { id: 'fra', title: 'Frankfurt', description: 'eu-central-1 · GDPR' },
+                  { id: 'iad', title: 'Virginia', description: 'us-east-1' },
+                ]}
+              />
             </>
           )}
           {step === 1 && (
@@ -285,25 +271,14 @@ export function Onboarding() {
             </>
           )}
           {step === 2 && (
-            <CheckboxGroup value={sources} onChange={setSources} isInvalid={!sources.length}>
-              <Label>Where should Acme read from?</Label>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {SOURCES.map(([id, l, d]) => (
-                  <Checkbox key={id} value={id} className="rounded-2xl border border-separator p-3 data-[selected=true]:border-accent">
-                    <Checkbox.Content>
-                      <Checkbox.Control>
-                        <Checkbox.Indicator />
-                      </Checkbox.Control>
-                      <span className="flex flex-col">
-                        <span className="font-medium">{l}</span>
-                        <span className="text-xs text-muted">{d}</span>
-                      </span>
-                    </Checkbox.Content>
-                  </Checkbox>
-                ))}
-              </div>
-              <FieldError>Pick at least one source.</FieldError>
-            </CheckboxGroup>
+            <CheckboxCardGroup
+              label="Where should Acme read from?"
+              value={sources}
+              onChange={setSources}
+              isInvalid={!sources.length}
+              errorMessage="Pick at least one source."
+              options={SOURCES.map(([id, title, description]) => ({ id, title, description, icon: SOURCE_ICON[id] }))}
+            />
           )}
           {step === 3 && (
             <>
@@ -370,13 +345,7 @@ export function Cart() {
                     </span>
                   </span>
                   <div className="flex items-center gap-2">
-                    <NumberField aria-label={`${i.name} quantity`} value={i.qty} onChange={(v) => setQty(i.id, v)} minValue={1} maxValue={500} className="w-32">
-                      <NumberField.Group>
-                        <NumberField.DecrementButton />
-                        <NumberField.Input />
-                        <NumberField.IncrementButton />
-                      </NumberField.Group>
-                    </NumberField>
+                    <NumberStepper aria-label={`${i.name} quantity`} size="sm" value={i.qty} onChange={(v) => setQty(i.id, v)} minValue={1} maxValue={500} />
                     <span className="w-20 text-end font-medium tabular-nums">{money(i.unit * i.qty)}</span>
                     <Button isIconOnly variant="tertiary" size="sm" aria-label={`Remove ${i.name}`} onPress={() => remove(i.id)}>
                       <TrashBin />

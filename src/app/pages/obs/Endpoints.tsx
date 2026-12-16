@@ -1,17 +1,20 @@
 import { useSearchParams } from 'react-router-dom'
-import { Card, Link, Tabs } from '@heroui/react'
-import { Globe } from '@gravity-ui/icons'
+import { Button, Card, Link, Tabs } from '@heroui/react'
+import { Globe, Xmark } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../../blocks/data-table/component'
 import { EntityDrawer } from '../../../blocks/entity-drawer/component'
 import { PageHeader } from '../../../blocks/page-header/component'
 import { CategoryBar } from '../../../composites/category-bar/component'
 import { DescriptionList } from '../../../composites/description-list/component'
+import { GeoMap, type GeoArc, type GeoMarker } from '../../../composites/geo-map/component'
+import { KpiGroup } from '../../../composites/kpi-group/component'
 import { Sparkline } from '../../../composites/sparkline/component'
 import { StatusDot } from '../../../composites/status-dot/component'
+import { Widget } from '../../../composites/widget/component'
 import { QueryInspector } from '../../../domains/observability/query-inspector/component'
 import { TimeSeriesChart } from '../../../domains/observability/time-series-chart/component'
 import { TimeRangePicker } from '../../blocks/TimeRangePicker'
-import { BLACKBOX, HTTP_PHASES, PROBES, type ProbeTarget } from '../../data/exporters'
+import { BLACKBOX, HTTP_PHASES, PROBE_LOCATIONS, PROBES, type ProbeTarget } from '../../data/exporters'
 import { nowSeconds, useInstant, useRange, withRange, type PromQuery } from '../../data/prom'
 import { axis, type TimeRange } from '../../data/telemetry'
 import { AppLayout } from '../../layout/AppLayout'
@@ -58,9 +61,36 @@ export function Endpoints() {
   const domDays = useInstant(BLACKBOX.domainExpiry)
   const domOk = useInstant(BLACKBOX.domainProbe)
 
-  const up = (i: string) => success.data.find((x) => x.metric.instance === i)?.value === 1
+  const byLocation = useInstant(BLACKBOX.byLocation)
+  const loc = PROBE_LOCATIONS.find((l) => l.id === params.get('loc'))
+
+  const upAll = (i: string) => success.data.find((x) => x.metric.instance === i)?.value === 1
+  // With a probe location picked on the map, the table shows the checks as that location sees them.
+  const up = (i: string) => upAll(i) && !loc?.pathDown.includes(i)
   const series = (i: string) => duration.data.find((x) => x.metric.instance === i)?.values ?? []
-  const down = PROBES.filter((p) => !up(p.instance)).length
+  const down = PROBES.filter((p) => !upAll(p.instance)).length
+
+  // Summary for the KPI column: global counts, average uptime and the median latency of the last probe.
+  const uptimeAvg = uptime.data.length ? uptime.data.reduce((a, x) => a + x.value, 0) / uptime.data.length : null
+  const lastMs = PROBES.map((p) => (series(p.instance).at(-1) ?? 0) * 1000).sort((a, b) => a - b)
+  const medianMs = lastMs.length ? Math.round(lastMs[Math.floor(lastMs.length / 2)]) : null
+
+  // Probe locations on the map: status in words, warning where a target fails only from there (a path problem).
+  const SITE_OF: Record<string, string> = { sgp: 'sgp', fra: 'fra', hcm: 'hcm' }
+  const markers: GeoMarker[] = PROBE_LOCATIONS.map((l) => {
+    const ok = byLocation.data.find((x) => x.metric.probe_location === l.id)?.value
+    if (!l.up || ok === undefined) return { id: l.id, label: l.city, lat: l.lat, lon: l.lon, tone: 'muted', status: 'Exporter not reporting' }
+    const status = `${ok} of ${PROBES.length} checks OK`
+    return l.pathDown.length
+      ? { id: l.id, label: l.city, lat: l.lat, lon: l.lon, tone: 'warning', pulse: true, status, details: <span className="text-xs">Fails only from here: {l.pathDown.join(', ')}</span> }
+      : { id: l.id, label: l.city, lat: l.lat, lon: l.lon, status }
+  })
+  const arcs: GeoArc[] = PROBE_LOCATIONS.flatMap((l) =>
+    l.pathDown.flatMap((i) => {
+      const site = SITE_OF[PROBES.find((p) => p.instance === i)?.host?.slice(0, 3) ?? '']
+      return site ? [{ from: l.id, to: site, tone: 'warning' as const, dashed: true }] : []
+    }),
+  )
 
   const checkCols: DataTableColumn<ProbeTarget>[] = [
     { id: 'target', header: 'Target', isRowHeader: true, sortValue: (p) => p.instance, cell: (p) => <span className="font-mono text-[13px]">{p.instance}</span> },
@@ -124,7 +154,53 @@ export function Endpoints() {
         </Tabs.ListContainer>
 
         <Tabs.Panel id="checks" className="flex flex-col gap-4 px-0 pt-4">
-          <DataTable aria-label="Checks" columns={checkCols} rows={PROBES} getRowId={(p) => p.instance} getRowLabel={(p) => p.instance} defaultSort={{ column: 'status', direction: 'ascending' }} minWidth={760} onRowAction={(p) => set({ target: p.instance })} toolbar={<Head title="blackbox_exporter probes" query={BLACKBOX.success} source={success.source} />} />
+          <div className="grid gap-4 lg:grid-cols-3">
+            <KpiGroup
+              aria-label="Checks summary"
+              orientation="vertical"
+              items={[
+                { id: 'checks', label: 'Checks', value: PROBES.length, caption: `from ${PROBE_LOCATIONS.length} probe locations` },
+                { id: 'down', label: 'Down everywhere', value: down, of: PROBES.length, tone: down ? 'danger' : 'default' },
+                { id: 'uptime', label: `Uptime, last ${range}`, value: uptimeAvg, format: { style: 'percent', minimumFractionDigits: 2 }, tone: uptimeAvg !== null && uptimeAvg < 0.99 ? 'warning' : 'default' },
+                { id: 'latency', label: 'Median latency, last probe', value: medianMs, suffix: 'ms' },
+              ]}
+            />
+            <Widget
+              className="lg:col-span-2"
+              title="Checks by probe location"
+              description="Every target is probed from each location. A failure seen from one place only is the network path, not the target. Pick a location to see the table from there."
+              legend={[
+                { label: 'OK', color: 'var(--accent)' },
+                { label: 'Fails from here only', color: 'var(--warning)' },
+                { label: 'No data', color: 'var(--muted)' },
+              ]}
+              actions={<QueryInspector query={BLACKBOX.byLocation.promql} help={BLACKBOX.byLocation.help} source={byLocation.source} label="Query for checks by probe location" />}
+              flush
+            >
+              <GeoMap aria-label="Probe locations" markers={markers} arcs={arcs} selectedId={loc?.id ?? null} onMarkerPress={(m) => set({ loc: m.id === loc?.id ? null : m.id })} showLabels="selected" className="p-2" />
+            </Widget>
+          </div>
+          <DataTable
+            aria-label="Checks"
+            columns={checkCols}
+            rows={PROBES}
+            getRowId={(p) => p.instance}
+            getRowLabel={(p) => p.instance}
+            defaultSort={{ column: 'status', direction: 'ascending' }}
+            minWidth={760}
+            onRowAction={(p) => set({ target: p.instance })}
+            toolbar={
+              <div className="flex flex-wrap items-center gap-2">
+                <Head title="blackbox_exporter probes" query={BLACKBOX.success} source={success.source} />
+                {loc && (
+                  <Button size="sm" variant="secondary" onPress={() => set({ loc: null })} aria-label={`Seen from ${loc.city}. Show all locations`}>
+                    Seen from {loc.city}
+                    <Xmark />
+                  </Button>
+                )}
+              </div>
+            }
+          />
         </Tabs.Panel>
 
         <Tabs.Panel id="certificates" className="flex flex-col gap-4 px-0 pt-4">

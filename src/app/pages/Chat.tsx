@@ -75,6 +75,7 @@ export function Chat() {
             onReact={(id, e) => react(`${t.id}:${id}`, e)}
             typing={t.online && !t.messages[t.messages.length - 1]?.mine ? t.name.split(' ')[0] : undefined}
             mentionOptions={PEOPLE}
+            emoji
             draft={draft}
             onDraftChange={setDraft}
             onSend={send}

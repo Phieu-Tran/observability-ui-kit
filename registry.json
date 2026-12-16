@@ -297,6 +297,7 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/choice-cards",
         "Phieu-Tran/observability-ui-kit/dom-props",
         "Phieu-Tran/observability-ui-kit/i18n"
       ],
@@ -375,6 +376,7 @@
         "Phieu-Tran/observability-ui-kit/chat-message",
         "Phieu-Tran/observability-ui-kit/comment-box",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/emoji-picker",
         "Phieu-Tran/observability-ui-kit/i18n",
         "Phieu-Tran/observability-ui-kit/mentions",
         "Phieu-Tran/observability-ui-kit/status-dot"
@@ -456,7 +458,8 @@
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
         "Phieu-Tran/observability-ui-kit/i18n",
-        "Phieu-Tran/observability-ui-kit/tree"
+        "Phieu-Tran/observability-ui-kit/tree",
+        "Phieu-Tran/observability-ui-kit/widget"
       ],
       "files": [
         {
@@ -481,6 +484,7 @@
       ],
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/action-bar",
         "Phieu-Tran/observability-ui-kit/dom-props",
         "Phieu-Tran/observability-ui-kit/i18n"
       ],
@@ -1481,6 +1485,32 @@
       ]
     },
     {
+      "name": "action-bar",
+      "type": "registry:component",
+      "title": "Action Bar",
+      "description": "A floating bar of actions for the current selection: it slides up at the bottom centre while items are selected and away when the selection clears, says how many are selected, and keeps the actions in reach however far the list scrolls. DataTable shows it with bulkBar=\"floating\".",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/action-bar/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/action-bar/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:component",
       "title": "App Shell",
@@ -1696,6 +1726,31 @@
       ]
     },
     {
+      "name": "cell",
+      "type": "registry:component",
+      "title": "Cell",
+      "description": "Settings rows in the iOS style: a label (and a line of help) at the start, the control at the end, rows grouped on one rounded surface with hairlines. Cell opens something else (link or button with a chevron) or shows a value; CellSwitch, CellSelect and CellSlider make the whole row the control.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/composites/cell/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/cell/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "chart-legend",
       "type": "registry:component",
       "title": "Chart Legend",
@@ -1733,6 +1788,7 @@
       "registryDependencies": [
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/emoji-picker",
         "Phieu-Tran/observability-ui-kit/i18n"
       ],
       "files": [
@@ -1740,6 +1796,30 @@
           "path": "src/composites/chat-message/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/chat-message/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "choice-cards",
+      "type": "registry:component",
+      "title": "Choice Cards",
+      "description": "Radio and checkbox groups whose options are cards: an icon, a title, a line of help and a price or badge each. For a few choices that need explaining (plan, data region, payment method, data sources to connect). The real HeroUI RadioGroup and CheckboxGroup underneath, so keyboard, validation and form values work as usual.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/composites/choice-cards/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/choice-cards/component.tsx"
         }
       ],
       "categories": [
@@ -1956,6 +2036,38 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji Picker",
+      "description": "Pick an emoji: search by name or keyword, jump to a group, recent picks first, skin tones and a preview. EmojiButton opens it from a composer; ReactionButton and ReactionBar show reactions with counts that roll when they change. About 1,850 emoji (Unicode 14), no network, font or package needed.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/number-value"
+      ],
+      "files": [
+        {
+          "path": "src/composites/emoji-picker/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/emoji-picker/component.tsx"
+        },
+        {
+          "path": "src/composites/emoji-picker/emojis.ts",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/emoji-picker/emojis.ts"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "event-calendar",
       "type": "registry:component",
       "title": "Event Calendar",
@@ -2120,6 +2232,62 @@
       ]
     },
     {
+      "name": "geo-map",
+      "type": "registry:component",
+      "title": "Geo Map",
+      "description": "A dotted world map with status markers and arcs: where the probes, regions, data centres or users are, and which of them have a problem. The land is a 3.8 kB mask drawn as dots, so it needs no map library, tiles or network, works on closed networks, and looks the same in light and dark. Markers are buttons with a tooltip.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/geo-map/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/geo-map/component.tsx"
+        },
+        {
+          "path": "src/composites/geo-map/land.ts",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/geo-map/land.ts"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:component",
+      "title": "Hover Card",
+      "description": "A card of details that opens when the pointer rests on a name or keyboard focus does: a host with its status and load, a person with their role and team, without leaving the list. It waits a moment before opening, stays open while the pointer moves onto it, opens on long press on touch screens, and may hold links and buttons.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/composites/hover-card/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/hover-card/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "image",
       "type": "registry:component",
       "title": "Image",
@@ -2171,6 +2339,58 @@
       ]
     },
     {
+      "name": "inline-select",
+      "type": "registry:component",
+      "title": "Inline Select",
+      "description": "A choice inside a sentence: \"Show errors from [checkout] in the [last hour]\". The value reads as part of the text, in the accent colour with a small chevron, and opens a list when pressed. Good for filters and settings that read better as words than as a form; single or multiple picks.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/inline-select/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/inline-select/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "item-card",
+      "type": "registry:component",
+      "title": "Item Card",
+      "description": "One thing in a list of things as its own small card: an icon or logo, a title and one line of detail, and a control at the end. Devices and sessions, connected accounts, integrations, payment methods. The card can be a link or a button while its own control stays separate.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props"
+      ],
+      "files": [
+        {
+          "path": "src/composites/item-card/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/item-card/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "json-viewer",
       "type": "registry:component",
       "title": "Json Viewer",
@@ -2191,6 +2411,34 @@
           "path": "src/composites/json-viewer/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/json-viewer/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "kpi-group",
+      "type": "registry:component",
+      "title": "Kpi Group",
+      "description": "Several KPIs on one surface, split by hairlines: label, a value that animates when it changes, an \"of\" total, trend, caption and an optional sparkline each. Lighter than a row of cards (StatsRow) for the summary at the top of a page, beside a map, or inside a Widget.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/number-value",
+        "Phieu-Tran/observability-ui-kit/sparkline",
+        "Phieu-Tran/observability-ui-kit/trending"
+      ],
+      "files": [
+        {
+          "path": "src/composites/kpi-group/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/kpi-group/component.tsx"
         }
       ],
       "categories": [
@@ -2423,6 +2671,58 @@
           "path": "src/composites/mockup-affix/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/mockup-affix/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:component",
+      "title": "Number Stepper",
+      "description": "A count changed with large − and + buttons, the number rolling to its new value: seats, replicas, quantities in a cart. Press the number to type one. A HeroUI NumberField underneath, so the limits, steps, formatting and keyboard work as there.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9",
+        "tailwind-variants@^4.1.0"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/number-value"
+      ],
+      "files": [
+        {
+          "path": "src/composites/number-stepper/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/number-stepper/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "number-value",
+      "type": "registry:component",
+      "title": "Number Value",
+      "description": "A formatted number that animates when it changes: digits roll like an odometer or the number counts to the new value. Intl formatting (currency, percent, units, compact), a prefix and suffix, and a \"No data\" state. Statistic, KpiGroup, NumberStepper and ReactionButton show their numbers with it.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/number-value/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/number-value/component.tsx"
         }
       ],
       "categories": [
@@ -2944,6 +3244,7 @@
         "Phieu-Tran/observability-ui-kit/kit-tokens",
         "Phieu-Tran/observability-ui-kit/dom-props",
         "Phieu-Tran/observability-ui-kit/i18n",
+        "Phieu-Tran/observability-ui-kit/number-value",
         "Phieu-Tran/observability-ui-kit/trending"
       ],
       "files": [
@@ -3414,6 +3715,32 @@
           "path": "src/composites/watermark/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/watermark/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "widget",
+      "type": "registry:component",
+      "title": "Widget",
+      "description": "The frame of a dashboard tile: a quiet shell with the title, description, legend and actions, a raised content area for a chart, table, map or KPIs, and an optional footer. It owns the states every tile needs (loading, no data, failed with Retry) at a fixed height so the grid does not jump. DashboardBoard draws its panels with it.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/widget/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/widget/component.tsx"
         }
       ],
       "categories": [

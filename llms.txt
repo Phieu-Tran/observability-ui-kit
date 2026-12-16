@@ -21,12 +21,12 @@
 - [CartSummary / PaymentMethod](src/blocks/cart-summary/component.tsx): Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
 - [Changelog](src/blocks/changelog/component.tsx): Product release notes, newest first, linkable per version.
 - [ChartCard](src/blocks/chart-card/component.tsx): Any chart on a dashboard: title, period, metric switch, the chart and a takeaway.
-- [ChatThread](src/blocks/chat-thread/component.tsx): Direct messages and channels: conversation list, thread, composer.
+- [ChatThread](src/blocks/chat-thread/component.tsx): Direct messages and channels: conversation list, thread, composer, reactions and an emoji button (emoji).
 - [CommandPalette](src/blocks/command-palette/component.tsx): Global search in an app header when there are more than ~15 destinations or many records to jump to.
 - [CommentBox](src/blocks/comment-box/component.tsx): Comments, incident updates and chat messages, with @mentions.
 - [CookieBanner / TrialEndedBanner](src/blocks/notice-banners/component.tsx): Cookie consent on public pages; trial ending (bar) and trial ended (full page).
-- [DashboardBoard](src/blocks/dashboard-board/component.tsx): Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.
-- [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.
+- [DashboardBoard](src/blocks/dashboard-board/component.tsx): Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode. Panels are Widgets: description, legend, actions and loading / failed states per panel.
+- [DataTable](src/blocks/data-table/component.tsx): Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export, child rows and a floating bulk bar (bulkBar="floating") for long lists.
 - [DocsLayout / HelpCenter](src/blocks/docs-layout/component.tsx): Help centers and product docs: HelpCenter as the front page with search and topics, DocsLayout for each article with navigation, table of contents and feedback.
 - [EmptyBlock](src/blocks/empty-block/component.tsx): A section or list with no data yet, or no results after filtering, with the next step.
 - [EntityDrawer](src/blocks/entity-drawer/component.tsx): Details of a row without leaving the list (pod, host, service, span, alert): one header for every kind, the content per kind as tabs, open object and tab kept in the URL.
@@ -65,6 +65,7 @@
 - [Wizard](src/blocks/wizard/component.tsx): A task in 3–6 ordered steps: checkout, onboarding, import, connecting an integration.
 
 ## Components
+- [ActionBar](src/composites/action-bar/component.tsx): Actions for a multi-selection that must stay in reach while the list scrolls: bulk archive, assign, delete, export. DataTable bulkBar="floating" uses it.
 - [AlertGroup](src/domains/observability/alert-group/component.tsx): Alerts from Alertmanager (or any labelled alerts) that share labels: triage several at once, ack with a short silence, keep silenced and inhibited ones visible.
 - [AlertList / AlertRuleForm](src/domains/observability/alert-list/component.tsx): Alert triage with acknowledge/silence/resolve, and the alert rule form.
 - [AppShell](src/composites/app-shell/component.tsx): The frame of a signed-in app: sidebar, header, content, collapsible on desktop and a drawer on phones.
@@ -76,6 +77,7 @@
 - [Carousel](src/composites/carousel/component.tsx): Highlights, testimonials, photos: a few items where only some fit.
 - [Cascader](src/composites/cascader/component.tsx): A value inside a deep hierarchy: country → city → district, category → product.
 - [CategoryBar](src/composites/category-bar/component.tsx): Parts of one total in a single bar: pod phases, hosts by status, traffic by team (≤ 6 parts).
+- [Cell](src/composites/cell/component.tsx): Settings screens and preference lists in the iOS style: a label on the left, one control on the right, rows grouped on one surface (switch, select, slider, link to a sub-page).
 - [ChartLegend](src/composites/chart-legend/component.tsx): Legends that toggle series; built into the chart components already.
 - [ChatMessage](src/composites/chat-message/component.tsx): Chat and comment threads with reactions, delivery state and typing indicator; `time` is optional for saved turns.
 - [CodeBlock](src/composites/code-block/component.tsx): Code or config with copy button and line numbers.
@@ -87,6 +89,7 @@
 - [DiffViewer](src/composites/diff-viewer/component.tsx): Showing what changed between two versions of text: configs, documents, templates, AI edits, audit details.
 - [DonutChart](src/composites/donut-chart/component.tsx): Parts of one whole with 2–6 segments.
 - [Dropzone / Upload](src/composites/dropzone/component.tsx): Drag-and-drop or browse uploads with type, size and count checks; useUploads runs the queue with progress, cancel and retry.
+- [EmojiPicker / ReactionButton](src/composites/emoji-picker/component.tsx): Emoji in chat, comments and reactions: EmojiButton in a composer, ReactionBar under messages, EmojiPicker inline in your own popover.
 - [EventCalendar](src/composites/event-calendar/component.tsx): A month grid with events and '+N more'; with onCreate / onEventMove / onDropItem, a planning calendar where users add events on a day, drag them between days and drop tasks on a day.
 - [FileIcon](src/composites/file-icon/component.tsx): File lists and uploads: icon and tint from the extension.
 - [FilePreview](src/composites/file-preview/component.tsx): Opening attachments and files in place: drives, mail, chat, tickets, invoices.
@@ -94,12 +97,17 @@
 - [ForecastChart](src/domains/observability/forecast-chart/component.tsx): A capacity question: when will this disk, memory, quota or certificate run out at the current trend. Pass `trend` when the backend already computed the rate and days left.
 - [FunnelChart](src/composites/funnel-chart/component.tsx): Steps people drop out of: sign-up, checkout, onboarding, a sales pipeline.
 - [GanttChart](src/composites/gantt-chart/component.tsx): Plans with dates and dependencies: project schedules, roadmaps, releases, rollout plans.
+- [GeoMap](src/composites/geo-map/component.tsx): Where things are and which places have a problem: probe locations, regions, data centres, users by city; arcs for probe to target or primary to replica.
 - [Honeycomb](src/domains/observability/honeycomb/component.tsx): The status of dozens to thousands of hosts, pods or devices at once, worst first, each cell opening its details. Give items a group (cluster, site) to get one block per group; past rollupAbove (300) each group becomes one cell you pick with onSelectGroup.
 - [HostNavigator](src/domains/observability/host-navigator/component.tsx): Browsing hosts by site / cluster / kind with the worst status rolled up to each group; filter a Honeycomb or table from it. Pass query to find hosts, keywords on a node for IPs and aliases (filterHostNav() gives the same matches for the rest of the page).
+- [HoverCard](src/composites/hover-card/component.tsx): A preview of a person, host or service on hover or focus of its name, so people can check details without leaving the list: status, load, team, links.
 - [Image + Lightbox](src/composites/image/component.tsx): Images with loading skeleton, fallback, ratio and a full-screen Lightbox.
 - [IncidentTimeline](src/domains/observability/incident-timeline/component.tsx): Incident and postmortem timelines with MTTA / time to mitigate / MTTR.
 - [InfiniteScroll](src/composites/infinite-scroll/component.tsx): Feeds and logs people browse from newest to oldest: activity, notifications, messages, search results.
+- [InlineSelect](src/composites/inline-select/component.tsx): A choice that reads better as part of a sentence: filter sentences ("errors from [checkout] in the [last hour]"), digest frequency, sort order in a header.
+- [ItemCard](src/composites/item-card/component.tsx): A short list of things each with its own control: signed-in devices, integrations, connected accounts, payment methods, team members with a role.
 - [JsonViewer](src/composites/json-viewer/component.tsx): Inspecting JSON people did not write: API responses, webhook payloads, log fields, raw settings.
+- [KpiGroup](src/composites/kpi-group/component.tsx): Three to six headline numbers on one surface: the summary strip at the top of a page, beside a map, inside a Widget or a hover card (columns).
 - [LatencyHeatmap](src/domains/observability/latency-heatmap/component.tsx): Distributions over time: latency buckets, request sizes.
 - [LineChart / AreaChart](src/composites/line-chart/component.tsx): Values over time, comparisons with a previous period (dashed), stacked parts of a total.
 - [List](src/composites/list/component.tsx): Rows with avatar, title, description and right-side meta: people, deals, files.
@@ -115,6 +123,8 @@
 - [MetricCorrelations](src/domains/observability/metric-correlations/component.tsx): After someone selects a spike: rank every other metric of the same host or service by how much it changed in that window.
 - [MetricPicker](src/domains/observability/metric-picker/component.tsx): Choosing a metric to chart or alert on, when people need type, unit and cardinality before they query.
 - [MockupBrowser / Affix](src/composites/mockup-affix/component.tsx): MockupBrowser frames screenshots on marketing pages; Affix makes toolbars stick while scrolling.
+- [NumberStepper](src/composites/number-stepper/component.tsx): Small whole counts changed one step at a time: seats, replicas, quantity in a cart, retries.
+- [NumberValue](src/composites/number-value/component.tsx): Any number that changes while people watch: live counters, KPI values, prices, counts on buttons. Intl formats, a No data state, digits that roll or count.
 - [PasswordStrength](src/composites/password-strength/component.tsx): Sign-up and change-password forms.
 - [PhoneInput](src/composites/phone-input/component.tsx): Phone numbers with country code.
 - [Popconfirm](src/composites/popconfirm/component.tsx): Confirm a small destructive action next to its button (delete a row).
@@ -123,6 +133,7 @@
 - [QueryInspector](src/domains/observability/query-inspector/component.tsx): A panel whose number people may want to check or copy: shows the PromQL or log query behind it and whether it is mock or live.
 - [RadarChart](src/composites/radar-chart/component.tsx): 3–10 scores of one or a few things on the same scale: skills, plan features, health dimensions.
 - [RadialGauge](src/composites/radial-gauge/component.tsx): One value against a max: SLOs, quotas, runway, win rate.
+- [RadioCardGroup / CheckboxCardGroup](src/composites/choice-cards/component.tsx): Two to six choices that each need a line of explanation, a price or an icon: plans, data region, payment method, data sources, exporters to install.
 - [Rating](src/composites/rating/component.tsx): Star ratings for reviews and feedback, read-only or editable.
 - [ResourceTimeline](src/domains/observability/resource-timeline/component.tsx): What pods, jobs or hosts did over the last hour or day, with deploys and config changes across all lanes, next to their table.
 - [Result](src/composites/result/component.tsx): Whole-page or whole-card outcomes: success, empty, 403/404/500.
@@ -165,6 +176,7 @@
 - [Trending](src/composites/trending/component.tsx): Up/down percentage with the right colour (invert when lower is better).
 - [UptimeBar](src/composites/uptime-bar/component.tsx): Daily availability for status pages and service cards.
 - [Watermark](src/composites/watermark/component.tsx): Marking confidential pages, drafts and paid invoices, or the viewer's name on shared screens.
+- [Widget](src/composites/widget/component.tsx): The frame of every dashboard tile: title, description, legend, actions, footer, and the loading / no data / failed-with-Retry states at a fixed height. DashboardBoard draws its panels with it.
 
 ## HeroUI primitives
 - Official docs for the installed version: node_modules/@heroui/react/docs/components/*.md

@@ -3,10 +3,12 @@
 // labels (OR inside a facet, AND across facets) and grouped by one or two of them; a host in several groups shows in
 // each. Built only from kit pieces.
 import { useState } from 'react'
-import { Button, Chip, Label, ListBox, Popover, SearchField, Select } from '@heroui/react'
+import { Button, Chip, Label, Link, ListBox, Popover, SearchField, Select } from '@heroui/react'
 import { ChevronDown, Xmark } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../../../blocks/data-table/component'
 import { CategoryBar, type CategoryTone } from '../../../../composites/category-bar/component'
+import { HoverCard, HoverCardBody } from '../../../../composites/hover-card/component'
+import { KpiGroup, type KpiTone } from '../../../../composites/kpi-group/component'
 import { StatusDot, type StatusKind } from '../../../../composites/status-dot/component'
 import { HEALTH_LABEL, HEALTH_ORDER, worstHealth, type HealthStatus } from '../../../../domains/observability/honeycomb/component'
 import { ServiceLogo } from '../../../../domains/observability/service-logo/component'
@@ -102,6 +104,52 @@ function Projects({ host, current }: { host: InventoryHost; current?: string }) 
   )
 }
 
+const load = (v: number): KpiTone => (v >= 90 ? 'danger' : v >= 80 ? 'warning' : 'default')
+
+/** The host name, with its card on hover or focus: status, load, services and the first problem, without leaving the list. */
+function HostPeek({ host, onOpen }: { host: InventoryHost; onOpen: (id: string) => void }) {
+  return (
+    <HoverCard
+      aria-label={`${host.id} summary`}
+      placement="end"
+      content={
+        <HoverCardBody
+          title={<span className="font-mono text-sm">{host.id}</span>}
+          subtitle={`${host.ip} · ${host.os}`}
+          status={<StatusDot status={DOT[host.status]} label={HEALTH_LABEL[host.status]} size="sm" pulse={false} />}
+          footer={
+            <>
+              <Button size="sm" variant="secondary" onPress={() => onOpen(host.id)}>
+                Open host
+              </Button>
+              <span className="ms-auto text-xs text-muted">{host.site}</span>
+            </>
+          }
+        >
+          <KpiGroup
+            aria-label={`${host.id} load`}
+            size="sm"
+            variant="secondary"
+            animate={false}
+            columns={3}
+            items={[
+              { id: 'cpu', label: 'CPU', value: host.cpu / 100, format: { style: 'percent' }, tone: load(host.cpu) },
+              { id: 'mem', label: 'Memory', value: host.mem / 100, format: { style: 'percent' }, tone: load(host.mem) },
+              { id: 'disk', label: 'Disk', value: host.disk / 100, format: { style: 'percent' }, tone: load(host.disk) },
+            ]}
+          />
+          <Logos host={host} />
+          {host.note && <p className={`text-sm ${host.status === 'critical' ? 'text-danger' : 'text-warning'}`}>{host.note}</p>}
+        </HoverCardBody>
+      }
+    >
+      <Link onPress={() => onOpen(host.id)} className="font-mono text-[13px] text-foreground no-underline hover:underline">
+        {host.id}
+      </Link>
+    </HoverCard>
+  )
+}
+
 const pct = (v: number) => <span className={`tabular-nums ${v >= 90 ? 'font-medium text-danger' : v >= 80 ? 'text-warning' : ''}`}>{v}%</span>
 
 /** One facet as a button: a searchable, multi-select list of its values with how many hosts have each. */
@@ -185,7 +233,7 @@ export function InventoryList({ hosts, params, set, onOpen }: { hosts: Inventory
         ) : (
           <span className="flex items-center gap-2 whitespace-nowrap">
             <StatusDot status={DOT[r.host.status]} label={null} size="sm" pulse={false} />
-            <span className="font-mono text-[13px]">{r.host.id}</span>
+            <HostPeek host={r.host} onOpen={onOpen} />
             <span className="text-xs text-muted tabular-nums">{r.host.ip}</span>
           </span>
         ),

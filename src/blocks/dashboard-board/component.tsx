@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Card, Disclosure, Switch, Tabs } from '@heroui/react'
 import { Display, Pause, PlayFill, Xmark } from '@gravity-ui/icons'
 import { Tree, type TreeNode } from '../../composites/tree/component'
+import { Widget, type WidgetLegendItem, type WidgetStatus } from '../../composites/widget/component'
 import { mergeRefs, type DomProps } from '../../composites/_dom/dom'
 import { useKitI18n } from '../../composites/_i18n/i18n'
 
@@ -15,6 +16,19 @@ export interface BoardPanel {
   /** No data in the current range: hidden when "Hide empty panels" is on. */
   empty?: boolean
   content: ReactNode
+  /** A line under the title: unit, scope, what the panel answers. */
+  description?: ReactNode
+  /** Series dots in the header (palette slots), when the chart has no legend of its own. */
+  legend?: WidgetLegendItem[]
+  /** Header controls: QueryInspector, a menu. */
+  actions?: ReactNode
+  /** Source or last update under the panel. */
+  footer?: ReactNode
+  /** Loading or failed (with Retry when onRetry is set); `empty` above wins for "no data". */
+  status?: WidgetStatus
+  onRetry?: () => void
+  /** Content edge to edge (tables, maps, KPI groups). */
+  flush?: boolean
 }
 
 export interface BoardRow {
@@ -178,12 +192,24 @@ export function DashboardBoard({ tabs, rotateEvery = 15, outline = true, toolbar
                     <Disclosure.Content>
                       <Disclosure.Body className="grid gap-4 pt-2 lg:grid-cols-12">
                         {panels.map((p) => (
-                          <Card key={p.id} id={`panel-${p.id}`} tabIndex={-1} className={`outline-none focus-visible:ring-2 focus-visible:ring-focus ${SPAN[p.span ?? 6]}`}>
-                            <Card.Header>
-                              <Card.Title>{p.title}</Card.Title>
-                            </Card.Header>
-                            <Card.Content>{p.empty ? <p className="py-8 text-center text-sm text-muted">{say('dash.noData')}</p> : p.content}</Card.Content>
-                          </Card>
+                          <Widget
+                            key={p.id}
+                            id={`panel-${p.id}`}
+                            tabIndex={-1}
+                            headingLevel={4}
+                            title={p.title}
+                            description={p.description}
+                            legend={p.legend}
+                            actions={p.actions}
+                            footer={p.footer}
+                            status={p.status ?? (p.empty ? 'empty' : 'ready')}
+                            emptyText={say('dash.noData')}
+                            onRetry={p.onRetry}
+                            flush={p.flush}
+                            className={`outline-none focus-visible:ring-2 focus-visible:ring-focus ${SPAN[p.span ?? 6]}`}
+                          >
+                            {p.content}
+                          </Widget>
                         ))}
                       </Disclosure.Body>
                     </Disclosure.Content>

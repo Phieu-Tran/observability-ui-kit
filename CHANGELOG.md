@@ -2,6 +2,30 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.10 · 2026-12-16
+
+Nine pieces from the HeroUI Pro comparison, written from scratch on HeroUI v3 (ideas only, no Pro code), each used in a real Acme Console page. Everything is opt-in and backwards compatible: code written for 0.1.9 renders the same, except where noted under Changed.
+
+### Added
+- `NumberValue`: a formatted number (Intl: currency, percent, units, compact) whose digits roll like an odometer, or count, when the value changes; prefix and suffix; `null` says "No data". Screen readers get the final value only. `Statistic` now shows its value with it (`animate`, default `roll`; `countUp` still counts).
+- `ActionBar`: a floating toolbar for the current selection that slides up at the bottom while items are selected, says how many, and clears with × or Escape. `DataTable` `bulkBar="floating"` puts the bulk actions in it (Users page).
+- `Cell`, `CellSwitch`, `CellSelect`, `CellSlider` in a `CellGroup`: iOS-style settings rows where the whole row is the control; the slider fills the row (Settings › Appearance).
+- `ItemCard` and `ItemCardGroup`: one thing per small card with an icon, title, detail and its own control; the card can be a link or button (Settings › Security sessions).
+- `RadioCardGroup` and `CheckboxCardGroup`: radio and checkbox groups as cards with icon, description and a price or badge, `row` or `tile` layout (Onboarding data region and sources; `PaymentMethod` uses it).
+- `NumberStepper`: round − and + buttons around a rolling number on a HeroUI NumberField (Checkout seats, Cart quantities).
+- `InlineSelect`: a choice inside a sentence, single or multiple, valid inside a paragraph (Settings › Notifications digest).
+- `HoverCard` and `HoverCardBody`: details on hover or keyboard focus of a name, on React Aria PreviewTrigger (Users names, Hosts list: status, CPU / memory / disk, services, first problem).
+- `EmojiPicker`, `EmojiButton`, `ReactionButton`, `ReactionBar`: search, groups, recent picks, skin tones, about 1,850 emoji (emojibase data, MIT) with no network or font needed. `ChatThread` `emoji` adds the button to the composer; `ChatMessage` reactions use `ReactionButton` and offer the full picker under "More reactions".
+- `Widget`: the frame of a dashboard tile with title, description, legend, actions, footer and loading / no data / failed-with-Retry states. `DashboardBoard` panels take `description`, `legend`, `actions`, `footer`, `status`, `onRetry` and `flush`.
+- `KpiGroup`: three to six KPIs on one surface split by hairlines, with "of" totals, trend, caption, tone and sparkline (under the number when a cell is narrow); `columns` for narrow places (Production dashboard summary, Endpoints, Hosts hover card).
+- `GeoMap`: a dotted world map from a 3.8 kB land mask (Natural Earth, public domain), status or categorical markers as buttons with tooltips, arcs, `bounds` world / fit / box. No map library, tiles or network (Endpoints › Checks by probe location; picking a location shows the table as seen from there).
+- Words in English and Vietnamese for all of the above.
+
+### Changed
+- `PaymentMethod` renders its options with `RadioCardGroup` (same props).
+- `DashboardBoard` panels are `Widget`s instead of `Card`s; panel titles are level-4 headings under the row heading.
+- `ChatMessage`: the reaction popover closes after a quick pick.
+
 ## 0.1.9 · 2026-12-12
 
 Two gaps found after 0.1.8. Both opt-in and backwards compatible: code written for 0.1.8 renders the same.

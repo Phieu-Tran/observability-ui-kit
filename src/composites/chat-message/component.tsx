@@ -1,8 +1,9 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { Avatar, Button, Popover, ToggleButton } from '@heroui/react'
-import { Check, CheckDouble, Clock, FaceSmile } from '@gravity-ui/icons'
+import { useState, type ReactNode } from 'react'
+import { Avatar, Button, Popover } from '@heroui/react'
+import { Check, CheckDouble, Clock, FaceSmile, Plus } from '@gravity-ui/icons'
+import { EmojiPicker, ReactionButton } from '../emoji-picker/component'
 import type { DomProps } from '../_dom/dom'
 import { useKitI18n } from '../_i18n/i18n'
 
@@ -46,6 +47,9 @@ const STATUS = {
 export function ChatMessage({ author, mine, time, children, status, reactions = [], onReact, grouped, showName, quickReactions = ['👍', '❤️', '🎉', '😄', '👀', '🙏'], ...rest }: ChatMessageProps) {
   const { time: fmt, t } = useKitI18n()
   const S = status ? STATUS[status] : null
+  // The reaction popover shows the quick reactions first; "More" swaps in the full emoji picker.
+  const [open, setOpen] = useState(false)
+  const [full, setFull] = useState(false)
   return (
     <li {...rest} className={`group/msg flex items-end gap-2 ${mine ? 'flex-row-reverse' : ''} ${grouped ? '-mt-1.5' : ''}`}>
       {grouped ? (
@@ -74,17 +78,49 @@ export function ChatMessage({ author, mine, time, children, status, reactions = 
             )}
           </div>
           {onReact && (
-            <Popover>
+            <Popover
+              isOpen={open}
+              onOpenChange={(o) => {
+                setOpen(o)
+                if (!o) setFull(false)
+              }}
+            >
               <Button isIconOnly size="sm" variant="ghost" aria-label={mine ? t('chat.reactToMine') : t('chat.reactTo', { name: author.name })} className="size-7 min-w-7 opacity-0 group-hover/msg:opacity-100 focus-visible:opacity-100 data-[pressed=true]:opacity-100">
                 <FaceSmile className="size-4" />
               </Button>
-              <Popover.Content placement="top">
-                <Popover.Dialog aria-label={t('chat.reactions')} className="flex gap-1 p-1.5">
-                  {quickReactions.map((e) => (
-                    <Button key={e} isIconOnly size="sm" variant="ghost" aria-label={t('chat.react', { emoji: e })} onPress={() => onReact(e)} className="text-base">
-                      {e}
-                    </Button>
-                  ))}
+              <Popover.Content placement="top" className="max-w-none">
+                <Popover.Dialog aria-label={t('chat.reactions')} className={full ? 'p-0' : 'flex gap-1 p-1.5'}>
+                  {full ? (
+                    <EmojiPicker
+                      autoFocus
+                      onSelect={(e) => {
+                        onReact(e)
+                        setOpen(false)
+                      }}
+                    />
+                  ) : (
+                    <>
+                      {quickReactions.map((e) => (
+                        <Button
+                          key={e}
+                          isIconOnly
+                          size="sm"
+                          variant="ghost"
+                          aria-label={t('chat.react', { emoji: e })}
+                          onPress={() => {
+                            onReact(e)
+                            setOpen(false)
+                          }}
+                          className="text-base"
+                        >
+                          {e}
+                        </Button>
+                      ))}
+                      <Button isIconOnly size="sm" variant="ghost" aria-label={t('emoji.more')} onPress={() => setFull(true)}>
+                        <Plus />
+                      </Button>
+                    </>
+                  )}
                 </Popover.Dialog>
               </Popover.Content>
             </Popover>
@@ -93,18 +129,7 @@ export function ChatMessage({ author, mine, time, children, status, reactions = 
         {reactions.length > 0 && (
           <div className="flex flex-wrap gap-1">
             {reactions.map((r) => (
-              <ToggleButton
-                key={r.emoji}
-                size="sm"
-                isSelected={Boolean(r.mine)}
-                onChange={() => onReact?.(r.emoji)}
-                isDisabled={!onReact}
-                aria-label={`${r.emoji} ${r.count}${r.mine ? ', including you' : ''}`}
-                className="h-6 min-w-0 gap-1 rounded-full px-2 text-xs tabular-nums"
-              >
-                <span aria-hidden>{r.emoji}</span>
-                <span aria-hidden>{r.count}</span>
-              </ToggleButton>
+              <ReactionButton key={r.emoji} emoji={r.emoji} count={r.count} isSelected={Boolean(r.mine)} isReadOnly={!onReact} onChange={() => onReact?.(r.emoji)} />
             ))}
           </div>
         )}

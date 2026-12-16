@@ -3,6 +3,7 @@ import {
   AlertDialog,
   Button,
   Card,
+  Chip,
   Description,
   FieldError,
   Form,
@@ -11,11 +12,8 @@ import {
   Label,
   ListBox,
   Modal,
-  Radio,
-  RadioGroup,
   Select,
   Separator,
-  Slider,
   Switch,
   Tabs,
   TextArea,
@@ -23,12 +21,15 @@ import {
   toast,
 } from '@heroui/react'
 import { Time } from '@internationalized/date'
-import { TrashBin } from '@gravity-ui/icons'
+import { Display, Smartphone, TrashBin } from '@gravity-ui/icons'
 import { Cascader } from '../../composites/cascader/component'
 import { CodeBlock } from '../../composites/code-block/component'
 import { PasswordStrength } from '../../composites/password-strength/component'
 import { PhoneInput } from '../../composites/phone-input/component'
 import { ThemeSwitcher } from '../../composites/theme-switcher/component'
+import { CellGroup, CellSelect, CellSlider, CellSwitch } from '../../composites/cell/component'
+import { InlineSelect } from '../../composites/inline-select/component'
+import { ItemCard, ItemCardGroup } from '../../composites/item-card/component'
 import { TimePicker } from '../../composites/time-picker/component'
 import { SortableList } from '../../composites/sortable-list/component'
 import { AvatarUpload } from '../../composites/avatar-upload/component'
@@ -203,24 +204,34 @@ function Notifications() {
       <Escalation />
       <Separator />
       <SettingsSection title="Weekly digest" description="A summary of incidents, deploys and SLOs.">
-        <RadioGroup defaultValue="monday" name="digest">
-          <Label>Send the digest</Label>
-          {[
-            ['monday', 'Every Monday morning', 'Start the week with last week’s numbers'],
-            ['friday', 'Every Friday afternoon', 'Wrap up the week'],
-            ['never', 'Never', 'You can still open it in the app'],
-          ].map(([v, l, d]) => (
-            <Radio key={v} value={v}>
-              <Radio.Content>
-                <Radio.Control>
-                  <Radio.Indicator />
-                </Radio.Control>
-                {l}
-              </Radio.Content>
-              <Description>{d}</Description>
-            </Radio>
-          ))}
-        </RadioGroup>
+        {/* The choice reads as a sentence: InlineSelect keeps the setting in words instead of a form. */}
+        <p className="text-sm">
+          Send me the digest{' '}
+          <InlineSelect
+            aria-label="Digest day"
+            name="digest"
+            defaultValue="monday"
+            options={[
+              { id: 'monday', label: 'every Monday morning', description: 'Start the week with last week’s numbers' },
+              { id: 'friday', label: 'every Friday afternoon', description: 'Wrap up the week' },
+              { id: 'never', label: 'never', description: 'You can still open it in the app' },
+            ]}
+          />{' '}
+          by{' '}
+          <InlineSelect
+            aria-label="Digest channels"
+            name="digest-channel"
+            selectionMode="multiple"
+            placeholder="no channel"
+            defaultValue={['email']}
+            options={[
+              { id: 'email', label: 'email' },
+              { id: 'slack', label: 'Slack' },
+              { id: 'app', label: 'in-app message' },
+            ]}
+          />
+          .
+        </p>
       </SettingsSection>
     </>
   )
@@ -313,25 +324,28 @@ function Security() {
       <SignInDomains />
       <Separator />
       <SettingsSection title="Sessions" description="Devices signed in to your account.">
-        <ul className="flex flex-col divide-y divide-separator rounded-xl border border-separator">
+        <ItemCardGroup aria-label="Signed-in devices">
           {sessions.map((s) => (
-            <li key={s.id} className="flex items-center justify-between gap-3 px-4 py-3">
-              <div className="flex flex-col">
-                <span className="text-sm font-medium">
-                  {s.device} {s.current && <span className="text-xs text-success">· this device</span>}
-                </span>
-                <span className="text-xs text-muted">
-                  {s.place} · {relative(s.last)}
-                </span>
-              </div>
-              {!s.current && (
-                <Button size="sm" variant="ghost" onPress={() => setSessions((l) => l.filter((x) => x.id !== s.id))}>
-                  Sign out
-                </Button>
-              )}
-            </li>
+            <ItemCard
+              key={s.id}
+              variant="secondary"
+              icon={s.device.includes('iPhone') ? <Smartphone /> : <Display />}
+              title={s.device}
+              description={`${s.place} · ${relative(s.last)}`}
+              action={
+                s.current ? (
+                  <Chip size="sm" variant="soft" color="success">
+                    This device
+                  </Chip>
+                ) : (
+                  <Button size="sm" variant="tertiary" onPress={() => setSessions((l) => l.filter((x) => x.id !== s.id))}>
+                    Sign out
+                  </Button>
+                )
+              }
+            />
           ))}
-        </ul>
+        </ItemCardGroup>
       </SettingsSection>
     </>
   )
@@ -341,16 +355,22 @@ function Appearance() {
   return (
     <SettingsSection title="Theme" description="HeroUI default theme in light or dark, or follow your system.">
       <ThemeSwitcher variant="segmented" size="md" />
-      <Slider defaultValue={14} minValue={12} maxValue={18} step={1} className="max-w-xs" formatOptions={{ style: 'unit', unit: 'pixel' }}>
-        <Label>Chart label size</Label>
-        <Slider.Output />
-        <Slider.Track>
-          <Slider.Fill />
-          <Slider.Thumb />
-        </Slider.Track>
-      </Slider>
-      <SettingRow label="Compact tables" description="Smaller rows in logs, traces and users" />
-      <SettingRow label="Reduce motion" description="Turn off count-up and chart transitions" />
+      {/* iOS-style rows: each row is one control, the group draws one surface with hairlines. */}
+      <CellGroup title="Display" description="Saved for this browser." variant="secondary" className="max-w-xl">
+        <CellSelect
+          label="Start page"
+          description="What opens after you sign in"
+          defaultValue="overview"
+          options={[
+            { id: 'overview', label: 'Overview' },
+            { id: 'observability', label: 'Observability' },
+            { id: 'tasks', label: 'My tasks' },
+          ]}
+        />
+        <CellSlider label="Chart text size" minValue={0.8} maxValue={1.4} step={0.1} defaultValue={1} formatOptions={{ style: 'percent' }} onChangeEnd={(v) => toast(`Chart text at ${Math.round(v * 100)}%`)} />
+        <CellSwitch label="Compact tables" description="Smaller rows in logs, traces and users" />
+        <CellSwitch label="Reduce motion" description="Turn off count-up, rolling numbers and chart transitions" />
+      </CellGroup>
     </SettingsSection>
   )
 }

@@ -524,6 +524,30 @@ export const DOMAINS = [
   { domain: 'acme-cdn.io', days: 0, ok: 0 },
 ]
 
+/**
+ * Where the blackbox exporters run. Every location probes the same targets (Prometheus label `probe_location`), so a
+ * target that fails from one place only points at the network path, not the target itself.
+ */
+export interface ProbeLocation {
+  id: string
+  city: string
+  lat: number
+  lon: number
+  /** The exporter at this location is scraped (`up{job="blackbox", probe_location=…}`). */
+  up: 0 | 1
+  /** Targets that fail only when probed from here. */
+  pathDown: string[]
+}
+
+export const PROBE_LOCATIONS: ProbeLocation[] = [
+  { id: 'sgp', city: 'Singapore', lat: 1.35, lon: 103.82, up: 1, pathDown: [] },
+  { id: 'hcm', city: 'Ho Chi Minh City', lat: 10.82, lon: 106.63, up: 1, pathDown: [] },
+  { id: 'tyo', city: 'Tokyo', lat: 35.68, lon: 139.69, up: 1, pathDown: [] },
+  { id: 'fra', city: 'Frankfurt', lat: 50.11, lon: 8.68, up: 1, pathDown: ['hcm-win-01:3389'] },
+  { id: 'iad', city: 'Virginia', lat: 39.04, lon: -77.49, up: 1, pathDown: [] },
+  { id: 'syd', city: 'Sydney', lat: -33.87, lon: 151.21, up: 0, pathDown: [] },
+]
+
 export const HTTP_PHASES = ['resolve', 'connect', 'tls', 'processing', 'transfer'] as const
 
 export const BLACKBOX = {
@@ -558,6 +582,12 @@ export const BLACKBOX = {
       ),
   },
   tls: { id: 'bb.tls', promql: 'probe_tls_version_info', mockInstant: () => PROBES.filter((p) => p.certDays !== undefined && p.up).map((p, i) => s({ instance: p.instance, version: i === 4 ? 'TLS 1.2' : 'TLS 1.3' }, 1)) },
+  byLocation: {
+    id: 'bb.byLocation',
+    promql: 'sum by (probe_location) (probe_success)',
+    help: 'Targets that answered, per probe location; compare with count by (probe_location) (probe_success).',
+    mockInstant: () => PROBE_LOCATIONS.filter((l) => l.up).map((l) => s({ probe_location: l.id }, PROBES.filter((p) => p.up && !l.pathDown.includes(p.instance)).length)),
+  },
   domainExpiry: { id: 'domain.expiry', promql: 'domain_expiry_days', help: 'domain_exporter: days until the registration expires.', mockInstant: () => DOMAINS.map((d) => s({ domain: d.domain }, d.days)) },
   domainProbe: { id: 'domain.probe', promql: 'domain_probe_success', help: '0 when the WHOIS lookup failed.', mockInstant: () => DOMAINS.map((d) => s({ domain: d.domain }, d.ok)) },
 } satisfies Record<string, PromQuery>

@@ -96,6 +96,18 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 - **Charts**: FunnelChart for steps, ScatterChart for two measures, RadarChart for profiles, TreemapChart for parts with levels, CalendarHeatmap for counts per day, GanttChart for dated plans.
 - **Website and shop**: marketing sections (Stats, Team, Newsletter, Contact), Marquee for logo walls, BlogList + Article for a blog, HelpCenter + DocsLayout for help and docs, ProductGrid + ProductFilters + ProductDetail for a store. Demo pages: `/shop`, `/blog`, `/help`, linked from the footer.
 
+## Pro-style pieces (0.1.10)
+
+- **Many rows picked**: DataTable `bulkBar="floating"` (or ActionBar alone) keeps bulk actions at the bottom of the screen while the table scrolls.
+- **Settings lists**: CellGroup with CellSwitch / CellSelect / CellSlider for short option lists; ItemCard / ItemCardGroup for devices, sessions, integrations. Keep SettingRow for long forms.
+- **Choices that need explaining**: RadioCardGroup / CheckboxCardGroup (icon + title + one line); plain RadioGroup when the label says it all.
+- **Small numbers and choices in text**: NumberStepper for counts (seats, quantity), InlineSelect for a choice inside a sentence ("Send a digest every Monday by email").
+- **Peek without opening**: HoverCard on a name (user, host) shows a summary on hover or focus; the click still opens the record.
+- **Emoji**: EmojiPicker in composers, ReactionButton / ReactionBar on messages (ChatThread `emoji`).
+- **Numbers that change**: NumberValue (`animate="roll"` or `"count"`, `null` = No data); Statistic `animate` uses it.
+- **Panels**: Widget is the one frame for a panel (title, legend, actions, loading / empty / error + Retry); KpiGroup puts several KPIs in one frame (`columns` to fix the grid).
+- **Where in the world**: GeoMap for probe locations, regions, data centres (markers with status, arcs between them); not for choropleths.
+
 ## References (load only what you need)
 
 - [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.

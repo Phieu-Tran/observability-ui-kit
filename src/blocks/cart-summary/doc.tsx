@@ -44,7 +44,7 @@ export const doc: BlockDoc = {
   group: 'Commerce',
   description: 'The two halves of a checkout: an order summary with lines, discounts, tax, total and a promo code field, and a payment method picker of saved cards, invoice and other methods. New cards are added through the payment provider’s own form, never typed here.',
   covers: ['Tailwind Plus checkout and order summaries', 'Tabler cart', 'Stripe-style saved payment methods'],
-  builtFrom: ['RadioGroup', 'TextField', 'Form', 'Button', 'Separator'],
+  builtFrom: ['RadioCardGroup', 'TextField', 'Form', 'Button', 'Separator'],
   props: [
     {
       component: 'CartSummary',

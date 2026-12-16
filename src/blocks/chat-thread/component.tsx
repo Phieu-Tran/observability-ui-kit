@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Avatar, Badge, ListBox, ScrollShadow } from '@heroui/react'
 import { PaperPlane, SquareFill } from '@gravity-ui/icons'
 import { ChatDivider, ChatMessage, ChatTyping, type Reaction } from '../../composites/chat-message/component'
+import { EmojiButton } from '../../composites/emoji-picker/component'
 import type { MentionOption } from '../../composites/mentions/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { CommentBox } from '../comment-box/component'
@@ -115,11 +116,13 @@ export interface ChatThreadProps extends DomProps {
   composerDisabled?: boolean
   /** Said in the composer while it is locked, instead of the placeholder ("Waiting for the answer…"). */
   lockedPlaceholder?: string
+  /** An emoji button beside Send: the picked emoji is added to the end of the draft. */
+  emoji?: boolean
   className?: string
 }
 
 /** One conversation: header with presence, messages grouped by author with reactions and delivery state, typing indicator, and a composer that sends on Enter (Tabler chat, Slack-style thread). */
-export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel, showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, busy, onStop, composerDisabled, lockedPlaceholder, className, ...rest }: ChatThreadProps) {
+export function ChatThread({ title, initials, online, actions, me, messages, reactions = {}, onReact, typing, dayLabel, showNames, draft, onDraftChange, onSend, mentionOptions, placeholder, busy, onStop, composerDisabled, lockedPlaceholder, emoji, className, ...rest }: ChatThreadProps) {
   const { t } = useKitI18n()
   const end = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -174,6 +177,7 @@ export function ChatThread({ title, initials, online, actions, me, messages, rea
         submitLabel={t('chat.send')}
         submitIcon={<PaperPlane />}
         isDisabled={locked}
+        tools={emoji ? <EmojiButton variant="ghost" size="md" placement="top end" isDisabled={locked} onSelect={(e) => onDraftChange(`${draft}${e}`)} /> : undefined}
         onStop={busy && onStop ? onStop : undefined}
         stopLabel={t('chat.stop')}
         stopIcon={<SquareFill />}

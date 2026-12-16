@@ -140,11 +140,11 @@ The frame around one chart on a dashboard: title and description, a metric switc
 
 A dashboard as tabs of collapsible rows of panels: an outline to jump to any panel, "Hide empty panels", and a TV mode that goes full screen and rotates the tabs, with pause.
 
-- **Use when:** Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.
+- **Use when:** Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode. Panels are Widgets: description, legend, actions and loading / failed states per panel.
 - **Don't use when:** A single overview page with a fixed layout (compose StatsRow and ChartCard directly) or editing layouts by drag and drop (not supported).
 - **Replaces:** Grafana 12 dynamic dashboards (tabs, rows, outline), PRTG / NOC wall rotation, Checkmk dashlets
-- **Built from:** Tabs, Disclosure, Card, Switch, Tree
-- **Needs:** `@gravity-ui/icons`, kit `composites/tree`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
+- **Built from:** Tabs, Disclosure, Card, Switch, Tree, Widget
+- **Needs:** `@gravity-ui/icons`, kit `composites/tree`, kit `composites/widget`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/dashboards/Builder.tsx`
 
 ### DataTable
@@ -153,11 +153,11 @@ A dashboard as tabs of collapsible rows of panels: an outline to jump to any pan
 
 A table for records: columns defined once with how to render and sort them, checkbox selection with bulk actions, row actions, numbered pagination with gaps, a summary line and an empty state. Opt in to resizable and pinned columns, a View menu (show / hide columns, row height), edit in place, CSV export and child rows.
 
-- **Use when:** Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.
+- **Use when:** Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export, child rows and a floating bulk bar (bulkBar="floating") for long lists.
 - **Instead / related:** List or ActivityFeed for a few rows without columns; LogViewer for streaming lines; a spreadsheet library for formulas and many editable cells.
 - **Replaces:** Tailwind Plus tables, shadcn data table, Tabler datatables, AntD Table (sort, selection, pagination)
 - **Built from:** Table, Checkbox, Pagination
-- **Needs:** `@gravity-ui/icons`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
+- **Needs:** `@gravity-ui/icons`, kit `composites/action-bar`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Users.tsx`, `src/app/pages/obs/Endpoints.tsx`, `src/app/pages/obs/Issues.tsx`, `src/app/pages/obs/Kubernetes.tsx`, `src/app/pages/obs/Services.tsx`, `src/app/pages/obs/alerts/history.tsx`, and 4 more pages
 
 ### EmptyBlock
@@ -407,8 +407,8 @@ The two halves of a checkout: an order summary with lines, discounts, tax, total
 - **Use when:** Checkout and cart pages: order summary with promo code, and choosing a saved payment method.
 - **Don't use when:** Collecting card numbers; send people to the payment provider's own form.
 - **Replaces:** Tailwind Plus checkout and order summaries, Tabler cart, Stripe-style saved payment methods
-- **Built from:** RadioGroup, TextField, Form, Button, Separator
-- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
+- **Built from:** RadioCardGroup, TextField, Form, Button, Separator
+- **Needs:** kit `composites/_dom/dom`, kit `composites/_i18n/i18n`, kit `composites/choice-cards`
 - **Used in the app:** `src/app/pages/Billing.tsx`, `src/app/pages/site/Flows.tsx`
 
 ### Invoice
@@ -536,11 +536,11 @@ Releases newest first, each a card with its version as a heading, a kind chip (u
 
 A conversation: header with presence and actions, messages grouped by author with reactions and delivery ticks, a typing indicator, and a composer with @mentions that sends on Enter. ConversationList is the list beside it, with presence, last message and unread counts.
 
-- **Use when:** Direct messages and channels: conversation list, thread, composer.
+- **Use when:** Direct messages and channels: conversation list, thread, composer, reactions and an emoji button (emoji).
 - **Instead / related:** CommentBox with ActivityFeed for comments on a record.
 - **Replaces:** Tabler chat, Slack-style thread, Tailwind Plus chat
 - **Built from:** ChatMessage, CommentBox, ListBox, ScrollShadow, Avatar, Badge
-- **Needs:** `@gravity-ui/icons`, kit `composites/chat-message`, kit `composites/mentions`, kit `composites/status-dot`, kit `comment-box`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
+- **Needs:** `@gravity-ui/icons`, kit `composites/chat-message`, kit `composites/emoji-picker`, kit `composites/mentions`, kit `composites/status-dot`, kit `comment-box`, kit `composites/_dom/dom`, kit `composites/_i18n/i18n`
 - **Used in the app:** `src/app/pages/Chat.tsx`
 
 ### DocsLayout / HelpCenter

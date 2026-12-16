@@ -33,7 +33,7 @@
     "avoid": "A single number; use StatsRow."
   },
   "data-table": {
-    "use": "Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export and child rows.",
+    "use": "Records people sort, select and act on: users, invoices, orders. Opt in to resizable and pinned columns, a View menu, edit in place, CSV export, child rows and a floating bulk bar (bulkBar=\"floating\") for long lists.",
     "alternative": "List or ActivityFeed for a few rows without columns; LogViewer for streaming lines; a spreadsheet library for formulas and many editable cells."
   },
   "filter-bar": {
@@ -125,7 +125,7 @@
     "alternative": "ActivityFeed for who-did-what events; Timeline for milestones."
   },
   "chat-thread": {
-    "use": "Direct messages and channels: conversation list, thread, composer.",
+    "use": "Direct messages and channels: conversation list, thread, composer, reactions and an emoji button (emoji).",
     "alternative": "CommentBox with ActivityFeed for comments on a record."
   },
   "mail-list": {
@@ -153,7 +153,7 @@
     "avoid": "Editing forms with many fields (use a page or Modal) and anything people compare side by side (use a Splitter)."
   },
   "dashboard-board": {
-    "use": "Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode.",
+    "use": "Saved dashboards with many panels: group them in tabs and collapsible rows, jump via the outline, show on a wall screen in TV mode. Panels are Widgets: description, legend, actions and loading / failed states per panel.",
     "avoid": "A single overview page with a fixed layout (compose StatsRow and ChartCard directly) or editing layouts by drag and drop (not supported)."
   },
   "api-keys": {

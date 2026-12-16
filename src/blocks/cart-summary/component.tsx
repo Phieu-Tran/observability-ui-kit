@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { Button, Description, FieldError, Form, Input, Label, Radio, RadioGroup, Separator, TextField } from '@heroui/react'
+import { Button, FieldError, Form, Input, Label, Separator, TextField } from '@heroui/react'
 import type { DomProps } from '../../composites/_dom/dom'
 import { useKitI18n } from '../../composites/_i18n/i18n'
+import { RadioCardGroup } from '../../composites/choice-cards/component'
 
 export interface CartLine {
   id: string
@@ -124,26 +125,12 @@ export function PaymentMethod({ options, value, onChange, onAdd, 'aria-label': a
   const { t } = useKitI18n()
   return (
     <div {...rest} className={['flex w-full flex-col gap-3', className].filter(Boolean).join(' ')}>
-      <RadioGroup value={value} onChange={onChange} aria-label={ariaLabel ?? t('cart.payment')}>
-        {options.map((o) => (
-          <Radio key={o.id} value={o.id} isDisabled={o.isDisabled} className="rounded-2xl border border-separator p-3 data-[selected=true]:border-accent">
-            <Radio.Content>
-              <Radio.Control>
-                <Radio.Indicator />
-              </Radio.Control>
-              <span className="flex items-center gap-2">
-                {o.icon && (
-                  <span className="text-muted [&>svg]:size-4" aria-hidden>
-                    {o.icon}
-                  </span>
-                )}
-                {o.label}
-              </span>
-            </Radio.Content>
-            {o.description && <Description>{o.description}</Description>}
-          </Radio>
-        ))}
-      </RadioGroup>
+      <RadioCardGroup
+        aria-label={ariaLabel ?? t('cart.payment')}
+        value={value}
+        onChange={onChange}
+        options={options.map((o) => ({ id: o.id, title: o.label, description: o.description, icon: o.icon, isDisabled: o.isDisabled }))}
+      />
       {onAdd && (
         <Button size="sm" variant="secondary" className="self-start" onPress={onAdd}>
           {t('cart.addPayment')}

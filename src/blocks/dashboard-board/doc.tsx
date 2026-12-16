@@ -21,7 +21,7 @@ export const doc: BlockDoc = {
   group: 'Data',
   description: 'A dashboard as tabs of collapsible rows of panels: an outline to jump to any panel, "Hide empty panels", and a TV mode that goes full screen and rotates the tabs, with pause.',
   covers: ['Grafana 12 dynamic dashboards (tabs, rows, outline)', 'PRTG / NOC wall rotation', 'Checkmk dashlets'],
-  builtFrom: ['Tabs', 'Disclosure', 'Card', 'Switch', 'Tree'],
+  builtFrom: ['Tabs', 'Disclosure', 'Card', 'Switch', 'Tree', 'Widget'],
   props: [
     {
       component: 'DashboardBoard',

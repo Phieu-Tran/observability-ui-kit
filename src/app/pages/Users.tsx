@@ -13,6 +13,7 @@ import {
   Form,
   Input,
   Label,
+  Link,
   ListBox,
   Modal,
   Select,
@@ -24,6 +25,7 @@ import { DataTable, type DataTableColumn } from '../../blocks/data-table/compone
 import { EmptyBlock } from '../../blocks/empty-block/component'
 import { FilterBar } from '../../blocks/filter-bar/component'
 import { DescriptionList } from '../../composites/description-list/component'
+import { HoverCard, HoverCardBody } from '../../composites/hover-card/component'
 import { Popconfirm } from '../../composites/popconfirm/component'
 import { StatusDot } from '../../composites/status-dot/component'
 import { TreeSelect } from '../../composites/tree-select/component'
@@ -248,8 +250,46 @@ export function Users() {
           <Avatar size="sm">
             <Avatar.Fallback>{u.initials}</Avatar.Fallback>
           </Avatar>
-          <div className="flex min-w-0 flex-col">
-            <span className="font-medium">{u.name}</span>
+          <div className="flex min-w-0 flex-col items-start">
+            {/* Rest the pointer on the name (or Tab to it) for the person's card without opening the drawer. */}
+            <HoverCard
+              aria-label={`${u.name} details`}
+              placement="end"
+              width="18rem"
+              content={
+                <HoverCardBody
+                  media={
+                    <Avatar size="md">
+                      <Avatar.Fallback>{u.initials}</Avatar.Fallback>
+                    </Avatar>
+                  }
+                  title={u.name}
+                  subtitle={`${u.title} · ${u.team}`}
+                  status={<StatusDot status={STATUS_KIND[u.status]} label={u.status} size="sm" pulse={false} />}
+                  footer={
+                    <Button size="sm" variant="secondary" onPress={() => setDetail(u)}>
+                      Open profile
+                    </Button>
+                  }
+                >
+                  <DescriptionList
+                    size="sm"
+                    layout="vertical"
+                    columns={2}
+                    items={[
+                      { label: 'Role', value: u.role },
+                      { label: 'Location', value: u.location },
+                      { label: 'Last active', value: relative(u.lastActive) },
+                      { label: 'Email', value: <span className="break-all">{u.email}</span> },
+                    ]}
+                  />
+                </HoverCardBody>
+              }
+            >
+              <Link onPress={() => setDetail(u)} className="font-medium text-foreground no-underline hover:underline">
+                {u.name}
+              </Link>
+            </HoverCard>
             <span className="truncate text-xs text-muted">{u.email}</span>
           </div>
         </div>
@@ -342,6 +382,7 @@ export function Users() {
             getRowLabel={(u) => u.name}
             defaultSort={{ column: 'name', direction: 'ascending' }}
             selectable
+            bulkBar="floating"
             pageSize={PAGE}
             page={page}
             onPageChange={setPage}
