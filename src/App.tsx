@@ -64,6 +64,8 @@ const HelpCenterPage = lazy(() => import('./app/pages/site/Content').then((m) =>
 const HelpArticlePage = lazy(() => import('./app/pages/site/Content').then((m) => ({ default: m.HelpArticlePage })))
 const Profile = lazy(() => import('./app/pages/Profile').then((m) => ({ default: m.Profile })))
 const Settings = lazy(() => import('./app/pages/Settings').then((m) => ({ default: m.Settings })))
+const AuditAccess = lazy(() => import('./app/pages/audit/AuditAccess').then((m) => ({ default: m.AuditAccess })))
+const SessionDetail = lazy(() => import('./app/pages/audit/SessionDetail').then((m) => ({ default: m.SessionDetail })))
 const Users = lazy(() => import('./app/pages/Users').then((m) => ({ default: m.Users })))
 const CompositePage = lazy(() => import('./showcase/pages/CompositePage').then((m) => ({ default: m.CompositePage })))
 const GettingStarted = lazy(() => import('./showcase/pages/GettingStarted').then((m) => ({ default: m.GettingStarted })))
@@ -135,6 +137,8 @@ export function AppRoutes() {
       <Route path="/status" element={<StatusPage />} />
       <Route path="/users" element={<Users />} />
       <Route path="/users/:id" element={<Profile />} />
+      <Route path="/audit" element={<AuditAccess />} />
+      <Route path="/audit/sessions/:id" element={<SessionDetail />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/settings" element={<Settings />} />
       <Route path="/billing" element={<Billing />} />

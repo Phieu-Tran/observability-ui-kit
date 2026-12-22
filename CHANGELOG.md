@@ -2,6 +2,22 @@
 
 Kit changes, newest first, in [Keep a Changelog](https://keepachangelog.com) style. Projects that copied kit folders read this to decide what to pull (see `.claude/skills/ui-kit/references/adopt.md`). Built on HeroUI v3.2.9.
 
+## 0.1.11 · 2026-12-22
+
+One "Audit & access" page for who changed what, who signed in, and who is inside right now, with session replay, plus an Access view for HTTP logs. Everything is opt-in; two new components.
+
+### Added
+- Admin › Audit & access (`/audit`), three tabs with filters in the URL. Audit log: search with `actor:` `action:` `object:` `result:` `ip:` `session:` filters, one-press groups by kind of action with counts (People, Security, Sessions, Alerts...), volume chart, before / after values, raw JSON, CSV and JSON export. Sign-ins: map, failure reasons, risk signs. Sessions: web and infrastructure (SSH, Kubernetes, database), end one or many; ending a session and watching a recording write audit events themselves.
+- Session detail (`/audit/sessions/:id`): replay for recorded sessions, details, and the session's audit events. Sessions rebuilt from logs are labelled "From logs" and never offer a replay.
+- `SessionReplay`: plays a recorded terminal or SQL session with a timeline, marks on risky commands, speed up to 16×, skip idle time and a searchable command list. Helpers `stripAnsi`, `formatReplayTime`, `advanceReplay`.
+- `TopList`: the most frequent values of a field with count and share; press one to filter. Helper `countBy`.
+- Observability › Logs: "Access" view for HTTP requests (status chart, top paths, status codes, IPs, clients, referrers, countries, hide bots and static files). The "Nginx access" stream opens in it.
+- Host detail: "Access" tab with the sessions on that host. Users drawer: Sessions and Activity tabs.
+- Words in English and Vietnamese for the new components.
+
+### Changed
+- Settings › Audit log now holds retention and export settings and links to the new page, instead of its own list.
+
 ## 0.1.10 · 2026-12-16
 
 Nine pieces from the HeroUI Pro comparison, written from scratch on HeroUI v3 (ideas only, no Pro code), each used in a real Acme Console page. Everything is opt-in and backwards compatible: code written for 0.1.9 renders the same, except where noted under Changed.

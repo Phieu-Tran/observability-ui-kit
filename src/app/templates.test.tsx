@@ -28,6 +28,7 @@ const PAGES: [string, string][] = [
   ['/observability/kubernetes', 'Kubernetes'],
   ['/observability/hosts/sgp-pg-03', 'sgp-pg-03'],
   ['/observability/endpoints', 'Endpoints'],
+  ['/audit', 'Audit & access'],
 ]
 
 describe('templates added in batch D', () => {
@@ -144,7 +145,7 @@ describe('templates added in batch D', () => {
   it('host page: one tab per exporter found on the host, none for a host without one', async () => {
     const { unmount } = renderAt('/observability/hosts/sgp-pg-03')
     const tabs = await screen.findByRole('tablist', { name: 'Services on sgp-pg-03' })
-    expect(within(tabs).getAllByRole('tab').map((t) => t.textContent)).toEqual(['System', 'PostgreSQL', 'Redis', 'Logs'])
+    expect(within(tabs).getAllByRole('tab').map((t) => t.textContent)).toEqual(['System', 'PostgreSQL', 'Redis', 'Access', 'Logs'])
     unmount()
     renderAt('/observability/hosts/sgp-sw-01')
     const only = await screen.findByRole('tablist', { name: 'Services on sgp-sw-01' })

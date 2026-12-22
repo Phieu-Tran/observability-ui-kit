@@ -1,4 +1,4 @@
-import { Bug, Display, Cubes3, Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
+import { Bug, Display, Cubes3, Bell, Briefcase, Globe, Calendar, ChartColumn, ChartPie, ChartLine, CircleInfo, Comments, Envelope, File, Gear, House, Layers, LayoutCells, ListCheck, Persons, Pulse, Server, ShieldCheck, ShieldExclamation, Timeline as TimelineIcon, Wallet, Person, ArrowRightToSquare, TriangleExclamation } from '@gravity-ui/icons'
 import type { SideNavSection } from '../../composites/side-nav/component'
 import { alerts } from '../data/telemetry'
 import { mails } from '../data/workspace'
@@ -48,6 +48,7 @@ export const appNav: SideNavSection[] = [
     title: 'Admin',
     items: [
       { id: '/users', label: 'Users', href: '/users', icon: <Persons /> },
+      { id: '/audit', label: 'Audit & access', href: '/audit', icon: <ShieldCheck /> },
       { id: '/billing', label: 'Billing', href: '/billing', icon: <Wallet /> },
       { id: '/settings', label: 'Settings', href: '/settings', icon: <Gear /> },
     ],

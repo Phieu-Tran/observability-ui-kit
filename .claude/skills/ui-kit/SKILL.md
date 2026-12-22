@@ -97,6 +97,12 @@ Lessons from building the infrastructure pages; follow them for any monitoring U
 - **Panels**: Widget is the one frame for a panel (title, legend, actions, loading / empty / error + Retry); KpiGroup puts several KPIs in one frame (`columns` to fix the grid).
 - **Where in the world**: GeoMap for probe locations, regions, data centres (markers with status, arcs between them); not for choropleths.
 
+## Audit and access (0.1.11)
+
+- **Who did what**: AuditLog for a short list on a record or in a drawer; the `/audit` page (QueryBar + DataTable + EntityDrawer) when people investigate.
+- **Watch a terminal or SQL session**: SessionReplay, only with a real recording; log lines alone get a table.
+- **What is most frequent**: TopList beside a table, with `countBy` or counts from the store; press a value to filter.
+
 ## References (load only what you need)
 
 - [references/blocks.md](references/blocks.md): every block, generated from the code: use / don't use / instead / which components it needs / where used.

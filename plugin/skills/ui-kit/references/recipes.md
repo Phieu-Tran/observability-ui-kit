@@ -64,6 +64,11 @@ Every in-app page starts the same way: `AppLayout` (the SidebarLayout block fill
 | Users table with filters and bulk actions | `Users.tsx` | FilterBar + DataTable `bulkBar="floating"` (ActionBar at the bottom while rows are picked; + EmptyBlock as its empty state), HoverCard on the name, Drawer and Modal for details and invites |
 | A person's page | `Profile.tsx` (`/users/:id`) | ProfileHeader, StatsRow, ActivityFeed, UserGrid |
 | Settings | `Settings.tsx` | SettingsSection + SettingRow (`tone="danger"` for the danger zone); vertical tabs on desktop, horizontal on phones (`useWide`). Compact option lists: CellGroup (CellSwitch, CellSelect, CellSlider); devices and sessions: ItemCardGroup; a choice inside a sentence: InlineSelect |
+| Audit log: who changed what | `audit/AuditTab.tsx` (`/audit`) | KpiGroup, QueryBar (`actor:` `action:` `result:` `ip:` `session:`), FilterBar segments per kind of action (`AUDIT_GROUPS` maps the namespace of `action` to a group; edit it for your own actions), Widget + BarChart, DataTable, EntityDrawer with before / after. Read-only: no edit or delete. Each event needs: id, UTC time, actor (type + id), action as `object.verb`, object, result, IP, client, session id, changes |
+| Sign-ins and failed attempts | `audit/SignInsTab.tsx` (`/audit?tab=signins`) | GeoMap, TopList (reasons), FilterBar + DataTable. Record failures and blocks too, with the reason and the second step |
+| Sessions, ending them | `audit/SessionsTab.tsx`, `audit/SessionTable.tsx` (`/audit?tab=sessions`) | DataTable `bulkBar="floating"` + Popconfirm. Ending a session is itself an audit event; people cannot end their own here |
+| Watch a recorded session | `audit/SessionDetail.tsx` (`/audit/sessions/:id`) | SessionReplay; write "recording viewed" in `onFirstPlay`. Sessions pieced together from sshd or Graylog lines are "From logs": show details, never a player |
+| HTTP access logs | `obs/LogsAccess.tsx` (`/observability/logs?stream=61b7c2d1e0a9`) | BarChart by status class, KpiGroup, TopList per field (press to filter), GeoMap, DataTable. Keep it apart from the audit log: other volume, retention and readers |
 | A new empty screen | `Blank.tsx` (`/blank`) | AppLayout, PageHeader, EmptyBlock `dashed` |
 | Billing and invoices | `Billing.tsx` | PlanUsage, PricingTable (current plan), PaymentMethod, Invoice |
 

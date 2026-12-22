@@ -19,6 +19,7 @@ import {
   Select,
   TextField,
   toast,
+  Tabs,
 } from '@heroui/react'
 import { EllipsisVertical, Envelope, Magnifier, PersonPlus, TrashBin } from '@gravity-ui/icons'
 import { DataTable, type DataTableColumn } from '../../blocks/data-table/component'
@@ -33,6 +34,10 @@ import { SERVICE_TREE } from '../data/org'
 import { PageHeader } from '../../blocks/page-header/component'
 import { TEAM_NAMES, users as seedUsers, type Role, type User, type UserStatus } from '../data/people'
 import { fmtDate, NOW, relative } from '../data/seed'
+import { AuditLog } from '../../blocks/audit-log/component'
+import { ItemCard, ItemCardGroup } from '../../composites/item-card/component'
+import { currentSessionId, useAccess } from '../data/access'
+import { EndSessionButton, KindIcon } from './audit/SessionTable'
 import { AppLayout } from '../layout/AppLayout'
 
 const ROLES: Role[] = ['Owner', 'Admin', 'Editor', 'Viewer']
@@ -158,12 +163,68 @@ function InviteModal({ isOpen, onOpenChange, onInvite }: { isOpen: boolean; onOp
   )
 }
 
+/** Where this person is signed in now, each with a way to end it. */
+function UserSessions({ user }: { user: User }) {
+  const { sessions } = useAccess()
+  const live = sessions.filter((s) => s.user.id === user.id && !s.endedAt)
+  return (
+    <div className="flex flex-col gap-3">
+      {live.length === 0 ? (
+        <p className="text-sm text-muted">Not signed in anywhere right now.</p>
+      ) : (
+        <ItemCardGroup aria-label={`Open sessions of ${user.name}`}>
+          {live.map((s) => (
+            <ItemCard
+              key={s.id}
+              variant="secondary"
+              icon={<KindIcon s={s} />}
+              title={s.target?.name ?? s.device}
+              description={`${s.place.city} · active ${relative(s.lastActiveAt)}`}
+              action={
+                s.id === currentSessionId ? (
+                  <Chip size="sm" variant="soft" color="accent">
+                    You
+                  </Chip>
+                ) : (
+                  <EndSessionButton ids={[s.id]} sessions={sessions} variant="tertiary">
+                    End
+                  </EndSessionButton>
+                )
+              }
+            />
+          ))}
+        </ItemCardGroup>
+      )}
+      <Link href={`/audit?tab=sessions&state=all&range=14d&q=${encodeURIComponent(user.email)}`} className="self-start text-sm">
+        All sessions of {user.name}
+      </Link>
+    </div>
+  )
+}
+
+/** The last things this person changed, from the audit log. */
+function UserActivity({ user }: { user: User }) {
+  const { audit } = useAccess()
+  const entries = audit
+    .filter((e) => e.actor.userId === user.id)
+    .slice(0, 8)
+    .map((e) => ({ id: e.id, at: e.at, actor: { name: e.actor.name, initials: e.actor.initials }, action: e.action, summary: e.summary, target: e.object, severity: e.sensitive ? ('warning' as const) : undefined, ip: e.ip, changes: e.changes }))
+  return (
+    <div className="flex flex-col gap-3">
+      {entries.length ? <AuditLog entries={entries} filters={false} /> : <p className="text-sm text-muted">No changes in the last two weeks.</p>}
+      <Link href={`/audit?range=14d&q=${encodeURIComponent(`actor:"${user.name}"`)}`} className="self-start text-sm">
+        Open in the audit log
+      </Link>
+    </div>
+  )
+}
+
 function UserDrawer({ user, onClose, onOpenProfile }: { user: User | null; onClose: () => void; onOpenProfile: (u: User) => void }) {
   return (
     <Drawer>
       <Drawer.Backdrop isOpen={Boolean(user)} onOpenChange={(o) => !o && onClose()}>
         <Drawer.Content placement="right">
-          <Drawer.Dialog className="w-full sm:max-w-md">
+          <Drawer.Dialog className="w-full sm:max-w-lg">
             <Drawer.CloseTrigger />
             {user && (
               <>
@@ -179,17 +240,37 @@ function UserDrawer({ user, onClose, onOpenProfile }: { user: User | null; onClo
                   </div>
                 </Drawer.Header>
                 <Drawer.Body className="flex flex-col gap-6">
-                  <DescriptionList
-                    columns={1}
-                    items={[
-                      { label: 'Email', value: user.email },
-                      { label: 'Role', value: <Chip size="sm" variant="soft" color={user.role === 'Owner' ? 'accent' : 'default'}>{user.role}</Chip> },
-                      { label: 'Team', value: user.team },
-                      { label: 'Status', value: <StatusDot status={user.status === 'active' ? 'success' : user.status === 'invited' ? 'pending' : 'error'} label={user.status} /> },
-                      { label: 'Location', value: user.location },
-                      { label: 'Last active', value: relative(user.lastActive) },
-                    ]}
-                  />
+                  <Tabs key={user.id} defaultSelectedKey="about">
+                    <Tabs.ListContainer>
+                      <Tabs.List aria-label="User details">
+                        {['About', 'Sessions', 'Activity'].map((l) => (
+                          <Tabs.Tab key={l} id={l.toLowerCase()}>
+                            {l}
+                            <Tabs.Indicator />
+                          </Tabs.Tab>
+                        ))}
+                      </Tabs.List>
+                    </Tabs.ListContainer>
+                    <Tabs.Panel id="about" className="px-0 pt-4">
+                      <DescriptionList
+                        columns={1}
+                        items={[
+                          { label: 'Email', value: user.email },
+                          { label: 'Role', value: <Chip size="sm" variant="soft" color={user.role === 'Owner' ? 'accent' : 'default'}>{user.role}</Chip> },
+                          { label: 'Team', value: user.team },
+                          { label: 'Status', value: <StatusDot status={user.status === 'active' ? 'success' : user.status === 'invited' ? 'pending' : 'error'} label={user.status} /> },
+                          { label: 'Location', value: user.location },
+                          { label: 'Last active', value: relative(user.lastActive) },
+                        ]}
+                      />
+                    </Tabs.Panel>
+                    <Tabs.Panel id="sessions" className="px-0 pt-4">
+                      <UserSessions user={user} />
+                    </Tabs.Panel>
+                    <Tabs.Panel id="activity" className="px-0 pt-4">
+                      <UserActivity user={user} />
+                    </Tabs.Panel>
+                  </Tabs>
                 </Drawer.Body>
                 <Drawer.Footer>
                   <Button variant="secondary" onPress={() => onOpenProfile(user)}>

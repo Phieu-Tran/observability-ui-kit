@@ -11,12 +11,39 @@ import { PROBES, servicesOn, TECH, UP } from '../../data/exporters'
 import { infraHosts } from '../../data/infra'
 import { useInstant } from '../../data/prom'
 import type { TimeRange } from '../../data/telemetry'
+import { useAccess } from '../../data/access'
+import { SessionTable } from '../audit/SessionTable'
 import { AppLayout } from '../../layout/AppLayout'
 import { PAL } from '../../palette'
 import { HostChecks, HostLogs, ServicePanels } from './host/panels'
 import { ServiceLogo } from '../../../domains/observability/service-logo/component'
 
 const DOT = { critical: 'error', warning: 'warning', ok: PAL.okDot, maintenance: PAL.calmDot, unknown: PAL.calmDot } as const
+
+/** Who was on this host: SSH and database sessions, live ones first. */
+function HostAccess({ host }: { host: string }) {
+  const { sessions } = useAccess()
+  const here = sessions.filter((s) => s.target?.hostId === host)
+  const live = here.filter((s) => !s.endedAt).length
+  return (
+    <SessionTable
+      aria-label={`Sessions on ${host}`}
+      mode="infra"
+      sessions={here}
+      pageSize={10}
+      toolbar={
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 text-sm">
+          <span className="text-muted">
+            {live} open now · {here.length} in the last two weeks
+          </span>
+          <Link href="/audit?tab=sessions&kind=infra" className="text-sm">
+            All sessions
+          </Link>
+        </div>
+      }
+    />
+  )
+}
 
 /**
  * One host, with a tab for every service Prometheus finds on it (from `up`): the OS (node or windows exporter), then
@@ -30,6 +57,7 @@ export function HostDetail() {
   const up = useInstant(UP)
   const services = servicesOn(up.data, id)
   const checks = PROBES.filter((p) => p.host === id)
+  const reached = useAccess().sessions.some((s) => s.target?.hostId === id)
   const set = (k: string, v: string) =>
     setParams((p) => {
       const n = new URLSearchParams(p)
@@ -53,6 +81,8 @@ export function HostDetail() {
       content: <ServicePanels tech={svc.tech} instance={svc.instance} up={svc.up} range={range} />,
     })),
     ...(checks.length ? [{ id: 'checks', label: `Checks`, content: <HostChecks host={id} /> }] : []),
+    // Switches and other hosts nobody signs in to have no sessions, so no tab.
+    ...(reached ? [{ id: 'access', label: 'Access', content: <HostAccess host={id} /> }] : []),
     { id: 'logs', label: 'Logs', content: <HostLogs host={id} problems={host.problems} /> },
   ]
   const tab = params.get('tab') && tabs.some((t) => t.id === params.get('tab')) ? params.get('tab')! : tabs[0].id

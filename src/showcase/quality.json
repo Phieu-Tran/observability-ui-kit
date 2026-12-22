@@ -125,6 +125,168 @@
    "upstream": []
   }
  },
+ "app:/audit": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit/sessions/as_832b69": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit/sessions/as_de0a47?t=100": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit/sessions/nope": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit?event=ev9": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit?group=security": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit?tab=sessions": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit?tab=sessions&kind=infra&state=all": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/audit?tab=signins": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "app:/billing": {
   "light": {
    "ok": true,
@@ -989,6 +1151,24 @@
    "upstream": []
   }
  },
+ "app:/observability/hosts/sgp-pg-02?tab=access": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "app:/observability/hosts/sgp-pg-02?tab=postgres": {
   "light": {
    "ok": true,
@@ -1530,6 +1710,24 @@
   }
  },
  "app:/observability/logs?stream=61b2a0f3c1e4": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "app:/observability/logs?stream=61b7c2d1e0a9": {
   "light": {
    "ok": true,
    "errors": [],
@@ -4761,6 +4959,24 @@
    "upstream": []
   }
  },
+ "composite:session-replay": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
  "composite:severity": {
   "light": {
    "ok": true,
@@ -5122,6 +5338,24 @@
   }
  },
  "composite:timeline": {
+  "light": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  },
+  "axe": {
+   "violations": 0,
+   "ids": [],
+   "themeContrast": true,
+   "details": []
+  },
+  "dark": {
+   "ok": true,
+   "errors": [],
+   "upstream": []
+  }
+ },
+ "composite:top-list": {
   "light": {
    "ok": true,
    "errors": [],

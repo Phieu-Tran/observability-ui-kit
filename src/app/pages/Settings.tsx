@@ -10,6 +10,7 @@ import {
   Input,
   InputOTP,
   Label,
+  Link,
   ListBox,
   Modal,
   Select,
@@ -33,15 +34,13 @@ import { ItemCard, ItemCardGroup } from '../../composites/item-card/component'
 import { TimePicker } from '../../composites/time-picker/component'
 import { SortableList } from '../../composites/sortable-list/component'
 import { AvatarUpload } from '../../composites/avatar-upload/component'
-import { InfiniteScroll, usePaged } from '../../composites/infinite-scroll/component'
 import { QRCode } from '../../composites/qr-code/component'
 import { TagsInput } from '../../composites/tags-input/component'
 import { ApiKeys as ApiKeysBlock } from '../../blocks/api-keys/component'
-import { AuditLog } from '../../blocks/audit-log/component'
 import { NotificationPreferences } from '../../blocks/notification-preferences/component'
 import { RolePermissions, type PermissionGroup } from '../../blocks/role-permissions/component'
 import { WebhookList } from '../../blocks/webhook-list/component'
-import { DEMO_AUDIT, DEMO_CHANNELS, DEMO_EVENTS, DEMO_HOOKS, DEMO_KEYS, DEMO_PREF_EVENTS, DEMO_PREFS, DEMO_SCOPES } from '../../blocks/_demo/admin'
+import { DEMO_CHANNELS, DEMO_EVENTS, DEMO_HOOKS, DEMO_KEYS, DEMO_PREF_EVENTS, DEMO_PREFS, DEMO_SCOPES } from '../../blocks/_demo/admin'
 import { PageHeader } from '../../blocks/page-header/component'
 import { SettingRow, SettingsSection } from '../../blocks/settings-section/component'
 import { OFFICES, PERMISSIONS, ROLE_DEFAULTS } from '../data/org'
@@ -323,7 +322,23 @@ function Security() {
       <Separator />
       <SignInDomains />
       <Separator />
-      <SettingsSection title="Sessions" description="Devices signed in to your account.">
+      <SettingsSection
+        title="Sessions"
+        description="Devices signed in to your account."
+        footer={
+          sessions.length > 1 && (
+            <Button
+              variant="secondary"
+              onPress={() => {
+                setSessions((l) => l.filter((x) => x.current))
+                toast.success('Signed out on all other devices')
+              }}
+            >
+              Sign out all other devices
+            </Button>
+          )
+        }
+      >
         <ItemCardGroup aria-label="Signed-in devices">
           {sessions.map((s) => (
             <ItemCard
@@ -490,26 +505,37 @@ function Roles() {
   )
 }
 
-/** A pretend API: each page is the demo log three days further back, until 4 pages. */
-const auditPage = (page: number) =>
-  new Promise<{ items: typeof DEMO_AUDIT; hasMore: boolean }>((resolve) =>
-    setTimeout(() => resolve({ items: DEMO_AUDIT.map((e) => ({ ...e, id: `${e.id}-${page}`, at: new Date(e.at.getTime() - (page - 1) * 3 * DAY) })), hasMore: page < 4 }), page === 1 ? 0 : 500),
-  )
-
+/** How long the audit log is kept and where a copy goes; reading it has its own page. */
 function AuditTab() {
-  const log = usePaged(auditPage)
+  const [copy, setCopy] = useState({ siem: true, archive: false })
   return (
-    <SettingsSection stacked title="Audit log" description="Who changed what in this workspace, from where. Kept for 400 days on the Business plan.">
-      <AuditLog
-        entries={log.items}
-        exportable
-        footer={
-          <InfiniteScroll mode="button" hasMore={log.hasMore} loading={log.loading} error={log.error} onLoadMore={log.loadMore} itemCount={log.items.length} loadMoreLabel="Load older entries" endMessage="That is everything in the last 30 days.">
-            <span />
-          </InfiniteScroll>
-        }
-      />
-    </SettingsSection>
+    <>
+      <SettingsSection
+        title="Audit log"
+        description="Who changed what, who signed in, and open sessions are on their own page."
+      >
+        <Link href="/audit" className="self-start text-sm">
+          Open Audit & access
+        </Link>
+      </SettingsSection>
+      <Separator />
+      <SettingsSection title="Keep and copy" description="Shortening the time deletes older events for good.">
+        <CellGroup title="Audit events" variant="secondary" className="max-w-xl">
+          <CellSelect
+            label="Keep events for"
+            defaultValue="400"
+            options={[
+              { id: '90', label: '90 days' },
+              { id: '365', label: '1 year' },
+              { id: '400', label: '400 days' },
+            ]}
+            onChange={() => toast.success('Retention updated')}
+          />
+          <CellSwitch label="Send to the SIEM" description="syslog over TLS, siem.acme.io:6514" isSelected={copy.siem} onChange={(v) => setCopy((c) => ({ ...c, siem: v }))} />
+          <CellSwitch label="Archive to object storage" description="One JSON file per hour, write once" isSelected={copy.archive} onChange={(v) => setCopy((c) => ({ ...c, archive: v }))} />
+        </CellGroup>
+      </SettingsSection>
+    </>
   )
 }
 

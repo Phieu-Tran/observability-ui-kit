@@ -20,10 +20,14 @@ import type { DateRange } from '../../../composites/date-range-filter/component'
 import { GRAYLOG_STREAMS } from '../../data/exporters'
 import { fmtTime, NOW, rng } from '../../data/seed'
 import { logs as seedLogs, services, traces, type Level, type LogLine, type TimeRange } from '../../data/telemetry'
+import { LogsAccess } from './LogsAccess'
 import { AppLayout } from '../../layout/AppLayout'
 
 const LEVELS: Level[] = ['ERROR', 'WARN', 'INFO', 'DEBUG']
 const PAGE = 50
+/** The stream that holds Nginx access lines: picking it opens the Access view. */
+const ACCESS_STREAM = '61b7c2d1e0a9'
+type View = 'table' | 'stream' | 'patterns' | 'access'
 
 /** Logs explorer: query, level/service filters, volume histogram, live tail, row detail drawer. */
 export function Logs() {
@@ -37,7 +41,8 @@ export function Logs() {
   const [stream, setStream] = useState<Key | null>(params.get('stream') ?? GRAYLOG_STREAMS[0].id)
   const streamInfo = GRAYLOG_STREAMS.find((s) => s.id === stream) ?? GRAYLOG_STREAMS[0]
   const [live, setLive] = useState(false)
-  const [view, setView] = useState<'table' | 'stream' | 'patterns'>((params.get('view') as 'patterns') ?? 'table')
+  const [view, setView] = useState<View>((params.get('view') as View) ?? (params.get('stream') === ACCESS_STREAM ? 'access' : 'table'))
+  const access = view === 'access'
   const [detailTab, setDetailTab] = useState('details')
   const navigate = useNavigate()
   const [lines, setLines] = useState<LogLine[]>(seedLogs)
@@ -81,7 +86,7 @@ export function Logs() {
       <PageHeader
         pretitle="Observability"
         title="Logs"
-        description={`${filtered.length.toLocaleString()} matching lines · Graylog stream "${streamInfo.title}", about ${streamInfo.rate.toLocaleString()} msg/s`}
+        description={`${access ? 'HTTP requests' : `${filtered.length.toLocaleString()} matching lines`} · Graylog stream "${streamInfo.title}", about ${streamInfo.rate.toLocaleString()} msg/s`}
         actions={
           <>
             <TimeRangePicker value={range} onChange={setRange} custom={custom} onCustomChange={setCustom} />
@@ -123,6 +128,8 @@ export function Logs() {
               value={stream}
               onChange={(k) => {
                 setStream(k)
+                if (k === ACCESS_STREAM) setView('access')
+                else if (access) setView('table')
                 setParams((p) => {
                   if (k && k !== GRAYLOG_STREAMS[0].id) p.set('stream', String(k))
                   else p.delete('stream')
@@ -178,6 +185,8 @@ export function Logs() {
             )}
           </div>
           </Affix>
+          {!access && (
+            <>
           <TagGroup aria-label="Levels" selectionMode="multiple" selectedKeys={levels} onSelectionChange={setLevels} className="flex flex-col items-start gap-2">
             <Label className="text-xs text-muted">Levels</Label>
             <TagGroup.List>
@@ -189,7 +198,9 @@ export function Logs() {
             </TagGroup.List>
           </TagGroup>
           <BarChart title="Volume" stacked height={140} categories={Array.from({ length: buckets }, (_, i) => `-${(buckets - i) * 5}m`)} series={hist} />
-          <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView(String([...k][0]) as 'table' | 'stream' | 'patterns')} className="self-start">
+            </>
+          )}
+          <ToggleButtonGroup aria-label="View" size="sm" selectionMode="single" disallowEmptySelection selectedKeys={[view]} onSelectionChange={(k) => setView(String([...k][0]) as View)} className="self-start">
             <ToggleButton id="table">Table</ToggleButton>
             <ToggleButton id="stream">
               <ToggleButtonGroup.Separator />
@@ -199,8 +210,14 @@ export function Logs() {
               <ToggleButtonGroup.Separator />
               Patterns
             </ToggleButton>
+            <ToggleButton id="access">
+              <ToggleButtonGroup.Separator />
+              Access
+            </ToggleButton>
           </ToggleButtonGroup>
-          {view === 'patterns' ? (
+          {access ? (
+            <LogsAccess range={range} query={query} service={String(service ?? 'all')} />
+          ) : view === 'patterns' ? (
             <LogPatterns
               lines={filtered}
               onSelect={(p) => {
@@ -250,6 +267,7 @@ export function Logs() {
             </Table.ScrollContainer>
           </Table>
           )}
+          {!access && (
           <div className="flex items-center justify-between text-sm text-muted">
             <span>
               Showing {Math.min(limit, filtered.length)} of {filtered.length}. Press <Kbd>Enter</Kbd> on a row for details.
@@ -260,6 +278,7 @@ export function Logs() {
               </Button>
             )}
           </div>
+          )}
         </Card.Content>
       </Card>
 

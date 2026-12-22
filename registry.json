@@ -3053,6 +3053,32 @@
       ]
     },
     {
+      "name": "session-replay",
+      "type": "registry:component",
+      "title": "Session Replay",
+      "description": "Plays back a recorded terminal or database session: the screen, a timeline with marks where something needs a look, speed up to 16×, idle time skipped, and a searchable list of commands that jumps the screen to the moment each one ran. For SSH, kubectl exec and SQL session recordings, support tools and training.",
+      "dependencies": [
+        "@gravity-ui/icons@^2.24.1",
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/session-replay/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/session-replay/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
       "name": "shape",
       "type": "registry:component",
       "title": "Shape",
@@ -3485,6 +3511,31 @@
           "path": "src/composites/timeline/component.tsx",
           "type": "registry:component",
           "target": "~/src/ui/composites/timeline/component.tsx"
+        }
+      ],
+      "categories": [
+        "component"
+      ]
+    },
+    {
+      "name": "top-list",
+      "type": "registry:component",
+      "title": "Top List",
+      "description": "The most frequent values of one field with count, share and a bar behind the text. Press a value to filter the page by it. For top paths, IPs, referrers, error messages, countries and best-selling products.",
+      "dependencies": [
+        "@heroui/react@^3.2.9",
+        "@heroui/styles@^3.2.9"
+      ],
+      "registryDependencies": [
+        "Phieu-Tran/observability-ui-kit/kit-tokens",
+        "Phieu-Tran/observability-ui-kit/dom-props",
+        "Phieu-Tran/observability-ui-kit/i18n"
+      ],
+      "files": [
+        {
+          "path": "src/composites/top-list/component.tsx",
+          "type": "registry:component",
+          "target": "~/src/ui/composites/top-list/component.tsx"
         }
       ],
       "categories": [
